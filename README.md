@@ -9,7 +9,7 @@ The first two collections hold running wheels and spares. Collections 20–23 ho
 For overlays select an orthographic camera in the Outliner, set it active and enable Background Images in Camera Data. Match output aspect to its width and height properties. Front and rear use 560 × 480, side and top 960 × 480. The baked [comparison folder](renders/comparison) uses a cyan model boundary at 160 pixels per metre.
 
 ## Build from project root
-Use PowerShell with Python 3, Pillow, NumPy and the Microsoft Store Blender launcher. The generator clears a separate background process and stages a candidate in builds. It never writes directly into the master. The render and comparison commands refresh review PNGs. Commit or preserve any manual work first.
+Use PowerShell with Python 3, Pillow, NumPy, Matplotlib and the Microsoft Store Blender launcher. The generator clears a separate background process and stages a candidate in builds. It never writes directly into the master. The render and comparison commands refresh review PNGs. Commit or preserve any manual work first.
 
 ~~~powershell
 python scripts/automation/calibrate.py
@@ -18,9 +18,15 @@ Get-Content builds/build.log
 blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" --python-exit-code 1 -P "$PWD/scripts/blender/check.py"
 Get-Content builds/check.log
 python scripts/automation/driveline.py
+python scripts/automation/section.py
 blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- renders/progress 100 22 hero side front rear top chase packaging raking layout
 blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/masks 100 4 side front rear top
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking
 python scripts/automation/compare.py
+python scripts/automation/evidence.py --stage
 ~~~
 
 Require fresh OK logs for build and check. Review builds/check.json and the renders before promoting a new candidate and its report. The geometry modules are evaluated in build.py's shared Blender namespace. Windows Arial supplies the comparison type. See [progress](PROGRESS.md) and [measured results](docs/TEST_RESULTS.md).
+
+## Audit
+Run `python scripts/automation/evidence.py` for the committed master without regenerating anything. The staged audit needs both the mask and order-test renders. After visual inspection promote builds/STRATOS_MASTER.blend and builds/check.json together to blender/master/STRATOS_MASTER.blend and tests/validation/blockout.json. Protect any hand edits first. The JSON inputs use CRLF on checkout. For collection 91 turn off the case meshes in 22 and unhide the pitch geometry in the Outliner. No auto-run scripts are required. The packed JSON texts are snapshots. Edit the external JSON files for regeneration.
