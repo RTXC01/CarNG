@@ -1,0 +1,30 @@
+{
+  "master_sha256": "d22209d1b121d659172efdb50f59246ae04676ef985e8ebda5484290c084cb43",
+  "order_test": {
+    "layout": 0,
+    "packaging": 0,
+    "raking": 0
+  },
+  "files": {
+    "renders/comparison/drive_section.png": "c750684b29894e300c9301cd392d99333ab65f637383d4efadb48a784b281815",
+    "renders/comparison/front.png": "00938a246bfa898bc4a83c6e22f61e6e310a787b841fec9fa18d44d3dbc6d606",
+    "renders/comparison/powertrain.png": "170d0e0d7d9dab0306da205c1f751758f0e432c0b73745c671768b9883da6405",
+    "renders/comparison/rear.png": "52e5ce4d5f0df78ecde793b9c2c8cc41b82f0f921f8df246e40feed837cb7717",
+    "renders/comparison/side.png": "ab4c1e218e74c6790f30fa2a1f73dca6e9dcdfecc6e7a8253b64eb464379d32a",
+    "renders/comparison/top.png": "c42f01a563b5128794073a071fd410109919e7122b6bc085aeae98a35f31cfd5",
+    "references/calibrated/front.png": "5653537bf7522487c1a3a41be4160e00c9a35ad139c32436c1e19933c61b229c",
+    "references/calibrated/rear.png": "5d9bd0d3bc0fcf91627acdad4ff78297d4ddc0f371edc1f57584f0bd92c9d612",
+    "references/calibrated/side.png": "0c7d8d6956d0d33bf5e51d89db2e0f3f9064133a68706885f4aefa60d91a6463",
+    "references/calibrated/top.png": "147b839ac5adc52ce77448d4ee25266361d08be0414f2fedbb735953531aee40",
+    "references/orthographic/front.png": "ae4770315fb50e596a0fb1769ac21dea6eb22b1cd9e1cae238674e3a04ce2c75",
+    "references/orthographic/perspective.png": "d80096c8028c9676245d2becf230cb74255dac64ce5679f6c574bb939a281d97",
+    "references/orthographic/rear.png": "149c8116e57f59d0ebf493646b5fe0f83d0980f9bac2721b44ebead2169e47d1",
+    "references/orthographic/side.png": "42efcd19a5ca64368648f509204d08fadc8a6f0d3529d341536cec32f66cf969",
+    "references/orthographic/top.png": "eeb9271b3a6db67427587bed3041387fa6adcfe5aaec1323d7236a348504b03c",
+    "references/original/Gemini_Generated_Image_kwwzazkwwzazkwwz.jpeg": "67a5043d9ca367085a7738ebc2ba91054412afba9c6469e18c428503b4225756",
+    "engineering/vehicle_spec.json": "d33eb80cf9fa1a12bf12ffef374a25b8af6e863308cf891391a402f3010ee209",
+    "engineering/hardpoints.json": "54961f4e4157474e5b330c2ac5fb01fbadedc15aab0c9bf3e57e52cf39635ff2",
+    "tests/validation/drive_section.json": "2a758e5bf87d787810255094ab0541772b2638d32793ddcdd9dde97482fd94c9",
+    "tests/validation/rear_shaft.json": "14c83e479ede4cc6813caec0a29f1163813c7c6256963cc49ceb4b6fc05491d4"
+  }
+}

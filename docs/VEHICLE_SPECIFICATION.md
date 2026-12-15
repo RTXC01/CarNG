@@ -18,7 +18,7 @@ The authoritative entry point is [vehicle_spec.json](../engineering/vehicle_spec
 | Rear bump / droop | 0.300 / 0.350 m |
 | Preliminary steering envelope | ±32° |
 
-Center each road tire at X = ±(width − section)/2, Y = 0 or wheelbase, Z = diameter/2. Spares stand longitudinally with their axes transverse at X ±0.263, Y 3.687, Z 1.269. Belly clearance excludes the unsprung differential and control arms.
+Center each road tire at X = ±(width − section)/2, Y = 0 or wheelbase, Z = diameter/2. Spares stand longitudinally with their axes transverse at X ±0.263, Y 3.705, Z 1.227. Belly clearance excludes the unsprung differential and control arms.
 
 ## Occupants and mechanical targets
 Floor Z 0.675, hip Z 0.895, eyes Z 1.682, inner roof target Z 1.842. Left and right seat centers are 962 mm apart. Each cushion is 514 mm wide. Hip to heel longitudinal difference 695 mm. Check helmet and sight lines with human models before freezing the cockpit.

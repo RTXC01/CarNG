@@ -1,0 +1,4 @@
+*.blend binary
+*.png binary
+*.jpeg binary
+*.json text eol=crlf

@@ -1,0 +1,88 @@
+{
+  "primary": {
+    "axis_xz_mm": [
+      [
+        0.0,
+        1039.0
+      ],
+      [
+        77.5,
+        830.5
+      ],
+      [
+        155.0,
+        622.0
+      ]
+    ],
+    "pitch_diameters_mm": [
+      200.194,
+      244.681,
+      200.194
+    ],
+    "transverse_module_mm": 5.5609,
+    "radial_tip_to_wall_mm": 6.342,
+    "bearing_end_clearance_mm": 6.0,
+    "peak_input_Nm": 1995.0,
+    "tangential_kN": 19.931,
+    "radial_kN": 7.254,
+    "nominal_solid_shear_MPa": 64.53,
+    "lewis_screen_MPa": 204.8
+  },
+  "transfer": {
+    "axis_xz_mm": [
+      [
+        155.0,
+        622.0
+      ],
+      [
+        -31.0,
+        597.5
+      ],
+      [
+        -217.0,
+        573.0
+      ]
+    ],
+    "pitch_diameters_mm": [
+      187.607,
+      187.607,
+      187.607
+    ],
+    "transverse_module_mm": 5.2113,
+    "radial_tip_to_wall_mm": 7.985,
+    "bearing_end_clearance_mm": 3.5,
+    "peak_input_Nm": 6184.5,
+    "tangential_kN": 65.931,
+    "radial_kN": 23.997,
+    "nominal_solid_shear_MPa": 74.66,
+    "lewis_screen_MPa": 592.57
+  },
+  "return_shear_MPa": 49.38,
+  "signed_output_Nm_no_losses": [
+    6184.5,
+    4189.5,
+    3032.4,
+    2314.2,
+    1875.3,
+    1536.2,
+    -5586.0
+  ],
+  "service": {
+    "primary": {
+      "firewall_mm": 19.5,
+      "side_frame_mm": 84.0
+    },
+    "transfer": {
+      "firewall_mm": 133.5,
+      "side_frame_mm": 27.0
+    },
+    "gearbox": {
+      "firewall_mm": 253.5,
+      "side_frame_mm": 48.0
+    },
+    "converter": {
+      "firewall_mm": 133.5,
+      "side_frame_mm": 195.0
+    }
+  }
+}

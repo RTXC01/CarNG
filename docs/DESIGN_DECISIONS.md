@@ -20,3 +20,18 @@ The SP Dunekicker is a benchmark, not a layout constraint. Local files put its e
 There is only about 1.2 m from the new firewall to the rear axle. A 6.2 L engine and conventional inline automatic in series would consume that distance before accounting for the axle and propeller shaft. The current proposal stacks the automatic under the left bank, places the converter at the forward end of the reversed longitudinal engine and reserves a gear housing to transfer torque down to the transmission. A forward splitter and offset rear output provide room for a longer shaft. This is a custom packaging hypothesis. Gear mesh, bearings, cooling, torque rating and service access still require design. Retain the behind-seat requirement if the arrangement needs revision.
 
 The front radiator uses the vacated nose and helps distribute mass. No cooling performance is assumed. The transmission casing is teal in the review model to distinguish it from the V8. The spare straps and bumpers are geometry studies only.
+
+## Review pass • calibrated landmarks
+Use the original stroke and rendered silhouette at the same 160 px/m registration. Read edges to about ±3 pixels. Plan widths include projected corner guards and step tubes. The rear spare hides some bed detail.
+
+| Landmark | Concept px | Model px | Decision |
+|---|---:|---:|---|
+| Side front opening lower lip at column 212 | 203 | 210 | Retain the lower edge for 34 mm nominal crown gap and verify moving clearance. |
+| Side rear lip at column 724 | 207 | 191 | Raised about 100 mm in projection for the 300 mm bump and crossed-axle case. |
+| Roof silhouette at column 452 | 99 | 94 | Preserve helmet space. |
+| Spare crown at column 805 | 132 | 127 | Lowered 42 mm and moved 18 mm aft after checking both spares. |
+| Plan nose extent at column 102 | 109–381 | 82–397 | Tapered the ends. Retain the wider guards and lamp returns for now. |
+| Plan waist at column 455 | 72–416 | 69–410 | Within 6 px per side. |
+| Plan tail at column 868 | 88–391 | 75–404 | Keep the remaining width for rear lamps and the cradle. |
+
+Shape-preserving cubic sections replace linear shoulder interpolation. The new headlight uses separate continuous corner and horizontal guides. Straps run tangent to the tire from the fore crossmember to the rear hoop, with buckle and clevis geometry. The front pack moved forward to clear the pickup bridges. Both the under-bank automatic and the V8 remain behind the seats.

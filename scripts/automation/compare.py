@@ -40,9 +40,9 @@ im=Image.open(root/'renders/progress/layout.png').convert('RGB')
 d=ImageDraw.Draw(im)
 d.text((24,20),'STRATOS    /    REAR-MID PACKAGING',font=font(19,True),fill='#172631')
 d.text((24,47),'Left elevation     •     static volumes     /     02',font=font(15),fill='#223847')
-for label,x,y,tx,ty in [('Front radiator',183,204,117,127),('V8 + blower',635,172,644,90),
+for label,x,y,tx,ty in [('Front radiator',136,214,105,127),('V8 + blower',635,172,644,90),
                          ('Twin spares',800,126,823,63),('Front differential',202,334,126,412),
-                         ('Transfer case',543,330,466,412),('6-speed automatic',602,331,633,389),
+                         ('Transfer case',558,330,466,412),('6-speed automatic',602,331,633,389),
                          ('Rear axle',722,352,807,412)]:
     d.line([(x,y),(x,ty+(-12 if ty>y else 12)),(tx,ty+(-12 if ty>y else 12))],fill='#eef2f4',width=2)
     d.ellipse((x-3,y-3,x+3,y+3),fill='#ffb15c')

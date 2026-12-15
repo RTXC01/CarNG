@@ -5,15 +5,15 @@ for s in sides:
     rail('Occupant cell',H['cage'])
     rail('Sill',[(.8,.77,.627),(.721,2.269,.61)],.043)
     rail('Rock slider',[(.765,.75,.631),(.967,.873,.631),(1.04,1.023,.642),(1.04,2.174,.642),(.97,2.319,.642),(.7,2.408,.631)],.031,tube)
-    rail('Shock bridge',[(.465,-.27,.595),H['front']['shockTop'],(.772,.688,1.398)])
+    rail('Shock bridge',[H['rail'][1],H['front']['shockTop'],(.772,.688,1.398)])
     rail('Front truss',[(.465,.533,.458),H['front']['shockTop'],(.473,-.688,.849)])
     rail('Rear stay',[(.586,1.932,1.834),(.595,2.344,1.712),(.574,3.124,1.507),(.512,3.56,1.344),(.5,4.118,1.019)],.032)
-    rail('Rear hoop',[(.51,3.05,1.001),(.574,3.124,1.507),(.595,2.344,1.712),(.547,2.51,.804)],.029)
+    rail('Rear hoop',[(.51,3.05,1.001),(.574,3.124,1.507),(.595,2.344,1.712),(.547,2.51,.954)],.029)
     rail('Cross brace',[(.59,2.355,1.706),(-.565,3.107,1.507)],.024)
     rail('Bulkhead diagonal',[(.587,1.957,1.82),(-.71,1.975,.678)],.026)
-    rail('Cradle',[(.49,4.121,.889),(.49,3.906,.699),(.49,3.438,.699),(.51,3.404,1.021)])
-    rail('Skid stay',[(.31,3.558,.672),(.436,3.788,.685),(.46,4.114,.831)],.029,metal)
-for x,y,z in H['rail'][:2]+H['rail'][4:5]+H['rail'][-1:]+H['cage'][2:4]+[[.595,2.344,1.712],[.574,3.124,1.507]]+H['crossmembers']:
+    rail('Cradle',[(.49,4.121,.889),(.49,3.906,.661),(.49,3.438,.661),(.51,3.404,1.021)])
+    rail('Skid stay',[(.31,3.558,.662),(.436,3.788,.663),(.46,4.114,.831)],.029,metal)
+for x,y,z in H['rail'][:2]+H['rail'][-1:]+H['cage'][2:4]+[[.595,2.344,1.712],[.574,3.124,1.507]]+H['crossmembers']:
     pipe('Bulkhead',[(-x,y,z),(x,y,z)],.031)
 box('Belly pan',(0,1.16,V['belly_clearance']+.015),(1.265,1.803,.03),metal,.012)
 for s in sides:
@@ -35,7 +35,7 @@ for s in sides:
             rail('Upper link',[h['upperFrame'],h['upperAxle']],.032)
             rail('Box trailing arm',[h['lowerFrame'],h['lowerAxle']],.064,silver)
         p,q=reflect(s,[h['shockFoot'],h['shockTop']])
-        for dy in [-.081,.084]:
+        for dy in H["shock_offsets"]:
             a,c=[Vector(v)+Vector((0,dy,0)) for v in (p,q)]
             rod('Piston',a,c,.024,silver)
             rod('Damper',lerp(a,c,.39),c,.048,metal)
@@ -43,7 +43,7 @@ for s in sides:
             if dy<0: spring(lerp(a,c,.395),lerp(a,c,.882))
             else: rod('Bypass tube',lerp(a,c,.41)+Vector((s*.049,0,0)),c+Vector((s*.049,0,0)),.014,red)
     # Reinforcement webs and rear axle inspection cover
-    slab('Wishbone web',reflect(s,[(.305,-.144,.458),(.842,-.061,.406),(.916,0,.406),(.824,.096,.406),(.311,.213,.458)]),(0,0,-.045),silver,.01)
+    slab('Wishbone web',reflect(s,[(.299,-.164,.448),(.842,-.061,.406),(.916,0,.406),(.824,.096,.406),(.299,.215,.448)]),(0,0,-.045),silver,.01)
     pipe('Shock tower tie',reflect(s,[(.655,2.375,.681),(.58,2.862,1.434),(.55,3.333,1.025)]),.031,metal)
     pipe('Damper support',reflect(s,[(.536,-.22,.91),(.577,0,1.269),(.578,.18,1.183)]),.03,tube)
 rod('Final drive cover',(0,L+.057,R),(0,L+.111,R),.133,tube,12,.023)
@@ -69,13 +69,26 @@ for key in ('engine','gearbox','transfer','front_diff','converter','primary','ra
     else:
         ob=box(key,spec['center'],spec['size'],case if key in ['transfer','primary'] else metal,.043)
     ob['purpose']='Keep-out volume'
-rod('Propeller shaft',H['rear_output'],H['pinion'],.038,tube)
+rod('Propeller shaft',H['rear_output'],H['pinion'],H['shaft_radius'],tube)
 rod('Front prop',H['front_output'],H['front_diff']['center'],.035,tube)
 for s in sides:
     box('Cam cover',(s*.252,2.655,1.328),(.164,.677,.127),copper,.018)
     for i in range(3): box('Head rib',(s*(.215+.039*i),2.655,1.394),(.014,.56,.01),silver,.003)
-    rod('Cooling fan',(s*.194,-.127,1.031),(s*.194,-.045,1.031),.18,black,32,.01)
-    rail('Engine bearer',[(.525,2.492,.803),(.29,2.492,.873),(.247,2.492,1.072)],.027,tube)
+    _,ry,rz=H['radiator']['center']
+    rod('Cooling fan',(s*.194,ry+.03,rz),(s*.194,ry+.112,rz),.18,black,32,.01)
+    rail('Engine bearer',H['bearer'],.027,tube)
+    # Link the two lower rail stations with a removable transmission support.
+    rail('Cassette bracket',[(.409,2.033,.423),(.345,2.166,.429),(.264,2.166,.438)],.021,metal)
+    for letter in 'AB':
+        rail('Pickup bridge',[H['front']['lower'+letter],H['front']['upper'+letter],(.474,H['front']['upper'+letter][1],.893)],.022,tube)
+    rail('Tower foot',[(.47,-.32,.90),(.323,-.269,.62),(.27,-.197,.44)],.028,tube)
+    rail('Tower rear foot',[(.474,.316,.887),(.321,.25,.656),(.27,.255,.44)],.028,tube)
+    for letter in 'AB':
+        for k,radius in [('lower',.046),('upper',.037)]:
+            x,y,z=H['front'][k+letter]
+            rail('Pivot sleeve',[(x,y-.048,z),(x,y+.048,z)],radius,metal)
+    rail('Trailing pickup',[(.412,1.763,.423),H['rear']['lowerFrame'],(.655,1.31,.423)],.032,metal)
+    rail('Link tower',[(.409,2.033,.423),H['rear']['upperFrame'],(.401,2.246,.932)],.024,tube)
 for i in range(7):
     box('Blower rib',((i-3)*.035,2.631,1.473),(.011,.472,.009),black,.003)
 group('23   /   Cockpit volumes')

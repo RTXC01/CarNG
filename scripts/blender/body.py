@@ -16,12 +16,29 @@ station=[
 (3.622,1.174,1.499,.72,1.51,.752),(3.856,1.141,1.505,.72,1.514,.817),
 (4.034,1.102,1.505,.724,1.516,.892),(4.122,1.044,1.499,.735,1.508,.927),
 (4.168,.957,1.463,.757,1.472,.947)]
+def fair(y,table):
+    # Shape-preserving Hermite tangents. Keep design peaks without the
+    # reflection steps of piecewise-linear interpolation.
+    i=next((k for k in range(len(table)-1) if table[k+1][0]>=y),len(table)-2)
+    a,u=table[i]
+    b,v=table[i+1]
+    def slope(k):
+        x,f=table[k]
+        z,g=table[k+1]
+        return (g-f)/(z-x)
+    def tangent(k):
+        if k==0 or k==len(table)-1: return slope(i)
+        l,r=slope(k-1),slope(k)
+        return 2*l*r/(l+r) if l*r>0 else 0
+    t=min(1,max(0,(y-a)/(b-a)))
+    return u+(v-u)*t*t*(3-2*t)+(b-a)*t*(1-t)*((1-t)*tangent(i)-t*tangent(i+1))
+profiles=[[(a[0],a[j]) for a in station] for j in range(1,6)]
 def section(y):
-    return [interp(y,[(a[0],a[j]) for a in station]) for j in range(1,6)]
+    return [fair(y,q) for q in profiles]
 def opening(y):
     a=abs(y if y<1.6 else y-L)
-    t=.011 if y<1.6 else .069
-    return interp(a,[(0,1.266+t),(.168,1.26+t),(.269,1.247+t),(.349,1.221+t),(.411,1.18+t),(.472,1.111+t),(.523,1.018+t),(.587,.866+t),(.635,.694+t),(.666,.553+t),(.702,.461)])
+    t=.017 if y<1.6 else .091
+    return fair(a,[(0,1.266+t),(.168,1.26+t),(.269,1.247+t),(.349,1.221+t),(.411,1.18+t),(.472,1.111+t),(.523,1.018+t),(.587,.866+t),(.635,.694+t),(.666,.553+t),(.702,.461)])
 def row(y):
     w,z,i,h,d=section(y)
     low=max(d,opening(y))
@@ -31,7 +48,7 @@ def row(y):
             (w-.046,y,z+.004),(w-.014,y,z-.024),
             (w+.009*cab,y,z-.066-cab*.047),(w-.014-cab*.026,y,low+(z-low)*.33),
             (w-.031-cab*.046,y,low),(w-.135,y,low+.014)]
-ys=sorted(set([r[0] for r in station]+[round(y,5) for y in arc(-.755,4.168,167)]+[.68,2.38]))
+ys=sorted(set([r[0] for r in station]+[round(y,5) for y in arc(-.755,4.168,260)]+[.68,2.38]))
 for s in sides:
     for label,a,b in [('Front clamshell',-.755,.68),('Door skin',.68,2.38),('Box flare',2.38,4.168)]:
         skin(label,[reflect(s,row(y)) for y in ys if a<=y<=b],paint,.013,.004)

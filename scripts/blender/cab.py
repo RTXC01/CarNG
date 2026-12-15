@@ -21,12 +21,18 @@ for s in sides:
     inn.extend(reflect(s,[(.587,1.495,1.915),(.584,1.689,1.912),(.586,1.81,1.902),(.591,1.954,1.885),(.595,2.054,1.84),(.623,2.246,1.7)]))
     skin('Painted cant rail',[[a,lerp(a,r[1],.54)+Vector((s*.032,-.008,.032)),r[1]] for a,r in zip(inn,rows)],paint,.036,.009)
     pipe('A pillar seal',inn[:6],.015,black)
-    skin('Sail panel', [reflect(s,pts) for pts in [
+    sail=[reflect(s,pts) for pts in [
         [(.59,1.936,1.889),(.733,2.143,1.645),(.786,2.212,1.591),(.813,2.152,1.543)],
         [(.585,2.051,1.862),(.789,2.276,1.631),(.914,2.379,1.472),(.99,2.368,1.389)],
         [(.602,2.258,1.734),(.765,2.524,1.581),(.903,2.553,1.499),(1.036,2.466,1.387)],
-        [(.71,2.811,1.475),(.799,2.816,1.496),(.946,2.763,1.497),(1.07,2.602,1.442)]]],paint,.03,.008)
+        [(.71,2.811,1.475),(.799,2.816,1.496),(.946,2.763,1.497),(1.07,2.602,1.442)]]]
+    # Interpolate longitudinally while retaining the intake-side crease.
+    sail_sections=[[[fair(t,[(j,pt[k]) for j,pt in enumerate(line)]) for k in range(3)] for line in zip(*sail)] for t in arc(0,3,18)]
+    skin('Sail panel',sail_sections,paint,.024,.006)
     pipe('Blade inset',reflect(s,[(.734,2.115,1.674),(.813,2.227,1.595),(.977,2.359,1.441),(1.033,2.371,1.394)]),.024,black)
+    skin('Cowl corner', [reflect(s,[(.72,.479,1.453),(.821,.45,1.452)]),
+                          reflect(s,[(.775,.617,1.434),(.845,.613,1.435)]),
+                          reflect(s,[(.798,.673,1.427),(.853,.679,1.42)])],black,.018)
     skin('Corner infill',[[wind(0,s),rows[0][0]],[(s*.821,.614,1.408),(s*.858,.702,1.385)]],paint,.022)
 skin('Cab backlight',[[(-w,y,z),(w,y,z)] for y,w,z in [(1.984,.726,1.458),(2.013,.661,1.686),(2.072,.596,1.872)]],glass,.015)
 group('33   /   Roof equipment')

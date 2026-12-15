@@ -121,5 +121,16 @@
       "racetruck_swaybar_R": 5,
       "racetruck_sidepanel_RR": 6.5500000119209
     }
+  },
+  "evidence": {
+    "log_local": "C:\\Users\\audiu\\AppData\\Local\\BeamNG\\BeamNG.drive\\current\\beamng.log",
+    "log_start_local": "2026-12-15T18:58:11+01:00",
+    "spawn_offset_s": 1277.64873,
+    "spawn_config": "vehicles/racetruck/tt2_spec.pc",
+    "spawn_pose": null,
+    "note": "No exact spawn transform captured. status.vehicle.pos is the settled snapshot. Log paths may rotate.",
+    "screenshot_local": "C:\\Users\\audiu\\AppData\\Local\\BeamNG\\BeamNG.drive\\current\\screenshots\\mcp\\wire_1797358906_2.jpg",
+    "screenshot_log_offset_s": 1414.77843,
+    "screenshot_sha256": "1de208c90b6bfb604d0948419abafbb2abe8ca6fc5cae5be7ab1f1d61b59064b"
   }
 }

@@ -63,6 +63,10 @@ def fit_flare(p):
     start=V['outer_panel']['start_x']
     if abs(x)>start and col.name[:2] in {'30','34','35'}:
         x=copysign(start+(abs(x)-start)*V['outer_panel']['outboard_scale'],x)
+    if col.name[:2] in {'30','34','35'} and abs(x)>.60:
+        blend=min(1.,(abs(x)-.60)/.405)
+        taper=interp(y,V['outer_panel']['end_taper'])
+        x-=copysign(taper*blend*blend*(3-2*blend),x)
     return (x,y,z)
 def mesh(name,verts,faces,m,b=0,smooth=False):
     data=bpy.data.meshes.new(name)

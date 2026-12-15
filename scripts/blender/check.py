@@ -14,7 +14,14 @@ try:
     R=v['wheel']['diameter']/2
     W=v['width']/2-B
     L=v['wheelbase']
-    report={}
+    import hashlib
+    def digest(file):
+        return hashlib.sha256(Path(file).read_bytes()).hexdigest()
+    report={'master_sha256':digest(bpy.data.filepath),'blender':bpy.app.version_string}
+    assert sc['spec_sha256']==digest(root/'engineering/vehicle_spec.json')
+    assert sc['layout_sha256']==digest(root/'engineering'/v['layout'])
+    for key in ('engine','gearbox','transfer','primary','converter','radiator','supercharger','front_diff'):
+        assert np.allclose(bpy.data.objects[key]['nominal_center_m'],h[key]['center'])
     geometry={}
     ntri=0
     def bounds(arr):
@@ -54,7 +61,12 @@ try:
     for name in ['engine','gearbox','transfer','front_diff','Rear sump','supercharger','converter','radiator','primary']:
         tree=geometry[name][1]
         report['package_contacts'][name]=[n for n,(a,t) in geometry.items() if t and n!=name and tree.overlap(t)]
-    report['interference']={n:[k for k in hits if not k.startswith(('engine','gearbox','transfer','Rear sump','supercharger','Propeller shaft','converter','primary','Cooling fan','Cam cover','Head rib','Blower rib','Engine bearer','Front prop','Half shaft'))] for n,hits in report['package_contacts'].items()}
+    interfaces={'engine':{'Rear sump','converter','supercharger','Cam cover','Head rib','Engine bearer'},
+        'Rear sump':{'engine'},'supercharger':{'engine','Blower rib','Cam cover','Head rib'},
+        'gearbox':{'primary','transfer'},'transfer':{'Front prop','Propeller shaft','primary','gearbox','converter'},
+        'front_diff':{'Half shaft','Front prop'},'radiator':{'Cooling fan'},
+        'primary':{'gearbox','transfer','converter'},'converter':{'engine','primary','transfer'}}
+    report['interference']={n:[k for k in hits if k.split('.')[0] not in interfaces[n]] for n,hits in report['package_contacts'].items()}
     report['packed']=[im.name for im in bpy.data.images if im.packed_file]
     report['belly_m']=float(geometry['Belly pan'][0][:,2].min())
     report['travel']={}
@@ -72,8 +84,12 @@ try:
                     hits=[name for name,(arr,tree) in geometry.items() if tree and not name.startswith(('Half shaft','Knuckle','Axle housing','lower A','upper A','Wishbone web')) and test.overlap(tree)]
                     report['travel'][end][f'{sign}/{dz}/{ang}']=hits
     sp=h['spare']
-    test=cylinder(sp['x'],L+sp['dy'],sp['z'],0)
-    report['spare_hits']=[name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
+    report['spare_hits']=[]
+    for sign,label in [(-1,'ReserveR'),(1,'ReserveL')]:
+        center=[sign*sp['x'],L+sp['dy'],sp['z']]
+        assert np.allclose(report['wheel_bounds'][label]['center'],center)
+        test=cylinder(*center,0)
+        report['spare_hits'] += [name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
     # Rear axle translated vertically through bump. Check both spare cylinders,
     # frame, engine and gearbox. Arm rotations and pinion pitch belong to Phase 04.
     report['axle_sweep']={}
@@ -106,8 +122,14 @@ try:
     for end,y in [('front',0),('rear',L)]:
         rays=[tree.ray_cast((x,y,R),(0,0,1))[3] for name,(a,tree) in geometry.items() if tree and name.startswith(('Basalt','Wheel tub')) for x in np.linspace(W-B,W+B,41)]
         report['crown_gap_at_bump'][end]=round(min(d for d in rays if d is not None)-R-v['suspension'][end]['bump'],5)
+    import runpy
+    sweep=runpy.run_path(str(root/'scripts/blender/sweep.py'))
+    report['motion']=sweep['swept'](geometry)
     out=root/'builds/check.json'
     out.write_text(json.dumps(report,indent=2,default=float))
+    assert not report['motion']['surface_overlaps']
+    assert min(c['mm'] for c in report['motion']['sampled_clearances'].values())>0
+    assert report['motion']['max_constraint_error_mm']<1e-5
     assert not any(report['axle_sweep'].values())
     assert not any(report['interference'].values())
     assert all(n.startswith(('Spare restraint','Tie buckle')) for n in report['spare_hits'])

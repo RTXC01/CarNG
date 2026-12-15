@@ -1,6 +1,8 @@
 {
-  "evaluated_triangles": 842416,
-  "objects": 846,
+  "master_sha256": "d22209d1b121d659172efdb50f59246ae04676ef985e8ebda5484290c084cb43",
+  "blender": "5.3.1",
+  "evaluated_triangles": 873164,
+  "objects": 905,
   "bounds_m": [
     [
       -1.225000023841858,
@@ -9,12 +11,12 @@
     ],
     [
       1.225000023841858,
-      4.249666213989258,
+      4.2496337890625,
       2.049881935119629
     ],
     [
       2.450000047683716,
-      5.149663925170898,
+      5.149632930755615,
       2.049793004989624
     ]
   ],
@@ -32,7 +34,7 @@
       "Roof ram duct"
     ]
   ],
-  "flare_width_m": 2.32864,
+  "flare_width_m": 2.32876,
   "wheel_bounds": {
     "FL": {
       "center": [
@@ -73,8 +75,8 @@
     "ReserveL": {
       "center": [
         0.263,
-        3.687,
-        1.269
+        3.705,
+        1.227
       ],
       "diameter": 0.990423,
       "width": 0.3429
@@ -82,8 +84,8 @@
     "ReserveR": {
       "center": [
         -0.263,
-        3.687,
-        1.269
+        3.705,
+        1.227
       ],
       "diameter": 0.990423,
       "width": 0.3429
@@ -102,12 +104,10 @@
       "Engine bearer.001"
     ],
     "gearbox": [
-      "transfer",
-      "primary"
+      "transfer"
     ],
     "transfer": [
       "gearbox",
-      "primary",
       "Propeller shaft",
       "Front prop"
     ],
@@ -138,8 +138,6 @@
       "Cooling fan.001"
     ],
     "primary": [
-      "gearbox",
-      "transfer",
       "converter"
     ]
   },
@@ -216,6 +214,8 @@
     }
   },
   "spare_hits": [
+    "Spare restraint",
+    "Tie buckle",
     "Spare restraint.001",
     "Tie buckle.001"
   ],
@@ -227,7 +227,57 @@
   },
   "spare_pair_gap": 0.18310000000000004,
   "crown_gap_at_bump": {
-    "front": 0.02837,
-    "rear": 0.02615
+    "front": 0.03437,
+    "rear": 0.04815
+  },
+  "motion": {
+    "counts": {
+      "front": 468,
+      "rear": 392
+    },
+    "max_constraint_error_mm": 6.605649360835741e-08,
+    "sampled_clearances": {
+      "front_tire_to_body_vertices": {
+        "mm": 14.93,
+        "case": "front -1 240 mm +24 deg"
+      },
+      "front_tire_to_damper": {
+        "mm": 13.891,
+        "case": "front +1 -260 mm +32 deg"
+      },
+      "front_arms_to_casing": {
+        "mm": 10.083,
+        "case": "front -1 240 mm +32 deg"
+      },
+      "shaft_to_sump": {
+        "mm": 73.252,
+        "case": "rear L 300 R 300 mm"
+      },
+      "rear_tire_to_body_vertices": {
+        "mm": 22.498,
+        "case": "rear L 300 R -350 mm"
+      },
+      "rear_tire_to_damper": {
+        "mm": 45.828,
+        "case": "rear L 300 R -350 mm"
+      },
+      "links_to_sump": {
+        "mm": 96.277,
+        "case": "rear L 300 R 300 mm"
+      },
+      "shaft_to_links": {
+        "mm": 214.489,
+        "case": "rear L -350 R -350 mm"
+      },
+      "axle_to_spares": {
+        "mm": 32.882,
+        "case": "rear L 300 R 300 mm"
+      },
+      "axle_to_sump": {
+        "mm": 128.911,
+        "case": "rear L 300 R 300 mm"
+      }
+    },
+    "surface_overlaps": {}
   }
 }

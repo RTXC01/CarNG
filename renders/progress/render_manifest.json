@@ -1,0 +1,17 @@
+{
+  "master_sha256": "d22209d1b121d659172efdb50f59246ae04676ef985e8ebda5484290c084cb43",
+  "blender": "5.3.1",
+  "percent": 100,
+  "samples": 22,
+  "renders": {
+    "hero.png": "b2d52cbaa515ebd5baacc7c207cc3fb08e1e423138a3702f659f7d5c29c4ef4c",
+    "side.png": "15e0159e79ff102bd545676885d119721f876ad0d611682b3c05f50eba2dece6",
+    "front.png": "5b199986a896021688e428144fc6f5b9804bfec36426c2664372dad4f519cd63",
+    "rear.png": "8a2f50224751355afc8eb7389d3302e2ce4705fbd4849b208a9c480fc5930857",
+    "top.png": "77ee81b3a9c3a0795cd5e017a0fc6b2bae50b5ce16f5254039a8c286c905eb00",
+    "chase.png": "6506d1c03b407caf7605b4c7f64d40646d43bdebd16f991594ad64ea114ceebe",
+    "packaging.png": "e01079664d56dffc5ddd9e54383f22eec25aa282c7841dcfc6f058098981e5df",
+    "raking.png": "abfb97511de275f00b3d45d33deaec91ff89620607d1ee86d1dc2c1a3fad7a89",
+    "layout.png": "1d4ec508dbf6818a86990c196cd71391f48bdfea6aa6acd5335a20f3d8a743ae"
+  }
+}

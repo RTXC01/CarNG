@@ -8,27 +8,38 @@ out.mkdir(parents=True,exist_ok=True)
 sc=bpy.context.scene
 sc.render.resolution_percentage=int(args[1])
 sc.cycles.samples=int(args[2])
+import hashlib,json
+def digest(file):
+    return hashlib.sha256(Path(file).read_bytes()).hexdigest()
+manifest=dict(master_sha256=digest(bpy.data.filepath),blender=bpy.app.version_string,
+              percent=int(args[1]),samples=int(args[2]),renders={})
+if '--refresh' in args:
+    args.remove('--refresh')
+    previous=json.loads((out/'render_manifest.json').read_text())
+    for k in ('master_sha256','blender','percent','samples'): assert previous[k]==manifest[k]
+    manifest=previous
+initial={o:o.hide_render for o in sc.objects}
 with (out/'render.log').open('w') as log:
     try:
-        for mode in args[3:] or ['hero','side','front','rear','top','chase']:
+        for token in args[3:] or ['hero','side','front','rear','top','chase']:
             now=time.time()
+            mode=token.split('-')[0]
             name={'packaging':'hero','raking':'chase','layout':'side'}.get(mode,mode)
-            for c in bpy.data.collections:
-                if c.name[:2] in {'10','11','20','21','30','31','32','33','34','35'}:
-                    c.hide_render=(mode=='packaging' and int(c.name[:2])>=30) or (mode=='layout' and c.name[:2]!='11')
+            # Render modes never change collection membership. Resolve visibility
+            # from the saved scene on every pass, including after a cutaway.
+            for o,hidden in initial.items():
+                group=o.users_collection[0].name[:2]
+                shell=group in {'30','31','32','33','34','35'}
+                hide=hidden
+                if mode=='layout':
+                    hide |= shell or group in {'10','20'} or (group=='21' and not o.name.startswith(('Axle housing','Final drive','Cover fastener')))
+                    hide |= o.name.startswith(('Pickup bridge','Pivot sleeve','Tower foot','Tower rear foot','Link tower','Trailing pickup','Cassette bracket','Engine bearer'))
+                if mode=='packaging':
+                    hide |= shell or o.name.startswith(('FL  ','RL  ')) or bool(o.parent and o.parent.name in ['FL','RL'])
+                o.hide_render=hide
             bpy.data.objects['Silk'].data.energy=140 if mode=='raking' else 595
             bpy.data.objects['Rim'].data.energy=1200 if mode=='raking' else 580
             bpy.data.objects['Strip'].data.size_y=.24 if mode=='raking' else 1.1
-            for o in sc.objects:
-                if o.name.startswith(('Axle housing','Final drive','Cover fastener')): o.hide_render=False
-            if mode=='layout':
-                for o in bpy.data.objects:
-                    if o.name.startswith(('Axle housing','Final drive','Cover fastener')) and len(o.users_collection)==1:
-                        bpy.data.collections['22   /   Powertrain envelopes'].objects.link(o)
-            if mode=='packaging':
-                for o in sc.objects:
-                    if o.parent and o.parent.name in ['FL','RL']: o.hide_render=True
-                    if o.name.startswith(('FL  ','RL  ')): o.hide_render=True
             sc.camera=cam=bpy.data.objects[name]
             sc.render.resolution_x=cam['width']
             sc.render.resolution_y=cam['height']
@@ -37,12 +48,12 @@ with (out/'render.log').open('w') as log:
                 sc.render.film_transparent=True
                 sc.render.image_settings.color_mode='RGBA'
                 bpy.data.objects['Cyclorama'].hide_render=True
-            sc.render.filepath=str(out/(mode+'.png'))
+            file=out/(token+'.png')
+            sc.render.filepath=str(file)
             bpy.ops.render.render(write_still=True)
-            if mode=='packaging':
-                for o in sc.objects:
-                    if o.name.startswith(('FL  ','RL  ')): o.hide_render=False
-            print(mode,round(time.time()-now,2),file=log,flush=True)
+            manifest['renders'][file.name]=digest(file)
+            print(token,round(time.time()-now,2),file=log,flush=True)
+        (out/'render_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     except Exception:
         traceback.print_exc(file=log)
         raise
