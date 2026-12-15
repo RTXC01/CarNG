@@ -1,0 +1,169 @@
+{
+  "evaluated_triangles": 838136,
+  "objects": 823,
+  "bounds_m": [
+    [
+      -1.225000023841858,
+      -0.8999980092048645,
+      8.900000102585182e-05
+    ],
+    [
+      1.225000023841858,
+      4.249667167663574,
+      2.049881935119629
+    ],
+    [
+      2.450000047683716,
+      5.149665832519531,
+      2.049793004989624
+    ]
+  ],
+  "extrema_objects": [
+    [
+      "FR  39 \u2022 Carcass",
+      "FL  39 \u2022 Carcass"
+    ],
+    [
+      "Hook",
+      "Rear nerf"
+    ],
+    [
+      "FR  42 pitch \u2022 interlocking mud lugs",
+      "Roof ram duct"
+    ]
+  ],
+  "wheel_bounds": {
+    "FL": {
+      "center": [
+        1.05355,
+        0.0,
+        0.4953
+      ],
+      "diameter": 0.990423,
+      "width": 0.3429
+    },
+    "FR": {
+      "center": [
+        -1.05355,
+        0.0,
+        0.4953
+      ],
+      "diameter": 0.990423,
+      "width": 0.3429
+    },
+    "RL": {
+      "center": [
+        1.05355,
+        3.2,
+        0.4953
+      ],
+      "diameter": 0.990423,
+      "width": 0.3429
+    },
+    "RR": {
+      "center": [
+        -1.05355,
+        3.2,
+        0.4953
+      ],
+      "diameter": 0.990423,
+      "width": 0.3429
+    },
+    "ReserveL": {
+      "center": [
+        0.255,
+        3.675,
+        1.222
+      ],
+      "diameter": 0.990423,
+      "width": 0.3429
+    },
+    "ReserveR": {
+      "center": [
+        -0.255,
+        3.675,
+        1.222
+      ],
+      "diameter": 0.990423,
+      "width": 0.3429
+    }
+  },
+  "package_contacts": {
+    "engine": [
+      "Rear sump",
+      "gearbox",
+      "Supercharger"
+    ],
+    "gearbox": [
+      "engine",
+      "Rear sump",
+      "transfer"
+    ],
+    "transfer": [
+      "gearbox",
+      "Propeller shaft"
+    ],
+    "front_diff": [],
+    "Rear sump": [
+      "engine",
+      "gearbox"
+    ],
+    "Supercharger": [
+      "engine"
+    ]
+  },
+  "interference": {
+    "engine": [],
+    "gearbox": [],
+    "transfer": [],
+    "front_diff": [],
+    "Rear sump": [],
+    "Supercharger": []
+  },
+  "packed": [
+    "front.png",
+    "rear.png",
+    "side.png",
+    "top.png"
+  ],
+  "belly_m": 0.3800000250339508,
+  "travel": {
+    "front": {
+      "-0.26/-32": [],
+      "-0.26/-16.0": [],
+      "-0.26/0": [],
+      "-0.26/16.0": [],
+      "-0.26/32": [],
+      "0/-32": [],
+      "0/-16.0": [],
+      "0/0": [],
+      "0/16.0": [],
+      "0/32": [],
+      "0.12/-32": [],
+      "0.12/-16.0": [],
+      "0.12/0": [],
+      "0.12/16.0": [],
+      "0.12/32": [],
+      "0.24/-32": [],
+      "0.24/-16.0": [],
+      "0.24/0": [],
+      "0.24/16.0": [],
+      "0.24/32": []
+    },
+    "rear": {
+      "-0.35/0": [],
+      "0/0": [],
+      "0.15/0": [],
+      "0.3/0": []
+    }
+  },
+  "spare_hits": [
+    "Spare restraint.001",
+    "Tie buckle.001"
+  ],
+  "spare_pair_gap": 0.16710000000000003,
+  "crown_gap_at_bump": {
+    "front": 0.02835,
+    "rear": 0.02618
+  }
+}

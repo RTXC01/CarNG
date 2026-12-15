@@ -21,17 +21,26 @@ def mat(name,rgb,metal=0,rough=.39,coat=0,emit=0):
     p=m.node_tree.nodes.get('Principled BSDF').inputs
     for key,val in [('Base Color',(*rgb,1)),('Roughness',rough),('Metallic',metal),('Coat Weight',coat),('Coat Roughness',.155),('Emission Color',(*rgb,1)),('Emission Strength',emit)]: p[key].default_value=val
     return m
-paint=mat('01 / Ember metallic',(.86,.167,.022),.51,.255,.44)
+paint=mat('01 / Ember metallic',(.81,.133,.012),.56,.274,.32)
 copper=mat('02 / Copper edge',(.55,.073,.009),.48,.29,.4)
 black=mat('03 / Graphite composite',(.028,.033,.042),.25,.33,.15)
 dark=mat('04 / Recess',(.005,.007,.01),.05,.51)
 tire=mat('05 / Vulcanized',(.018,.021,.024),0,.655)
 lug=mat('06 / Tread',(.026,.029,.032),0,.69)
-metal=mat('07 / Gunmetal',(.117,.139,.161),.73,.325)
+metal=mat('07 / Gunmetal',(.145,.168,.192),.73,.325)
 silver=mat('08 / Machined alloy',(.47,.49,.5),.82,.255)
 tube=mat('09 / Titanium grey',(.192,.209,.23),.68,.31)
-glass=mat('10 / Solar glass',(.016,.043,.063),.38,.124,.52)
-glass.node_tree.nodes.get('Principled BSDF').inputs['Transmission Weight'].default_value=.32
+glass=mat('10 / Solar glass',(.098,.16,.205),.16,.116,.3)
+glass.node_tree.nodes.get('Principled BSDF').inputs['Transmission Weight'].default_value=.42
+# Tinted laminated glass approximation for the design study.
+tree=glass.node_tree
+mix=tree.nodes.new('ShaderNodeMixShader')
+mix.inputs[0].default_value=.71
+clear=tree.nodes.new('ShaderNodeBsdfTransparent')
+clear.inputs[0].default_value=(.85,.916,.95,1)
+tree.links.new(tree.nodes.get('Principled BSDF').outputs[0],mix.inputs[1])
+tree.links.new(clear.outputs[0],mix.inputs[2])
+tree.links.new(mix.outputs[0],tree.nodes.get('Material Output').inputs[0])
 white=mat('11 / Ice LED',(.72,.925,1),.2,.18,.3,4)
 red=mat('12 / Ruby',(.51,.008,.004),.42,.2,.4)
 ruby=mat('13 / Rear LED',(1,.014,.003),.2,.2,.2,2.1)

@@ -10,14 +10,32 @@ sc.render.resolution_percentage=int(args[1])
 sc.cycles.samples=int(args[2])
 with (out/'render.log').open('w') as log:
     try:
-        for name in args[3:] or ['hero','side','front','rear','top','chase']:
+        for mode in args[3:] or ['hero','side','front','rear','top','chase']:
             now=time.time()
+            name={'packaging':'hero','raking':'chase'}.get(mode,mode)
+            for c in bpy.data.collections:
+                if c.name[:2] in {'30','31','32','33','34','35'}: c.hide_render=mode=='packaging'
+            bpy.data.objects['Silk'].data.energy=140 if mode=='raking' else 595
+            bpy.data.objects['Rim'].data.energy=1200 if mode=='raking' else 580
+            bpy.data.objects['Strip'].data.size_y=.24 if mode=='raking' else 1.1
+            if mode=='packaging':
+                for o in sc.objects:
+                    if o.parent and o.parent.name in ['FL','RL']: o.hide_render=True
+                    if o.name.startswith(('FL  ','RL  ')): o.hide_render=True
             sc.camera=cam=bpy.data.objects[name]
             sc.render.resolution_x=cam['width']
             sc.render.resolution_y=cam['height']
-            sc.render.filepath=str(out/(name+'.png'))
+            bpy.data.objects['Cyclorama'].hide_render=cam.data.type=='ORTHO' and name!='top'
+            if out.name=='masks':
+                sc.render.film_transparent=True
+                sc.render.image_settings.color_mode='RGBA'
+                bpy.data.objects['Cyclorama'].hide_render=True
+            sc.render.filepath=str(out/(mode+'.png'))
             bpy.ops.render.render(write_still=True)
-            print(name,round(time.time()-now,2),file=log,flush=True)
+            if mode=='packaging':
+                for o in sc.objects:
+                    if o.name.startswith(('FL  ','RL  ')): o.hide_render=False
+            print(mode,round(time.time()-now,2),file=log,flush=True)
     except Exception:
         traceback.print_exc(file=log)
         raise

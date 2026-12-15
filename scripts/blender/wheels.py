@@ -18,7 +18,7 @@ def blocks(name,solids,m,b):
 profile=[(.116,bead),(.136,.225),(.155,.262),(.169,.315),(B,.36),(.167,.392),(.155,.428),(.146,.456),(.122,.47),(.063,.473)]
 lathe('39 • Carcass',profile+[(-x,r) for x,r in profile[::-1]],tire,96)
 for sign in sides:
-    for x,r,d in [(.157,.271,.004),(.17,.359,.0035),(.168,.389,.003),(.16,.409,.005)]:
+    for x,r,d in [(.157,.271,.004),(B-.0035,.359,.0035),(B-.003,.389,.003),(.16,.409,.005)]:
         lathe('Sidewall ridge',[(sign*(x+d*cos(t)),r+d*sin(t)) for t in arc(0,tau,8)[:-1]],tire)
 cleats=[]
 for i in range(42):

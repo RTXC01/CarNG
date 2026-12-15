@@ -1,0 +1,100 @@
+"""Evaluate the saved scene. Nominal tire cylinders vs. triangulated skin, no camber or link migration."""
+import bpy,numpy as np,json,math,sys
+from pathlib import Path
+from mathutils.bvhtree import BVHTree
+root=Path(__file__).resolve().parents[2]
+import traceback
+log=(root/'builds/check.log').open('w')
+try:
+    v=json.loads((root/'engineering/vehicle_spec.json').read_text())
+    h=json.loads((root/'engineering'/v['layout']).read_text())
+    sc=bpy.context.scene
+    dg=bpy.context.evaluated_depsgraph_get()
+    B=v['wheel']['section']/2
+    R=v['wheel']['diameter']/2
+    W=v['width']/2-B
+    L=v['wheelbase']
+    report={}
+    geometry={}
+    ntri=0
+    def bounds(arr):
+        return [f.round(6).tolist() for f in (arr.min(axis=0),arr.max(axis=0),np.ptp(arr,axis=0))]
+    def getmesh(o):
+        ob=o.evaluated_get(dg)
+        data=ob.to_mesh()
+        arr=np.zeros(len(data.vertices)*3,dtype=np.float32)
+        data.vertices.foreach_get('co',arr)
+        mat=np.array(ob.matrix_world)
+        arr=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
+        assert np.isfinite(arr).all(),o.name
+        return ob,data,arr
+    for o in sc.objects:
+        key=o.users_collection[0].name[:2]
+        if o.type not in ('MESH','CURVE') or int(key)>=80: continue
+        ob,data,arr=getmesh(o)
+        ntri+=len(data.loop_triangles)
+        tree=None
+        if key in ['20','22','23','30','31','32','33','34','35'] or o.name.startswith(('Rock slider','Main longeron','Rear stay','Rear hoop','Cradle')):
+            tree=BVHTree.FromPolygons(arr.tolist(),[tuple(t.vertices) for t in data.loop_triangles],all_triangles=True)
+        geometry[o.name]=(arr,tree)
+        ob.to_mesh_clear()
+    report['evaluated_triangles']=ntri
+    report['objects']=len(sc.objects)
+    report['bounds_m']=bounds(np.concatenate([a for a,t in geometry.values()]))
+    report['extrema_objects']=[[fn(geometry,key=lambda k:op(geometry[k][0][:,i])) for fn,op in [(min,np.min),(max,np.max)]] for i in range(3)]
+    report['wheel_bounds']={}
+    for key in ['FL','FR','RL','RR','ReserveL','ReserveR']:
+        obs=[o for o in sc.objects if o.parent and o.parent.name==key]
+        arr=np.concatenate([geometry[o.name][0] for o in obs])
+        cen=np.array(bpy.data.objects[key].location,dtype=float)
+        r=np.linalg.norm(arr[:,1:]-cen[1:],axis=1).max()
+        report['wheel_bounds'][key]=dict(center=cen.round(6).tolist(),diameter=round(2*r,6),width=round(float(np.ptp(arr[:,0])),6))
+    report['package_contacts']={}
+    for name in ['engine','gearbox','transfer','front_diff','Rear sump','Supercharger']:
+        tree=geometry[name][1]
+        report['package_contacts'][name]=[n for n,(a,t) in geometry.items() if t and n!=name and tree.overlap(t)]
+    report['interference']={n:[k for k in hits if not k.startswith(('engine','gearbox','transfer','Rear sump','Supercharger','Propeller shaft'))] for n,hits in report['package_contacts'].items()}
+    report['packed']=[im.name for im in bpy.data.images if im.packed_file]
+    report['belly_m']=float(geometry['Belly pan'][0][:,2].min())
+    report['travel']={}
+    def cylinder(x,y,z,steer):
+        a=math.radians(steer)
+        pts=[(x+u*math.cos(a)-R*math.cos(t)*math.sin(a),y+u*math.sin(a)+R*math.cos(t)*math.cos(a),z+R*math.sin(t)) for u in (-B,B) for t in np.arange(96)*math.tau/96]
+        return BVHTree.FromPolygons(pts,[list(range(96)),list(range(96,192))]+[(i,(i+1)%96,(i+1)%96+96,i+96) for i in range(96)])
+    for end,y in [('front',0),('rear',L)]:
+        sus=v['suspension'][end]
+        report['travel'][end]={}
+        for dz in [-sus['droop'],0,sus['bump']*.5,sus['bump']]:
+            for ang in ([sus['lock_deg']*a for a in [-1,-.5,0,.5,1]] if end=='front' else [0]):
+                test=cylinder(W,y,R+dz,ang)
+                hits=[name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
+                report['travel'][end][f'{dz}/{ang}']=hits
+    sp=h['spare']
+    test=cylinder(sp['x'],L+sp['dy'],sp['z'],0)
+    report['spare_hits']=[name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
+    report['spare_pair_gap']=2*(sp['x']-B)
+    report['crown_gap_at_bump']={}
+    for end,y in [('front',0),('rear',L)]:
+        rays=[tree.ray_cast((x,y,R),(0,0,1))[3] for name,(a,tree) in geometry.items() if tree and name.startswith(('Basalt','Wheel tub')) for x in np.linspace(W-B,W+B,41)]
+        report['crown_gap_at_bump'][end]=round(min(d for d in rays if d is not None)-R-v['suspension'][end]['bump'],5)
+    out=root/'builds/check.json'
+    out.write_text(json.dumps(report,indent=2,default=float))
+    assert not any(report['interference'].values())
+    assert all(n.startswith(('Spare restraint','Tie buckle')) for n in report['spare_hits'])
+    assert len(report['packed'])==4
+    assert not any(hits for cases in report['travel'].values() for hits in cases.values())
+    assert min(report['crown_gap_at_bump'].values())>.02
+    assert all(abs(q-z)<.001 for q,z in zip(report['bounds_m'][2],[v['width'],v['length'],v['height']]))
+    for key in ['FL','FR','RL','RR']:
+        target=[W if key[-1]=='L' else -W,L if key[0]=='R' else 0,R]
+        assert np.allclose(target,report['wheel_bounds'][key]['center'])
+    assert all(abs(i['diameter']-2*R)<.0002 and abs(i['width']-2*B)<.0002 for i in report['wheel_bounds'].values())
+    assert abs(report['belly_m']-v['belly_clearance'])<.0001
+    
+except Exception:
+    traceback.print_exc(file=log)
+    log.close()
+    raise
+log.write('OK')
+log.close()
+
