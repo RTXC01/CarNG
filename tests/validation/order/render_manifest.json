@@ -1,0 +1,19 @@
+{
+  "master_sha256": "84782d4f508120450c42fe7092135960f9f73c7082bb0af4541fbc8eda110ea3",
+  "blender": "5.3.1",
+  "percent": 40,
+  "samples": 2,
+  "renders": {
+    "hero-baseline.png": "c34435ae5538760eb59840a90ef1c4045787fdc1b25631eac1c3b842dd5f5403",
+    "layout.png": "f7f9a5fc751b35ccd6c8000bd41118a32a5af16138a8cfa6c04b60b13b163e7d",
+    "hero-layout.png": "a04a5561a7b1749bf8595c028d33cffcf8da28699e64e3ed6a526840e02f8aac",
+    "packaging.png": "71de58b1207352e190c2ba4c47fe5ecaa4c572e81e46cd47cecb429ac0ff1cb9",
+    "hero-packaging.png": "b9fd04ad7403aa568251eb9abc8e8b33c6fa2772ac27f930d1ee92040c6e659b",
+    "raking.png": "ddd42b8b69d41668c514b51b08554cd78d3603256d429286b4139ba8d3fed142",
+    "hero-raking.png": "88c01b807f02165438eebecd69b370b82c71194c9571b536bdfb01a7daaa8d8a",
+    "fit.png": "1629579f0bd8dd98bedcdbdd4d0e5626f1852310a9f8d9243a42dfcddc233377",
+    "hero-fit.png": "ec0dc0cc7ea379f592aa2ae4a67550fe40011cda8bbb46ed3c49c7024882c6ed",
+    "gears.png": "736806ebfe12d414d4ebd51a0f2d1ed9b501a688e9756191b523ba46178b3a29",
+    "hero-gears.png": "addcc4fd29ba06af3bea90c62a66c5f166af7b63ae8745e5bb1f9f4019cb819f"
+  }
+}

@@ -8,3 +8,6 @@
 
 ## 2026-12-15 • Independent review and correction
 Reopened Phase 02 after the first independent critique. Found the continuous shaft-length minimum, solved front upright and rear link motion, corrected travel restrictions and frame collisions, separated the two gear planes and created an inspectable pitch model. Refined corners, arch clearance, shoulders and spare restraint, rerendered six cameras and supplemental views. Added independent render-mode comparisons, JSON and master digests, camera evidence and a calibrated landmark table. Rechecked the promoted master and kept the original phase-02-rear-mid tag intact.
+
+## 2026-12-15 • Motion, occupant and service studies
+Reworked the front wishbones, dampers, bumper, skid, LED mask and plan taper. Replaced nominal guides with solved wheel positions. Checked rim, knuckle, CV, web and damper proxies. Added helmet, grip and pedal studies, a paired dog coupling with support and seal envelopes, a combined removal sweep and an updated dimensioned section. Reviewed the six exterior images, five supplemental views and registered comparisons. Confirmed the reopened file over MCP and reproduced the results from a clean Git index. Native game remained at the menu. The release work and Stratos simulation remain ahead.

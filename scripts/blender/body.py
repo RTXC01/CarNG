@@ -109,5 +109,6 @@ for j in range(4):
     z=hoodpad(y)[3][2]
     pipe('Heat vent',[(-.267,y,z+.003),(.267,y,z+.003)],.01,dark)
 for s in sides:
+    skin('Extractor recess',[[Vector(bonnet(y,s*u))+Vector((0,0,.006)) for u in [.626,.69,.79,.896]] for y in arc(.174,.404,8)],dark,.007)
     for y in [.199,.244,.289,.334,.379]:
-        pipe('Cowl slots',[(x,y,z+.008) for x,y,z in [bonnet(y,s*.636),bonnet(y,s*.883)]],.013,black)
+        pipe('Cowl slots',[(x,y,z+.016) for x,y,z in [bonnet(y,s*u) for u in [.636,.69,.79,.883]]],.009,metal)

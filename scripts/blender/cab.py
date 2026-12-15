@@ -44,7 +44,7 @@ def duct(y,w,z,base):
     return sym([(.73*w,y,z),(w*.95,y,z-.013),(w,y,base+.01),(w*.97,y,base-.023)])
 loft('Roof ram duct',[duct(y,w,z,b) for y,w,z,b in [(1.736,.233,V['height'],1.939),(1.841,.241,2.048,1.934),(2.019,.219,2.011,1.9),(2.126,.2,1.945,1.908),(2.174,.188,1.93,1.908)]],black,.009)
 slab('Duct mouth',[(-.207,1.731,1.951),(-.176,1.731,2.032),(.176,1.731,2.032),(.207,1.731,1.951)],(0,.01,0),dark,.005)
-for i in range(-4,5): pipe('Duct fin',[(i*.04,1.728,1.953),(i*.04,1.728,2.027)],.0025,metal)
+pipe('Intake rim roof',[(-.21,1.727,1.948),(-.176,1.727,2.033),(.176,1.727,2.033),(.21,1.727,1.948)],.006,metal,True)
 for y,z,width,d,m in [(1.069,1.884,.546,-1,white),(2.171,1.862,.527,1,ruby)]:
     pipe('Light bridge',[(x,y-d*.135*x*x,z-.056*x*x) for x in arc(-width,width,32)],.048,black)
     for x in arc(-width+.018,width-.018,36):

@@ -30,8 +30,10 @@ Use the original stroke and rendered silhouette at the same 160 px/m registratio
 | Side rear lip at column 724 | 207 | 191 | Raised about 100 mm in projection for the 300 mm bump and crossed-axle case. |
 | Roof silhouette at column 452 | 99 | 94 | Preserve helmet space. |
 | Spare crown at column 805 | 132 | 127 | Lowered 42 mm and moved 18 mm aft after checking both spares. |
-| Plan nose extent at column 102 | 109–381 | 82–397 | Tapered the ends. Retain the wider guards and lamp returns for now. |
+| Plan nose extent at column 102 | 109–381 | 96–383 | Width difference down from 43 to 15 px after tapering the cheeks and wrapping the lamps. |
 | Plan waist at column 455 | 72–416 | 69–410 | Within 6 px per side. |
-| Plan tail at column 868 | 88–391 | 75–404 | Keep the remaining width for rear lamps and the cradle. |
+| Plan tail at column 868 | 88–391 | 87–392 | Width difference down from 26 to 2 px with a tighter return. |
+
+[Layered plan](../renders/comparison/top_layers.png) separates body and lamp panels in cyan from guards and slider tubes in red. Black crosses mark the measured reference. [Scan lines](../tests/validation/plan.json) record the outermost covered row at each column. The guard spans alone differ by +11, −3 and −8 px at the nose, waist and tail. The front opening and high spares remain compromises for travel. The thinner skid, recessed mesh and narrower hoop retain recovery hardware. The front bumper ends moved forward after a lock and bump collision. The final exposed tube gap needs loaded verification.
 
 Shape-preserving cubic sections replace linear shoulder interpolation. The new headlight uses separate continuous corner and horizontal guides. Straps run tangent to the tire from the fore crossmember to the rear hoop, with buckle and clevis geometry. The front pack moved forward to clear the pickup bridges. Both the under-bank automatic and the V8 remain behind the seats.

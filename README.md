@@ -4,7 +4,7 @@ Phase 02 • editable, full-scale rear-mid blockout for a future BeamNG.drive mo
 Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [powertrain](renders/comparison/powertrain.png) or [bare chassis](renders/progress/packaging.png). The mod directory remains empty until the rolling chassis phase.
 
 ## Inspection
-The first two collections hold running wheels and spares. Collections 20–23 hold the frame, suspension, powertrain and seats. Hide 30–35 to expose the package. Individual wire travel guides in 90 are hidden in the viewport and excluded from renders. Unhide selected guides in the Outliner. Camera and studio objects are hidden to declutter modeling.
+The first two collections hold running wheels and spares. Collections 20–23 hold the frame, suspension, powertrain and seats. Hide 30–35 to expose the package. Individual wire travel guides in 90 are hidden in the viewport and excluded from renders. Unhide selected guides in the Outliner. Collection 91 exposes journals, hollow return, bearings, seals and dog clutch. Collection 92 contains occupant guides. See the [occupant section](renders/progress/fit.png), [pitch train](renders/progress/gears.png), [dimensioned drive](renders/comparison/drive_section.png) and [panel and guard overlay](renders/comparison/top_layers.png). Camera and studio objects are hidden to declutter modeling.
 
 For overlays select an orthographic camera in the Outliner, set it active and enable Background Images in Camera Data. Match output aspect to its width and height properties. Front and rear use 560 × 480, side and top 960 × 480. The baked [comparison folder](renders/comparison) uses a cyan model boundary at 160 pixels per metre.
 
@@ -19,10 +19,10 @@ blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" --python-exit-code 1 
 Get-Content builds/check.log
 python scripts/automation/driveline.py
 python scripts/automation/section.py
-blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- renders/progress 100 22 hero side front rear top chase packaging raking layout
-blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/masks 100 4 side front rear top
-blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking
-python scripts/automation/compare.py
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- renders/progress 100 22 hero side front rear top chase packaging raking layout fit gears
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/masks 100 4 side front rear top side-body side-guards top-body top-guards front-body front-guards rear-body rear-guards
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking fit hero-fit gears hero-gears
+python scripts/automation/compare.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
@@ -30,3 +30,17 @@ Require fresh OK logs for build and check. Review builds/check.json and the rend
 
 ## Audit
 Run `python scripts/automation/evidence.py` for the committed master without regenerating anything. The staged audit needs both the mask and order-test renders. After visual inspection promote builds/STRATOS_MASTER.blend and builds/check.json together to blender/master/STRATOS_MASTER.blend and tests/validation/blockout.json. Protect any hand edits first. The JSON inputs use CRLF on checkout. For collection 91 turn off the case meshes in 22 and unhide the pitch geometry in the Outliner. No auto-run scripts are required. The packed JSON texts are snapshots. Edit the external JSON files for regeneration.
+
+
+## Reproduction from a clean Git index
+The read-only evidence command checks the committed masks, source files, JSON, reports and manifests, and compares all five repeated hero images. To repeat the entire build in a **new disposable checkout** use the following from the project root. The reproduction script rewrites reference crops, analytical reports and comparisons in that copy. Allow a few minutes on CPU. Exact RGB is specific to the recorded Blender, CPU and denoiser environment.
+
+~~~powershell
+$repro = "builds/repro-$(Get-Date -Format yyyyMMddHHmmss)"
+git checkout-index --all --prefix="$repro/"
+if ($LASTEXITCODE) { throw 'Checkout failed' }
+Push-Location $repro
+try { python -u scripts/automation/reproduce.py } finally { Pop-Location }
+~~~
+
+To regenerate the overlays from the committed masks in a disposable checkout, run `python scripts/automation/compare.py` without the staging flag. Test both hardpoint JSON files and rebuild the master and evidence together after changing dimensions. Artistic stations in the shell and trim remain hand-authored in metres. The code does not automatically redesign the shell when wheelbase changes.

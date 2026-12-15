@@ -35,7 +35,7 @@ o.hide_set(True)
 group('81   /   Matched cameras')
 cameras={}
 view=V['view']
-for name,offset in dict(front=(0,-12,0),rear=(0,12,0),side=(12,0,0),top=(0,0,12),hero=(6.46,-7.34,3.67),chase=(6.25,7.77,3.62)).items():
+for name,offset in dict(front=(0,-12,0),rear=(0,12,0),side=(12,0,0),top=(0,0,12),hero=(8.58,-7.91,3.58),chase=(6.25,7.77,3.62)).items():
     d=bpy.data.cameras.new(name)
     cam=put(name,d)
     cameras[name]=cam
@@ -55,7 +55,7 @@ for name,offset in dict(front=(0,-12,0),rear=(0,12,0),side=(12,0,0),top=(0,0,12)
         d.passepartout_alpha=1
     else:
         w,h=1200,800
-        d.lens=51
+        d.lens=65 if name=='hero' else 55
     cam['width']=w
     cam['height']=h
     cam.hide_set(True)

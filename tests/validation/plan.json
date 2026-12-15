@@ -1,0 +1,65 @@
+{
+  "102": {
+    "concept": [
+      109,
+      381
+    ],
+    "complete": [
+      96,
+      383
+    ],
+    "complete_width_delta_px": 15,
+    "body": [
+      96,
+      383
+    ],
+    "body_width_delta_px": 15,
+    "guards": [
+      98,
+      381
+    ],
+    "guards_width_delta_px": 11
+  },
+  "455": {
+    "concept": [
+      72,
+      416
+    ],
+    "complete": [
+      69,
+      410
+    ],
+    "complete_width_delta_px": -3,
+    "body": [
+      84,
+      395
+    ],
+    "body_width_delta_px": -33,
+    "guards": [
+      69,
+      410
+    ],
+    "guards_width_delta_px": -3
+  },
+  "868": {
+    "concept": [
+      88,
+      391
+    ],
+    "complete": [
+      87,
+      392
+    ],
+    "complete_width_delta_px": 2,
+    "body": [
+      87,
+      392
+    ],
+    "body_width_delta_px": 2,
+    "guards": [
+      92,
+      387
+    ],
+    "guards_width_delta_px": -8
+  }
+}

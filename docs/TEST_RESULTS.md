@@ -30,9 +30,9 @@ See [saved-scene checks](../tests/validation/blockout.json), [render digests](..
 
 | Check | Result |
 |---|---:|
-| Objects / collections | 905 / 16 |
-| Evaluated vehicle triangles | 873,164 |
-| Overall L × W × H | 5,149.63 × 2,450.00 × 2,049.79 mm |
+| Objects / collections | 997 / 17 |
+| Evaluated vehicle triangles | 878,148 |
+| Overall L × W × H | 5,149.49 × 2,450.00 × 2,049.79 mm |
 | Flare width | 2,328.76 mm |
 | Wheelbase / track | 3,200.0 / 2,107.1 mm |
 | Six tire diameters / widths | 990.423 / 342.900 mm |
@@ -50,9 +50,13 @@ The original virtual vertical sweep missed a travel limit in the upper wishbone,
 |---|---:|
 | 26 front heights × 9 steering angles × both wheels | 468 tire poses |
 | 14 × 14 independent rear wheel heights × both wheels | 392 tire poses |
-| Tire to body vertices, front / rear | 14.93 / 22.50 mm |
-| Tire to damper proxy, front / rear | 13.89 / 45.83 mm |
-| Wishbone centerline minus tube radius to tire annulus | 10.08 mm |
+| Tire to body vertices, front / rear | 7.37 / 22.50 mm |
+| Tire to damper proxy, front / rear | 76.53 / 45.83 mm |
+| Wishbone centerline minus tube radius to tire annulus | 9.70 mm |
+| Upper arm to shocks | 14.29 mm |
+| Web to casing / barrel | 34.82 / 43.03 mm |
+| Arm / knuckle to barrel | 25.95 / 33.30 mm |
+| Outer CV to barrel radial clearance | 145 mm |
 | Rear shaft to sump / links | 73.25 / 214.49 mm |
 | Rear links to sump | 96.28 mm |
 | Rear housing to spares / sump | 32.88 / 128.91 mm |
@@ -62,4 +66,15 @@ No tested moving surface pairs intersected. Maximum constraint residual below 0.
 [Driveshaft report](../tests/validation/rear_shaft.json) includes a separate 27 × 27 rear articulation grid. Length ranges from 790.946 to 858.994 mm, 68.048 mm sampled plunge, ride 815.261 mm. The pinion joint reaches 34.612° and transfer joint 34.080°. Treat 40° and 100 mm in the script as provisional screening limits only. Joint selection and durability remain open.
 
 ## Renders and provenance
-The special-mode sequence rendered a baseline, repeated that camera after layout, packaging and raking light, and compared decoded RGB at 40% and two samples. All three maximum differences were zero. Full set rendered at 100%, 22 samples. Reviewed six design views, alternate illumination, exposed chassis and isolated drive with four model contours registered against the drawing.
+The special-mode sequence rendered a baseline, repeated that camera after layout, packaging, raking light, occupant fit and gear isolation, and compared decoded RGB at 40% and two samples. All five maximum differences were zero. Full set rendered at 100%, 22 samples. Reviewed six design views, alternate illumination, exposed chassis and isolated drive with four model contours registered against the drawing.
+
+
+## Second review corrections
+- Replaced fixed-axis guides with 12 steered front and eight rear heave and cross-axle guides. Evaluated the saved centers and axial widths against their stored poses. The fixed cylinder omits the outer CV, which sits inside the wheel. The solved test checks moving CVs, upright, arm web and pickup bridge proxies separately. The lower web intentionally meets its own pivot supports. The barrel screen uses a 194 mm minimum bore radius over the modeled barrel width. Peak outer CV angle 43.237°, hub shaft center distance 586.05–601.63 mm. No supplier capability assumed.
+- [Occupant cutaway](../renders/progress/fit.png) represents one mirrored seating position. Minimum helmet clearances to frame, roof and head restraint were 76.29, 114.94 and 13.00 mm. Knee clearances after a 66 mm radius allowance were 41.37 mm driver and 81.81 mm passenger. The driver reaches both rim centers with 437–440 mm shoulder-to-grip span and 79.5–80.1° elbow angles. Hand targets are 18.02 mm inside the rim surface, foot targets 16.5 mm inside the pedal face. Both knees bend to an included 112.55°. Both horizontal forward eye rays cleared the tested objects. First downward hit at 6.7° in 0.1° increments on the hood extractor gives an approximate ground intercept 12.37 m ahead of the front axle. Peripheral vision and occupant dynamics remain open.
+- [Drive section](../renders/comparison/drive_section.png) and [load screen](../tests/validation/drive_section.json) reflect the 24-tooth output train. The combined cassette sweep found zero contacts with 757 fixed objects after six removals. Check the [service assumptions](ENGINEERING.md) before interpreting this as an assembly procedure.
+- A clean rebuild of bf2e82f matched its geometry report apart from master hash and matched front, side and top rendered RGB. The current audit now includes masks, order images, sources and reports. Scripts normalize CRLF to LF for hashing. Engineering JSON uses exact bytes.
+
+
+## Clean index replay • 84782d4f
+On this host the disposable checkout reproduced all eleven 100% 22-sample views at zero maximum decoded RGB difference. The measured report matched in full after excluding the Blender binary SHA-256. Regenerated calibration, comparisons and both analytical reports passed the manifest. The verifier rejected six corrupted report variants, each missing a guide, wheel, interference entry, occupant, or packed image, or carrying a false master hash. See the [replay script](../scripts/automation/reproduce.py).

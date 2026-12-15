@@ -6,10 +6,17 @@ root=Path(__file__).resolve().parents[2]
 v=json.loads((root/'engineering/vehicle_spec.json').read_text())
 out=root/'renders/comparison'
 def font(size,bold=False): return ImageFont.truetype('arialbd.ttf' if bold else 'arial.ttf',size)
+import sys
+masks=root/('builds/masks' if '--stage' in sys.argv else 'tests/validation/masks')
+landmarks={}
+def silhouette(name):
+    return Image.open(masks/(name+'.png')).getchannel('A').point(lambda i:255 if i>100 else 0)
+def contour(m):
+    return ImageChops.subtract(m.filter(ImageFilter.MaxFilter(3)),m.filter(ImageFilter.MinFilter(3)))
 for name in ['front','rear','side','top']:
     ref=Image.open(root/f'references/calibrated/{name}.png').convert('RGB')
     rendered=Image.open(root/f'renders/progress/{name}.png').convert('RGB')
-    mask=Image.open(root/f'builds/masks/{name}.png').getchannel('A').point(lambda i:255 if i>100 else 0)
+    mask=silhouette(name)
     assert ref.size==rendered.size==mask.size
     rim=ImageChops.subtract(mask.filter(ImageFilter.MaxFilter(3)),mask.filter(ImageFilter.MinFilter(3)))
     plate=ImageEnhance.Color(ref).enhance(.58)
@@ -25,6 +32,27 @@ for name in ['front','rear','side','top']:
         d.line((w-20-p,y,w-20,y),fill='black')
     d.text((w-20,h-42),'1 m',font=font(15),fill='black',anchor='ra')
     plate.save(out/f'{name}.png')
+    layers={'complete':mask,'body':silhouette(name+'-body'),'guards':silhouette(name+'-guards')}
+    plate=ImageEnhance.Color(ref).enhance(.35)
+    d=ImageDraw.Draw(plate)
+    for i,(label,color) in enumerate([('body','#00768a'),('guards','#bf3856')]):
+        plate.paste(color,(0,0,w,h),contour(layers[label]))
+        d.text((20+115*i,12),label.upper(),font=font(16,True),fill=color)
+    plate.save(out/f'{name}_layers.png')
+    if name=='top':
+        for x,start,end in [(102,109,381),(455,72,416),(868,88,391)]:
+            row={'concept':[start,end]}
+            for key,layer in layers.items():
+                bounds=layer.crop((x,0,x+1,h)).getbbox()
+                if bounds:
+                    row[key]=[bounds[1],bounds[3]-1]
+                    row[key+'_width_delta_px']=bounds[3]-1-bounds[1]-(end-start)
+            landmarks[x]=row
+            for y in (start,end):
+                d.line((x-5,y,x+5,y),fill='black',width=2)
+                d.line((x,y-5,x,y+5),fill='black',width=2)
+        plate.save(out/f'{name}_layers.png')
+(root/'tests/validation/plan.json').write_text(json.dumps(landmarks,indent=2)+'\n')
 def sheet(dest,rows,cell):
     tile=Image.new('RGB',(cell[0]*2,cell[1]*len(rows)),(242,242,242))
     for j,row in enumerate(rows):

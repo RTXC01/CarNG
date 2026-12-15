@@ -64,7 +64,7 @@ try:
     interfaces={'engine':{'Rear sump','converter','supercharger','Cam cover','Head rib','Engine bearer'},
         'Rear sump':{'engine'},'supercharger':{'engine','Blower rib','Cam cover','Head rib'},
         'gearbox':{'primary','transfer'},'transfer':{'Front prop','Propeller shaft','primary','gearbox','converter'},
-        'front_diff':{'Half shaft','Front prop'},'radiator':{'Cooling fan'},
+        'front_diff':{'Inner stub','Half shaft','Front prop'},'radiator':{'Cooling fan'},
         'primary':{'gearbox','transfer','converter'},'converter':{'engine','primary','transfer'}}
     report['interference']={n:[k for k in hits if k.split('.')[0] not in interfaces[n]] for n,hits in report['package_contacts'].items()}
     report['packed']=[im.name for im in bpy.data.images if im.packed_file]
@@ -81,7 +81,7 @@ try:
             for ang in ([sus['lock_deg']*a for a in [-1,-.5,0,.5,1]] if end=='front' else [0]):
                 for sign in (-1,1):
                     test=cylinder(sign*W,y,R+dz,ang)
-                    hits=[name for name,(arr,tree) in geometry.items() if tree and not name.startswith(('Half shaft','Knuckle','Axle housing','lower A','upper A','Wishbone web')) and test.overlap(tree)]
+                    hits=[name for name,(arr,tree) in geometry.items() if tree and not name.startswith(('cv_outer','Half shaft','Knuckle','Axle housing','lower A','upper A','Wishbone web')) and test.overlap(tree)]
                     report['travel'][end][f'{sign}/{dz}/{ang}']=hits
     sp=h['spare']
     report['spare_hits']=[]
@@ -125,8 +125,25 @@ try:
     import runpy
     sweep=runpy.run_path(str(root/'scripts/blender/sweep.py'))
     report['motion']=sweep['swept'](geometry)
+    report['occupants']=runpy.run_path(str(root/'scripts/blender/occupants.py'))['check_fit'](sc,geometry,getmesh,h)
+    report['service']=runpy.run_path(str(root/'scripts/blender/service.py'))['extract'](geometry,h)
+    report['guides']={}
+    for o in sc.objects:
+        if 'hub_m' not in o: continue
+        _,data,arr=getmesh(o)
+        c=np.array(o['hub_m'])
+        axis=np.array(o['axis'])
+        assert np.allclose((arr.max(0)+arr.min(0))/2,c,atol=.00001)
+        assert abs(np.ptp(arr@axis)-2*B)<.00001
+        report['guides'][o.name]=dict(hub_m=c.tolist(),axis=axis.tolist())
     out=root/'builds/check.json'
     out.write_text(json.dumps(report,indent=2,default=float))
+    assert len(report['guides'])==20
+    assert not report['service']['collisions']
+    for m in report['occupants'].values():
+        assert not m['horizontal_blocker']
+        assert min(m[k][0] for k in ['helmet_to_tube_mm','helmet_to_roof_mm','helmet_to_headrest_mm'])>0
+        assert min(l['knee_gap_mm'] for l in m['Leg'])>0
     assert not report['motion']['surface_overlaps']
     assert min(c['mm'] for c in report['motion']['sampled_clearances'].values())>0
     assert report['motion']['max_constraint_error_mm']<1e-5

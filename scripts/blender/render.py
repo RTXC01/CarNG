@@ -24,7 +24,11 @@ with (out/'render.log').open('w') as log:
         for token in args[3:] or ['hero','side','front','rear','top','chase']:
             now=time.time()
             mode=token.split('-')[0]
-            name={'packaging':'hero','raking':'chase','layout':'side'}.get(mode,mode)
+            name={'packaging':'hero','raking':'chase','layout':'side','fit':'side','gears':'hero'}.get(mode,mode)
+            layer=token.partition('-')[2]
+            for collection in sc.collection.children:
+                if collection.name[:2] in ('91','92'):
+                    collection.hide_render=not ((mode=='fit' and collection.name.startswith('92')) or (mode=='gears' and collection.name.startswith('91')))
             # Render modes never change collection membership. Resolve visibility
             # from the saved scene on every pass, including after a cutaway.
             for o,hidden in initial.items():
@@ -36,11 +40,35 @@ with (out/'render.log').open('w') as log:
                     hide |= o.name.startswith(('Pickup bridge','Pivot sleeve','Tower foot','Tower rear foot','Link tower','Trailing pickup','Cassette bracket','Engine bearer'))
                 if mode=='packaging':
                     hide |= shell or o.name.startswith(('FL  ','RL  ')) or bool(o.parent and o.parent.name in ['FL','RL'])
+                if mode=='fit':
+                    hide = group not in ('20','23','80','81','92') and o.name!='Composite roof'
+                    hide |= o.name.startswith(('Rock slider','Occupant cell.001','Wing','Harness','Sill','Rear stay','Rear hoop','Cross brace'))
+                if mode=='gears':
+                    hide=group not in ('80','81','91')
+                if layer in ('body','guards') and o.type in ('MESH','CURVE'):
+                    guard=(group=='35' and not o.name.startswith(('Tail bezel','Light guide','Reverse optic','Rear cap','Tail cut','Side lens','Wrap light','Spare','Tie buckle','Shock reservoir','Cradle','Rear rising'))) or o.name.startswith(('Rock slider','Tail skid'))
+                    hide |= not (guard if layer=='guards' else shell and not guard)
                 o.hide_render=hide
             bpy.data.objects['Silk'].data.energy=140 if mode=='raking' else 595
             bpy.data.objects['Rim'].data.energy=1200 if mode=='raking' else 580
             bpy.data.objects['Strip'].data.size_y=.24 if mode=='raking' else 1.1
             sc.camera=cam=bpy.data.objects[name]
+            if mode in ('fit','gears'):
+                from mathutils import Vector
+                original=cam
+                cam=original.copy()
+                cam.data=original.data.copy()
+                sc.collection.objects.link(cam)
+                sc.camera=cam
+                if mode=='fit':
+                    cam.data.ortho_scale=2.22
+                    cam.location.y=1.315
+                    cam.location.z=1.282
+                    cam['height']=655
+                else:
+                    t=Vector((.008,2.117,.79))
+                    cam.location=t+Vector((1.21,-1.47,.66))
+                    cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler()
             sc.render.resolution_x=cam['width']
             sc.render.resolution_y=cam['height']
             bpy.data.objects['Cyclorama'].hide_render=cam.data.type=='ORTHO' and name!='top'
@@ -51,6 +79,9 @@ with (out/'render.log').open('w') as log:
             file=out/(token+'.png')
             sc.render.filepath=str(file)
             bpy.ops.render.render(write_still=True)
+            if mode in ('fit','gears'):
+                sc.camera=original
+                bpy.data.objects.remove(cam,do_unlink=True)
             manifest['renders'][file.name]=digest(file)
             print(token,round(time.time()-now,2),file=log,flush=True)
         (out/'render_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

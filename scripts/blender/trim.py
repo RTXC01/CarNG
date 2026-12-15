@@ -10,7 +10,7 @@ for s in sides:
         (1.031,.948,1.057,1.295,-.521,1.34),(1.089,.971,1.099,1.245,-.51,1.29)]],paint,.032,.006)
     # All bezel facets and optics reference one continuous bowed surface.
     def lens(x,z,d=0):
-        return (s*x,-.817+.079*((x-.48)/.54)**2+.046*(1.17-z)-d,z)
+        return (s*(x+.235*max(0,x-.49)),-.827+.157*((x-.48)/.54)**2+.018*(1.17-z)-d,z)
     def ribbon(name,stations,material,depth):
         rows=[[lens(x,low,depth),lens(x,top,depth)] for x,low,top in stations]
         skin(name,rows,material,.011,.003)
@@ -23,15 +23,15 @@ for s in sides:
     guide('Signature blade',[(.509,1.153),(.602,1.102),(.791,1.126),(.954,1.151)],.011,white)
     guide('Signature corner',[(.972,1.227),(.954,1.151),(.916,1.013),(.886,1.004),(.686,.977)],.012,white)
     for k in range(3):
-        x=.623+.106*k
+        x=.598+.116*k
         z=1.134+.015*k
         slab('Matrix beam',[lens(u,v,.018) for u,v in [(x,z),(x+.017,z+.035),(x+.09,z+.047),(x+.072,z+.01)]],(0,.018,0),white,.003)
     guide('Lower blade',[(.784,1.043),(.872,1.057)],.011,metal)
     # Carry the eye round onto the return without burying the LED in the cheek.
-    rows=[[(.987,-.765,1.126),(1.007,-.765,1.25)],[(1.033,-.715,1.14),(1.042,-.715,1.255)],
+    rows=[[(1.054,-.685,1.126),(1.08,-.676,1.25)],[(1.086,-.637,1.14),(1.096,-.637,1.255)],
           [(1.112,-.594,1.191),(1.112,-.594,1.28)],[(1.16,-.489,1.27),(1.16,-.489,1.304)]]
     skin('Outer eye',[reflect(s,r) for r in rows],black,.018)
-    pipe('Side marker',reflect(s,[(1.038,-.723,1.217),(1.121,-.603,1.247),(1.168,-.493,1.284)]),.009,amber)
+    pipe('Side marker',reflect(s,[(1.08,-.66,1.217),(1.121,-.603,1.247),(1.168,-.493,1.284)]),.006,red)
 grille=sym([(.396,-.793,1.166),(.45,-.79,1.149),(.551,-.773,.976),(.506,-.773,.917)])
 slab('Intake surround',grille,(0,.148,0),black,.015)
 pipe('Grille chamfer',grille,.013,metal,True)
@@ -41,17 +41,24 @@ for i in range(-18,19):
         if abs(x)<.486-.51*(z-.953) and z<1.149:
             pipe('Hex cell',[(x+.017*cos(t),-.795,z+.017*sin(t)) for t in arc(0,tau,6)[:-1]],.0026,metal,True,1)
 group('35   /   Armor and recovery')
-pipe('Front bumper',sym([(.53,-.849,.901),(.898,-.684,.926),(.942,-.648,.94)]),.034,tube)
-pipe('Bull hoop',sym([(.293,nose+.028,1.069),(.345,nose+.028,1.051),(.463,-.85,.9)]),.028,tube)
+pipe('Front bumper',sym([(.524,-.849,.901),(.835,-.688,.918),(.91,-.641,.94)]),.026,tube)
+pipe('Bull hoop',sym([(.293,nose+.028,1.069),(.345,nose+.028,1.051),(.463,-.85,.9)]),.024,tube)
 box('Fairlead',(0,-.856,.965),(.316,.067,.088),silver,.021)
 box('Rope slot',(0,-.892,.966),(.245,.014,.026),dark,.006)
 rod('Winch drum',(-.248,-.812,.978),(.248,-.812,.978),.058,metal)
 for i in range(-9,10): rod('Winch cable',(i*.014,-.812,.978),(i*.014+.009,-.812,.978),.062,tube,16,.001)
 pipe('Hook',[(0,-.884,.97),(.068,-.886,.957),(.091,-.883,.904),(.069,-.882,.881),(.046,-.883,.903)],.014,silver)
-loft('Skid plate', [sym([(w,y,z),(w,y+.019,z-.025)]) for w,y,z in [(.458,-.796,.881),(.364,-.696,.69),(.273,-.433,.452),(.194,-.237,.414),(.19,.1,.414)]],silver,.008)
-for i in range(-2,3): pipe('Skid vent',[(i*.083-.032,-.764,.806),(i*.083+.032,-.764,.806)],.013,black)
+loft('Skid plate', [sym([(w,y,z),(w,y+.019,z-.025)]) for w,y,z in [(.404,-.796,.881),(.319,-.696,.69),(.236,-.433,.452),(.194,-.237,.414),(.19,.1,.414)]],silver,.008)
+# Recessed mesh slot in the leading armor, flanked by bolt lands.
+def skid_point(x,z):
+    return (x,-.808+.524*(.881-z),z)
+slab('Skid intake',[skid_point(x,z) for x,z in [(-.242,.826),(.242,.826),(.212,.75),(-.212,.75)]],(0,.017,0),dark,.006)
+for i in range(-9,10):
+    for j in range(2):
+        x,z=i*.023,.77+j*.029+.012*(i%2)
+        pipe('Skid vent',[(a,b-.003,c) for a,b,c in [skid_point(x+.014*cos(t),z+.014*sin(t)) for t in arc(0,tau,6)[:-1]]],.0025,metal,True,1)
 for s in sides:
-    pipe('Lower bumper support',reflect(s,[(.488,-.85,.898),(.512,-.844,.82),(.847,-.693,.853),(.935,-.649,.937)]),.022,tube)
+    pipe('Lower bumper support',reflect(s,[(.488,-.85,.898),(.512,-.844,.82),(.811,-.697,.853),(.91,-.641,.937)]),.022,tube)
     pipe('Bumper mount',reflect(s,[(.506,-.831,.888),(.414,-.513,.597),(.468,-.264,.575)]),.031,metal)
     for x,y,z in [(.476,-.847,.825),(.51,4.196,.843)]:
         pipe('Tow shackle',[(s*x+.041*cos(t),y,z+.061*sin(t)) for t in arc(0,tau,20)[:-1]],.013,red,True)
@@ -71,12 +78,12 @@ for s in sides:
     skin('Side lens',[[wrap(y,lo+.021,.027),wrap(y,hi-.019,.027)] for y,lo,hi in rows[1:]],red,.01)
     pipe('Wrap light',[wrap(y,z,.038) for y,z in [(3.949,1.331),(4.025,1.336),(4.057,1.294),(4.065,1.135),(4.126,1.115),(4.137,1.11)]]+[lamp(.952,1.108,.058)],.011,ruby)
     skin('Rear corner armor',[[wrap(y,lo,.004),wrap(y,hi,.014)] for y,lo,hi in [(3.792,.819,.934),(3.84,.805,.931),(4.024,.866,1.0),(4.122,.912,1.027),(4.166,.958,1.034)]],black,.019)
-    pipe('Bumper corner',reflect(s,[(.792,-.737,.921),(.928,-.688,.924),(.986,-.627,.931)]),.026,tube)
+    pipe('Bumper corner',reflect(s,[(.807,-.65,.917),(.91,-.641,.94),(.926,-.629,.956)]),.026,tube)
     pipe('Rear rising brace',reflect(s,[(.61,2.139,1.853),(.565,2.804,1.633),(.5,4.093,1.03)]),.025,metal)
     pipe('Cradle upright',reflect(s,[(.5,4.106,1.014),(.627,3.212,1.53),(.593,2.29,1.718)]),.022,silver)
     pipe('Shock reservoir',reflect(s,[(.647,2.678,1.305),(.651,2.836,1.56)]),.035,red)
     pipe('Skid rib',reflect(s,[(.325,-.743,.788),(.262,-.681,.657),(.189,-.451,.45)]),.008,metal)
-    for x,z,y in [(.37,.843,-.788),(.288,.644,-.658),(.226,.474,-.476)]:
+    for x,z,y in [(.348,.843,-.788),(.253,.644,-.658),(.198,.474,-.476)]:
         rod('Skid bolt',(x*s,y,z),(x*s,y-.013,z),.014,metal,6)
     for t in [.1,.5,.9]:
         y=1.008+1.141*t

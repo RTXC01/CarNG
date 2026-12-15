@@ -50,7 +50,7 @@ def swept(geometry):
     fixed=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
         ('Basalt','Lip pinline','Wheel tub','Front clamshell','Box flare','Door skin',
          'Keel blade','Rocker kick','Bumper','Rock slider','Main longeron','Rear stay','Rear hoop',
-         'Cradle','Nose cheek','Rear corner','Front truss','Shock bridge','Sill','Bed return','Lower bumper','Rear nerf'))]
+         'Cradle','Nose cheek','Rear corner','Front truss','Shock bridge','Front bumper','Rear corner armor','Sill','Bed return','Lower bumper','Rear nerf'))]
     fixed_pts=np.vstack([geometry[n][0] for n,t in fixed])
     static={}
     for end,y in [('front',0),('rear',L)]:
@@ -64,13 +64,16 @@ def swept(geometry):
             a=shock_base+[0,dy,0]
             d=shock_top+[0,dy,0]
             pts=line(a,d)
-            radius=np.where(samples[:,0]<.36,.024,.081 if i==0 else .064)
-            radius[(samples[:,0]>=.36)&(samples[:,0]<=.40)]=.077
+            radius=np.where(samples[:,0]<.45,.024,.081 if i==0 else .064)
+            radius[(samples[:,0]>=.45)&(samples[:,0]<=.49)]=.077
             radius[(samples[:,0]>=.88)&(samples[:,0]<=.92)]=.077
             record(end+'_tire_to_damper',cyl_dist(pts,c,axis)-radius)
     frontgroups=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
         ('Main longeron','Front truss','Shock bridge','radiator','front_diff','Cooling fan','Skid plate','Bumper mount','Bulkhead'))]
+    pickups=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(('Pickup bridge','Pivot sleeve','Tower foot','Tower rear foot','Main longeron','Belly pan','Skid plate'))]
     f=H['front']
+    cvAngles=[]
+    cvLengths=[]
     for dz in heights('front',.02):
         for steer in np.linspace(-V['suspension']['front']['lock_deg'],V['suspension']['front']['lock_deg'],9):
             a=front(dz,steer)
@@ -79,16 +82,62 @@ def swept(geometry):
                 case=f'front {sign:+} {dz*1000:.0f} mm {steer:+.0f} deg'
                 mirror=np.array([sign,1,1])
                 wheel(a['c']*mirror,a['M'][:,0]*mirror,sign,'front',a['foot']*mirror,np.array(f['shockTop'])*mirror)
+                # Upright, CV centers and lower web move with the solved arms.
+                def upright(p):
+                    return (a['c']+a['M']@(np.array(p)-[W,0,R]))*mirror
+                center_w=a['c']*mirror
+                axis=a['M'][:,0]*mirror
+                mid=upright(f['knuckle_mid'])
+                outer=upright(f['cv_outer'])
+                inner=np.array(f['cv_inner'])*mirror
+                drive=outer-inner
+                cvAngles.append(np.degrees(np.arccos(min(1.,abs(drive@axis)/norm(drive)))))
+                cvLengths.append(norm(drive))
+                obstacle('halfshaft',ringmesh(inner,outer,.029),pickups)
+                for label,start,stop in [('inner CV',inner-.035*mirror*np.eye(3)[0],inner+.035*mirror*np.eye(3)[0]),('outer CV',outer-.035*axis,outer+.035*axis)]:
+                    obstacle(label,ringmesh(start,stop,.049),pickups)
+                cv_offset=outer-center_w
+                record('outer_cv_to_barrel',.194-norm(cv_offset-axis*(cv_offset@axis))-.049)
+                for joint in [a['lo'],a['hi']]:
+                    obstacle('knuckle',ringmesh(joint*mirror,mid,.041),pickups)
+                    ds=line(joint*mirror,mid)-center_w
+                    record('knuckle_to_barrel',.194-norm(ds-(ds@axis)[:,None]*axis,axis=1)-.041)
+                base=np.array(f['lowerA'])
+                web=np.array(f['web'])
+                verts=np.vstack([web,web-[0,0,.045]])
+                verts=((verts-base)@a['arms'][0].T+base)*mirror
+                faces=[[0,1,2,3,4],[5,6,7,8,9]]+[[i,(i+1)%5,(i+1)%5+5,i+5] for i in range(5)]
+                mesh=BVHTree.FromPolygons(verts.tolist(),faces)
+                # The web deliberately meets its own lower pivot sleeves.
+                obstacle('arm web',mesh,[(n,t) for n,t in pickups if not n.startswith(('Pivot sleeve','Pickup bridge','Tower foot','Tower rear foot'))])
+                delta=np.vstack([line(verts[i],verts[(i+1)%5+(i//5)*5]) for i in range(10)])-center_w
+                radial=norm(delta-(delta@axis)[:,None]*axis,axis=1)
+                record('web_to_barrel',np.maximum(abs(delta@axis-.0035)-.1245,.194-radial))
+                record('web_to_casing',np.maximum(abs(delta@axis)-B,V['wheel']['bead']/2-radial))
                 for k,ball,r in [('lower',a['lo'],.038),('upper',a['hi'],.026)]:
                     for side in 'AB':
-                        pts=line(f[k+side],ball)*mirror
-                        obstacle(k+' arm',ringmesh(pts[0],pts[-1],r),frontgroups)
+                        path=[f[k+side]]
+                        if k=='upper':
+                            for x,y,z in f['upperBends']:
+                                point=np.array([x,-y if side=='A' else y,z])
+                                path.append(f[k+side]+a['arms'][1]@(point-f[k+side]))
+                        path.append(ball)
+                        pts=np.concatenate([line(q,u) for q,u in zip(path,path[1:])])*mirror
+                        if steer==0:
+                            for q,u in zip(path,path[1:]):
+                                obstacle(k+' arm',ringmesh(q*mirror,u*mirror,r),frontgroups)
+                            if k=='upper':
+                                for dy in H['shock_offsets']:
+                                    shaft=line(a['foot'],f['shockTop'])*mirror+[0,dy,0]
+                                    radii=np.where(samples[:,0]<.45,.024,.081)
+                                    record('upper_arm_to_shocks',norm(pts[:,None,:]-shaft,axis=2)-radii-r)
                         # The upright and outer pivots sit in the rim, so compare
                         # arms to the annular casing outside the 17-inch bead.
                         delta=pts-a['c']*mirror
                         axis=a['M'][:,0]*mirror
                         radial=norm(delta-(delta@axis)[:,None]*axis,axis=1)
                         dist=cyl_dist(pts,a['c']*mirror,axis)
+                        record('arm_to_barrel',np.maximum(abs(delta@axis-.0035)-.1245,.194-radial)-r)
                         record('front_arms_to_casing',np.maximum(dist,V['wheel']['bead']/2-radial)-r)
     r=H['rear']
     sp=H['spare']
@@ -134,4 +183,4 @@ def swept(geometry):
                 for sign in [-1,1]:
                     record('axle_to_spares',cyl_dist(pts,np.array([sign*sp['x'],L+sp['dy'],sp['z']]),np.eye(3)[0]))
                 record('axle_to_sump',box_dist(pts,sump,half))
-    return dict(counts=counts,max_constraint_error_mm=float(err*1000),sampled_clearances=minima,surface_overlaps=overlaps)
+    return dict(max_outer_cv_deg=round(float(max(cvAngles)),3),front_shaft_range_mm=[round(float(fn(cvLengths))*1000,3) for fn in (min,max)],counts=counts,max_constraint_error_mm=float(err*1000),sampled_clearances=minima,surface_overlaps=overlaps)

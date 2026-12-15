@@ -63,8 +63,8 @@ def fit_flare(p):
     start=V['outer_panel']['start_x']
     if abs(x)>start and col.name[:2] in {'30','34','35'}:
         x=copysign(start+(abs(x)-start)*V['outer_panel']['outboard_scale'],x)
-    if col.name[:2] in {'30','34','35'} and abs(x)>.60:
-        blend=min(1.,(abs(x)-.60)/.405)
+    if col.name[:2] in {'30','34','35'} and abs(x)>.51:
+        blend=min(1.,(abs(x)-.51)/.469)
         taper=interp(y,V['outer_panel']['end_taper'])
         x-=copysign(taper*blend*blend*(3-2*blend),x)
     return (x,y,z)
@@ -114,7 +114,9 @@ def pipe(name,pts,r,m=tube,loop=False,res=3):
     d.use_fill_caps=True
     s=d.splines.new('POLY')
     s.points.add(len(pts)-1)
-    for k,p in enumerate(pts): s.points[k].co=(*fit_flare(p),1)
+    for k,p in enumerate(pts):
+        q=p if name in ('Front bumper','Lower bumper support','Bumper corner') else fit_flare(p)
+        s.points[k].co=(*q,1)
     s.use_cyclic_u=loop
     return put(name,d,m)
 def rod(name,p,q,r,m=tube,n=16,b=.002):

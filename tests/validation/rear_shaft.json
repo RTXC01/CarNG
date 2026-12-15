@@ -57,19 +57,19 @@
       "z_mm": -260,
       "camber_deg": -1.264,
       "track_mm": 1956.21,
-      "spring_length_mm": 1011.55
+      "spring_length_mm": 959.29
     },
     {
       "z_mm": 0,
       "camber_deg": -0.0,
       "track_mm": 2107.1,
-      "spring_length_mm": 834.49
+      "spring_length_mm": 823.12
     },
     {
       "z_mm": 240,
       "camber_deg": -2.333,
       "track_mm": 2041.23,
-      "spring_length_mm": 672.56
+      "spring_length_mm": 705.33
     }
   ]
 }
