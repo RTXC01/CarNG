@@ -42,6 +42,7 @@ try:
     report['objects']=len(sc.objects)
     report['bounds_m']=bounds(np.concatenate([a for a,t in geometry.values()]))
     report['extrema_objects']=[[fn(geometry,key=lambda k:op(geometry[k][0][:,i])) for fn,op in [(min,np.min),(max,np.max)]] for i in range(3)]
+    report['flare_width_m']=round(2*max(float(a[:,0].max()) for n,(a,t) in geometry.items() if n.startswith('Basalt')),5)
     report['wheel_bounds']={}
     for key in ['FL','FR','RL','RR','ReserveL','ReserveR']:
         obs=[o for o in sc.objects if o.parent and o.parent.name==key]
@@ -66,16 +67,17 @@ try:
         report['travel'][end]={}
         for dz in [-sus['droop'],0,sus['bump']*.5,sus['bump']]:
             for ang in ([sus['lock_deg']*a for a in [-1,-.5,0,.5,1]] if end=='front' else [0]):
-                test=cylinder(W,y,R+dz,ang)
-                hits=[name for name,(arr,tree) in geometry.items() if tree and not name.startswith(('Half shaft','Knuckle','Axle housing','lower A','upper A','Wishbone web')) and test.overlap(tree)]
-                report['travel'][end][f'{dz}/{ang}']=hits
+                for sign in (-1,1):
+                    test=cylinder(sign*W,y,R+dz,ang)
+                    hits=[name for name,(arr,tree) in geometry.items() if tree and not name.startswith(('Half shaft','Knuckle','Axle housing','lower A','upper A','Wishbone web')) and test.overlap(tree)]
+                    report['travel'][end][f'{sign}/{dz}/{ang}']=hits
     sp=h['spare']
     test=cylinder(sp['x'],L+sp['dy'],sp['z'],0)
     report['spare_hits']=[name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
     # Rear axle translated vertically through bump. Check both spare cylinders,
     # frame, engine and gearbox. Arm rotations and pinion pitch belong to Phase 04.
     report['axle_sweep']={}
-    for dz in [0,.15,v['suspension']['rear']['bump']]:
+    for dz in [-v['suspension']['rear']['droop'],0,.15,v['suspension']['rear']['bump']]:
         hits=[]
         for name in ['Axle housing','Final drive','Final drive cover']:
             ob,data,a=getmesh(bpy.data.objects[name])
@@ -86,6 +88,18 @@ try:
             for n,(arr,t) in geometry.items():
                 if t and n.startswith(('Main longeron','Rear hoop','Cradle','Bulkhead','Rear sump','engine','gearbox','Tail skid','Skid stay','Rear stay','Engine bearer')) and shape.overlap(t):
                     hits.append(name+' / '+n)
+        # Rigid circular prop envelope between output and translated pinion.
+        q=np.array(h['rear_output'])
+        p=np.array(h['pinion'])+[0,0,dz]
+        axis=(p-q)/np.linalg.norm(p-q)
+        u=np.cross(axis,[0,0,1])
+        u/=np.linalg.norm(u)
+        b=np.cross(axis,u)
+        ring=[.038*(u*math.cos(t)+b*math.sin(t)) for t in np.arange(32)*math.tau/32]
+        prop=BVHTree.FromPolygons([tuple(c+r) for c in (q,p) for r in ring],[(k,(k+1)%32,32+(k+1)%32,32+k) for k in range(32)])
+        for n,(arr,t) in geometry.items():
+            if t and n.startswith(('gearbox','Rear sump','engine','Engine bearer','Upper link','Main longeron','Rear bulkhead','Belly pan','primary')) and prop.overlap(t):
+                hits.append('Prop / '+n)
         report['axle_sweep'][dz]=hits
     report['spare_pair_gap']=2*(sp['x']-B)
     report['crown_gap_at_bump']={}
@@ -106,11 +120,10 @@ try:
         assert np.allclose(target,report['wheel_bounds'][key]['center'])
     assert all(abs(i['diameter']-2*R)<.0002 and abs(i['width']-2*B)<.0002 for i in report['wheel_bounds'].values())
     assert abs(report['belly_m']-v['belly_clearance'])<.0001
-    
+
 except Exception:
     traceback.print_exc(file=log)
     log.close()
     raise
 log.write('OK')
 log.close()
-

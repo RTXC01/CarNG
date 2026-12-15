@@ -63,5 +63,9 @@
       480
     ],
     "center_z": 1.04
+  },
+  "outer_panel": {
+    "start_x": 0.957,
+    "outboard_scale": 0.816
   }
 }

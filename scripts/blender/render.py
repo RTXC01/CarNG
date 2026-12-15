@@ -23,7 +23,7 @@ with (out/'render.log').open('w') as log:
                 if o.name.startswith(('Axle housing','Final drive','Cover fastener')): o.hide_render=False
             if mode=='layout':
                 for o in bpy.data.objects:
-                    if o.name.startswith(('Axle housing','Final drive','Cover fastener')):
+                    if o.name.startswith(('Axle housing','Final drive','Cover fastener')) and len(o.users_collection)==1:
                         bpy.data.collections['22   /   Powertrain envelopes'].objects.link(o)
             if mode=='packaging':
                 for o in sc.objects:

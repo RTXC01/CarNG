@@ -1,0 +1,22 @@
+# Design decisions • 2026-12-15
+
+## Reading the concept
+Preserved the 2000 × 1125 JPEG unchanged. The five individual crops are under references/orthographic, including the perspective for artistic checks only. The four registered images under references/calibrated use 160 px/m with a common ground datum or plan centerline. The calibration script stores exact boxes and landmarks. Line width, shading and perspective contamination imply several pixels of uncertainty.
+
+| Observation in original pixels | Interpretation |
+|---|---|
+| Side wheel centers approximately (738,419) and (1246,419), diameter 159 px | A 990.6 mm casing implies 160.51 px/m and 3.165 m wheelbase. The 508 px spacing at 3.2 m gives 158.75 px/m longitudinally. |
+| Side nose to tail about 821 px, intake to ground 323 px | Using tires alone gives about 5.115 × 2.012 m. Preserve the 5.15 m package and 2.05 m intake. |
+| Front outer tires at 115 and 513, rear near 115 and 514 | Width estimates near 2.48–2.49 m. Normalize to 2.45 m. The drawing shows different apparent tracks front to rear. |
+| Rear intake to ground about 335 px, front 323 px | Rear height would be 2.087 m at side tire scale. Normalize rear Y to the height target. Retain the tire-based vertical scale at the front. |
+| Plan length 820 px, width 370 px and wheel diameter roughly 145 px | The plan is compressed transversely and its axle centers disagree with the side. Use independent 159.22 and 151.02 px/m scales and prioritize side-view axle stations. |
+| Rear tires in the bed sit higher in the rear view than in the profile | Preserve both upright spares. A modest lift and revised cradle protect the differential at bump. |
+
+The calibrated planes retain genuine drawing discrepancies. There is no local image warping to force coincidence. Kept the uninterrupted black roof, forward intake, split front light graphics, pronounced shoulders, sail intake and cross-braced open bed. Narrowed the outer shoulder profile after overlay inspection. Raised the arches for tire clearance. The side view remains the primary silhouette reference.
+
+## Rear-mid architecture
+The SP Dunekicker is a benchmark, not a layout constraint. Local files put its engine near the front axle, with the transmission extending rearward and the heat exchanger behind the cab. The owner chose a different layout. Git tag study-front-mid preserves the original generated study in source form.
+
+There is only about 1.2 m from the new firewall to the rear axle. A 6.2 L engine and conventional inline automatic in series would consume that distance before accounting for the axle and propeller shaft. The current proposal stacks the automatic under the left bank, places the converter at the forward end of the reversed longitudinal engine and reserves a gear housing to transfer torque down to the transmission. A forward splitter and offset rear output provide room for a longer shaft. This is a custom packaging hypothesis. Gear mesh, bearings, cooling, torque rating and service access still require design. Retain the behind-seat requirement if the arrangement needs revision.
+
+The front radiator uses the vacated nose and helps distribute mass. No cooling performance is assumed. The transmission casing is teal in the review model to distinguish it from the V8. The spare straps and bumpers are geometry studies only.

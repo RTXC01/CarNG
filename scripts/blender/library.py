@@ -56,9 +56,17 @@ def bevel(ob,b):
         w=ob.modifiers.new('Face highlights','WEIGHTED_NORMAL')
         w.keep_sharp=True
     return ob
+def fit_flare(p):
+    # Apply one transverse profile to the flare, its reveals and lamp corners.
+    # These three collections use absolute coordinates for outer surface points.
+    x,y,z=p
+    start=V['outer_panel']['start_x']
+    if abs(x)>start and col.name[:2] in {'30','34','35'}:
+        x=copysign(start+(abs(x)-start)*V['outer_panel']['outboard_scale'],x)
+    return (x,y,z)
 def mesh(name,verts,faces,m,b=0,smooth=False):
     data=bpy.data.meshes.new(name)
-    data.from_pydata(verts,[],faces)
+    data.from_pydata([fit_flare(p) for p in verts],[],faces)
     data.update()
     bm=bmesh.new()
     bm.from_mesh(data)
@@ -102,7 +110,7 @@ def pipe(name,pts,r,m=tube,loop=False,res=3):
     d.use_fill_caps=True
     s=d.splines.new('POLY')
     s.points.add(len(pts)-1)
-    for k,p in enumerate(pts): s.points[k].co=(*p,1)
+    for k,p in enumerate(pts): s.points[k].co=(*fit_flare(p),1)
     s.use_cyclic_u=loop
     return put(name,d,m)
 def rod(name,p,q,r,m=tube,n=16,b=.002):

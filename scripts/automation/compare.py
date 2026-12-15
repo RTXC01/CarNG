@@ -17,7 +17,7 @@ for name in ['front','rear','side','top']:
     plate.paste((0,135,164),mask=rim)
     d=ImageDraw.Draw(plate)
     d.text((18,12),name.upper()+'    /    02',font=font(17,True),fill='#2d343b')
-    d.text((18,36),'Concept with model outline',font=font(14),fill='#007989')
+    d.text((18,plate.height-35),'Concept with model outline',font=font(14),fill='#007989')
     w,h=plate.size
     p=v['view']['ppm']
     for i in [0,1]:
