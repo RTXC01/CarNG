@@ -1,0 +1,65 @@
+{
+  "name": "2026 Stratos Prerunner",
+  "stage": "blockout, provisional",
+  "units": "m, kg, Nm, hp",
+  "origin": "ground below front axle midpoint",
+  "axes": [
+    "+X driver left",
+    "+Y aft",
+    "+Z up"
+  ],
+  "layout": "hardpoints.json",
+  "length": 5.15,
+  "front_overhang": 0.9,
+  "width": 2.45,
+  "height": 2.05,
+  "wheelbase": 3.2,
+  "belly_clearance": 0.38,
+  "curb_target": 2300,
+  "wheel": {
+    "diameter": 0.9906,
+    "section": 0.3429,
+    "bead": 0.4318
+  },
+  "suspension": {
+    "front": {
+      "type": "double wishbone",
+      "bump": 0.24,
+      "droop": 0.26,
+      "lock_deg": 32
+    },
+    "rear": {
+      "type": "four link live axle",
+      "bump": 0.3,
+      "droop": 0.35,
+      "lock_deg": 0
+    }
+  },
+  "powertrain": {
+    "engine": "6.2 L supercharged V8",
+    "peak_hp": 850,
+    "peak_Nm": 1050,
+    "gearbox": "6-speed automatic",
+    "drive": "selectable 4WD"
+  },
+  "view": {
+    "ppm": 160,
+    "side": [
+      960,
+      480
+    ],
+    "front": [
+      560,
+      480
+    ],
+    "rear": [
+      560,
+      480
+    ],
+    "top": [
+      960,
+      480
+    ],
+    "center_z": 1.04
+  }
+}

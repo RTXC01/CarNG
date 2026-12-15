@@ -1,0 +1,125 @@
+{
+  "build": "0.41.0.0.332972",
+  "status": {
+    "level": "/levels/gridmap_v2/main.level.json",
+    "sim": {
+      "timeScale": 1,
+      "physicsRunning": true
+    },
+    "vehicle": {
+      "damage": 0,
+      "jbeam": "racetruck",
+      "configKey": "tt2_spec",
+      "pos": {
+        "y": -187.99464416504,
+        "x": -122.01242828369,
+        "z": 100.7670211792
+      },
+      "id": 49736,
+      "speed": 0.00012374717939273
+    },
+    "camera": {
+      "pos": {
+        "y": -194.39332870207,
+        "x": -121.95207715366,
+        "z": 103.22414136151
+      },
+      "mode": "orbit"
+    },
+    "vehicleCount": 1
+  },
+  "jbeamFiles": 46,
+  "partPaths": 100,
+  "instability": {
+    "events": {},
+    "count": 0
+  },
+  "damage": {
+    "id": 49736,
+    "damageSum": 0
+  },
+  "measurement": {
+    "mass": 2793.1911872849,
+    "nodes": 1093,
+    "hubs": {
+      "FR": [
+        0.88384529948235,
+        1.4504103660583,
+        -0.26664255559444,
+        0.508,
+        0.295
+      ],
+      "FL": [
+        -0.88417109847069,
+        1.4498415589333,
+        -0.26657773554325,
+        0.508,
+        0.295
+      ],
+      "RL": [
+        -0.9044526219368,
+        -1.7444637417793,
+        -0.2694089859724,
+        0.508,
+        0.295
+      ],
+      "RR": [
+        0.90567469596863,
+        -1.7439839839935,
+        -0.26894523203373,
+        0.508,
+        0.295
+      ]
+    },
+    "beams": 6003,
+    "triangles": 1481,
+    "groups": {
+      "racetruck_shock_R": 32,
+      "offroadwheel_04a_R": 24,
+      "racetruck_roof": 4.1500000059605,
+      "racetruck_fire_ext_L": 3.5999999046326,
+      "racetruck_v8_small": 202,
+      "racetruck_shock_F": 32,
+      "racetruck_doorpanel_R": 7.3000000119209,
+      "racetruck_suspension_R": 196,
+      "racetruck_wheeldata_R": 104.00000095367,
+      "racetruck_airbump_F": 18,
+      "racetruck_sidepanel_RL": 6.5500000119209,
+      "racetruck_bumper_F": 15,
+      "racetruck_windownet_L": 4.5,
+      "racetruck_v8_headers": 12,
+      "occupant_generic": 11.968040369451,
+      "racetruck_limitstrap_R": 5.5,
+      "racetruck_sparewheel_holders": 9,
+      "racetruck_wheeldata_F": 104.00000095367,
+      "racetruck_fire_ext_R": 3.5999999046326,
+      "racetruck_sparetire_L": 65.999998569489,
+      "racetruck_mirror_R": 1.2000000178814,
+      "racetruck_v8_intake_sport": 10,
+      "racetruck_windownet_R": 4.5,
+      "racetruck_swaybar_F": 15,
+      "racetruck_hood": 11.700000017881,
+      "racetruck_airbump_R": 18,
+      "racetruck_radiator": 30.079999923706,
+      "racetruck_steering": 34,
+      "racetruck_lightbar": 16.699999988079,
+      "racetruck_oil_bottles": 4.4000000953674,
+      "racetruck_sparetire_R": 45.000001430511,
+      "racetruck_frame": 1095,
+      "racetruck_suspension_F": 142,
+      "racetruck_bumper_lights": 6.9999998807907,
+      "racetruck_fueltank": 266.99314498901,
+      "racetruck_coilover_R": 56,
+      "seat_race_gray": 20,
+      "racetruck_v8_exhaust_side": 9.799999833107,
+      "racetruck_doorpanel_L": 7.3000000119209,
+      "racetruck_jack": 9.6000003814697,
+      "racetruck_transmission_3A": 35,
+      "racetruck_mirror_L": 1.2000000178814,
+      "racetruck_coilover_F": 56,
+      "offroadwheel_04a_F": 24,
+      "racetruck_swaybar_R": 5,
+      "racetruck_sidepanel_RR": 6.5500000119209
+    }
+  }
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.blend[0-9]*
+*.blend@
+*.tmp
+builds/*
+!builds/.gitkeep
+backups/*
+!backups/.gitkeep
+blender/exports/*
+!blender/exports/.gitkeep
+*.log
+.vscode/
+Thumbs.db
