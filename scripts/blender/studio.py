@@ -59,6 +59,7 @@ for name,offset in dict(front=(0,-12,0),rear=(0,12,0),side=(12,0,0),top=(0,0,12)
     cam['width']=w
     cam['height']=h
     cam.hide_set(True)
+    cam['description']='Set output to width ? height before aligning a reference plate'
 sc.camera=cameras['hero']
 sc.render.engine='CYCLES'
 sc.cycles.samples=12

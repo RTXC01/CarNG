@@ -10,19 +10,19 @@ for s in sides:
     rail('Rear stay',[(.586,1.932,1.834),(.595,2.344,1.712),(.574,3.124,1.507),(.512,3.56,1.344),(.5,4.118,1.019)],.032)
     rail('Rear hoop',[(.51,3.05,1.001),(.574,3.124,1.507),(.595,2.344,1.712),(.547,2.51,.804)],.029)
     rail('Cross brace',[(.59,2.355,1.706),(-.565,3.107,1.507)],.024)
-    rail('Bulkhead diagonal',[(.587,1.957,1.82),(-.71,2.28,.678)],.026)
+    rail('Bulkhead diagonal',[(.587,1.957,1.82),(-.71,1.975,.678)],.026)
     rail('Cradle',[(.49,4.121,.889),(.49,3.906,.699),(.49,3.438,.699),(.51,3.404,1.021)])
     rail('Skid stay',[(.31,3.558,.672),(.436,3.788,.685),(.46,4.114,.831)],.029,metal)
 for x,y,z in H['rail'][:2]+H['rail'][4:5]+H['rail'][-1:]+H['cage'][2:4]+[[.595,2.344,1.712],[.574,3.124,1.507]]+H['crossmembers']:
     pipe('Bulkhead',[(-x,y,z),(x,y,z)],.031)
 box('Belly pan',(0,1.16,V['belly_clearance']+.015),(1.265,1.803,.03),metal,.012)
 for s in sides:
-    box('Cockpit floor',(s*.529,1.5,H['cockpit']['floor']-.032),(.552,1.53,.064),black)
-skin('Driveline tunnel',[sym([(w-.04,y,z),(w,y,z-.047),(.257,y,.653)]) for y,w,z in [(.731,.267,.957),(1.05,.226,.927),(1.246,.204,.874),(1.542,.21,.885),(1.862,.211,.883),(2.249,.14,.756)]],black,.011)
-box('Rear bulkhead',(0,2.247,1.042),(1.5,.081,.797),black,.02)
+    box('Cockpit floor',(s*.529,1.343,H['cockpit']['floor']-.032),(.552,1.204,.064),black)
+skin('Driveline tunnel',[sym([(w-.04,y,z),(w,y,z-.047),(.257,y,.653)]) for y,w,z in [(.731,.25,.729),(1.05,.246,.727),(1.7,.241,.719),(1.926,.246,.728)]],black,.011)
+box('Rear bulkhead',(0,H['firewall_y'],1.071),(1.5,.055,.842),black,.02)
 group('21   /   Suspension study')
 rod('Axle housing',(-.967,L,R),(.967,L,R),.087,metal,32)
-rod('Final drive',(0,L-.185,R),(0,L+.158,R),.18,metal,16,.035)
+rod('Final drive',(0,L-.185,R),(0,L+.086,R),.168,metal,16,.035)
 for s in sides:
     for name in ['front','rear']:
         h=H[name]
@@ -46,28 +46,38 @@ for s in sides:
     slab('Wishbone web',reflect(s,[(.305,-.144,.458),(.842,-.061,.406),(.916,0,.406),(.824,.096,.406),(.311,.213,.458)]),(0,0,-.045),silver,.01)
     pipe('Shock tower tie',reflect(s,[(.655,2.375,.681),(.58,2.862,1.434),(.55,3.333,1.025)]),.031,metal)
     pipe('Damper support',reflect(s,[(.536,-.22,.91),(.577,0,1.269),(.578,.18,1.183)]),.03,tube)
-rod('Final drive cover',(0,L+.136,R),(0,L+.199,R),.151,tube,12,.023)
+rod('Final drive cover',(0,L+.057,R),(0,L+.111,R),.133,tube,12,.023)
 for t in arc(0,tau,12)[:-1]:
-    x,z=.125*cos(t),R+.125*sin(t)
-    rod('Cover fastener',(x,L+.184,z),(x,L+.209,z),.012,silver,6)
+    x,z=.105*cos(t),R+.105*sin(t)
+    rod('Cover fastener',(x,L+.104,z),(x,L+.12,z),.012,silver,6)
 loft('Tail skid',[sym([(w,y,z),(w,y-.027,z-.019)]) for y,z,w in [(4.16,.838,.522),(4.111,.73,.407),(3.895,.634,.277),(3.557,.694,.309)]],tube,.008)
 group('22   /   Powertrain envelopes')
-for key in ('engine','gearbox','transfer','front_diff'):
+case=mat('16 / Transmission casing',(.072,.234,.305),.57,.32)
+for key in ('engine','gearbox','transfer','front_diff','converter','primary','radiator','supercharger'):
     spec=H[key]
     x,y,z=spec['center']
     w,d,h=[q/2 for q in spec['size']]
     if key=='engine':
         base=spec['crankcase_z']
-        ob=loft(key,[sym([(w*.57,j,base),(w,j,base+.24),(w,j,z+h-.085),(w*.6,j,z+h)]) for j in [y-d,y+d]],metal,.036)
-        a=spec['sump_start_y']
-        box('Rear sump',(x,(a+y+d)/2,(base+z-h)/2),(2*spec['sump_half_width'],y+d-a,base-z+h),metal,.024)
+        ob=loft(key,[sym([(w*.57,j,base),(w,j,base+.156),(w,j,z+h-.085),(w*.6,j,z+h)]) for j in [y-d,y+d]],metal,.036)
+        a,end=spec['sump_y']
+        box('Rear sump',(x,(a+end)/2,(base+z-h)/2+.008),(2*spec['sump_half_width'],end-a,base-z+h+.016),metal,.024)
     elif key=='gearbox':
-        ob=loft(key,[[(r*cos(t),j,z+h/u*sin(t)) for t in arc(0,tau,16)[:-1]] for r,j,u in [(w,y-d,1),(w,y-d+.148,1),(.157,y,1.4),(spec['tail_half_width'],y+d,1.8)]],metal,.015)
+        ob=loft(key,[[(x+r*cos(t),j,z+h/u*sin(t)) for t in arc(0,tau,16)[:-1]] for r,j,u in [(w,y-d,1),(w,y-d+.148,1),(.15,y,1.09),(spec['tail_half_width'],y+d,1.8)]],case,.015)
+    elif key=='converter':
+        ob=rod(key,(x,y-d,z),(x,y+d,z),w,tube,32,.018)
     else:
-        ob=box(key,spec['center'],spec['size'],metal,.043)
+        ob=box(key,spec['center'],spec['size'],case if key in ['transfer','primary'] else metal,.043)
     ob['purpose']='Keep-out volume'
-box('Supercharger',(0,.224,1.253),(.385,.667,.125),black,.032)
-rod('Propeller shaft',(0,1.815,.645),(0,L-.16,R),.052,tube)
+rod('Propeller shaft',H['rear_output'],H['pinion'],.038,tube)
+rod('Front prop',H['front_output'],H['front_diff']['center'],.035,tube)
+for s in sides:
+    box('Cam cover',(s*.252,2.655,1.328),(.164,.677,.127),copper,.018)
+    for i in range(3): box('Head rib',(s*(.215+.039*i),2.655,1.394),(.014,.56,.01),silver,.003)
+    rod('Cooling fan',(s*.194,-.127,1.031),(s*.194,-.045,1.031),.18,black,32,.01)
+    rail('Engine bearer',[(.525,2.492,.803),(.29,2.492,.873),(.247,2.492,1.072)],.027,tube)
+for i in range(7):
+    box('Blower rib',((i-3)*.035,2.631,1.473),(.011,.472,.009),black,.003)
 group('23   /   Cockpit volumes')
 for s in sides:
     x,y,z=H['seat']['hip']

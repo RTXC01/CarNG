@@ -34,7 +34,7 @@ try:
         ob,data,arr=getmesh(o)
         ntri+=len(data.loop_triangles)
         tree=None
-        if key in ['20','22','23','30','31','32','33','34','35'] or o.name.startswith(('Rock slider','Main longeron','Rear stay','Rear hoop','Cradle')):
+        if key in ['20','21','22','23','30','31','32','33','34','35'] or o.name.startswith(('Rock slider','Main longeron','Rear stay','Rear hoop','Cradle')):
             tree=BVHTree.FromPolygons(arr.tolist(),[tuple(t.vertices) for t in data.loop_triangles],all_triangles=True)
         geometry[o.name]=(arr,tree)
         ob.to_mesh_clear()
@@ -50,10 +50,10 @@ try:
         r=np.linalg.norm(arr[:,1:]-cen[1:],axis=1).max()
         report['wheel_bounds'][key]=dict(center=cen.round(6).tolist(),diameter=round(2*r,6),width=round(float(np.ptp(arr[:,0])),6))
     report['package_contacts']={}
-    for name in ['engine','gearbox','transfer','front_diff','Rear sump','Supercharger']:
+    for name in ['engine','gearbox','transfer','front_diff','Rear sump','supercharger','converter','radiator','primary']:
         tree=geometry[name][1]
         report['package_contacts'][name]=[n for n,(a,t) in geometry.items() if t and n!=name and tree.overlap(t)]
-    report['interference']={n:[k for k in hits if not k.startswith(('engine','gearbox','transfer','Rear sump','Supercharger','Propeller shaft'))] for n,hits in report['package_contacts'].items()}
+    report['interference']={n:[k for k in hits if not k.startswith(('engine','gearbox','transfer','Rear sump','supercharger','Propeller shaft','converter','primary','Cooling fan','Cam cover','Head rib','Blower rib','Engine bearer','Front prop','Half shaft'))] for n,hits in report['package_contacts'].items()}
     report['packed']=[im.name for im in bpy.data.images if im.packed_file]
     report['belly_m']=float(geometry['Belly pan'][0][:,2].min())
     report['travel']={}
@@ -67,11 +67,26 @@ try:
         for dz in [-sus['droop'],0,sus['bump']*.5,sus['bump']]:
             for ang in ([sus['lock_deg']*a for a in [-1,-.5,0,.5,1]] if end=='front' else [0]):
                 test=cylinder(W,y,R+dz,ang)
-                hits=[name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
+                hits=[name for name,(arr,tree) in geometry.items() if tree and not name.startswith(('Half shaft','Knuckle','Axle housing','lower A','upper A','Wishbone web')) and test.overlap(tree)]
                 report['travel'][end][f'{dz}/{ang}']=hits
     sp=h['spare']
     test=cylinder(sp['x'],L+sp['dy'],sp['z'],0)
     report['spare_hits']=[name for name,(arr,tree) in geometry.items() if tree and test.overlap(tree)]
+    # Rear axle translated vertically through bump. Check both spare cylinders,
+    # frame, engine and gearbox. Arm rotations and pinion pitch belong to Phase 04.
+    report['axle_sweep']={}
+    for dz in [0,.15,v['suspension']['rear']['bump']]:
+        hits=[]
+        for name in ['Axle housing','Final drive','Final drive cover']:
+            ob,data,a=getmesh(bpy.data.objects[name])
+            shape=BVHTree.FromPolygons((a+[0,0,dz]).tolist(),[tuple(t.vertices) for t in data.loop_triangles],all_triangles=True)
+            ob.to_mesh_clear()
+            for sign in [-1,1]:
+                if shape.overlap(cylinder(sign*sp['x'],L+sp['dy'],sp['z'],0)): hits.append(name+' / spare')
+            for n,(arr,t) in geometry.items():
+                if t and n.startswith(('Main longeron','Rear hoop','Cradle','Bulkhead','Rear sump','engine','gearbox','Tail skid','Skid stay','Rear stay','Engine bearer')) and shape.overlap(t):
+                    hits.append(name+' / '+n)
+        report['axle_sweep'][dz]=hits
     report['spare_pair_gap']=2*(sp['x']-B)
     report['crown_gap_at_bump']={}
     for end,y in [('front',0),('rear',L)]:
@@ -79,6 +94,7 @@ try:
         report['crown_gap_at_bump'][end]=round(min(d for d in rays if d is not None)-R-v['suspension'][end]['bump'],5)
     out=root/'builds/check.json'
     out.write_text(json.dumps(report,indent=2,default=float))
+    assert not any(report['axle_sweep'].values())
     assert not any(report['interference'].values())
     assert all(n.startswith(('Spare restraint','Tie buckle')) for n in report['spare_hits'])
     assert len(report['packed'])==4

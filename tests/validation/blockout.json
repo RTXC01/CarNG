@@ -1,6 +1,6 @@
 {
-  "evaluated_triangles": 838136,
-  "objects": 823,
+  "evaluated_triangles": 843372,
+  "objects": 846,
   "bounds_m": [
     [
       -1.225000023841858,
@@ -71,18 +71,18 @@
     },
     "ReserveL": {
       "center": [
-        0.255,
-        3.675,
-        1.222
+        0.263,
+        3.687,
+        1.269
       ],
       "diameter": 0.990423,
       "width": 0.3429
     },
     "ReserveR": {
       "center": [
-        -0.255,
-        3.675,
-        1.222
+        -0.263,
+        3.687,
+        1.269
       ],
       "diameter": 0.990423,
       "width": 0.3429
@@ -91,25 +91,55 @@
   "package_contacts": {
     "engine": [
       "Rear sump",
-      "gearbox",
-      "Supercharger"
+      "converter",
+      "supercharger",
+      "Cam cover",
+      "Head rib",
+      "Engine bearer",
+      "Cam cover.001",
+      "Head rib.003",
+      "Engine bearer.001"
     ],
     "gearbox": [
-      "engine",
-      "Rear sump",
-      "transfer"
+      "transfer",
+      "primary"
     ],
     "transfer": [
       "gearbox",
-      "Propeller shaft"
+      "primary",
+      "Propeller shaft",
+      "Front prop"
     ],
-    "front_diff": [],
+    "front_diff": [
+      "Half shaft",
+      "Half shaft.001",
+      "Front prop"
+    ],
     "Rear sump": [
-      "engine",
-      "gearbox"
-    ],
-    "Supercharger": [
       "engine"
+    ],
+    "supercharger": [
+      "engine",
+      "Blower rib",
+      "Blower rib.001",
+      "Blower rib.002",
+      "Blower rib.003",
+      "Blower rib.004",
+      "Blower rib.005",
+      "Blower rib.006"
+    ],
+    "converter": [
+      "engine",
+      "primary"
+    ],
+    "radiator": [
+      "Cooling fan",
+      "Cooling fan.001"
+    ],
+    "primary": [
+      "gearbox",
+      "transfer",
+      "converter"
     ]
   },
   "interference": {
@@ -118,7 +148,10 @@
     "transfer": [],
     "front_diff": [],
     "Rear sump": [],
-    "Supercharger": []
+    "supercharger": [],
+    "converter": [],
+    "radiator": [],
+    "primary": []
   },
   "packed": [
     "front.png",
@@ -161,7 +194,12 @@
     "Spare restraint.001",
     "Tie buckle.001"
   ],
-  "spare_pair_gap": 0.16710000000000003,
+  "axle_sweep": {
+    "0": [],
+    "0.15": [],
+    "0.3": []
+  },
+  "spare_pair_gap": 0.18310000000000004,
   "crown_gap_at_bump": {
     "front": 0.02835,
     "rear": 0.02618

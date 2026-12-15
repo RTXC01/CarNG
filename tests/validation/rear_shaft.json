@@ -1,0 +1,18 @@
+{
+  "droop": {
+    "length_mm": 969.0,
+    "elevation_deg": -26.19,
+    "angle_to_vehicle_axis_deg": 29.67
+  },
+  "ride": {
+    "length_mm": 873.0,
+    "elevation_deg": -5.11,
+    "angle_to_vehicle_axis_deg": 15.31
+  },
+  "bump": {
+    "length_mm": 897.5,
+    "elevation_deg": 14.34,
+    "angle_to_vehicle_axis_deg": 20.25
+  },
+  "sampled_length_range_mm": 96.0
+}

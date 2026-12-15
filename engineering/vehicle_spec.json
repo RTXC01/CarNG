@@ -40,7 +40,9 @@
     "peak_hp": 850,
     "peak_Nm": 1050,
     "gearbox": "6-speed automatic",
-    "drive": "selectable 4WD"
+    "drive": "selectable 4WD",
+    "layout": "rear-mid longitudinal V8, flywheel forward, folded drive to six-speed automatic under left bank, forward splitter",
+    "cooling": "front heat exchangers"
   },
   "view": {
     "ppm": 160,
