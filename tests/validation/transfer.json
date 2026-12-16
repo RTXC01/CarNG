@@ -2,6 +2,7 @@
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "case": {
     "planes": 98,
+    "tangent_inset_mm": 43.0,
     "square_mm": 0.4298,
     "relieved_mm": 1.5928,
     "after_stack_mm": 0.5886
@@ -154,14 +155,60 @@
       25.0
     ]
   },
-  "source": "e5a7e0e6b03725649bc20b6f08ae492edd6620020235186712df9ddac903b3f2",
-  "product": "51a543c118e5b716838c090e89f4e338c83c5662069c01803cfd38d057cfcd3c",
+  "access": [
+    {
+      "blocked": 49,
+      "hits": {
+        "primary": 49
+      }
+    },
+    {
+      "blocked": 49,
+      "hits": {
+        "primary": 49
+      }
+    },
+    {
+      "blocked": 49,
+      "hits": {
+        "primary": 49
+      }
+    },
+    {
+      "blocked": 49,
+      "hits": {
+        "primary": 49
+      }
+    },
+    {
+      "blocked": 0,
+      "hits": {}
+    },
+    {
+      "blocked": 3,
+      "hits": {
+        "primary": 3
+      }
+    },
+    {
+      "blocked": 14,
+      "hits": {
+        "primary": 14
+      }
+    },
+    {
+      "blocked": 0,
+      "hits": {}
+    }
+  ],
+  "source": "88ac30f05c935b6ad67031c4ba10b74b69873d0c68d5c61526d951f896a0f73a",
+  "product": "c5f24886c2cb8c213c56541b326faa72a61022d61608c5bf315827b4256491ad",
   "driver_cases": 5,
   "max_normal_component_delta": 0.0,
   "mesh": {
-    "objects": 25,
-    "vertices": 19880,
-    "triangles": 39764,
+    "objects": 49,
+    "vertices": 25100,
+    "triangles": 50204,
     "shell_self_crossings": 0,
     "carrier_seat_rays": 288,
     "flare_profiles_mm": {
@@ -179,17 +226,104 @@
       ]
     },
     "uv": {
-      "area": 0.688981,
-      "minimum": 1.9633925596451718e-08,
+      "area": 0.733716,
+      "minimum": 2.937170506811526e-09,
       "overlaps": 0
     },
     "rotors_kg": 42.495,
     "carriers_kg": 1.855,
     "bearings_kg": 3.222,
-    "shell_kg": 6.807,
+    "joints": {
+      "sites_mm": [
+        [
+          212.0,
+          516.5
+        ],
+        [
+          53.0,
+          678.5
+        ],
+        [
+          60.0,
+          519.5
+        ],
+        [
+          94.0,
+          519.5
+        ],
+        [
+          -274.0,
+          678.5
+        ],
+        [
+          -115.0,
+          516.5
+        ],
+        [
+          -122.0,
+          675.5
+        ],
+        [
+          -156.0,
+          675.5
+        ]
+      ],
+      "engagement_mm": 20.3,
+      "bottom_mm": 3.7,
+      "disk_gaps_mm": [
+        [
+          8.5826,
+          144.8136,
+          321.3737
+        ],
+        [
+          5.2721,
+          5.361,
+          178.5488
+        ],
+        [
+          28.4234,
+          8.5232,
+          170.7883
+        ],
+        [
+          7.9471,
+          36.0089,
+          204.2372
+        ],
+        [
+          321.3737,
+          144.8136,
+          8.5826
+        ],
+        [
+          178.5488,
+          5.361,
+          5.2721
+        ],
+        [
+          170.7883,
+          8.5232,
+          28.4234
+        ],
+        [
+          204.2372,
+          36.0089,
+          7.9471
+        ]
+      ],
+      "after_stack_mm": 4.2679,
+      "tool_flats_mm": 5.0,
+      "seat_samples": 576,
+      "max_seat_error_um": 0.1648,
+      "post_land_samples": 384
+    },
+    "posts_kg": 0.414,
+    "screws_kg": 0.262,
+    "shell_kg": 6.793,
     "thrust_kg": 0.109,
-    "subtotal_kg": 54.488,
-    "remaining_kg": -5.488
+    "subtotal_kg": 55.15,
+    "remaining_kg": -6.15
   },
   "sweep": {
     "pairs": 2,
@@ -579,8 +713,9 @@
     "proxy_min_um": 25.0,
     "measured_tip_gap_mm": 1.4215,
     "input_rays": 128,
+    "gear_post_pairs": 4608,
     "both_flanks_engage_at_ride": true
   },
-  "geometry_sha256": "9da55910e803932855e0ca154d33a7c6a92d65df5a029c9a2cf2f2cd1db002dc",
+  "geometry_sha256": "fd9f119bb2cdb9ee5f61d735bd966e62a491967a3b9746a32670af682268a967",
   "unit_normal_fault_detected": true
 }
