@@ -191,8 +191,12 @@ def assembly(a):
         q=a['proxy']
         # Spend the buried bearing-envelope bevel on the visible seal lip.
         part('bearing',[(t,q,0),(t,u,2),(outside,u,0),(outside,q,5)],0)
+        rear=[(w-.002,v,0),(w,v-.002,4)]
+        if a['index']==1:
+            flare=S['idler_flare']
+            rear=[(flare['start'],v,4),(w,flare['foot_radius'],4)]
         part('carrier',[(t,u,4),(t,v-.001,0),(t+.001,v,4),
-                        (w-.002,v,0),(w,v-.002,4),(w,h,5),(outside,h,4),(outside,u,4)],1)
+                        *rear,(w,h,5),(outside,h,4),(outside,u,4)],1)
         part('seal',[(outside,q,5),(outside,h,5),(e,h,3),(e,h-.002,5),(e,q,5)],2)
         if a['index']==1:
             d=S['idler_thrust']

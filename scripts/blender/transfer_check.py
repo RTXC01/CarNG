@@ -75,6 +75,7 @@ def check_uv(coords):
 
 def inspect(objects):
     total_vol={}
+    flares={}
     count=0
     coords=[]
     for o in bpy.data.objects:
@@ -134,6 +135,18 @@ def inspect(objects):
             bounds=dict(bearing=[a['proxy'],a['od'],a['shoulder'],t],
                         carrier=[a['seal'],a['boss'],a['shoulder'],a['wall']],
                         seal=[a['proxy'],a['seal'],t,t+D['seal_width']])
+            if role=='carrier' and a['index']==1:
+                flare=S['idler_flare']
+                bounds[role][1]=flare['foot_radius']
+                start=np.isclose(abs(y),flare['start'],rtol=0,atol=1e-7)
+                end=np.isclose(r,flare['foot_radius'],rtol=0,atol=1e-7)
+                assert start.sum()==end.sum()==3*N
+                assert np.allclose(r[start],a['boss']) and np.allclose(abs(y[end]),a['wall'])
+                band=[f for f in data['tri'] if all((start|end)[i] for i in f)]
+                assert len(band)==6*N and all(any(start[i] for i in f) and any(end[i] for i in f)
+                                               for f in band)
+                flares[k.split('_')[-1]]=[round(float(v)*1000,4) for v in
+                    (abs(y[start]).mean(),r[start].mean(),abs(y[end]).mean(),r[end].mean())]
             if role=='thrust':
                 d=S['idler_thrust']
                 face=a['end']+d['float_each']
@@ -155,7 +168,7 @@ def inspect(objects):
     bearings=calculate()['six_bearings_kg']
     budget=json.loads((root/'engineering/chassis/budget.json').read_text())['kg_and_point']['splitter and housing'][0]
     return dict(objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
-        shell_self_crossings=0,carrier_seat_rays=48*len(rows)*2,
+        shell_self_crossings=0,carrier_seat_rays=48*len(rows)*2,flare_profiles_mm=flares,
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
         shell_kg=round(shell,3),thrust_kg=round(thrust,3),subtotal_kg=round(subtotal,3),
         remaining_kg=round(budget-subtotal,3))
@@ -324,10 +337,25 @@ def sweep(objects):
                                           [data[j]['pos'][v] for v in data[j]['tri'][u]]))
         return [bool(gears[i].overlap(gears[1])) for i in (0,2)]
     travel=travel_screen(data,tree,supports[1],objects,shells)
+    cones=[supports[1]['stratos_idler_carrier_'+s] for s in ('fore','aft')]
+    shell_by_tag={k.split('_')[-1]:v for k,v in zip(
+        (name for name in objects if name.startswith('stratos_shell_')),shells)}
+    assert len(cones)==2
+    for sign,cone,shell in zip((-1,1),cones,[shell_by_tag['fore'],shell_by_tag['aft']]):
+        x,z=AXES[1]
+        for angle in np.arange(96)*tau/96:
+            radius=S['idler_flare']['foot_radius']-.001
+            start=Vector((x+radius*cos(angle),Y,z+radius*sin(angle)))
+            axis=Vector((0,sign,0))
+            wall=shell.ray_cast(start,axis)[0]
+            foot=cone.ray_cast(start+axis*.07,-axis)[0]
+            assert wall and foot and abs(wall.y-foot.y)<1e-6
+        assert all(not cone.overlap(fixed) for i in (0,2) for fixed in supports[i].values())
     steps=96
     for j in range(steps):
         theta=j*tau/N/steps
         assert not any(hits(theta)),('mesh clash',j)
+        assert all(not tree(i,theta).overlap(cone) for i in (0,2) for cone in cones)
         for sign in (-1,1):
             moved=tree(1,-theta,sign*(d['float_each']-.00001))
             assert all(not moved.overlap(other) for other in
@@ -340,6 +368,7 @@ def sweep(objects):
         assert all(hits(0,offset*S['backlash']*.8/R))
     return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
                 measured_after_stack_mm=round(gap*1000-calculate()['stack_mm'],4),
+                flare_seat_rays=192,neighbor_flare_checks=4*steps,
                 thrust_rays=len(readings),end_gaps_um=[round(float(f(readings))*1e6,1) for f in (min,max)],
                 overtravel_clashes=2,shifted_poses=steps*2,travel=travel,seal_bands=6,
                 support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,

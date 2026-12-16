@@ -7,7 +7,7 @@ from evidence import sha,load
 
 WORK=ROOT/'builds/transfer'
 VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking',
-       'case_raking','open_raking','inside','idler','thrust']
+       'case_raking','open_raking','inside','idler','thrust','carrier']
 IMAGES=VIEWS+['overlay']
 FILES={'source':'blender/master/STRATOS_TRANSFER_SOURCE.blend',
        'product':'blender/production/STRATOS_TRANSFER.blend'}
@@ -60,6 +60,11 @@ def validate(info):
     assert abs(budget-m['subtotal_kg']-m['remaining_kg'])<.001
     assert m['bearings_kg']==info['calculation']['six_bearings_kg']
     s=info['sweep']
+    a=list(layout(S))[1]
+    profile=[round(v*1000,4) for v in (S['idler_flare']['start'],a['boss'],a['wall'],
+                                      S['idler_flare']['foot_radius'])]
+    assert m['flare_profiles_mm']==dict(fore=profile,aft=profile)
+    assert s['flare_seat_rays']==192 and s['neighbor_flare_checks']==4*s['steps_per_pitch']
     assert s['pairs']==2 and s['rotor_shell_pairs']==6 and s['steps_per_pitch']>=96
     assert s['surface_clashes']==0 and s['both_flanks_engage_at_ride'] and s['half_pitch_fault_detected']
     assert info['driver_cases']==5 and s['input_rays']>=128

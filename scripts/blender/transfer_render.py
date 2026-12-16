@@ -58,7 +58,7 @@ def render():
                train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
                open_case=(.36,-1,.65),raking=(.39,-1,.49),
                case_raking=(.46,1,.48),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
-               idler=(.77,-1,.44),thrust=(.96,-.66,.35))
+               idler=(.77,-1,.44),thrust=(.96,-.66,.35),carrier=(.93,-.62,.35))
     for title,direction in views.items():
         for o,base in parts.items():
             o.location=base
@@ -68,6 +68,10 @@ def render():
                                    title in ('open_case','open_raking','inside') and role=='shell_aft')
                 continue
             o.hide_render=title=='inside' or (title=='train' and role!='rotor')
+            if title=='carrier':
+                o.hide_render=o['station']!=1 or role not in ('carrier_aft','bearing_aft','seal_aft')
+                if role=='bearing_aft': o.location.y-=.078
+                if role=='seal_aft': o.location.y+=.046
             if title=='exploded' and role!='rotor':
                 o.location.y+=(-1 if role.endswith('fore') else 1)*dict(
                     bearing=.067,carrier=.135,seal=.189,thrust=.241)[role.split('_')[0]]
