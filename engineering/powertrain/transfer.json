@@ -26,9 +26,9 @@
   "boss_clearance": 0.002,
   "seal_section": 0.006,
   "idler_bore": 0.036,
-  "idler_flare": {"start": 0.035, "foot_radius": 0.080},
+  "idler_flare": {"start": 0.0345, "foot_radius": 0.082},
   "idler_thrust": {
-    "inner": 0.024, "outer": 0.042, "float_each": 0.00015,
+    "inner": 0.024, "outer": 0.042, "float_each": 0.000325, "travel_proxy": 0.00075,
     "fit_each": 0.00002, "bronze_kg_m3": 8800,
     "bronze_cte": 0.000018, "case_cte": 0.000023,
     "groove_radius": 0.033, "groove_half_width": 0.0008,

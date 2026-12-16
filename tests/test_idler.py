@@ -51,7 +51,7 @@ class Idler(unittest.TestCase):
         report=json.loads(REPORT.read_text())
         validate(report)
         for key,bad in [('inner',.017),('outer',.045),('groove_radius',.023),
-                        ('fit_each',.00011),('case_cte',.001),('float_each',.00003)]:
+                        ('fit_each',.00026),('case_cte',.001),('float_each',.00003)]:
             config=dict(S,idler_thrust={**S['idler_thrust'],key:bad})
             with self.subTest(key=key),self.assertRaises(AssertionError):
                 margins(report['cases'],config)

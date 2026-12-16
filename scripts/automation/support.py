@@ -13,11 +13,18 @@ FT = calculate()['tangential_N'] * S['reaction_bias']
 FR = calculate()['radial_N'] * S['reaction_bias']
 
 
-def profile_check(start, foot):
+def land_radii():
+    d = S['idler_thrust']
+    return np.r_[np.linspace(d['inner']+d['chamfer'],d['groove_radius']-d['groove_half_width'],7),
+                 np.linspace(d['groove_radius']+d['groove_half_width'],d['outer']-d['chamfer'],7)]
+
+
+def profile_check(start, foot_radius):
     # Bound cone by an annulus outside the face, bounding adjacent gears by disks.
     stack = calculate()['stack_mm'] / 1000
+    foot = foot_radius
     assert A['boss'] < foot and start < A['wall']
-    face = start-S['face']/2-.00032
+    face = start-S['face']/2-S['idler_thrust']['travel_proxy']
     neighbor = min(np.linalg.norm(AXES[i]-AXES[1]) for i in (0, 2))-R-MODULE-foot
     assert min(face, neighbor)>stack
     return dict(face_after_stack_mm=round(1000*(face-stack),4),
@@ -142,7 +149,14 @@ def compliance(h,modes,count,clamp=None,flare=False,ring=.003):
         line = U[race,0]
         avg = W.T@line
         assert np.allclose(avg[:,1:],avg[:,1:].T,rtol=1e-6,atol=1e-17)
-        data.append(np.vstack([avg,line[-1]-line[0]]))
+        # Mean Cartesian shift of the journal / inner face of the outer ring.
+        center = (line-U[race,1])/2
+        # Interpolate both thrust lands at matching radii.
+        lands = land_radii()
+        surface = np.where(np.isclose(z,A['end' if rotor else 'wall']) & (r<A['seat']))[0]
+        assert np.all(np.diff(r[surface])>0) and r[surface[0]]<min(lands)<max(lands)<r[surface[-1]]
+        axial = np.array([np.interp(lands,r[surface],column) for column in U[surface,2].T]).T
+        data.append(np.vstack([avg,line[-1]-line[0],center[-1]-center[0],axial]))
     return np.array(data)
 
 
@@ -168,7 +182,7 @@ def balance(K,drive,projection,force):
 
 def contact(rotor,housing,angles,stiffness=1e12,clearance=10e-6,crown=0.):
     # Each bin represents both +/-theta. Use the integral average over the arc.
-    modes,sz,_ = rotor.shape
+    modes,_,sz = rotor.shape
     count = sz-1
     n = np.arange(modes)
     theta = pi*(np.arange(angles)+.5)/angles
@@ -183,17 +197,58 @@ def contact(rotor,housing,angles,stiffness=1e12,clearance=10e-6,crown=0.):
     drive = (T@rotor[:,:count,0]-clearance-crown*(2*z-1)**2).ravel()
     q,travel = balance(K,drive,c,FT)
     reaction = T.T@q.reshape(angles,count)
-    def slope(response,sign):
-        return response[:,-1,0]+sign*np.einsum('ni,ni->n',response[:,-1,1:],reaction)
-    shaft,seat = slope(rotor,-1),slope(housing,1)
-    basis = np.cos(np.outer(np.linspace(0,pi/2,361),n))*1000/width
-    pressure = q.reshape(angles,count)/area/1e6
-    axial = (q*c).reshape(angles,count).sum(axis=0)
+    def field(response,sign):
+        return response[:,:,0]+sign*np.einsum('nji,ni->nj',response[:,:,1:],reaction)
+    shaft,seat = field(rotor,-1),field(housing,1)
+    # Save the independent Fourier histories and compressive bin forces
+    # so the evidence reader can recover the extrema and force centroid.
+    return dict(bin_N=np.round(q.reshape(angles,count),6).tolist(),
+                shaft_um=np.round(shaft*1e6,9).tolist(),seat_um=np.round(seat*1e6,9).tolist(),
+                gauge_um=round(float(travel*1e6),9))
+
+
+def summary(row,args):
+    mesh,_,_,_,stiffness,slack,crown=args
+    _,m,count,angles = MESHES[mesh]
+    shaft,seat = (np.array(row[k]) for k in ('shaft_um','seat_um'))
+    assert shaft.shape==seat.shape==(m+1,count+2+len(land_radii()))
+    q = np.array(row['bin_N'])
+    assert q.shape==(angles,count) and np.min(q)>=0 and 0<row['gauge_um']<1000
+    assert np.isfinite(shaft).all() and np.isfinite(seat).all()
+    width = A['bearing']['C']
+    edges = np.linspace(0,pi,angles+1)
+    axial = (np.diff(np.sin(edges))/np.diff(edges))@q
+    assert abs(axial.sum()-FT)<.001
+    z = (np.arange(count)+.5)/count
+    area = 2*pi*A['seat']*width/(count*angles)
+    # Independent angular integration from bin edges. Reconstruct the
+    # compression law including the free rigid translation, in micrometres.
+    n = np.arange(1,m+1)
+    arcs = np.diff(np.sin(np.outer(edges,n)),axis=0)/np.diff(edges)[:,None]/n
+    shape = np.column_stack((np.ones(angles),arcs))
+    approach = shape@(shaft-seat)[:,:count]+arcs[:,0:1]*row['gauge_um']
+    approach -= (slack+crown*(2*z-1)**2)*1e6
+    assert np.max(abs(np.maximum(approach,0)-q*1e6/(area*stiffness)))<1e-6
+    shaft,seat = shaft[:,count:],seat[:,count:]
+    basis = np.cos(np.outer(np.linspace(0,pi,721),np.arange(m+1)))
+    pressure = q/area/1e6
     def peak(a):
-        return round(float(max(abs(basis@a))),5)
+        return round(float(max(abs(basis[:361]@a[:,0]))*.001/width),5)
+    closure = basis@(shaft-seat)[:,2:]
+    d = S['idler_thrust']
+    growth = D['rating']['thermal_K']*(A['end']*D['rating']['thermal_cte']+
+                (A['wall']-A['end']-d['float_each'])*d['bronze_cte'])
+    hot = (d['float_each']-d['fit_each']-growth)*1e6-closure.max()
+    opened = ((d['float_each']+d['fit_each']+A['wall']*D['rating']['thermal_K']*d['case_cte'])*1e6
+              +abs(closure).max())
+    old = .00015
+    prior = hot-(d['float_each']-old)*(1+D['rating']['thermal_K']*d['bronze_cte'])*1e6
     return dict(rotor_mrad=peak(shaft),cover_mrad=peak(seat),relative_mrad=peak(shaft-seat),
+                axis_mrad=round(float(abs(shaft[1,1]-seat[1,1])*.001/width),5),
+                closure_um=round(float(closure.max()),4),hot_land_um=round(float(hot),4),
+                previous_hot_um=round(float(prior),4),open_um=round(float(opened),4),
                 projected_N=np.round(axial,4).tolist(),peak_MPa=round(float(pressure.max()),4),
-                active=int(np.count_nonzero(q)),gauge_um=round(float(travel*1e6),4),
+                active=int(np.count_nonzero(q)),
                 centroid_mm=round(float((A['shoulder']+width*z@axial/FT)*1e3),5))
 
 
@@ -222,18 +277,50 @@ def study():
         shaft = cached(h,m,k)
         cover_response = cached(h,m,k,clamp,flare,ring) if clamp else shaft*0
         result = contact(shaft,cover_response,angles,*contact_args)
-        results[key] = dict(parameters=list(args),**result)
-        print(key,result,flush=True)
+        values=summary(result,args)
+        results[key] = dict(parameters=list(args),summary=values,**result)
+        print(key,values,flush=True)
     return dict(inputs={**dependencies(),'scripts/automation/support.py':sha('scripts/automation/support.py')},
-                clearance=profile_check(**{'start':S['idler_flare']['start'],
-                                          'foot':S['idler_flare']['foot_radius']}),
+                clearance=profile_check(**S['idler_flare']),
                 meshes={k:list(v) for k,v in MESHES.items()},cases=results)
+
+
+def validate(report):
+    assert report['inputs']=={**dependencies(),'scripts/automation/support.py':sha('scripts/automation/support.py')}
+    assert report['meshes']=={k:list(v) for k,v in MESHES.items()}
+    assert report['clearance']==profile_check(**S['idler_flare'])
+    results=report['cases']
+    assert set(results)==set(CASES)
+    rows={}
+    limit=S['catalog']['inclination']*1000
+    for key,args in CASES.items():
+        row=results[key]
+        assert row['parameters']==list(args)
+        values=summary(row,args)
+        assert values==row['summary']
+        rows[key]=values
+        assert 0<values['peak_MPa']<1000
+        if args[2]:
+            assert 0<values['open_um']<S['idler_thrust']['travel_proxy']*1e6
+            assert values['hot_land_um']>0
+            assert values['relative_mrad']>limit
+    assert rows['rigid']['cover_mrad']==0 and rows['rigid']['relative_mrad']<limit
+    for base,fine in [('flare','fine'),('straight','straight_fine')]:
+        for field in ('relative_mrad','axis_mrad','centroid_mm','peak_MPa','closure_um'):
+            assert abs(rows[base][field]/rows[fine][field]-1)<.06,(base,field)
+    for new,old in [('flare','straight'),('fine','straight_fine')]:
+        assert rows[new]['previous_hot_um']<0
+        assert rows[new]['axis_mrad']<limit<rows[old]['axis_mrad']
+        for field in ('relative_mrad','axis_mrad','peak_MPa','centroid_mm','closure_um'):
+            assert rows[new][field]<rows[old][field]
+    assert rows['far']['axis_mrad']>limit
 
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('Assertions required')
     sys.path.insert(0,str(ROOT/'builds/solver'))
     report=study()
+    validate(report)
     if '--stage' in sys.argv:
         STAGE.parent.mkdir(exist_ok=True,parents=True)
         STAGE.write_text(json.dumps(report,indent=2)+'\n')

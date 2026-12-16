@@ -96,6 +96,11 @@ def main(stage):
     assert insert['sweep']['travel']['thermal_proxy']['stroke_um']>=study['margins']['open_max_um']
     result['files'][tests+'idler.json']=sha(calculation)
     result['files']['tests/test_idler.py']=sha('tests/test_idler.py')
+    import support
+    response=support.STAGE if stage else support.REPORT
+    support.validate(load(response))
+    result['files'][tests+'support.json']=sha(response)
+    result['files']['tests/test_support.py']=sha('tests/test_support.py')
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'

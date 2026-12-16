@@ -190,7 +190,7 @@ def travel_screen(data,tree,station,objects,shells):
     web=[Vector(v) for v in p[(radius<=rows[1]['pocket']+.0011)]]
     for label,stroke in [('tight',d['float_each']-d['fit_each']),
                          ('nominal',d['float_each']),('loose',d['float_each']+d['fit_each']),
-                         ('thermal_proxy',.00032)]:
+                         ('thermal_proxy',d['travel_proxy'])]:
         # Select the installed facing thickness at the same backing plane.
         # For the hot envelope only, use virtual stop planes with cold obstacles.
         gaps={}

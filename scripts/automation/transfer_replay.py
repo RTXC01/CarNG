@@ -72,7 +72,7 @@ def validate(info):
     travel=s['travel']
     fit=S['idler_thrust']['fit_each']*1e6
     gap=S['idler_thrust']['float_each']*1e6
-    limits=dict(tight=gap-fit,nominal=gap,loose=gap+fit,thermal_proxy=320)
+    limits=dict(tight=gap-fit,nominal=gap,loose=gap+fit,thermal_proxy=S['idler_thrust']['travel_proxy']*1e6)
     assert set(travel)==set(limits) and s['seal_bands']==6
     for label,stroke in limits.items():
         case=travel[label]
