@@ -15,6 +15,8 @@
   },
   "supports": ["NK90/25R","RNA5916","RNA4914R"],
   "face": 0.064,
+  "tip_relief_axial": 0.0045,
+  "tip_relief_radial": 0.002,
   "pressure_deg": 25,
   "backlash": 0.0004,
   "outer_station": 0.049,

@@ -1,0 +1,91 @@
+"""Render the reopened production insert, in assembly order and exploded."""
+import bpy, json, traceback, sys
+from pathlib import Path
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+sys.path.insert(0,str(Path(__file__).parent))
+from transfer_insert import work, product, H, sha
+
+def render():
+    report=json.loads((work/'build.json').read_text())
+    assert sha(product)==report['product'] and bpy.app.background
+    bpy.ops.wm.open_mainfile(filepath=str(product),load_ui=False)
+    sc=bpy.context.scene
+    sc.render.engine='CYCLES'
+    sc.cycles.samples=16
+    sc.cycles.use_denoising=True
+    sc.render.resolution_x=1440
+    sc.render.resolution_y=810
+    sc.render.resolution_percentage=100
+    sc.render.image_settings.file_format='PNG'
+    sc.view_settings.view_transform='AgX'
+    sc.view_settings.look='AgX - Medium High Contrast'
+    sc.world=bpy.data.worlds.new('Studio')
+    sc.world.use_nodes=True
+    bg=sc.world.node_tree.nodes.get('Background')
+    bg.inputs[0].default_value=(.42,.51,.63,1)
+    bg.inputs[1].default_value=.55
+    nodes=sc.world.node_tree.nodes
+    links=sc.world.node_tree.links
+    mix=nodes.new('ShaderNodeMixRGB')
+    mix.inputs[1].default_value=(.42,.51,.63,1)
+    mix.inputs[2].default_value=(.028,.037,.052,1)
+    links.new(nodes.new('ShaderNodeLightPath').outputs['Is Camera Ray'],mix.inputs[0])
+    links.new(mix.outputs[0],bg.inputs[0])
+    center=Vector(H['transfer']['center'])
+    parts={o:o.location.copy() for o in sc.objects}
+    def add(data,offset):
+        o=bpy.data.objects.new(data.name,data)
+        sc.collection.objects.link(o)
+        o.location=center+Vector(offset)
+        o.rotation_euler=(-Vector(offset)).to_track_quat('-Z','Y').to_euler()
+        return o
+    lights=[]
+    for loc,power,u,v,color in [
+        ((-.29,-.48,.65),11,.85,.23,(1,.85,.7)),
+        ((.54,.38,.43),16,.74,.18,(.78,.9,1)),
+        ((-.51,.14,-.27),6,.55,.09,(1,.58,.29)),
+        ((.32,-.55,-.19),5,.42,.3,(.72,.87,1))]:
+        d=bpy.data.lights.new('Softbox','AREA')
+        d.shape='RECTANGLE'
+        d.size,d.size_y=u,v
+        d.energy=power
+        d.color=color
+        lights.append(add(d,loc))
+    sc.camera=cam=add(bpy.data.cameras.new('Inspection'),(0,-2,0))
+    cam.data.type='ORTHO'
+    views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
+               train=(-.38,-1,.42),exploded=(.34,-1,.72),raking=(.39,-1,.49))
+    for title,direction in views.items():
+        for o,base in parts.items():
+            o.location=base
+            role=o['role']
+            o.hide_render=title=='train' and role!='rotor'
+            if title=='exploded' and role!='rotor':
+                o.location.y+=(-1 if role.endswith('fore') else 1)*dict(
+                    bearing=.067,carrier=.135,seal=.189)[role.split('_')[0]]
+        if title=='raking':
+            lights[0].data.energy=.35
+            lights[1].data.energy=30
+            lights[3].data.size_y=.035
+        d=Vector(direction).normalized()
+        cam.location=center+2*d
+        cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler()
+        bpy.context.view_layer.update()
+        local=cam.matrix_world.inverted()
+        coords=[local @ (o.matrix_world @ ve.co) for o in parts if not o.hide_render for ve in o.data.vertices]
+        x,y,_=zip(*coords)
+        delta=Vector(((min(x)+max(x))/2,(min(y)+max(y))/2,0))
+        cam.location+=cam.matrix_world.to_3x3()@delta
+        cam.data.ortho_scale=1.12*max(max(x)-min(x),(max(y)-min(y))*16/9)
+        bpy.context.view_layer.update()
+        sc.render.filepath=str(work/(title+'.png'))
+        bpy.ops.render.render(write_still=True)
+        print(title,flush=True,file=log)
+    print('OK',file=log)
+
+with (work/'render.log').open('w') as log:
+    try:render()
+    except Exception:
+        traceback.print_exc(file=log)
+        raise
