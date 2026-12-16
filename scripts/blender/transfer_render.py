@@ -55,11 +55,15 @@ def render():
     sc.camera=cam=add(bpy.data.cameras.new('Inspection'),(0,-2,0))
     cam.data.type='ORTHO'
     views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
-               train=(-.38,-1,.42),exploded=(.34,-1,.72),raking=(.39,-1,.49))
+               train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
+               open_case=(.36,-1,.65),raking=(.39,-1,.49))
     for title,direction in views.items():
         for o,base in parts.items():
             o.location=base
             role=o['role']
+            if role.startswith('shell'):
+                o.hide_render=not (title=='case' or title=='open_case' and role=='shell_aft')
+                continue
             o.hide_render=title=='train' and role!='rotor'
             if title=='exploded' and role!='rotor':
                 o.location.y+=(-1 if role.endswith('fore') else 1)*dict(
@@ -79,6 +83,9 @@ def render():
         cam.location+=cam.matrix_world.to_3x3()@delta
         cam.data.ortho_scale=1.12*max(max(x)-min(x),(max(y)-min(y))*16/9)
         bpy.context.view_layer.update()
+        if title=='face':
+            (work/'projection.json').write_text(json.dumps(dict(
+                x=cam.location.x,z=cam.location.z,width=cam.data.ortho_scale)))
         sc.render.filepath=str(work/(title+'.png'))
         bpy.ops.render.render(write_still=True)
         print(title,flush=True,file=log)

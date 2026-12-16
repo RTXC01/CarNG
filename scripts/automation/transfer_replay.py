@@ -1,0 +1,108 @@
+"""Stage the insert under builds/transfer. No changes to the master or promoted artifacts."""
+import json,sys,subprocess
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont,ImageChops
+from transfer import ROOT,AXES,R,H,S,layout,calculate
+from evidence import sha,load
+
+WORK=ROOT/'builds/transfer'
+VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking']
+IMAGES=VIEWS+['overlay']
+FILES={'source':'blender/master/STRATOS_TRANSFER_SOURCE.blend',
+       'product':'blender/production/STRATOS_TRANSFER.blend'}
+REPORT='tests/validation/transfer.json'
+
+
+def overlay():
+    projection=load(WORK/'projection.json')
+    im=Image.open(WORK/'face.png').convert('RGB')
+    w,h=im.size
+    scale=w/projection['width']
+    canvas=Image.new('RGB',(w,h+148),'#10161d')
+    canvas.paste(im,(0,65))
+    draw=ImageDraw.Draw(canvas)
+    def label(x,y,msg,color='#f2f6f7',size=22,anchor='mm'):
+        font=ImageFont.truetype('arialbd.ttf',size)
+        draw.text((x,y),msg,font=font,fill=color,anchor=anchor)
+    orange='#ffa755'
+    blue='#6de7e8'
+    def pixel(x,z):
+        return w/2+(x-projection['x'])*scale,65+h/2-(z-projection['z'])*scale
+    x,y=pixel(*H['transfer']['center'][::2])
+    dx,dz=[v*scale/2 for v in H['transfer']['size'][::2]]
+    draw.rectangle((x-dx,y-dz,x+dx,y+dz),outline=orange,width=2)
+    for (x,z),a in zip(AXES,layout(S)):
+        i,j=pixel(x,z)
+        draw.line((i-12,j,i+12,j),blue,2)
+        draw.line((i,j-12,i,j+12),blue,2)
+        for radius,color in [(R,blue),(a['seat'],orange)]:
+            r=radius*scale
+            draw.ellipse((i-r,j-r,i+r,j+r),outline=color,width=2)
+        label(i,h+86,a['name'].upper()+'    /    '+a['key'])
+        label(i,h+120,f"X {1000*x:+.1f}     Z {1000*z:.1f} mm",blue,19)
+    label(44,40,'STRATOS    /    TRANSFER     03',size=27,anchor='lm')
+    label(w-44,40,'FRONT     /     +X RIGHT',size=20,anchor='rm')
+    label(44,86,'Pitch circles and shaft axes',blue,19,'lm')
+    label(w-44,86,'Journal diameters and case bounds',orange,19,'rm')
+    canvas.save(WORK/'overlay.png')
+
+
+def validate(info):
+    assert info['calculation']==calculate()
+    m=info['mesh']
+    assert m['objects']==23 and m['triangles']<40000 and m['vertices']>0
+    assert 0<m['uv']['area']<1 and m['uv']['minimum']>0 and m['uv']['overlaps']==0
+    assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers'))-m['subtotal_kg'])<.002
+    budget=load('engineering/chassis/budget.json')['kg_and_point']['splitter and housing'][0]
+    assert abs(budget-m['subtotal_kg']-m['remaining_kg'])<.001
+    assert m['bearings_kg']==info['calculation']['six_bearings_kg']
+    s=info['sweep']
+    assert s['pairs']==2 and s['rotor_shell_pairs']==6 and s['steps_per_pitch']>=96
+    assert s['surface_clashes']==0 and s['both_flanks_engage_at_ride'] and s['half_pitch_fault_detected']
+    assert info['driver_cases']==5 and s['input_rays']>=128
+    stack=info['calculation']['stack_mm']
+    case=info['case']
+    assert abs(case['relieved_mm']-stack-case['after_stack_mm'])<.0002
+    assert min(case['relieved_mm'],s['measured_tip_gap_mm'])>stack+.25
+
+
+def audit(master):
+    info=load(REPORT)
+    assert info['master']==master
+    validate(info)
+    for key,file in FILES.items():
+        assert info[key]==sha(file),key
+    return {p:sha(p) for p in [*FILES.values(),REPORT,'tests/test_transfer.py',
+            *['renders/transfer/'+name+'.png' for name in IMAGES]]}
+
+
+def run(render):
+    WORK.mkdir(exist_ok=True)
+    for script,log in [('insert','build'),('check','check'),('render','render')]:
+        if script=='render' and not render: break
+        source=str(ROOT/'blender/master/STRATOS_MASTER.blend') if script=='insert' else '--factory-startup'
+        logpath=WORK/(log+'.log')
+        logpath.write_text('PENDING')
+        subprocess.run(['blender-launcher.exe','-b',source,'-t','7','--python-exit-code','1',
+            '-P',str(ROOT/f'scripts/blender/transfer_{script}.py')],cwd=ROOT,check=True)
+        assert logpath.read_text().splitlines()[-1]=='OK',logpath
+    actual=load(WORK/'checked.json')
+    validate(actual)
+    saved=load(REPORT)
+    audit(sha('blender/master/STRATOS_MASTER.blend'))
+    for key in FILES:
+        assert actual.pop(key)==sha(WORK/Path(FILES[key]).name)
+        saved.pop(key)
+    assert saved==actual,[key for key in saved if saved[key]!=actual.get(key)]
+    print('Reopened geometry, materials, UVs, mass, driver and contact checks match.')
+    if render:
+        overlay()
+        for name in IMAGES:
+            a,b=[Image.open(path/(name+'.png')).convert('RGB') for path in (ROOT/'renders/transfer',WORK)]
+            assert a.size==b.size and ImageChops.difference(a,b).getbbox() is None,name
+            print(name,'RGB matched')
+
+
+if __name__=='__main__':
+    if not __debug__: raise RuntimeError('Assertions required')
+    run('--render' in sys.argv)

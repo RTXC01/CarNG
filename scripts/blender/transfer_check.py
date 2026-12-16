@@ -1,7 +1,7 @@
 """Reopen both files, drive the three original rotors and sweep baked triangles."""
 import bpy, bmesh, json, traceback, sys, hashlib
 from pathlib import Path
-from math import tau,pi
+from math import tau,pi,sin,cos
 from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
@@ -22,7 +22,9 @@ def raw(obj):
 def open_file(path):
     bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False)
     bpy.context.view_layer.update()
-    assert len(bpy.data.objects)==21
+    expected={'stratos_'+a['name']+'_'+role for a in rows for role in
+        ['rotor']+[part+'_'+s for part in ('seal','bearing','carrier') for s in ('fore','aft')]}
+    assert set(bpy.data.objects.keys())==expected|{'stratos_shell_fore','stratos_shell_aft'}
     return {o.name:raw(o) for o in bpy.data.objects}
 
 
@@ -73,9 +75,6 @@ def inspect(objects):
     coords=[]
     for o in bpy.data.objects:
         k=o.name
-        a=rows[o['station']]
-        assert o['support']==a['key']
-        assert (o.location-Vector((AXES[a['index'],0],Y,AXES[a['index'],1]))).length<1e-6
         m=o.data
         assert m.has_custom_normals and len(m.uv_layers)==1 and not o.animation_data
         assert all(len(f.vertices)==3 for f in m.polygons)
@@ -83,7 +82,7 @@ def inspect(objects):
         bm=bmesh.new()
         bm.from_mesh(m)
         assert all(e.is_contiguous and e.is_manifold for e in bm.edges)
-        assert min(f.calc_area() for f in bm.faces)>1e-12
+        assert min(f.calc_area() for f in bm.faces)>1e-12,k
         vol=bm.calc_volume(signed=True)
         assert vol>0
         bm.free()
@@ -92,6 +91,12 @@ def inspect(objects):
         data=objects[k]
         count+=len(data['tri'])
         coords+=data['uv']
+        if role=='shell':
+            assert (o.location-Vector(H['transfer']['center'])).length<1e-6
+            continue
+        a=rows[o['station']]
+        assert o['support']==a['key']
+        assert (o.location-Vector((AXES[a['index'],0],Y,AXES[a['index'],1]))).length<1e-6
         p=np.array(data['pos'])
         y=p[:,1]
         r=np.linalg.norm(p[:,[0,2]],axis=1)
@@ -113,11 +118,13 @@ def inspect(objects):
     print(total_vol,count,file=log,flush=True)
     steel=total_vol['rotor']*S['steel_kg_m3']
     carrier=total_vol['carrier']*S['housing_kg_m3']
+    shell=total_vol['shell']*S['housing_kg_m3']
     bearings=calculate()['six_bearings_kg']
     budget=json.loads((root/'engineering/chassis/budget.json').read_text())['kg_and_point']['splitter and housing'][0]
     return dict(objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
-        subtotal_kg=round(steel+carrier+bearings,3),remaining_kg=round(budget-steel-carrier-bearings,3))
+        shell_kg=round(shell,3),subtotal_kg=round(steel+carrier+bearings+shell,3),
+        remaining_kg=round(budget-steel-carrier-bearings-shell,3))
 
 
 def sweep(objects):
@@ -128,9 +135,33 @@ def sweep(objects):
         obj=data[i]
         M=Matrix(obj['world'])@Matrix.Rotation(theta,4,'Y')
         return BVHTree.FromPolygons([M@Vector(p) for p in obj['pos']],obj['tri'],all_triangles=True)
+    shells=[BVHTree.FromPolygons([Matrix(o['world'])@Vector(p) for p in o['pos']],o['tri'],
+              all_triangles=True) for name,o in objects.items() if name.startswith('stratos_shell_')]
+    # Measure the tip envelope against both real inner surfaces, including
+    # the aperture cuts. Sample the relief and full-height edges separately.
+    gap=min(s.find_nearest(Vector((x+r*cos(t),Y+sign*w,z+r*sin(t))))[3]
+        for x,z in AXES for sign in (-1,1) for s in shells
+        for w,r in [(relief,tip),(half,tip-S['tip_relief_radial'])]
+        for t in np.arange(720)*tau/720)
+    assert 1000*gap-calculate()['stack_mm']>.25,gap
+    # Verify a real through corridor for the primary input inside the hollow
+    # return. Cast rays at a 1 mm larger radius through the front wall.
+    tree_return=tree(0,0)
+    for t in np.arange(128)*tau/128:
+        r=D['primary']['journal_OD']/2+.001
+        origin=Vector((AXES[0,0]+r*cos(t),Y-.08,AXES[0,1]+r*sin(t)))
+        assert all(s.ray_cast(origin,Vector((0,1,0)),.16)[0] is None for s in shells)
+        assert tree_return.ray_cast(origin,Vector((0,1,0)),.16)[0] is None
     def hits(theta,slip=0):
-        idler=tree(1,-theta+slip)
-        return [bool(tree(i,theta).overlap(idler)) for i in (0,2)]
+        gears=[tree(0,theta),tree(1,-theta+slip),tree(2,theta)]
+        for i,shell in enumerate(shells):
+            for j,g in enumerate(gears):
+                collision=shell.overlap(g)
+                if collision:
+                    u=collision[0][1]
+                    raise AssertionError(('rotor / housing clash',i,j,theta,len(collision),
+                                          [data[j]['pos'][v] for v in data[j]['tri'][u]]))
+        return [bool(gears[i].overlap(gears[1])) for i in (0,2)]
     steps=96
     for j in range(steps):
         theta=j*tau/N/steps
@@ -141,7 +172,8 @@ def sweep(objects):
     for offset in (-1,1):
         assert not any(hits(0,offset*S['backlash']*.3/R))
         assert all(hits(0,offset*S['backlash']*.8/R))
-    return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,half_pitch_fault_detected=True,
+    return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
+                measured_tip_gap_mm=round(gap*1000,4),input_rays=128,
                 both_flanks_engage_at_ride=True)
 
 

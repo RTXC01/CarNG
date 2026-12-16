@@ -1,0 +1,163 @@
+{
+  "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "case": {
+    "planes": 98,
+    "square_mm": 0.4298,
+    "relieved_mm": 1.5928,
+    "after_stack_mm": 0.5886
+  },
+  "calculation": {
+    "pitch_diameter_mm": 187.6066,
+    "module_mm": 8.5276,
+    "torque_Nm": 8349.08,
+    "tangential_N": 89006.2,
+    "radial_N": 41504.3,
+    "pitch_contact_MPa": 1819.0,
+    "baseline_MPa": 1967.9,
+    "contact_ratio": 1.4262,
+    "involute_start_radius_mm": 87.898,
+    "tip_land_mm": 4.221,
+    "tip_wall_mm": 4.669,
+    "stack_mm": 1.0042,
+    "supports": {
+      "return": {
+        "bearing": "NK90/25R",
+        "balanced_N": 49103.7,
+        "high_side_N": 54014.1,
+        "required_C_N": 60684.4,
+        "required_C0_N": 81021.1,
+        "basic_L10_h": 691.0,
+        "static_ratio": 2.37,
+        "journal_shear_MPa": 72.7,
+        "journal_slope_mrad": 0.0663,
+        "dimensions_mm": {
+          "wall": 1.996,
+          "axial": 0.996,
+          "radial": 0.996,
+          "rim": 20.144,
+          "web": 44.0
+        },
+        "speed_screen": [
+          {
+            "rpm": 300,
+            "P_over_C": 0.7554,
+            "within_table_basis": false
+          },
+          {
+            "rpm": 1200,
+            "P_over_C": 0.4155,
+            "within_table_basis": false
+          },
+          {
+            "rpm": 2400,
+            "P_over_C": 0.136,
+            "within_table_basis": false
+          }
+        ]
+      },
+      "idler": {
+        "bearing": "RNA5916",
+        "balanced_N": 89006.2,
+        "high_side_N": 97906.8,
+        "required_C_N": 109997.5,
+        "required_C0_N": 146860.2,
+        "basic_L10_h": 463.9,
+        "static_ratio": 2.278,
+        "journal_shear_MPa": 0.0,
+        "journal_slope_mrad": 0.0662,
+        "dimensions_mm": {
+          "wall": 1.996,
+          "axial": 0.996,
+          "radial": 0.996,
+          "rim": 20.144,
+          "web": 14.0
+        },
+        "speed_screen": [
+          {
+            "rpm": 300,
+            "P_over_C": 0.8514,
+            "within_table_basis": false
+          },
+          {
+            "rpm": 1200,
+            "P_over_C": 0.4682,
+            "within_table_basis": false
+          },
+          {
+            "rpm": 2400,
+            "P_over_C": 0.1532,
+            "within_table_basis": false
+          }
+        ]
+      },
+      "output": {
+        "bearing": "RNA4914R",
+        "balanced_N": 49103.7,
+        "high_side_N": 54014.1,
+        "required_C_N": 60684.4,
+        "required_C0_N": 81021.1,
+        "basic_L10_h": 1254.2,
+        "static_ratio": 2.888,
+        "journal_shear_MPa": 83.0,
+        "journal_slope_mrad": 0.0739,
+        "dimensions_mm": {
+          "wall": 1.996,
+          "axial": 0.996,
+          "radial": 0.996,
+          "rim": 25.144,
+          "web": 34.0
+        },
+        "speed_screen": [
+          {
+            "rpm": 300,
+            "P_over_C": 0.6317,
+            "within_table_basis": false
+          },
+          {
+            "rpm": 1200,
+            "P_over_C": 0.3475,
+            "within_table_basis": false
+          },
+          {
+            "rpm": 2400,
+            "P_over_C": 0.1137,
+            "within_table_basis": false
+          }
+        ]
+      }
+    },
+    "six_bearings_kg": 3.346,
+    "status": "Basic radial rating screen only. Speed, thermal, tooth life and axial restraint open."
+  },
+  "blender": "5.3.1",
+  "source": "4db02168d4fcda8c2e74619f7c087837b5724afdcee630009f0ac1c3cb496b02",
+  "product": "15a74fc54019ec35901f07907ffa50ef000577ff59350ad8b578b1c5305a15a6",
+  "driver_cases": 5,
+  "mesh": {
+    "objects": 23,
+    "vertices": 19710,
+    "triangles": 39424,
+    "uv": {
+      "area": 0.767879,
+      "minimum": 1.384561443273924e-08,
+      "overlaps": 0
+    },
+    "rotors_kg": 41.685,
+    "carriers_kg": 1.351,
+    "bearings_kg": 3.346,
+    "shell_kg": 6.844,
+    "subtotal_kg": 53.225,
+    "remaining_kg": -4.225
+  },
+  "sweep": {
+    "pairs": 2,
+    "steps_per_pitch": 96,
+    "surface_clashes": 0,
+    "rotor_shell_pairs": 6,
+    "half_pitch_fault_detected": true,
+    "measured_tip_gap_mm": 1.5898,
+    "input_rays": 128,
+    "both_flanks_engage_at_ride": true
+  },
+  "geometry_sha256": "90fe7818f3c78fa57454a01d2aed175c769118d0aa23fb02716632b470b64277"
+}

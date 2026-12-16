@@ -5,8 +5,10 @@ from pathlib import Path
 from mathutils import Vector
 
 root = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(Path(__file__).parent))
 sys.path.insert(0,str(root/'scripts/automation'))
 from transfer import S,D,H,Y,N,AXES,R,MODULE,ROOT,layout,profile,calculate,np
+from transfer_case import split_shape,make_shell
 work = root/'builds/transfer'
 work.mkdir(exist_ok=True)
 editable = work/'STRATOS_TRANSFER_SOURCE.blend'
@@ -95,7 +97,7 @@ def rings(a,role,section,slot):
         v += length*scale/sum(weights)
     def triangle(points,mi):
         faces.append([p[0] for p in points])
-        uvs.append([(.006+.988*u,y) for _,u,y in points])
+        uvs.append([(.004+.636*u,y) for _,u,y in points])
         indices.append(mi)
     for k,(A,y,mi) in enumerate(loops):
         B,z,_ = loops[(k+1)%len(loops)]
@@ -200,12 +202,17 @@ def build():
     master = sha(bpy.data.filepath)
     assert master==json.loads((root/'tests/validation/blockout.json').read_text())['master_sha256']
     info = dict(master=master,case=measure_case(),calculation=calculate(),blender=bpy.app.version_string)
+    case = bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
+    shapes = {side:split_shape(case,side,D['wall']) for side in (-1,1)}
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.name = 'STRATOS / Transfer insert'
     scene.unit_settings.system='METRIC'
     scene['master_sha256']=master
     materials=[material(name,c) for name,c in zip(mat_names,colors)]
+    shell=bpy.data.collections.new('Housing / show for closed case')
+    scene.collection.children.link(shell)
+    make_shell(shapes,shell,materials,H['transfer']['center'],AXES,rows,rows[0]['wall']+D['wall'])
     for a in rows:
         collection = bpy.data.collections.new(a['name'].title()+' / '+a['key'])
         scene.collection.children.link(collection)

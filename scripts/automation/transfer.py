@@ -50,7 +50,7 @@ def layout(s):
         # The 92 mm sleeve remains under the gear. Step down at both ends.
         hub = D['return_OD']/2 if i==0 else seat
         bore = [D['return_bore']/2,s['idler_bore']/2,0][i]
-        starts = [-.055,-(wall-.002),dog['center'][1]-.006-Y]
+        starts = [-(wall-.002),-(wall-.002),dog['center'][1]-.006-Y]
         ends = [H['rear_output'][1]+D['return_engagement']-Y,wall-.002,H['rear_output'][1]-Y]
         assert 0 <= bore < seat <= hub < seal <= b['Da_max']/2 < od < boss < pocket
         assert seat-bore >= .012 and (i != 2 or seat>D['transfer']['journal_OD']/2)

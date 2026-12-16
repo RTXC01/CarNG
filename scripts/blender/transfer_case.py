@@ -1,0 +1,106 @@
+"""Split the evaluated master envelope and offset the walls inwards."""
+import bpy,bmesh
+import numpy as np
+from mathutils import Vector
+from math import radians
+
+
+def split_shape(case,side,wall):
+    bm=bmesh.new()
+    bm.from_mesh(case.data)
+    bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+        dist=1e-7,plane_co=(0,0,0),plane_no=(0,side,0),clear_inner=True)
+    bm.normal_update()
+    bm.verts.index_update()
+    outer=[tuple(v.co) for v in bm.verts]
+    inner=[]
+    for v in bm.verts:
+        normals=[list(f.normal) for f in v.link_faces]
+        distances=[wall]*len(normals)
+        if v.is_boundary:
+            normals.append([0,1,0])
+            distances.append(0)
+        step=np.linalg.lstsq(normals,distances,rcond=None)[0]
+        inner.append(tuple(np.array(v.co)-step))
+    n=len(outer)
+    outside=[tuple(v.index for v in f.verts) for f in bm.faces]
+    inside=[tuple(i+n for i in reversed(f)) for f in outside]
+    rim=[(i,j,j+n,i+n) for e in bm.edges if e.is_boundary for i,j in [tuple(v.index for v in e.verts)]]
+    bm.free()
+    return outer+inner,outside+inside+rim
+
+
+def make_shell(shapes,collection,mats,center,axes,rows,wall):
+    for side,tag in [(-1,'fore'),(1,'aft')]:
+        name='stratos_shell_'+tag
+        mesh=bpy.data.meshes.new(name)
+        points,faces=shapes[side]
+        mesh.from_pydata(points,[],faces)
+        mesh.update()
+        bm=bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        bm.to_mesh(mesh)
+        bm.free()
+        ob=bpy.data.objects.new(name,mesh)
+        collection.objects.link(ob)
+        ob.location=center
+        ob['role']='shell_'+tag
+        for mat in mats: mesh.materials.append(mat)
+        for f in mesh.polygons: f.material_index=4
+        for i in (0,2):
+            x,z=axes[i]
+            radius=rows[i]['seat']+.002
+            if i==0 and side==-1:
+                # The input alone traverses the front wall, inside the sleeve.
+                radius=rows[i]['bore']-.001
+            bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=radius,depth=.16,
+                location=(x,center[1],z),rotation=(radians(90),0,0))
+            tool=bpy.context.object
+            tool.data.materials.append(mats[4])
+            mod=ob.modifiers.new('Shaft aperture','BOOLEAN')
+            mod.operation='DIFFERENCE'
+            mod.solver='EXACT'
+            mod.object=tool
+            bpy.context.view_layer.objects.active=ob
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            bpy.data.objects.remove(tool,do_unlink=True)
+        assert all(ob.data.materials)
+        bm=bmesh.new()
+        bm.from_mesh(ob.data)
+        # Chamfer only the exposed lip and the outer aperture circles.
+        edges=[e for e in bm.edges if e.calc_face_angle(0)>1 and
+               all(abs(v.co.y)<1e-6 or abs(v.co.y)>wall-.00001 for v in e.verts)]
+        bmesh.ops.bevel(bm,geom=edges,offset=.00085,segments=1,affect='EDGES',material=0)
+        bmesh.ops.triangulate(bm,faces=list(bm.faces))
+        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        bm.normal_update()
+        for e in bm.edges: e.smooth=e.calc_face_angle(0)<.65
+        for f in bm.faces: f.smooth=True
+        assert all(e.is_manifold for e in bm.edges)
+        bm.to_mesh(ob.data)
+        bm.free()
+        ob.data.update()
+        bpy.ops.object.select_all(action='DESELECT')
+        ob.select_set(True)
+        bpy.context.view_layer.objects.active=ob
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.uv.smart_project(angle_limit=radians(55),island_margin=.004,scale_to_bounds=True)
+        bpy.ops.object.mode_set(mode='OBJECT')
+        layer=ob.data.uv_layers.active
+        layer.name='Transfer'
+        for c in layer.data:
+            c.uv=(.648+.348*c.uv.x,(.004 if side<0 else .504)+.492*c.uv.y)
+        # Pin tangency at the transition to each large planar panel.
+        mesh=ob.data
+        flat={i:f.normal.copy() for f in mesh.polygons if max(map(abs,f.normal))>.99999
+              and f.area>.00005 for i in f.vertices}
+        normals=[c.vector.copy() for c in mesh.corner_normals]
+        for f in mesh.polygons:
+            for i in f.loop_indices:
+                n=flat.get(mesh.loops[i].vertex_index)
+                if n is not None and f.normal.dot(n)>.94: normals[i]=n
+        mesh.normals_split_custom_set(normals)
+        ob.select_set(False)
+        ob.hide_set(True)

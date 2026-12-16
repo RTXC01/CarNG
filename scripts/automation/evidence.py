@@ -86,6 +86,8 @@ def main(stage):
         p=tests+file+'.json'
         result['files'][p]=sha(p)
     result['files']['tests/test_packaging.py']=sha('tests/test_packaging.py')
+    from transfer_replay import audit as audit_transfer
+    result['files'].update(audit_transfer(master))
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'
