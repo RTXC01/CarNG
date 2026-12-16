@@ -130,3 +130,7 @@ On this host the disposable checkout reproduced all eleven 100% 22-sample views 
 The staged and committed audits and 34 tests passed. The [coupled report](../tests/validation/support.json) covers 15 solutions with independently checked pressure compatibility and resultant. All 20 [prescribed cases](../tests/validation/idler.json) were also recomputed. Replaying the coupled study reproduced the report. A separate Blender geometry replay matched the promoted materials, normals, UVs, driver, positions, mass and contact results. Visual review of the 16 production images included the overlay and alternate lighting. No pixel replay claimed for this revision.
 
 The [reopened mesh report](../tests/validation/transfer.json) has zero atlas overlaps, zero swept clashes and 39,764 triangles. The support checks include 192 outside foot probes, 384 neighboring gear comparisons, 192 near-stop positions and 768 limiting positions. The 750 µm extension leaves 1.250 mm sampled carrier gap. The [engineering record](SUPPORT.md) distinguishes those geometric checks from the failed distant-restraint and soft-foundation calculations. No in-game testing.
+
+## Coupled support review corrections
+
+The full-circumference regression confirms the first radial harmonic to within 0.0000051 mrad for all 15 cases. An 80 µm offset to the no-ring backing displacements with recomputed summary raised the indicated gap from 58.8546 to 138.8546 µm. A real rerun rejected the altered report. The genuine staged and ordinary audits and all 36 tests passed.

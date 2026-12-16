@@ -1,11 +1,15 @@
 """Coupled bearing model, independent contact checks and production regressions."""
 import json, sys, unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from copy import deepcopy
 from pathlib import Path
 from math import pi
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
 from support import (ROOT, np, S, A, FT, CASES, MESHES, REPORT, mapped_strain, strips,
                      cover, profile_check, validate, balance, contact, summary)
 from transfer_replay import validate as validate_mesh, load, REPORT as INSERT
+from evidence import support_digest
 
 sys.path.append(str(ROOT/'builds/solver'))
 try:
@@ -69,13 +73,43 @@ class Carrier(unittest.TestCase):
         data=json.loads(REPORT.read_text())
         validate(data)
         values={k:r['summary'] for k,r in data['cases'].items()}
-        self.assertLess(values['fine']['axis_mrad'],.5)
-        self.assertGreater(values['soft']['axis_mrad'],.5)
+        self.assertAlmostEqual(values['fine']['material_mean_mrad'],.43152,places=5)
+        self.assertAlmostEqual(values['fine']['circle_fit_mrad'],.76368,places=5)
+        self.assertGreater(values['soft']['circle_fit_mrad'],values['fine']['circle_fit_mrad'])
         self.assertGreater(values['fine']['relative_mrad'],.5)
         self.assertLess(values['fine']['previous_hot_um'],0)
         self.assertGreater(values['no_ring']['hot_land_um'],0)
         for key in ('thin','no_ring','far','soft','stiff','loose','crowned'):
             self.assertNotEqual(values[key],values['flare'])
+
+    def test_raceway_fit_from_full_circumference(self):
+        # Fit the linearized change in radius, center X and center Y
+        # independently over a complete turn, including ovalization.
+        theta=np.arange(1024)*2*pi/1024
+        design=np.column_stack([np.ones_like(theta),np.cos(theta),np.sin(theta)])
+        for key,row in json.loads(REPORT.read_text())['cases'].items():
+            end_delta=np.array(row['shaft_um'])-np.array(row['seat_um'])
+            count=len(row['bin_N'][0])
+            radial=np.cos(np.outer(theta,np.arange(len(end_delta))))@end_delta[:,count]
+            _,dx,dy=np.linalg.lstsq(design,radial,rcond=None)[0]
+            fit=np.hypot(dx,dy)*.001/A['bearing']['C']
+            self.assertAlmostEqual(fit,row['summary']['circle_fit_mrad'],delta=.0000051,msg=key)
+
+    def test_rebuilt_axial_summary_cannot_refresh_manifest(self):
+        actual=json.loads(REPORT.read_text())
+        edited=deepcopy(actual)
+        row=edited['cases']['no_ring']
+        i=len(row['bin_N'][0])+2
+        row['seat_um'][0][i:]=[v+80 for v in row['seat_um'][0][i:]]
+        row['summary']=summary(row,CASES['no_ring'])
+        self.assertAlmostEqual(row['summary']['hot_land_um'],138.8546,places=4)
+        validate(edited)  # radial equilibrium alone cannot detect this change
+        with TemporaryDirectory() as tmp, patch('support.study',return_value=actual) as solve:
+            path=Path(tmp)/'altered.json'
+            path.write_text(json.dumps(edited))
+            with self.assertRaisesRegex(ValueError,'no_ring'):
+                support_digest(path,stage=True)
+            solve.assert_called_once_with()
 
     def test_bad_evidence(self):
         for fault in ('axial','gauge','load','balance','peak','clamp','hot'):

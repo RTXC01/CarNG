@@ -39,9 +39,12 @@ blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-c
 python scripts/automation/compare.py --stage
 python scripts/automation/transfer_replay.py --stage
 python scripts/automation/idler.py --stage
+$env:OPENBLAS_NUM_THREADS=1
 python scripts/automation/support.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
+
+The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays all 15 coupled solutions before accepting a new manifest. The ordinary audit uses the saved manifest.
 
 The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and both idler.json and support.json to tests/validation/, then the sixteen PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 

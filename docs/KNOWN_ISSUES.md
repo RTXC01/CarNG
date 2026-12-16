@@ -1,6 +1,6 @@
 # Open issues • Phase 03
 
-**Loaded supports** · [Coupled screen](SUPPORT.md) predicts 0.432 mrad relative axis inclination in the refined flared model and 1.820 mrad with the distant clamp. Local distortion still exceeds 1.4 mrad in the refined case. Obtain actual restraint, ring, roller, clearance and oil data. The 325 µm nominal gap needs axial impact and hot confirmation. The smallest modeled hot gap is 58.85 µm among the flared trials. The 750 µm proxy leaves only 0.246 mm estimated axial pocket reserve with the complete stack.
+**Loaded supports** · [Coupled screen](SUPPORT.md) gives 0.764 mrad by raceway circle fit and 1.953 mrad with the distant clamp. The 0.432 mrad material mean does not establish compliance. Local distortion still exceeds 1.4 mrad in the refined case. Obtain actual restraint, ring, roller, clearance and oil data. The 325 µm nominal gap needs axial impact and hot confirmation. The smallest modeled hot gap is 58.85 µm among the flared trials. The 750 µm proxy leaves only 0.246 mm estimated axial pocket reserve with the complete stack.
 
 **Prescribed-load comparison** · [Loaded screen](IDLER.md) reaches 0.519 mrad with severe outward loading of the 36 mm bore candidate. There is no established tilt budget. Confirm pressure distribution, carrier and case flex, hot fits, bonding and lubrication. Cold travel passed geometric checks. Tooth deflection and loaded tip clearance remain unknown.
 

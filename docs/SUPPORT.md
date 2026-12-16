@@ -2,7 +2,7 @@
 
 [Carrier detail](../renders/transfer/carrier.png) · [Exploded assembly](../renders/transfer/thrust.png) · [Production mesh](../blender/production/STRATOS_TRANSFER.blend) · [Editable source](../blender/master/STRATOS_TRANSFER_SOURCE.blend) · [Elastic results](../tests/validation/support.json) · [Blender measurements](../tests/validation/transfer.json)
 
-**Keep the transfer provisional.** The flared supports improve the calculated inclination and load distribution. The result depends strongly on where the cover is restrained. The 0.5 mrad catalog reference applies to inclination. The local surface secant is a second diagnostic sensitive to distortion. Neither result qualifies roller life or contact stress.
+**Keep the transfer provisional.** The flared supports improve the calculated inclination and load distribution. The result depends strongly on where the cover is restrained. The refined raceway circle fit exceeds the 0.5 mrad catalog reference. No inclination, life or contact stress approval is established.
 
 ## Design change
 
@@ -14,27 +14,33 @@ The 25 closed meshes total 39,764 triangles. The production estimate is 54.488 k
 
 The [solver](../scripts/automation/support.py) uses the [existing idler solid](IDLER.md), 36 mm bore and 0.65 pitch tooth patches. Both sides see 110% load with mirror symmetry. Each bearing must return 97,906.82 N along the resultant. The solver now finds the pressure distribution and rigid lateral translation together. The former prescribed-pressure severe case remains a separate sensitivity.
 
-| Model | Reaction center, mm | Axis, mrad | Relative surface, mrad | Peak bin, MPa | Hot gap, µm |
-|---|---:|---:|---:|---:|---:|
-| Rigid outer support | 28.06 | 0.244 | 0.310 | 43.4 | 225.5 |
-| Straight, main | 39.00 | 3.293 | 3.172 | 109.1 | 54.5 |
-| Straight, fine | 39.11 | 3.357 | 3.209 | 113.4 | 50.8 |
-| Flare, main | 33.73 | 0.424 | 1.400 | 68.0 | 160.3 |
-| Flare, fine | 33.75 | 0.432 | 1.404 | 69.5 | 160.5 |
-| Clamp at 85 mm | 33.10 | 0.187 | 1.209 | 64.6 | 154.3 |
-| Clamp at 115 mm | 36.71 | **1.820** | 2.255 | 86.5 | 125.8 |
-| Half foundation stiffness | 32.30 | **0.589** | 1.899 | 55.1 | 162.8 |
-| No steel ring contribution | 36.22 | **0.563** | 2.199 | 94.8 | 58.9 |
+| Model | Reaction center, mm | Circle fit, mrad | Material mean, mrad | Relative surface, mrad | Peak bin, MPa | Hot gap, µm |
+|---|---:|---:|---:|---:|---:|---:|
+| Rigid outer support | 28.06 | 0.228 | 0.244 | 0.310 | 43.4 | 225.5 |
+| Straight, main | 39.00 | 3.324 | 3.293 | 3.172 | 109.1 | 54.5 |
+| Straight, fine | 39.11 | 3.380 | 3.357 | 3.209 | 113.4 | 50.8 |
+| Flare, main | 33.73 | 0.757 | 0.424 | 1.400 | 68.0 | 160.3 |
+| Flare, fine | 33.75 | **0.764** | 0.432 | 1.404 | 69.5 | 160.5 |
+| Clamp at 85 mm | 33.10 | 0.562 | 0.187 | 1.209 | 64.6 | 154.3 |
+| Clamp at 115 mm | 36.71 | 1.953 | 1.820 | 2.255 | 86.5 | 125.8 |
+| Half foundation stiffness | 32.30 | 0.999 | 0.589 | 1.899 | 55.1 | 162.8 |
+| No steel ring contribution | 36.22 | 1.131 | 0.563 | 2.199 | 94.8 | 58.9 |
 
-All rows use the revised gap. The center is the first moment of projected reaction measured from the web center. The axis quantity uses the difference between the two end shifts of each race, subtracting outer from inner before taking the magnitude. Circumferential averaging of Cartesian displacement gives (radial cosine coefficient − tangential sine coefficient)/2 at harmonic one. The surface value uses the largest absolute relative change in radial displacement between ends sampled over ±90° to the resultant. Both divide by the 40 mm span. Large differences between axis and surface values indicate significant nonuniform distortion.
+All rows use the revised gap. The center is the first moment of projected reaction measured from the web center. The three angular measures use outer-end minus inner-end motion for the shaft and housing, subtract the two signed differences and divide the magnitude by 40 mm.
+
+* **Circle fit** measures relative geometric tilt to first order. Translating a circle by (dx, dy) changes the radius by dx cos θ + dy sin θ. The mean is uniform expansion. The first radial Fourier harmonic gives the fitted center, with the sine term zero by symmetry. A separate least-squares fit over 1,024 points checks this result for every case.
+* **Material mean** tracks the mean Cartesian displacement of the original material points. It includes tangential motion through (radial cosine coefficient − tangential sine coefficient)/2 at harmonic one. The two measures coincide for rigid translation and can diverge under distortion.
+* **Relative surface** uses the largest absolute relative change in radial displacement between ends sampled over ±90° to the resultant. It includes local distortion.
+
+Every flared circle fit exceeds 0.5 mrad, including the stiff foundation trial at 0.543 mrad. The earlier conclusion based on the 0.432 mrad material mean is withdrawn. Confirm the supplier's inclination definition, effective contact span and load conditions before judging compliance.
 
 ### Assumptions and verification
 
 * Use the 6 mm end plate and carrier as one continuous aluminum section, E = 70 GPa, ν = 0.30. Clamp a circular boundary at 95 mm radius. Approximate the center by a free 2 mm radius cutout to avoid a coordinate singularity. Ignore the nose break, old rear bevel, adjacent apertures, split joint and external loads. The clamp is a sensitivity parameter. No fastener circle or measured stiffness has been established.
 * Represent the outer ring by a perfectly bonded 3 mm steel liner over 40 mm, E = 210 GPa, ν = 0.30. Assume an effective compressive stiffness of 10¹² N/m³ referred to the journal area and 10 µm radial clearance. These are exploratory values. The 25 µm polygon allowance is independent. Vary the liner, restraint, stiffness, clearance and parabolic end relief individually. The peak is averaged foundation pressure on the nominal cylinder. Actual roller geometry, spacing, crowning, press fit, slip, load-dependent stiffness and Hertz stress need supplier data.
 * Use bilinear meridional solids, mapped quadrilaterals through the flare and 2 × 2 Gauss integration. Solve for unit loads integrated over each axial strip in each Fourier harmonic. Check reciprocity, equation residuals and the reaction at the temporary translation constraint. Couple the two surfaces using mirrored angular bins and work-conjugate average displacement. Find nonnegative bin forces by an active set solve with a prescribed Cartesian resultant. Clear bins carry zero force. Compressed bins carry stiffness times interference times bin area.
-* Main and fine discretizations use respectively 1.5 and 1 mm nominal spacing, orders 24 and 32, 16 and 24 axial strips and 36 and 48 mirrored angular bins. The flared axis result changes by 1.8% and peak average pressure by 2.2% on refinement. The model omits actual teeth, friction, asymmetric housing loading, material yield and thrust contact. Refinement checks numerical sensitivity only.
-* The report saves forces, translation and displacement coefficients. The fast audit independently integrates cosine over each arc using its endpoints, checks equilibrium and the compression law, then reconstructs pressure, centroids, inclination and gaps. Full replay recomputes the elastic solutions. The [tests](../tests/test_support.py) include distorted element patches, force and moment reproduction, a rigid analytic contact case and invalid evidence.
+* Main and fine discretizations use respectively 1.5 and 1 mm nominal spacing, orders 24 and 32, 16 and 24 axial strips and 36 and 48 mirrored angular bins. The flared circle fit changes by 0.8%, the material mean by 1.8% and peak average pressure by 2.2% on refinement. The model omits actual teeth, friction, asymmetric housing loading, material yield and thrust contact. Refinement checks numerical sensitivity only.
+* The report saves forces, translation and displacement coefficients. The fast audit independently integrates cosine over each arc using its endpoints, checks equilibrium and the compression law, then reconstructs pressure, centroids, inclination and gaps. The fast audit relies on the existing manifest for field integrity. Before refreshing that manifest, the staged audit reruns all 15 coupled solutions and compares the entire report, including axial displacements. The [tests](../tests/test_support.py) include distorted element patches, force and moment reproduction, a rigid analytic contact case and invalid evidence.
 
 ## Thrust and packaging
 

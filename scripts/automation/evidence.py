@@ -8,6 +8,26 @@ def sha(p):
     if Path(p).suffix in {'.py','.lua'}: data=data.replace(b'\r\n',b'\n')
     return hashlib.sha256(data).hexdigest()
 def load(p): return json.loads((root/p).read_text(encoding="utf-8"))
+
+
+def support_digest(path,stage):
+    """Validate and hash the same bytes. Only freshly solved fields may enter a new manifest."""
+    import support
+    raw=Path(path).read_bytes()
+    report=json.loads(raw)
+    support.validate(report)
+    if stage:
+        sys.path.insert(0,str(root/'builds/solver'))
+        try:
+            replay=support.study()
+        finally:
+            sys.path.pop(0)
+        if report!=replay:
+            changed=[k for k in support.CASES if report['cases'][k]!=replay['cases'][k]]
+            raise ValueError(f'Coupled support replay differs in {changed}. Regenerate support.py --stage.')
+    return hashlib.sha256(raw).hexdigest()
+
+
 def pixels(p):
     with Image.open(root/p) as im: return im.convert('RGB')
 def screen(report,master):
@@ -98,8 +118,7 @@ def main(stage):
     result['files']['tests/test_idler.py']=sha('tests/test_idler.py')
     import support
     response=support.STAGE if stage else support.REPORT
-    support.validate(load(response))
-    result['files'][tests+'support.json']=sha(response)
+    result['files'][tests+'support.json']=support_digest(response,stage)
     result['files']['tests/test_support.py']=sha('tests/test_support.py')
     path=tests+'evidence.json'
     if stage:
