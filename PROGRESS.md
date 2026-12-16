@@ -2,11 +2,13 @@
 
 ## Phase 03 · Transfer hardware
 
+Second and final review of 73d2ef2 scored 9.0/10. The subsequent corrections extend torsion checks to the smaller shaft ends, refine both covers and add three inspection views. The revised production cover leaves **0.417 mm** estimated tip reserve after stack. Check under-load deflection before accepting this clearance. No third review.
+
 First review scored 8.5/10. The revised return uses NK95/26R bearings and steps down to the original 92 mm gearbox land. A full-pitch sweep checks the 18 turning support pairs, including seal envelopes. The replay now checks quantized corner normals and rejects an altered unit normal. Use the revised [measurements](tests/validation/transfer.json) for the insert. The master’s 20° pitch study remains the unchanged baseline.
 
 Start with the [open case](renders/transfer/open_case.png), [transfer record](docs/TRANSFER.md), [source](blender/master/STRATOS_TRANSFER_SOURCE.blend), [production assembly](blender/production/STRATOS_TRANSFER.blend) and [tests](tests/validation/transfer.json). Checkpoints 4e9cb9d through 3e1df52 preserve the signed drivetrain layout and master e1eb1eba. The new insert is a separate candidate with a driven 22–22–22 train, split covers and six catalog-sized radial supports. The live master and its earlier pitch geometry are unchanged. No road or suspension hardpoints changed. Both MCP services responded. No Stratos simulation or deployment.
 
-The insert clears both gear pairs and both covers at 96 sampled positions per pitch. Measured tip clearance is 1.590 mm before allowances. The 25° design screens at 1.819 GPa and the idler at 464 basic rating hours. The measured-volume subtotal is 53.283 kg against 49 kg allocated. Phase 03 stays open. Prioritize idler web and support deflection, thermal and speed limits under load, gear fatigue, axial retention, clamping, mass and service. Obtain torque at angle and speed for both CV systems and verify the high pinion and front steering limits before freezing the chassis. Run the evidence audit and complete suite in [README](README.md) first.
+The insert clears both gear pairs and both covers at 96 sampled positions per pitch. Measured tip clearance is 1.422 mm before allowances. The 25° design screens at 1.819 GPa and the idler at 464 basic rating hours. The measured-volume subtotal is 53.258 kg against 49 kg allocated. Phase 03 stays open. Prioritize idler web and support deflection, thermal and speed limits under load, gear fatigue, axial retention, clamping, mass and service. Obtain torque at angle and speed for both CV systems and verify the high pinion and front steering limits before freezing the chassis. Run the evidence audit and complete suite in [README](README.md) first.
 
 ## Earlier architecture baseline
 
