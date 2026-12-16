@@ -17,5 +17,5 @@
   "aluminum_Pa": 70000000000,
   "steel_Pa": 210000000000,
   "nu": 0.30,
-  "facets": 18
+  "facets": 24
 }

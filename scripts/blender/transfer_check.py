@@ -7,6 +7,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
 from transfer_insert import work,root,rows,product,editable,sha,AXES,Y,N,D,S,H,np,tip,half,relief,calculate
 from seal_track import track
+from joints import J, DEPTH, LAND, fit, locations
 
 def rotors():
     return [bpy.data.objects['stratos_'+a['name']+'_rotor'] for a in rows]
@@ -26,6 +27,7 @@ def open_file(path):
     bpy.context.view_layer.update()
     expected={'stratos_'+a['name']+'_'+role for a in rows for role in
         ['rotor']+[part+'_'+s for part in ('seal','bearing','carrier') for s in ('fore','aft')]}
+    expected.update(f'stratos_{role}_{i:02}' for i in range(1,9) for role in ('screw','post_fore','post_aft'))
     assert set(bpy.data.objects.keys())==expected|{'stratos_shell_fore','stratos_shell_aft',
                                                    'stratos_idler_thrust_fore','stratos_idler_thrust_aft'}
     return {o.name:raw(o) for o in bpy.data.objects}
@@ -34,7 +36,7 @@ def open_file(path):
 def check_drive():
     sc=bpy.context.scene
     axes=rotors()
-    assert len(bpy.data.texts)==3
+    assert len(bpy.data.texts)==4
     for theta in (0,.153,-.3,1.3,2*pi):
         sc['turn_radians']=theta
         sc.update_tag()
@@ -97,6 +99,7 @@ def inspect(objects):
         data=objects[k]
         count+=len(data['tri'])
         coords+=data['uv']
+        if role in ('post','screw'): continue
         if role=='shell':
             assert (o.location-Vector(H['transfer']['center'])).length<1e-6
             assert 6 in data['mat']
@@ -165,14 +168,78 @@ def inspect(objects):
     carrier=total_vol['carrier']*S['housing_kg_m3']
     shell=total_vol['shell']*S['housing_kg_m3']
     thrust=total_vol['thrust']*S['idler_thrust']['bronze_kg_m3']
-    subtotal=steel+carrier+shell+thrust+calculate()['six_bearings_kg']
+    posts=total_vol['post']*S['housing_kg_m3']
+    screws=total_vol['screw']*S['steel_kg_m3']
+    subtotal=posts+screws+steel+carrier+shell+thrust+calculate()['six_bearings_kg']
     bearings=calculate()['six_bearings_kg']
     budget=json.loads((root/'engineering/chassis/budget.json').read_text())['kg_and_point']['splitter and housing'][0]
     return dict(objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
         shell_self_crossings=0,carrier_seat_rays=48*len(rows)*2,flare_profiles_mm=flares,
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
+        joints=check_ties(objects),posts_kg=round(posts,3),screws_kg=round(screws,3),
         shell_kg=round(shell,3),thrust_kg=round(thrust,3),subtotal_kg=round(subtotal,3),
         remaining_kg=round(budget-subtotal,3))
+
+
+def check_ties(objects):
+    result=fit()
+    # Recover the blade clearance and the head, seat and boss interfaces from
+    # reopened solids. All radial rays pass through polygon edge midpoints.
+    shell=[bpy.data.objects['stratos_shell_'+k] for k in ('fore','aft')]
+    readings=[]
+    for i,(x,z) in enumerate(locations()):
+        fore,aft,screw=[bpy.data.objects[f'stratos_{part}_{i+1:02}']
+                        for part in ('post_fore','post_aft','screw')]
+        for ob in (fore,aft,screw):
+            assert (ob.location-Vector((x,Y,z))).length<1e-6
+            assert np.allclose(np.array(ob.matrix_world)[:3,:3],np.eye(3),atol=1e-7)
+        def section(ob):
+            v=np.asarray(objects[ob.name]['pos'])
+            return v[:,1],np.linalg.norm(v[:,[0,2]],axis=1)
+        for side,ob in ((-1,fore),(1,aft)):
+            y,r=section(ob)
+            assert np.allclose([min(side*y),max(side*y),max(r)],[0,LAND,J['boss_radius']],atol=1e-7)
+            if side>0:
+                assert abs(max(y[r<J['clear_radius']])-J['tapped_depth'])<1e-7
+        y,r=section(screw)
+        assert np.allclose([min(y),max(y)-min(y),max(r)],
+            [-DEPTH+J['recess'],J['length'],J['head_radius']],atol=1e-7)
+        assert abs(r[y>0].max()-J['shank_radius'])<1e-7
+        n=J['facets']
+        for angle in (np.arange(n)+.5)*tau/n:
+            ray=Vector((cos(angle),0,sin(angle)))
+            def radial(ob,depth):
+                start=Vector((x,Y+depth,z))-ob.location
+                hit=ob.ray_cast(start,ray)[1]
+                assert hit is not None
+                return (hit-start).length
+            for offset in (.001,.002,.003):
+                depth=-DEPTH+offset
+                radius=radial(shell[0],depth)
+                # The socket is hollow. Cast back towards the head from outside.
+                start=Vector((0,depth,0))
+                lip=screw.ray_cast(start+ray*.012,-ray)[1]
+                assert lip is not None
+                readings.append(abs(radius-(lip-start).length))
+                assert abs(radius-(J['head_radius']+J['recess']-offset)*cos(pi/n))<1e-6
+            for part,station,key in [(fore,-.026,'clear'),(shell[0],-LAND-.001,'clear'),
+                                     (aft,.01,'thread'),(aft,.03,'relief')]:
+                assert abs(radial(part,station)-J[key+'_radius']*cos(pi/n))<1e-6
+            for side,wall,post in ((-1,shell[0],fore),(1,shell[1],aft)):
+                axis=Vector((0,side,0))
+                point=Vector((x,Y,z))+ray*.0075
+                hit=wall.ray_cast(point-wall.location,axis)[1]
+                end=post.ray_cast(point-post.location+axis*.07,-axis)[1]
+                split=post.ray_cast(point-post.location-axis*.01,axis)[1]
+                assert hit and end and split
+                assert abs(hit.y-side*LAND)<1e-6 and abs(end.y-hit.y)<1e-6 and abs(split.y)<1e-6
+        for wall in shell:
+            # The post fits inside the flat of the shell for its full thickness.
+            assert not wall.ray_cast(Vector((x,Y,z))-wall.location,Vector((0,-1,0)))[0]
+    assert max(readings)<1e-6
+    result.update(seat_samples=len(readings),max_seat_error_um=round(1e6*max(readings),4),
+                  post_land_samples=2*len(locations())*J['facets'])
+    return result
 
 
 def travel_screen(data,tree,station,objects,shells):
@@ -370,9 +437,15 @@ def sweep(objects):
             foot=cone.ray_cast(start+axis*.07,-axis)[0]
             assert wall and foot and abs(wall.y-foot.y)<1e-6
         assert all(not cone.overlap(fixed) for i in (0,2) for fixed in supports[i].values())
+    posts=[BVHTree.FromPolygons([Matrix(o['world'])@Vector(p) for p in o['pos']],o['tri'],
+              all_triangles=True) for name,o in objects.items() if name.startswith('stratos_post_')]
+    assert len(posts)==16
     steps=96
     for j in range(steps):
         theta=j*tau/N/steps
+        for i in range(3):
+            gear=tree(i,-theta if i==1 else theta)
+            assert not any(gear.overlap(post) for post in posts)
         assert not any(hits(theta)),('mesh clash',j)
         assert all(not tree(i,theta).overlap(cone) for i in (0,2) for cone in cones)
         for sign in (-1,1):
@@ -393,7 +466,7 @@ def sweep(objects):
                 support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,
                 proxy_min_um=round(float(min(gaps))*1e6,2),
                 measured_tip_gap_mm=round(gap*1000,4),input_rays=128,
-                both_flanks_engage_at_ride=True)
+                gear_post_pairs=steps*len(posts)*3,both_flanks_engage_at_ride=True)
 
 
 def engagement(data,master):

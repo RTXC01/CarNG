@@ -5,9 +5,10 @@ from PIL import Image,ImageDraw,ImageFont,ImageChops
 from transfer import ROOT,AXES,R,H,S,D,layout,calculate
 from evidence import sha,load
 from seal_track import expected as expected_tracks
+from joints import fit,locations,J
 
 WORK=ROOT/'builds/transfer'
-VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking',
+VIEWS=['hero','face','aft','top','closed','joint','unfastened','train','exploded','case','open_case','raking',
        'case_raking','open_raking','inside','idler','thrust','carrier']
 IMAGES=VIEWS+['overlay']
 FILES={'source':'blender/master/STRATOS_TRANSFER_SOURCE.blend',
@@ -42,9 +43,13 @@ def overlay():
             draw.ellipse((i-r,j-r,i+r,j+r),outline=color,width=2)
         label(i,h+86,a['name'].upper()+'    /    '+a['key'])
         label(i,h+120,f"X {1000*x:+.1f}     Z {1000*z:.1f} mm",blue,19)
+    for x,z in locations():
+        i,j=pixel(x,z)
+        r=J['boss_radius']*scale
+        draw.ellipse((i-r,j-r,i+r,j+r),outline='#ffffff',width=2)
     label(44,40,'STRATOS    /    TRANSFER     03',size=27,anchor='lm')
     label(w-44,40,'FRONT     /     +X RIGHT',size=20,anchor='rm')
-    label(44,86,'Pitch circles and shaft axes',blue,19,'lm')
+    label(44,86,'Pitch circles and shaft axes    /    White rings mark the eight ties',blue,19,'lm')
     label(w-44,86,'Journal diameters and case bounds',orange,19,'rm')
     canvas.save(WORK/'overlay.png')
 
@@ -52,11 +57,15 @@ def overlay():
 def validate(info):
     assert info['calculation']==calculate()
     m=info['mesh']
-    assert m['objects']==25 and m['triangles']<40000 and m['vertices']>0
+    assert m['objects']==49 and m['triangles']<51000 and m['vertices']>0
     assert m['shell_self_crossings']==0 and m['carrier_seat_rays']==288
     assert 0<m['uv']['area']<1 and m['uv']['minimum']>0 and m['uv']['overlaps']==0
+    seats=m['joints'].copy()
+    assert seats.pop('seat_samples')==24*J['facets'] and seats.pop('post_land_samples')==16*J['facets']
+    assert 0<=seats.pop('max_seat_error_um')<1 and seats==fit()
+    assert .35<m['posts_kg']<.5 and .2<m['screws_kg']<.3
     assert 0<m['thrust_kg']<.2
-    assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers','thrust'))-m['subtotal_kg'])<.0025
+    assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers','thrust','posts','screws'))-m['subtotal_kg'])<.0025
     budget=load('engineering/chassis/budget.json')['kg_and_point']['splitter and housing'][0]
     assert abs(budget-m['subtotal_kg']-m['remaining_kg'])<.001
     assert m['bearings_kg']==info['calculation']['six_bearings_kg']
@@ -66,6 +75,7 @@ def validate(info):
                                       S['idler_flare']['foot_radius'])]
     assert m['flare_profiles_mm']==dict(fore=profile,aft=profile)
     assert s['flare_seat_rays']==192 and s['neighbor_flare_checks']==4*s['steps_per_pitch']
+    assert s['gear_post_pairs']==48*s['steps_per_pitch']
     assert s['pairs']==2 and s['rotor_shell_pairs']==6 and s['steps_per_pitch']>=96
     assert s['surface_clashes']==0 and s['both_flanks_engage_at_ride'] and s['half_pitch_fault_detected']
     assert info['driver_cases']==5 and s['input_rays']>=128

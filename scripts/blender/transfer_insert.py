@@ -257,6 +257,10 @@ def build():
     shell=bpy.data.collections.new('Housing / show for closed case')
     scene.collection.children.link(shell)
     make_shell(shapes,shell,materials,H['transfer']['center'],AXES,rows,rows[0]['wall']+D['wall'],core)
+    from transfer_joints import hardware
+    ties=bpy.data.collections.new('Split posts / M8 recessed ties')
+    scene.collection.children.link(ties)
+    hardware(ties,materials)
     for a in rows:
         collection = bpy.data.collections.new(a['name'].title()+' / '+a['key'])
         scene.collection.children.link(collection)
@@ -269,7 +273,7 @@ def build():
             view.view_rotation=Vector((-.38,1,-.47)).to_track_quat('-Z','Y')
             area.spaces.active.shading.color_type='MATERIAL'
             area.spaces.active.overlay.show_overlays=False
-    for key in ['vehicle_spec.json','hardpoints.json','powertrain/transfer.json']:
+    for key in ['vehicle_spec.json','hardpoints.json','powertrain/transfer.json','powertrain/joints.json']:
         bpy.data.texts.new(Path(key).name).write((root/'engineering'/key).read_text())
     scene['turn_radians']=0.0
     for ob in scene.objects:

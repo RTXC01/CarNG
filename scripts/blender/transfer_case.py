@@ -82,6 +82,13 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
         edges=[e for e in bm.edges if e.calc_face_angle(0)>1 and
                all(abs(v.co.y)<1e-6 or abs(v.co.y)>wall-.00001 for v in e.verts)]
         bmesh.ops.bevel(bm,geom=edges,offset=.00085,segments=1,affect='EDGES',material=0)
+        if side<0:
+            from transfer_joints import machine
+            bm.to_mesh(ob.data)
+            bm.free()
+            machine(ob,collection)
+            bm=bmesh.new()
+            bm.from_mesh(ob.data)
         bmesh.ops.triangulate(bm,faces=list(bm.faces))
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
         bm.normal_update()
@@ -118,7 +125,7 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
         layer=ob.data.uv_layers.active
         layer.name='Transfer'
         for c in layer.data:
-            c.uv=(.648+.348*c.uv.x,(.004 if side<0 else .504)+.492*c.uv.y)
+            c.uv=(.753+.243*c.uv.x,(.004 if side<0 else .504)+.492*c.uv.y)
         # Use the rounded box's analytic normal field instead of interpolating
         # normals across the long triangles around each aperture.
         mesh=ob.data

@@ -55,7 +55,7 @@ def render():
     sc.camera=cam=add(bpy.data.cameras.new('Inspection'),(0,-2,0))
     cam.data.type='ORTHO'
     views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
-               train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
+               closed=(.43,-1,.49),joint=(1,-.66,.47),unfastened=(.64,-1,.52),train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
                open_case=(.36,-1,.65),raking=(.39,-1,.49),
                case_raking=(.46,1,.48),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
                idler=(.77,-1,.44),thrust=(.96,-.66,.35),carrier=(.93,-.62,.35))
@@ -63,8 +63,23 @@ def render():
         for o,base in parts.items():
             o.location=base
             role=o['role']
+            tie='tie' in o
+            if title=='joint':
+                o.hide_render=not tie or o.get('tie')!=1
+                if tie: o.location.y+=dict(screw=-.109,post_fore=-.015,post_aft=.012)[role]
+                continue
+            if title=='unfastened':
+                o.hide_render=False
+                if role=='shell_fore': o.location.y-=.088
+                if role=='post_fore': o.location.y-=.088
+                if role=='screw': o.location.y-=.193
+                continue
+            if tie:
+                o.hide_render=title not in ('face','closed','case','case_raking','open_case','open_raking','inside')
+                if title in ('open_case','open_raking','inside'): o.hide_render=role!='post_aft'
+                continue
             if role.startswith('shell'):
-                o.hide_render=not (title in ('case','case_raking') or
+                o.hide_render=not (title in ('case','case_raking','closed') or
                                    title in ('open_case','open_raking','inside') and role=='shell_aft')
                 continue
             o.hide_render=title=='inside' or (title=='train' and role!='rotor')
