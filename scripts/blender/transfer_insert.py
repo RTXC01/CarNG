@@ -171,8 +171,9 @@ def assembly(a):
                 (relief,-tip,0),(half,-(tip-S['tip_relief_radial']),1),
                 (half,p+.007,0),(half,p+.006,1),(half,p+.001,0),(half-.001,p,2),
                 (j,p,1),(j,s,0)]
-    if a['index']==2:
-        section += [(a['wall'],s,1),(a['wall'],neck,0),(end,neck,1)]
+    if a['index'] in (0,2):
+        land = a['hub'] if a['index']==0 else neck
+        section += [(a['wall'],s,1),(a['wall'],land,0),(end,land,1)]
     else:
         section += [(end-.001,s,0),(end,s-.001,1)]
     section.append((end,b,5))
@@ -183,10 +184,26 @@ def assembly(a):
         t,u,v,w = a['shoulder'],a['od'],a['boss'],a['wall']
         e = outside+D['seal_width']
         h = a['seal']
-        part('bearing',[(t,s,0),(t,u-.0006,2),(t+.0006,u,2),(outside,u,0),(outside,s,5)],0)
+        # Circumscribe the journal even when polygon flats face moving vertices.
+        q=a['proxy']
+        part('bearing',[(t,q,0),(t,u-.0006,2),(t+.0006,u,2),(outside,u,0),(outside,q,5)],0)
         part('carrier',[(t,u,4),(t,v-.001,0),(t+.001,v,4),
                         (w-.002,v,0),(w,v-.002,4),(w,h,5),(outside,h,4),(outside,u,4)],1)
-        part('seal',[(outside,s,5),(outside,h,5),(e,h,3),(e,h-.002,5),(e,s,5)],2)
+        part('seal',[(outside,q,5),(outside,h,5),(e,h,3),(e,h-.002,5),(e,q,5)],2)
+
+
+def master_interface():
+    # Measure the original unchamfered layout rings and gearbox front plane.
+    def coords(name):
+        ob=bpy.data.objects[name]
+        return np.array([ob.matrix_world@v.co for v in ob.data.vertices])
+    sleeve=coords('Hollow output sleeve')
+    face=coords('gearbox')[:,1].min()
+    radius=np.linalg.norm(sleeve[:,[0,2]]-AXES[0],axis=1)
+    assert abs(face-H['rear_output'][1])<1e-6
+    bounds=[2*radius.min(),2*radius.max(),sleeve[:,1].max()-face]
+    assert np.allclose(bounds,[D['return_bore'],D['return_OD'],D['return_engagement']],atol=1e-6)
+    return dict(front_mm=round(float(face*1000),3),bore_od_depth_mm=[round(float(v*1000),3) for v in bounds])
 
 
 def save(path):
@@ -205,7 +222,9 @@ def build():
     report=root/('builds/check.json' if stage else 'tests/validation/blockout.json')
     assert master==json.loads(report.read_text())['master_sha256']
     info = dict(master=master,case=measure_case(),calculation=calculate(),blender=bpy.app.version_string)
+    info['gearbox']=master_interface()
     case = bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
+    core=np.array(case.dimensions)/2-case.modifiers['Edge radius'].width
     shapes = {side:split_shape(case,side,D['wall']) for side in (-1,1)}
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -215,7 +234,7 @@ def build():
     materials=[material(name,c) for name,c in zip(mat_names,colors)]
     shell=bpy.data.collections.new('Housing / show for closed case')
     scene.collection.children.link(shell)
-    make_shell(shapes,shell,materials,H['transfer']['center'],AXES,rows,rows[0]['wall']+D['wall'])
+    make_shell(shapes,shell,materials,H['transfer']['center'],AXES,rows,rows[0]['wall']+D['wall'],core)
     for a in rows:
         collection = bpy.data.collections.new(a['name'].title()+' / '+a['key'])
         scene.collection.children.link(collection)
@@ -249,7 +268,8 @@ def build():
         if ob.animation_data: ob.animation_data_clear()
         ob['source_sha256']=info['source']
         mesh=ob.data
-        mesh.normals_split_custom_set([c.vector.copy() for c in mesh.corner_normals])
+        if not mesh.has_custom_normals:
+            mesh.normals_split_custom_set([c.vector.copy() for c in mesh.corner_normals])
     save(product)
     info['product']=sha(product)
     (work/'build.json').write_text(json.dumps(info,indent=2)+'\n')

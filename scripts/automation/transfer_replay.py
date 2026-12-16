@@ -2,7 +2,7 @@
 import json,sys,subprocess
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageChops
-from transfer import ROOT,AXES,R,H,S,layout,calculate
+from transfer import ROOT,AXES,R,H,S,D,layout,calculate
 from evidence import sha,load
 
 WORK=ROOT/'builds/transfer'
@@ -60,6 +60,13 @@ def validate(info):
     assert s['pairs']==2 and s['rotor_shell_pairs']==6 and s['steps_per_pitch']>=96
     assert s['surface_clashes']==0 and s['both_flanks_engage_at_ride'] and s['half_pitch_fault_detected']
     assert info['driver_cases']==5 and s['input_rays']>=128
+    assert s['support_pairs']==18 and s['legacy_clashes_detected']==12
+    assert abs(s['proxy_min_um']-S['proxy_radial_gap']*1e6)<.1
+    assert 0<=info['max_normal_component_delta']<.0003 and info['unit_normal_fault_detected']
+    fit=info['gearbox']
+    assert fit['front_mm']==round(1000*(H['gearbox']['center'][1]-H['gearbox']['size'][1]/2),3)
+    assert fit['production_mm']==fit['bore_od_depth_mm']==[
+        round(1000*D[key],3) for key in ('return_bore','return_OD','return_engagement')]
     stack=info['calculation']['stack_mm']
     case=info['case']
     assert abs(case['relieved_mm']-stack-case['after_stack_mm'])<.0002

@@ -47,18 +47,20 @@ def layout(s):
         shoulder = outer-b['C']
         web = shoulder-s['pocket_gap']
         seal = seat+s['seal_section']
-        # The 92 mm sleeve remains under the gear. Step down at both ends.
+        # A bearing slid on from aft must clear the gearbox mating land.
         hub = D['return_OD']/2 if i==0 else seat
+        assert 0 < s['proxy_radial_gap'] <= .00005
+        proxy = (seat+s['proxy_radial_gap'])/cos(pi/(3*N))
         bore = [D['return_bore']/2,s['idler_bore']/2,0][i]
         starts = [-(wall-.002),-(wall-.002),dog['center'][1]-.006-Y]
         ends = [H['rear_output'][1]+D['return_engagement']-Y,wall-.002,H['rear_output'][1]-Y]
-        assert 0 <= bore < seat <= hub < seal <= b['Da_max']/2 < od < boss < pocket
+        assert 0 <= bore < hub <= seat < proxy < seal <= b['Da_max']/2 < od < boss < pocket
         assert seat-bore >= .012 and (i != 2 or seat>D['transfer']['journal_OD']/2)
         assert 0 < web < shoulder < face < outer < outer+D['seal_width'] < wall
         assert min(-starts[i],ends[i]) >= outer+D['seal_width']
         yield dict(index=i, name=NAMES[i], key=key, bearing=b, seat=seat, od=od,
                    boss=boss, pocket=pocket, shoulder=shoulder, web=web, seal=seal,
-                   hub=hub, bore=bore, start=starts[i], end=ends[i], wall=wall,
+                   hub=hub, proxy=proxy, bore=bore, start=starts[i], end=ends[i], wall=wall,
                    phase=BETA+(pi/N if i==1 else 0))
 
 

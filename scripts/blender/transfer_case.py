@@ -30,7 +30,7 @@ def split_shape(case,side,wall):
     return outer+inner,outside+inside+rim
 
 
-def make_shell(shapes,collection,mats,center,axes,rows,wall):
+def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
     for side,tag in [(-1,'fore'),(1,'aft')]:
         name='stratos_shell_'+tag
         mesh=bpy.data.meshes.new(name)
@@ -109,15 +109,17 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall):
         layer.name='Transfer'
         for c in layer.data:
             c.uv=(.648+.348*c.uv.x,(.004 if side<0 else .504)+.492*c.uv.y)
-        # Pin tangency at the transition to each large planar panel.
+        # Use the rounded box's analytic normal field instead of interpolating
+        # normals across the long triangles around each aperture.
         mesh=ob.data
-        flat={i:f.normal.copy() for f in mesh.polygons if max(map(abs,f.normal))>.99999
-              and f.area>.00005 for i in f.vertices}
         normals=[c.vector.copy() for c in mesh.corner_normals]
         for f in mesh.polygons:
             for i in f.loop_indices:
-                n=flat.get(mesh.loops[i].vertex_index)
-                if n is not None and f.normal.dot(n)>.94: normals[i]=n
+                v=mesh.vertices[mesh.loops[i].vertex_index].co
+                n=(v-Vector(np.clip(v,-core,core))).normalized()
+                alignment=f.normal.dot(n)
+                if abs(alignment)>.9:
+                    normals[i]=n if alignment>0 else -n
         mesh.normals_split_custom_set(normals)
         ob.select_set(False)
         ob.hide_set(True)

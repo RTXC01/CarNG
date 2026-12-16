@@ -14,6 +14,7 @@ def rotors():
 def raw(obj):
     m=obj.data
     return dict(pos=[tuple(v.co) for v in m.vertices],tri=[tuple(f.vertices) for f in m.polygons],
+        normal=[tuple(c.vector) for c in m.corner_normals],
         uv=[tuple(c.uv) for c in m.uv_layers.active.data],
         mat=[f.material_index for f in m.polygons],slots=[s.name for s in m.materials],
         world=[tuple(r) for r in obj.matrix_world])
@@ -43,7 +44,7 @@ def check_drive():
 
 
 def check_uv(coords):
-    """Independent triangle separating-axis check across all 21 objects."""
+    """Independent triangle separating-axis check across the entire atlas."""
     uv=np.asarray(coords).reshape(-1,3,2)
     assert np.isfinite(uv).all() and uv.min()>0 and uv.max()<1
     u,v=(uv[:,1:]-uv[:,:1]).transpose(1,0,2)
@@ -110,9 +111,9 @@ def inspect(objects):
                        if all(abs(y[i]-side*half)<1e-6 for i in f.vertices)),k
         else:
             t=S['outer_station']
-            bounds=dict(bearing=[a['seat'],a['od'],a['shoulder'],t],
+            bounds=dict(bearing=[a['proxy'],a['od'],a['shoulder'],t],
                         carrier=[a['seal'],a['boss'],a['shoulder'],a['wall']],
-                        seal=[a['seat'],a['seal'],t,t+D['seal_width']])
+                        seal=[a['proxy'],a['seal'],t,t+D['seal_width']])
             assert np.allclose([r.min(),r.max(),min(abs(y)),max(abs(y))],bounds[role],atol=1e-7)
             assert np.all(y*(1 if k.endswith('aft') else -1)>0)
     print(total_vol,count,file=log,flush=True)
@@ -137,6 +138,37 @@ def sweep(objects):
         return BVHTree.FromPolygons([M@Vector(p) for p in obj['pos']],obj['tri'],all_triangles=True)
     shells=[BVHTree.FromPolygons([Matrix(o['world'])@Vector(p) for p in o['pos']],o['tri'],
               all_triangles=True) for name,o in objects.items() if name.startswith('stratos_shell_')]
+    supports=[]
+    gaps=[]
+    rejected=0
+    for i,a in enumerate(rows):
+        trial=tree(i,pi/(3*N))
+        station={}
+        for side in ('fore','aft'):
+            for kind in ('bearing','seal','carrier'):
+                name='stratos_'+a['name']+'_'+kind+'_'+side
+                ob=objects[name]
+                matrix=Matrix(ob['world'])
+                def support(points):
+                    return BVHTree.FromPolygons([matrix@Vector(p) for p in points],
+                                                ob['tri'],all_triangles=True)
+                station[name]=support(ob['pos'])
+                if kind=='carrier':continue
+                # Independently recover the polygon inradius and reproduce the
+                # former equal-radius clash at the half-facet orientation.
+                points=np.array(ob['pos'])
+                radii=np.linalg.norm(points[:,[0,2]],axis=1)
+                inner=np.isclose(radii,radii.min())
+                ring=points[inner & np.isclose(points[:,1],points[inner,1].min())][:,[0,2]]
+                assert len(ring)==3*N
+                ring=ring[np.argsort(np.arctan2(ring[:,1],ring[:,0]))]
+                flats=np.linalg.norm((ring+np.roll(ring,1,axis=0))/2,axis=1)
+                gaps.append(flats.min()-a['seat'])
+                points[inner]*=[a['seat']/radii.min(),1,a['seat']/radii.min()]
+                assert trial.overlap(support(points)),name
+                rejected+=1
+        supports.append(station)
+    assert abs(min(gaps)-S['proxy_radial_gap'])<1e-7
     # Measure the tip envelope against both real inner surfaces, including
     # the aperture cuts. Sample the relief and full-height edges separately.
     gap=min(s.find_nearest(Vector((x+r*cos(t),Y+sign*w,z+r*sin(t))))[3]
@@ -154,6 +186,9 @@ def sweep(objects):
         assert tree_return.ray_cast(origin,Vector((0,1,0)),.16)[0] is None
     def hits(theta,slip=0):
         gears=[tree(0,theta),tree(1,-theta+slip),tree(2,theta)]
+        for gear,station in zip(gears,supports):
+            for name,bvh in station.items():
+                assert not gear.overlap(bvh),(name,theta)
         for i,shell in enumerate(shells):
             for j,g in enumerate(gears):
                 collision=shell.overlap(g)
@@ -173,8 +208,25 @@ def sweep(objects):
         assert not any(hits(0,offset*S['backlash']*.3/R))
         assert all(hits(0,offset*S['backlash']*.8/R))
     return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
+                support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,
+                proxy_min_um=round(float(min(gaps))*1e6,2),
                 measured_tip_gap_mm=round(gap*1000,4),input_rays=128,
                 both_flanks_engage_at_ride=True)
+
+
+def engagement(data,master):
+    p=np.asarray(data['pos'])
+    face=master['front_mm']/1000-Y
+    y=p[:,1]
+    r=np.linalg.norm(p[:,[0,2]],axis=1)
+    bore,od,depth=np.array(master['bore_od_depth_mm'])/1000
+    land=np.isclose(r,od/2,atol=1e-7)
+    assert land.any() and y[land].min()<=face and abs(y[land].max()-face-depth)<1e-6
+    assert abs(r.min()-bore/2)<1e-7 and abs(y.max()-face-depth)<1e-6
+    assert all(np.isclose(v,bore/2) or np.isclose(v,od/2) for v in r[y>=face])
+    assert len(np.unique(y[land]))==2 and np.count_nonzero(land)==6*N
+    return [round(2000*float(r.min()),3),round(2000*float(r[land].max()),3),
+            round(1000*float(y[land].max()-face),3)]
 
 
 def verify():
@@ -183,11 +235,30 @@ def verify():
     source=open_file(editable)
     info['driver_cases']=check_drive()
     actual=open_file(product)
-    assert source==actual
+    greatest=0.
+    for name,obj in actual.items():
+        original=np.array(source[name].pop('normal'))
+        baked=np.array(obj.pop('normal'))
+        greatest=max(greatest,float(np.max(np.abs(original-baked))))
+        # Compare unit vectors before hashing. Blender packs custom normals.
+        assert greatest<.0003,(name,greatest)
+        assert source[name]==obj,name
+        obj['normal_q']=np.rint(baked*10000).astype(int).tolist()
+    info['max_normal_component_delta']=round(greatest,7)
+    info['gearbox']['production_mm']=engagement(actual['stratos_return_rotor'],info['gearbox'])
     assert all(o['source_sha256']==sha(editable) for o in bpy.data.objects)
     info['mesh']=inspect(actual)
     info['sweep']=sweep(actual)
     info['geometry_sha256']=hashlib.sha256(json.dumps(actual,sort_keys=True).encode()).hexdigest()
+    # Negative test against the reopened mesh. No writes to the production file.
+    o=rotors()[0]
+    normals=[c.vector.copy() for c in o.data.corner_normals]
+    normals[0]=normals[0].orthogonal().normalized()
+    o.data.normals_split_custom_set(normals)
+    changed=raw(o)['normal']
+    assert abs(Vector(changed[0]).length-1)<1e-5
+    assert np.rint(np.array(changed)*10000).astype(int).tolist()!=actual[o.name]['normal_q']
+    info['unit_normal_fault_detected']=True
     (work/'checked.json').write_text(json.dumps(info,indent=2)+'\n')
 
 with (work/'check.log').open('w') as log:

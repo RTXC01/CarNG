@@ -21,36 +21,36 @@
     "stack_mm": 1.0042,
     "supports": {
       "return": {
-        "bearing": "NK90/25R",
+        "bearing": "NK95/26R",
         "balanced_N": 49103.7,
         "high_side_N": 54014.1,
         "required_C_N": 60684.4,
         "required_C0_N": 81021.1,
-        "basic_L10_h": 691.0,
-        "static_ratio": 2.37,
-        "journal_shear_MPa": 72.7,
-        "journal_slope_mrad": 0.0663,
+        "basic_L10_h": 792.5,
+        "static_ratio": 2.536,
+        "journal_shear_MPa": 59.0,
+        "journal_slope_mrad": 0.0496,
         "dimensions_mm": {
           "wall": 1.996,
           "axial": 0.996,
           "radial": 0.996,
-          "rim": 20.144,
-          "web": 44.0
+          "rim": 17.644,
+          "web": 42.0
         },
         "speed_screen": [
           {
             "rpm": 300,
-            "P_over_C": 0.7554,
+            "P_over_C": 0.725,
             "within_table_basis": false
           },
           {
             "rpm": 1200,
-            "P_over_C": 0.4155,
+            "P_over_C": 0.3988,
             "within_table_basis": false
           },
           {
             "rpm": 2400,
-            "P_over_C": 0.136,
+            "P_over_C": 0.1305,
             "within_table_basis": false
           }
         ]
@@ -126,28 +126,42 @@
         ]
       }
     },
-    "six_bearings_kg": 3.346,
+    "six_bearings_kg": 3.222,
     "status": "Basic radial rating screen only. Speed, thermal, tooth life and axial restraint open."
   },
   "blender": "5.3.1",
-  "source": "211a65c21f76210b8ccb55da42b4705d4e50caba48142fa6ac7666de48e1d8fd",
-  "product": "a24b565fc936b27d7d7daa1bb06525e253b8b64f2942435d7609851241eb8c6e",
+  "gearbox": {
+    "front_mm": 2230.0,
+    "bore_od_depth_mm": [
+      60.0,
+      92.0,
+      25.0
+    ],
+    "production_mm": [
+      60.0,
+      92.0,
+      25.0
+    ]
+  },
+  "source": "50ea2f1c5402776038a8c2ce0ae2758b93f1a11a4f815a4c3f19e0428794986c",
+  "product": "466b035340770489ca4d9209dee4398e8d8a1ad0d38582200f4ce58331609a3f",
   "driver_cases": 5,
+  "max_normal_component_delta": 0.0,
   "mesh": {
     "objects": 23,
-    "vertices": 19710,
-    "triangles": 39424,
+    "vertices": 19776,
+    "triangles": 39556,
     "uv": {
-      "area": 0.767879,
+      "area": 0.767553,
       "minimum": 1.384561443273924e-08,
       "overlaps": 0
     },
-    "rotors_kg": 41.685,
-    "carriers_kg": 1.351,
-    "bearings_kg": 3.346,
-    "shell_kg": 6.844,
-    "subtotal_kg": 53.225,
-    "remaining_kg": -4.225
+    "rotors_kg": 41.85,
+    "carriers_kg": 1.38,
+    "bearings_kg": 3.222,
+    "shell_kg": 6.832,
+    "subtotal_kg": 53.283,
+    "remaining_kg": -4.283
   },
   "sweep": {
     "pairs": 2,
@@ -155,9 +169,13 @@
     "surface_clashes": 0,
     "rotor_shell_pairs": 6,
     "half_pitch_fault_detected": true,
+    "support_pairs": 18,
+    "legacy_clashes_detected": 12,
+    "proxy_min_um": 25.0,
     "measured_tip_gap_mm": 1.5898,
     "input_rays": 128,
     "both_flanks_engage_at_ride": true
   },
-  "geometry_sha256": "04cfee5f48dc4a4c9b7a2e0e20beb0b4073d2fc437db622fe3f5be238c9da2e0"
+  "geometry_sha256": "022c8736ff6cdf0eef4687ec427d0e39b6c87e6d83a2a814f58a7931af829223",
+  "unit_normal_fault_detected": true
 }

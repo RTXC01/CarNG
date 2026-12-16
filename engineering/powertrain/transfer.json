@@ -8,12 +8,13 @@
     "ordinary_P_over_C": 0.09,
     "inclination": 0.0005,
     "bearings": {
-      "NK90/25R": {"page":"B-65","Fw":0.090,"D":0.110,"C":0.025,"Cr_N":71500,"C0r_N":128000,"oil_rpm":4400,"Da_max":0.105,"kg":0.426},
+      "NK95/26R": {"page":"B-66","Fw":0.095,"D":0.115,"C":0.026,"Cr_N":74500,"C0r_N":137000,"oil_rpm":4200,"Da_max":0.110,"kg":0.364},
       "RNA5916": {"page":"B-66","Fw":0.090,"D":0.110,"C":0.040,"Cr_N":115000,"C0r_N":223000,"oil_rpm":4400,"Da_max":0.105,"kg":0.787},
       "RNA4914R": {"page":"B-65","Fw":0.080,"D":0.100,"C":0.030,"Cr_N":85500,"C0r_N":156000,"oil_rpm":5000,"Da_max":0.095,"kg":0.460}
     }
   },
-  "supports": ["NK90/25R","RNA5916","RNA4914R"],
+  "supports": ["NK95/26R","RNA5916","RNA4914R"],
+  "proxy_radial_gap": 0.000025,
   "face": 0.064,
   "tip_relief_axial": 0.0045,
   "tip_relief_radial": 0.002,
