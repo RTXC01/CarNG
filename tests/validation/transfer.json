@@ -130,8 +130,8 @@
     "status": "Basic radial rating screen only. Speed, thermal, tooth life and axial restraint open."
   },
   "blender": "5.3.1",
-  "source": "4db02168d4fcda8c2e74619f7c087837b5724afdcee630009f0ac1c3cb496b02",
-  "product": "15a74fc54019ec35901f07907ffa50ef000577ff59350ad8b578b1c5305a15a6",
+  "source": "211a65c21f76210b8ccb55da42b4705d4e50caba48142fa6ac7666de48e1d8fd",
+  "product": "a24b565fc936b27d7d7daa1bb06525e253b8b64f2942435d7609851241eb8c6e",
   "driver_cases": 5,
   "mesh": {
     "objects": 23,
@@ -159,5 +159,5 @@
     "input_rays": 128,
     "both_flanks_engage_at_ride": true
   },
-  "geometry_sha256": "90fe7818f3c78fa57454a01d2aed175c769118d0aa23fb02716632b470b64277"
+  "geometry_sha256": "04cfee5f48dc4a4c9b7a2e0e20beb0b4073d2fc437db622fe3f5be238c9da2e0"
 }

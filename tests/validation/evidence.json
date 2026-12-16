@@ -76,9 +76,9 @@
     "tests/validation/plan.json": "74c1283199089ba202dd7c821c987cc2b1fa308ec49a54a079e4baf430e9df70",
     "tests/validation/packaging.json": "5ea1e48ed4cfa5a76e7c4960a4d1863a35a8f99c5c6f57fd354db7e65b3dfb35",
     "tests/test_packaging.py": "42097b50d48cbec35a3982fd60ac7d4b75300ecd2a9092dcad254e926e903876",
-    "blender/master/STRATOS_TRANSFER_SOURCE.blend": "4db02168d4fcda8c2e74619f7c087837b5724afdcee630009f0ac1c3cb496b02",
-    "blender/production/STRATOS_TRANSFER.blend": "15a74fc54019ec35901f07907ffa50ef000577ff59350ad8b578b1c5305a15a6",
-    "tests/validation/transfer.json": "0338f6d914846ab9a28007d4565ee320b38d7dfc241414a0010f69f41a41f1dc",
+    "blender/master/STRATOS_TRANSFER_SOURCE.blend": "211a65c21f76210b8ccb55da42b4705d4e50caba48142fa6ac7666de48e1d8fd",
+    "blender/production/STRATOS_TRANSFER.blend": "a24b565fc936b27d7d7daa1bb06525e253b8b64f2942435d7609851241eb8c6e",
+    "tests/validation/transfer.json": "54b428e90e4c4696a6740d5bf2fd2512fc593e915d7c09cb2df2cc315960d29d",
     "tests/test_transfer.py": "4ca417830133cf6fa6d8c0789bf1a06299c3e7491d4fbb5df0ffd4008dec2784",
     "renders/transfer/hero.png": "32a2c8a6b83ac8e6a04a8bf61025cfeb38b567627b6a60df7997750e1bb3b830",
     "renders/transfer/face.png": "13d67f3063d0ed6be4ecc0bfa1b54d6c7782bcbbfbecb745602f92c3034187ab",
@@ -86,16 +86,16 @@
     "renders/transfer/top.png": "b6ac73f8bb873c649daf58ae3c9511fa802f2c44c59d144476292d1d007ac35b",
     "renders/transfer/train.png": "84b56149ef3e868d0eb29c3cd5e21aebe92f071da8af146562ac1d39c6087897",
     "renders/transfer/exploded.png": "12bc3d298e30405dedeea453ef690f5d924ab8d2aa6d1c7306b24f2ed29fef2b",
-    "renders/transfer/case.png": "632a5f3e493dca932c8a2ac886e1207c84ca6e078f7f9def2fd4b72ad1886914",
-    "renders/transfer/open_case.png": "e3fc61922fb4ebc674706e5df0141cfade5778b8115bede223426a3e07167363",
+    "renders/transfer/case.png": "3bdc368bdbbd78c844db99525d60c1cf7992a9ae462ec623cadc164662680ac1",
+    "renders/transfer/open_case.png": "e398d36cbfac0240b0602a22a41e2b2c3213716006cc4ac551cfcaec1c482e9f",
     "renders/transfer/raking.png": "476f82ef9eec1e5f1596a8f615dff43ed45347ae15a901a4e74fcd20d54689ed",
     "renders/transfer/overlay.png": "72c82d8e0b05cf6879fac6518a600b46c622df37fd721db3e3e5781c31c40a9c",
-    "scripts/blender/transfer_case.py": "101fb168ea892f0e8a6c2301c3464b75c8c77be8eafdcc862fa9ba56cb7d1850",
+    "scripts/blender/transfer_case.py": "9ba7cf8b81e17c11c41a54558073db370f0deba0fb84bb63e5644340d08296df",
     "scripts/blender/transfer_check.py": "ba73e3e2591c34ac35b3e9c50beb7672c6e813a4d4cf57f605482655f0fd064a",
     "scripts/blender/transfer_insert.py": "dcce81acc5d73772f80a34061cfe5f34174721497763c7f305b4bb66fc8e7d61",
     "scripts/blender/transfer_render.py": "ae63a39aa290d6eb91c97e418fe150fbbe9126ee5573180fa3f8593525562622",
     "scripts/automation/transfer.py": "cfecd56a0d071c9a0841167af19f027f4603f7f028b912ba4bd3e2b7f5c99196",
     "scripts/automation/transfer_replay.py": "4d63dc9e900b4614f0f0653016e9f717fbaf83358df23171c356ce73aac804df",
-    "engineering/powertrain/transfer.json": "61a4b217937d280378cae441b5180f48f074ce0e9a92c266c99b13b0a4175010"
+    "engineering/powertrain/transfer.json": "83f85212f6adc97aecce793bcecf5d810b9d855a50e81c832155505fda66073a"
   }
 }

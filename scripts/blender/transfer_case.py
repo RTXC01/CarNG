@@ -75,9 +75,26 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall):
         bmesh.ops.triangulate(bm,faces=list(bm.faces))
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
         bm.normal_update()
-        for e in bm.edges: e.smooth=e.calc_face_angle(0)<.65
-        for f in bm.faces: f.smooth=True
         assert all(e.is_manifold for e in bm.edges)
+        # Boolean and bevel operations can emit the same surface in a
+        # different face order. Canonicalize before UV island generation.
+        points=sorted(tuple(v.co) for v in bm.verts)
+        ids={point:i for i,point in enumerate(points)}
+        assert len(ids)==len(points)
+        def cycle(face):
+            t=tuple(ids[tuple(v.co)] for v in face.verts)
+            return min(t[i:]+t[:i] for i in range(3))
+        ordered=sorted((cycle(f),f.material_index) for f in bm.faces)
+        bm.free()
+        ob.data.clear_geometry()
+        ob.data.from_pydata(points,[],[f for f,idx in ordered])
+        ob.data.update()
+        for face,(_,idx) in zip(ob.data.polygons,ordered):
+            face.material_index=idx
+            face.use_smooth=True
+        bm=bmesh.new()
+        bm.from_mesh(ob.data)
+        for e in bm.edges: e.smooth=e.calc_face_angle(0)<.65
         bm.to_mesh(ob.data)
         bm.free()
         ob.data.update()
