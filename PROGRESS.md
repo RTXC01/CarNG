@@ -1,6 +1,14 @@
 # Checkpoint • 2026-12-16
 
-## Phase 03 · Coupled idler supports
+## Phase 03 · Fastened transfer covers
+
+Resumed d4335f2. Checkpoints 194f7a3, b5363b0, 9ac2bd6 and a25d5c6 add eight recessed ties, sixteen split posts and the drilled cover to the [driven source](blender/master/STRATOS_TRANSFER_SOURCE.blend) and [production assembly](blender/production/STRATOS_TRANSFER.blend). Inspect the [closed cover](renders/transfer/closed.png), [withdrawal view](renders/transfer/unfastened.png), [registered overlay](renders/transfer/overlay.png), [measurements](tests/validation/transfer.json) and [housing study](docs/HOUSING.md). The rear-mid V8, automatic, styling, hardpoints and master e1eb1eba are unchanged.
+
+The [26 plate cases](tests/validation/housing.json) apply three bearing reactions in both torque directions. Do not approve the split rim. Free and contact-only edges move beyond small-deflection validity. Reduced preload loses compression at up to two ties. A hypothetical joined edge still gives 1.46–1.48 mrad idler foot tilt, distinct from the earlier local circle fit. Six screw paths meet the primary drive. Plan bench assembly. Partial mass is 55.150 kg, 6.150 kg over allocation. All 45 tests and the evidence audits passed. A fresh build matched the geometry and all 19 images. Blender and native BeamNG MCP responded, game at menu with zero vehicles. No deployment.
+
+Keep Phase 03 open. Design a perimeter load path and reinforce both outer seats. Resolve actual joint stiffness and clamp loss with both housings, the mating drive, real bearing geometry and local contact before relying on the loaded gaps. Verify bench service, mass, shaft ratings and [remaining issues](docs/KNOWN_ISSUES.md). Reproduce with [README](README.md). Older geometry totals and mass figures below are historical.
+
+## Earlier Phase 03 · Coupled idler supports
 
 Resumed 2d5fb7d. Checkpoints ae8f34e, fd85368 and 7a55407 led to the [production insert](blender/production/STRATOS_TRANSFER.blend) and [driven source](blender/master/STRATOS_TRANSFER_SOURCE.blend) at c98a089. Inspect the [carrier](renders/transfer/carrier.png), [thrust stack](renders/transfer/thrust.png), [coupled study](docs/SUPPORT.md) and [measurements](tests/validation/support.json). The vehicle master e1eb1eba, rear-mid V8 and gearbox, styling and hardpoints remain unchanged.
 

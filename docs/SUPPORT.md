@@ -2,13 +2,15 @@
 
 [Carrier detail](../renders/transfer/carrier.png) · [Exploded assembly](../renders/transfer/thrust.png) · [Production mesh](../blender/production/STRATOS_TRANSFER.blend) · [Editable source](../blender/master/STRATOS_TRANSFER_SOURCE.blend) · [Elastic results](../tests/validation/support.json) · [Blender measurements](../tests/validation/transfer.json)
 
+The [fastened housing trial](HOUSING.md) extends this local study. Use its revised geometry counts and mass for the assembly. It retains these bearings, flares and thrust lands.
+
 **Keep the transfer provisional.** The flared supports improve the calculated inclination and load distribution. The result depends strongly on where the cover is restrained. The refined raceway circle fit exceeds the 0.5 mrad catalog reference. No inclination, life or contact stress approval is established.
 
 ## Design change
 
 Both aluminum carriers now grow from 61 mm radius at 34.5 mm off center to 82 mm at the cover, 54 mm off center. The conical transition replaces the old rear bevel. The larger footprint takes bending load into the cover. The bearing seat, shaft, pocket, gear teeth, centers, case envelope and gearbox remain fixed. Both bronze washers are now 1.675 mm thick. Maintain the groove on the rotor side. The selected cold gap per side is 0.325 ± 0.020 mm. Confirm whether this much end float is acceptable under reversal and impact.
 
-The 25 closed meshes total 39,764 triangles. The production estimate is 54.488 kg before fluid, seals, retention and ancillary hardware. It adds 0.464 kg over the last candidate and exceeds the provisional allocation by 5.488 kg. Keep the vehicle master and its 56 mm study separate.
+Before the housing trial the 25 closed meshes totaled 39,764 triangles. The production estimate is 54.488 kg before fluid, seals, retention and ancillary hardware. It adds 0.464 kg over the last candidate and exceeds the provisional allocation by 5.488 kg. Keep the vehicle master and its 56 mm study separate.
 
 ## Calculated response
 
