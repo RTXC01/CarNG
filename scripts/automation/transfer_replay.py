@@ -7,7 +7,7 @@ from evidence import sha,load
 
 WORK=ROOT/'builds/transfer'
 VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking',
-       'case_raking','open_raking','inside']
+       'case_raking','open_raking','inside','idler','thrust']
 IMAGES=VIEWS+['overlay']
 FILES={'source':'blender/master/STRATOS_TRANSFER_SOURCE.blend',
        'product':'blender/production/STRATOS_TRANSFER.blend'}
@@ -51,10 +51,11 @@ def overlay():
 def validate(info):
     assert info['calculation']==calculate()
     m=info['mesh']
-    assert m['objects']==23 and m['triangles']<40000 and m['vertices']>0
+    assert m['objects']==25 and m['triangles']<40000 and m['vertices']>0
     assert m['shell_self_crossings']==0 and m['carrier_seat_rays']==288
     assert 0<m['uv']['area']<1 and m['uv']['minimum']>0 and m['uv']['overlaps']==0
-    assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers'))-m['subtotal_kg'])<.002
+    assert 0<m['thrust_kg']<.2
+    assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers','thrust'))-m['subtotal_kg'])<.0025
     budget=load('engineering/chassis/budget.json')['kg_and_point']['splitter and housing'][0]
     assert abs(budget-m['subtotal_kg']-m['remaining_kg'])<.001
     assert m['bearings_kg']==info['calculation']['six_bearings_kg']
@@ -62,7 +63,10 @@ def validate(info):
     assert s['pairs']==2 and s['rotor_shell_pairs']==6 and s['steps_per_pitch']>=96
     assert s['surface_clashes']==0 and s['both_flanks_engage_at_ride'] and s['half_pitch_fault_detected']
     assert info['driver_cases']==5 and s['input_rays']>=128
-    assert s['support_pairs']==18 and s['legacy_clashes_detected']==12
+    assert s['support_pairs']==20 and s['legacy_clashes_detected']==12
+    assert s['thrust_rays']==192 and s['overtravel_clashes']==2 and s['shifted_poses']==2*s['steps_per_pitch']
+    assert len(s['end_gaps_um'])==2 and all(abs(g-S['idler_thrust']['float_each']*1e6)<.5
+                                           for g in s['end_gaps_um'])
     assert abs(s['proxy_min_um']-S['proxy_radial_gap']*1e6)<.1
     assert 0<=info['max_normal_component_delta']<.0003 and info['unit_normal_fault_detected']
     fit=info['gearbox']

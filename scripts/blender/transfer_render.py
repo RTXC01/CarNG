@@ -57,7 +57,8 @@ def render():
     views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
                train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
                open_case=(.36,-1,.65),raking=(.39,-1,.49),
-               case_raking=(.46,1,.48),open_raking=(.36,-1,.65),inside=(.23,-1,.44))
+               case_raking=(.46,1,.48),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
+               idler=(.77,-1,.44),thrust=(.96,-.66,.35))
     for title,direction in views.items():
         for o,base in parts.items():
             o.location=base
@@ -69,7 +70,13 @@ def render():
             o.hide_render=title=='inside' or (title=='train' and role!='rotor')
             if title=='exploded' and role!='rotor':
                 o.location.y+=(-1 if role.endswith('fore') else 1)*dict(
-                    bearing=.067,carrier=.135,seal=.189)[role.split('_')[0]]
+                    bearing=.067,carrier=.135,seal=.189,thrust=.241)[role.split('_')[0]]
+            if title in ('idler','thrust'):
+                o.hide_render=o['station']!=1 or (title=='idler' and role!='rotor' and
+                                                 not role.startswith('thrust'))
+                if role!='rotor':
+                    offset=dict(bearing=.057,carrier=.116,seal=.172,thrust=.235)[role.split('_')[0]]
+                    o.location.y+=(-1 if role.endswith('fore') else 1)*(.068 if title=='idler' else offset)
         if title=='raking':
             lights[0].data.energy=.35
             lights[1].data.energy=30

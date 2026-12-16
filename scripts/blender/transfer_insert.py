@@ -69,8 +69,8 @@ def rings(a,role,section,slot):
     verts,faces,uvs,indices = [],[],[],[]
     loops = []
     # Each shaft and its six stationary parts share a third of one atlas.
-    lower,upper = [(0,.665),(.665,.735),(.735,.797),(.797,.832),
-                   (.832,.902),(.902,.964),(.964,1)][slot]
+    lower,upper = [(0,.585),(.585,.655),(.655,.717),(.717,.752),
+                   (.752,.822),(.822,.884),(.884,.919),(.919,.959),(.959,1)][slot]
     scale = (upper-lower-.006)/3
     base = (a['index']+lower+.003)/3
     weights = []
@@ -89,7 +89,7 @@ def rings(a,role,section,slot):
             # between circular rings, where the strip cannot cross a tooth.
             pairs = [(angle,r) for angle in angles]
         else:
-            count = 3*N
+            count = (2 if role.startswith('thrust') else 3)*N
             if r==0: count=1
             pairs = [(start+j*tau/count,r) for j in range(count)]
         ring = []
@@ -169,10 +169,10 @@ def assembly(a):
     else:
         section += [(start,s-.001,0),(start+.001,s,0)]
     section += [(-j,s,1),(-j,p,2),(-half+.001,p,0),(-half,p+.001,1),
-                (-half,p+.006,0),(-half,p+.007,1),
+                (-half,p+.007,1),
                 (-half,-(tip-S['tip_relief_radial']),0),(-relief,-tip,2),
                 (relief,-tip,0),(half,-(tip-S['tip_relief_radial']),1),
-                (half,p+.007,0),(half,p+.006,1),(half,p+.001,0),(half-.001,p,2),
+                (half,p+.007,1),(half,p+.001,0),(half-.001,p,2),
                 (j,p,1),(j,s,0)]
     if a['index'] in (0,2):
         land = a['hub'] if a['index']==0 else neck
@@ -192,7 +192,16 @@ def assembly(a):
         part('bearing',[(t,q,0),(t,u-.0006,2),(t+.0006,u,2),(outside,u,0),(outside,q,5)],0)
         part('carrier',[(t,u,4),(t,v-.001,0),(t+.001,v,4),
                         (w-.002,v,0),(w,v-.002,4),(w,h,5),(outside,h,4),(outside,u,4)],1)
-        part('seal',[(outside,q,5),(outside,h,5),(e,h,3),(e,h-.002,5),(e,q,5)],2)
+        part('seal',[(outside,q,5),(outside,h,5),(e,h,3),(e,q,5)],2)
+        if a['index']==1:
+            d=S['idler_thrust']
+            inside,outside_r=d['inner'],d['outer']
+            c,mid,g=d['chamfer'],d['groove_radius'],d['groove_half_width']
+            face=end+d['float_each']
+            washer=[(w,inside,3),(face+c,inside,0),(face,inside+c,3),
+                    (face,mid-g,5),(face+d['groove_depth'],mid,5),(face,mid+g,3),
+                    (face,outside_r-c,0),(face+c,outside_r,3),(w,outside_r,3)]
+            part('thrust',washer,(7 if side<0 else 8)-k)
 
 
 def master_interface():

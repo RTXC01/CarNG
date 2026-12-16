@@ -1,9 +1,10 @@
 """Half-length elastic solid of revolution. SI. Independent of Blender and its Python."""
-import sys
-from math import pi, ceil
+import sys, json
+from math import pi, ceil, cos
 from transfer import ROOT, S, D, R, N, MODULE, layout, calculate, np
 
-sys.path.insert(0,str(ROOT/'builds/solver'))
+REPORT = ROOT/'tests/validation/idler.json'
+STAGED = ROOT/'builds/transfer/idler.json'
 E, NU = 210e9, .30
 C = np.eye(6)*E/(2*(1+NU))
 C[:3,:3] *= 2
@@ -13,7 +14,8 @@ C[:3,:3] += E*NU/((1+NU)*(1-2*NU))
 def grid(a, h):
     """Conforming rectangular sections. Include the journal load edges exactly."""
     def axis(*p):
-        return np.concatenate([[p[0]]]+[np.linspace(x,y,ceil((y-x)/h),endpoint=False)[1:].tolist()+[y]
+        assert all(y>x for x,y in zip(p,p[1:]))
+        return np.concatenate([[p[0]]]+[np.linspace(x,y,ceil((y-x)/h)+1)[1:]
                                         for x,y in zip(p,p[1:])])
     r = axis(a['bore'],a['seat'],(a['seat']+a['pocket'])/2,a['pocket'],R-1.25*MODULE)
     z = axis(0,a['web'],a['shoulder'],S['face']/2-S['tip_relief_axial'],
@@ -62,6 +64,7 @@ def loads(n, width, force, radial):
 
 
 def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
+    assert 0<patch<3 and 0<h<=.005 and scale>0 and abs(bias)<1 and modes>=2
     from scipy.sparse import coo_matrix
     from scipy.sparse.linalg import spsolve
     a = list(layout(dict(S,idler_bore=bore)))[1]
@@ -131,9 +134,9 @@ def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
         x,y,w = disp[:,nodes].transpose(2,1,0)
         return np.sqrt((x@np.cos(phases))**2+(y@np.sin(phases))**2+(w@np.cos(phases))**2).max()
     # Full rotational sweep on the outer root cylinder and journal contact side.
-    contact = disp[:,journal,0].sum(axis=0)
+    contact = disp[:,journal,0].T@np.cos(phases[:,:181])
     def slope(values):
-        return abs(values[-1]-values[0])/a['bearing']['C']*1e3
+        return np.max(abs(values[-1]-values[0]))/a['bearing']['C']*1e3
     return dict(bore_mm=round(1000*bore,4),elements=len(q),modes=modes,patch_pitches=patch,
                 step_mm=h*1000,peak_factor=scale,edge_bias=bias,
                 web_um=round(float(envelope(web)*1e6),4),
@@ -141,3 +144,79 @@ def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
                 end_axial_um=round(float(abs(disp[:,end,2].T@np.cos(phases)).max()*1e6),4),
                 center_mrad=round(float(slope(center)),5),surface_mrad=round(float(slope(contact)),5),
                 strain_J=round(float(energy),5),residual_below_1e_8=bool(error<1e-8))
+
+
+def cases():
+    # Bore, maximum cell edge, highest harmonic, patch pitches, load multiplier, edge bias.
+    b,k = S['idler_bore'],S['reaction_bias']
+    return dict(previous=(.048,.001,36,1.,1.,0.),lighter=(.056,.001,36,1.,1.,0.),
+                selected=(b,.001,36,1.,1.,0.),previous_edge=(.048,.001,48,.65,k,.5),
+                coarse=(b,.002,48,.65,k,.5),edge=(b,.001,48,.65,k,.5),
+                refined=(b,.00075,64,.65,k,.5),centered=(b,.001,48,.65,k,-.5),
+                wide=(b,.001,36,1.5,k,0.))
+
+
+def margins(results,settings=S):
+    a = list(layout(settings))[1]
+    d = settings['idler_thrust']
+    cfg = D['rating']
+    fit,gap = d['fit_each'],d['float_each']
+    thickness = a['wall']-a['end']-gap
+    c,g = d['chamfer'],d['groove_half_width']
+    assert 0<fit<gap and 0<d['groove_depth']<c<thickness and g>0
+    assert (a['bore']<d['inner']*cos(pi/(2*N)) and
+            d['inner']+c<d['groove_radius']-g<d['groove_radius']+g<d['outer']-c
+            and d['outer']<(a['seat']-.001)*cos(pi/(3*N)))
+    selected = [results[name] for name in ('selected','edge','refined','centered','wide')]
+    surface = max(row['surface_mrad'] for row in selected)
+    limit = settings['catalog']['inclination']*1e3
+    slope_budget = limit-surface
+    assert slope_budget>0
+    # Independent extreme temperature cases, rotor centered. Recheck each side
+    # after selective assembly. These are prerequisites for this fit target.
+    axial = max(row['end_axial_um'] for row in selected)*1e-6
+    growth = cfg['thermal_K']*(a['end']*cfg['thermal_cte']+thickness*d['bronze_cte'])
+    hot = gap-fit-growth-axial
+    opened = gap+fit+cfg['thermal_K']*a['wall']*d['case_cte']+axial
+    # Replace the baseline movement allowance only where the new travel exceeds it.
+    pocket = settings['pocket_gap']-calculate()['stack_mm']/1000-max(0,opened-cfg['manufacturing_mm'][-1]/1000)
+    assert hot>0 and pocket>0
+    return dict(thickness_mm=round(thickness*1e3,4),hot_min_um=round(hot*1e6,2),
+                open_max_um=round(opened*1e6,2),pocket_after_stack_mm=round(pocket*1000,4),
+                surface_margin_mrad=round(slope_budget,5),
+                differential_um=round(slope_budget*a['bearing']['C']*1e3,3))
+
+
+def validate(report):
+    results=report['cases']
+    assert set(results)==set(cases())
+    for name,args in cases().items():
+        row=results[name]
+        assert np.allclose([row['bore_mm']/1000,row['step_mm']/1000,row['modes'],
+                            row['patch_pitches'],row['peak_factor'],row['edge_bias']],args)
+        assert row['residual_below_1e_8'] and row['elements']>0
+        assert all(0<row[k]<1e3 for k in ('web_um','root_um','end_axial_um','strain_J',
+                                            'center_mrad','surface_mrad'))
+    for key in ('web_um','root_um','end_axial_um','center_mrad','surface_mrad','strain_J'):
+        assert abs(results['edge'][key]/results['refined'][key]-1)<.02,key
+    assert results['lighter']['surface_mrad']>S['catalog']['inclination']*1e3
+    assert results['edge']['surface_mrad']<results['previous_edge']['surface_mrad']
+    assert report['margins']==margins(results)
+
+
+if __name__=='__main__':
+    if not __debug__: raise RuntimeError('Assertions required')
+    sys.path.insert(0,str(ROOT/'builds/solver'))
+    results = {}
+    for name,args in cases().items():
+        results[name]=solve(*args)
+        print(name,results[name],flush=True)
+    report=dict(cases=results,margins=margins(results))
+    print(report['margins'])
+    validate(report)
+    if '--stage' in sys.argv:
+        STAGED.parent.mkdir(exist_ok=True,parents=True)
+        STAGED.write_text(json.dumps(report,indent=2)+'\n')
+    else:
+        assert report==json.loads(REPORT.read_text())
+        print('Matched the saved idler study.')

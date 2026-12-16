@@ -25,7 +25,8 @@ def open_file(path):
     bpy.context.view_layer.update()
     expected={'stratos_'+a['name']+'_'+role for a in rows for role in
         ['rotor']+[part+'_'+s for part in ('seal','bearing','carrier') for s in ('fore','aft')]}
-    assert set(bpy.data.objects.keys())==expected|{'stratos_shell_fore','stratos_shell_aft'}
+    assert set(bpy.data.objects.keys())==expected|{'stratos_shell_fore','stratos_shell_aft',
+                                                   'stratos_idler_thrust_fore','stratos_idler_thrust_aft'}
     return {o.name:raw(o) for o in bpy.data.objects}
 
 
@@ -116,6 +117,7 @@ def inspect(objects):
         y=p[:,1]
         r=np.linalg.norm(p[:,[0,2]],axis=1)
         if role=='rotor':
+            assert abs(r.min()-a['bore'])<1e-7
             # Verify relief, web and pocket dimensions on the actual mesh.
             assert np.isclose(r.max(),tip) and np.isclose(abs(y[np.isclose(r,tip)]).max(),relief)
             assert np.isclose(r[np.isclose(abs(y),half)].max(),tip-S['tip_relief_radial'])
@@ -132,28 +134,37 @@ def inspect(objects):
             bounds=dict(bearing=[a['proxy'],a['od'],a['shoulder'],t],
                         carrier=[a['seal'],a['boss'],a['shoulder'],a['wall']],
                         seal=[a['proxy'],a['seal'],t,t+D['seal_width']])
+            if role=='thrust':
+                d=S['idler_thrust']
+                face=a['end']+d['float_each']
+                bounds[role]=[d['inner'],d['outer'],face,a['wall']]
+                groove=np.isclose(r,d['groove_radius'])
+                assert groove.sum()==2*N and np.allclose(abs(y[groove]),face+d['groove_depth'],atol=1e-7)
             assert np.allclose([r.min(),r.max(),min(abs(y)),max(abs(y))],bounds[role],atol=1e-7)
             assert np.all(y*(1 if k.endswith('aft') else -1)>0)
     print(total_vol,count,file=log,flush=True)
     steel=total_vol['rotor']*S['steel_kg_m3']
     carrier=total_vol['carrier']*S['housing_kg_m3']
     shell=total_vol['shell']*S['housing_kg_m3']
+    thrust=total_vol['thrust']*S['idler_thrust']['bronze_kg_m3']
+    subtotal=steel+carrier+shell+thrust+calculate()['six_bearings_kg']
     bearings=calculate()['six_bearings_kg']
     budget=json.loads((root/'engineering/chassis/budget.json').read_text())['kg_and_point']['splitter and housing'][0]
     return dict(objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
         shell_self_crossings=0,carrier_seat_rays=48*len(rows)*2,
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
-        shell_kg=round(shell,3),subtotal_kg=round(steel+carrier+bearings+shell,3),
-        remaining_kg=round(budget-steel-carrier-bearings-shell,3))
+        shell_kg=round(shell,3),thrust_kg=round(thrust,3),subtotal_kg=round(subtotal,3),
+        remaining_kg=round(budget-subtotal,3))
 
 
 def sweep(objects):
     # Reuse actual triangulation. Drive one pitch in both mesh pairs, then
     # deliberately invert the idler timing and check the collision detector.
     data=[objects[o.name] for o in rotors()]
-    def tree(i,theta):
+    def tree(i,theta,shift=0):
         obj=data[i]
         M=Matrix(obj['world'])@Matrix.Rotation(theta,4,'Y')
+        M.translation.y+=shift
         return BVHTree.FromPolygons([M@Vector(p) for p in obj['pos']],obj['tri'],all_triangles=True)
     shells=[BVHTree.FromPolygons([Matrix(o['world'])@Vector(p) for p in o['pos']],o['tri'],
               all_triangles=True) for name,o in objects.items() if name.startswith('stratos_shell_')]
@@ -164,7 +175,7 @@ def sweep(objects):
         trial=tree(i,pi/(3*N))
         station={}
         for side in ('fore','aft'):
-            for kind in ('bearing','seal','carrier'):
+            for kind in (['bearing','seal','carrier']+(['thrust'] if i==1 else [])):
                 name='stratos_'+a['name']+'_'+kind+'_'+side
                 ob=objects[name]
                 matrix=Matrix(ob['world'])
@@ -172,7 +183,7 @@ def sweep(objects):
                     return BVHTree.FromPolygons([matrix@Vector(p) for p in points],
                                                 ob['tri'],all_triangles=True)
                 station[name]=support(ob['pos'])
-                if kind=='carrier':continue
+                if kind in ('carrier','thrust'):continue
                 # Independently recover the polygon inradius and reproduce the
                 # former equal-radius clash at the half-facet orientation.
                 points=np.array(ob['pos'])
@@ -188,6 +199,25 @@ def sweep(objects):
                 rejected+=1
         supports.append(station)
     assert abs(min(gaps)-S['proxy_radial_gap'])<1e-7
+    # Contact lands on either side of the groove, through to the solid wall.
+    d=S['idler_thrust']
+    x,z=AXES[1]
+    readings=[]
+    trial_idler=tree(1,0)
+    for sign,tag in [(-1,'fore'),(1,'aft')]:
+        washer=supports[1]['stratos_idler_thrust_'+tag]
+        for angle in np.arange(48)*tau/48:
+            for radius in ((d['inner']+d['groove_radius'])/2,(d['outer']+d['groove_radius'])/2):
+                start=Vector((x+radius*cos(angle),Y+sign*(rows[1]['end']+.00005),z+radius*sin(angle)))
+                axis=Vector((0,sign,0))
+                inner=washer.ray_cast(start,axis)[0]
+                journal=trial_idler.ray_cast(start,-axis)[0]
+                back=washer.ray_cast(start+axis*.004,-axis)[0]
+                wall=next(hit for shell in shells if (hit:=shell.ray_cast(start,axis)[0]) is not None)
+                assert abs(back.y-wall.y)<1e-6
+                readings.append(sign*(inner.y-journal.y))
+        assert tree(1,0,sign*(d['float_each']+.00005)).overlap(washer)
+    assert np.allclose(readings,d['float_each'],atol=5e-7)
     # Measure the tip envelope against both real inner surfaces, including
     # the aperture cuts. Sample the relief and full-height edges separately.
     gap=min(s.find_nearest(Vector((x+r*cos(t),Y+sign*w,z+r*sin(t))))[3]
@@ -220,6 +250,10 @@ def sweep(objects):
     for j in range(steps):
         theta=j*tau/N/steps
         assert not any(hits(theta)),('mesh clash',j)
+        for sign in (-1,1):
+            moved=tree(1,-theta,sign*(d['float_each']-.00001))
+            assert all(not moved.overlap(other) for other in
+                       [*supports[1].values(),*shells,tree(0,theta),tree(2,theta)])
     assert all(hits(0,pi/N))
     # Backlash must be finite in both directions. Equal pitch radian conversion.
     from transfer import R
@@ -228,6 +262,8 @@ def sweep(objects):
         assert all(hits(0,offset*S['backlash']*.8/R))
     return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
                 measured_after_stack_mm=round(gap*1000-calculate()['stack_mm'],4),
+                thrust_rays=len(readings),end_gaps_um=[round(float(f(readings))*1e6,1) for f in (min,max)],
+                overtravel_clashes=2,shifted_poses=steps*2,
                 support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,
                 proxy_min_um=round(float(min(gaps))*1e6,2),
                 measured_tip_gap_mm=round(gap*1000,4),input_rays=128,
