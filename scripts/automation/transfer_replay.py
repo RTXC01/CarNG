@@ -9,7 +9,7 @@ from joints import fit as tie_fit,locations,J
 
 WORK=ROOT/'builds/transfer'
 VIEWS=['hero','face','aft','top','closed','joint','unfastened','train','exploded','case','open_case','raking',
-       'case_raking','open_raking','inside','idler','thrust','carrier']
+       'case_raking','closed_raking','open_raking','inside','idler','thrust','carrier']
 IMAGES=VIEWS+['overlay']
 FILES={'source':'blender/master/STRATOS_TRANSFER_SOURCE.blend',
        'product':'blender/production/STRATOS_TRANSFER.blend'}
@@ -61,6 +61,21 @@ def validate(info):
     assert len(access)==len(locations())
     assert all(0<=row['blocked']<=49 and sum(row['hits'].values())>=row['blocked'] for row in access)
     assert any('primary' in row['hits'] for row in access)
+    service=info['withdrawal']
+    assert service['stroke_mm']==90 and service['fore_parts']==19 and service['fore_triangles']>12000
+    hits=service['first_contact_mm']
+    assert set(hits).issubset(service['obstacles']) and len(service['tools'])==8
+    for i,(tools,rays) in enumerate(zip(service['tools'],access),1):
+        assert set(tools)=={'screw','driver'}
+        assert tools['screw']==(['primary'] if i in (1,2,3,4,6,7) else [])
+        assert set(tools['screw'])<=set(tools['driver'])<=set(service['obstacles'])
+        assert ('Rear bulkhead' in tools['driver'])==(i in (2,5,7,8))
+        assert ('Cockpit floor' in tools['driver'])==(i==5)
+        assert bool(rays['blocked'])==bool(tools['screw'])
+    assert all(0<=time<=service['stroke_mm'] for time in hits.values())
+    assert abs(min(hits.values())-34)<.001 and hits['Fixed dog flange']==min(hits.values())
+    assert abs(hits['Cooling run']-76.3107)<.001
+    assert len(hits)==28 and len([n for n in hits if 'lug' in n])==24
     m=info['mesh']
     assert m['objects']==49 and m['triangles']<51000 and m['vertices']>0
     assert m['shell_self_crossings']==0 and m['carrier_seat_rays']==288

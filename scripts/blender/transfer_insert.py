@@ -216,14 +216,19 @@ def access():
     from mathutils.bvhtree import BVHTree
     deps=bpy.context.evaluated_depsgraph_get()
     trees={}
+    obstacles={}
     for o in bpy.context.scene.objects:
         if o.name=='transfer' or o.type not in ('CURVE','MESH'): continue
-        if not any(c.name[:2] in ('20','21','22','23','24','25','26') for c in o.users_collection): continue
+        dog=o.name.startswith(('Fixed lug','Dog lug','Fixed dog','Front dog','Sliding dog'))
+        if not dog and not any(c.name[:2] in ('20','21','22','23','24','25','26') for c in o.users_collection): continue
         ob=o.evaluated_get(deps)
         ys=[(ob.matrix_world@Vector(v)).y for v in ob.bound_box]
-        if min(ys)>Y-DEPTH+.001 or max(ys)<Y-DEPTH-.1: continue
+        if min(ys)>Y+.021 or max(ys)<Y-DEPTH-.171: continue
         m=ob.to_mesh()
         if m.polygons:
+            m.calc_loop_triangles()
+            points=np.array([ob.matrix_world@v.co for v in m.vertices])
+            obstacles[o.name]=points[[tuple(t.vertices) for t in m.loop_triangles]]
             trees[o.name]=BVHTree.FromPolygons([ob.matrix_world@v.co for v in m.vertices],
                                              [tuple(f.vertices) for f in m.polygons])
         ob.to_mesh_clear()
@@ -242,7 +247,38 @@ def access():
                     blocked=True
             count+=int(blocked)
         report.append(dict(blocked=count,hits=hits))
-    return report
+    return report,obstacles
+
+
+def withdrawal(obstacles):
+    from joints import J, DEPTH, locations
+    from withdrawal import cylinder,stroke
+    face=Y-DEPTH
+    tools=[]
+    for x,z in locations():
+        # Include the complete installed screw, 90 mm withdrawal and a
+        # coaxial 80 mm long 24 mm OD extension outside the face.
+        def hits(low,high,r):
+            return sorted(key for key,tris in obstacles.items() if cylinder(tris,x,z,low,high,r))
+        tools.append(dict(screw=hits(face-.09,face+J['length']+J['recess'],J['head_radius']+.0005),
+                          driver=hits(face-.17,face+.0005,.012)))
+    bpy.context.view_layer.update()
+    parts=[]
+    for ob in bpy.context.scene.objects:
+        if not ob['role'].endswith('_fore'): continue
+        coords=np.array([ob.matrix_world@v.co for v in ob.data.vertices])
+        parts.append(coords[[tuple(f.vertices) for f in ob.data.polygons]])
+    moving=np.concatenate(parts)
+    # Omit the primary unit and its integral input. Include the separate dog.
+    a,b=moving.min(axis=(0,1))-[0,.09,0],moving.max(axis=(0,1))
+    hits={}
+    for key,tris in obstacles.items():
+        if key=='primary': continue
+        if np.any(tris.max(axis=(0,1))<a) or np.any(tris.min(axis=(0,1))>b): continue
+        hit=stroke(moving,tris,.09)
+        if hit is not None: hits[key]=hit
+    return dict(tools=tools,fore_parts=len(parts),fore_triangles=len(moving),
+                obstacles=sorted(obstacles),stroke_mm=90,first_contact_mm=hits)
 
 
 def master_interface():
@@ -276,7 +312,7 @@ def build():
     assert master==json.loads(report.read_text())['master_sha256']
     info = dict(master=master,case=measure_case(),calculation=calculate(),blender=bpy.app.version_string)
     info['gearbox']=master_interface()
-    info['access']=access()
+    info['access'],obstacles=access()
     case = bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
     core=np.array(case.dimensions)/2-case.modifiers['Edge radius'].width
     planes=[(p.normal.copy(),p.normal.dot(p.center)) for p in case.data.polygons]
@@ -302,6 +338,7 @@ def build():
         collection = bpy.data.collections.new(a['name'].title()+' / '+a['key'])
         scene.collection.children.link(collection)
         assembly(a)
+    info['withdrawal']=withdrawal(obstacles)
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':
             view=area.spaces.active.region_3d

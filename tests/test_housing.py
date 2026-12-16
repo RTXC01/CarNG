@@ -6,6 +6,7 @@ import unittest
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
 from evidence import load
+from withdrawal import cylinder,stroke
 from housing import J, T, E, NU, element, reactions, joint, springs, validate, REPORT
 from joints import fit, locations, LAND, CENTER, DEPTH
 from transfer import AXES, calculate
@@ -79,6 +80,44 @@ class Cover(unittest.TestCase):
             for key in path[:-1]: section=section[key]
             section[path[-1]]=100
             with self.assertRaises(AssertionError): check_transfer(data)
+
+    def test_swept_triangles(self):
+        # Both endpoints clear. Normals alone would miss the coplanar edge case.
+        tri=np.array([[[0.,0,0],[1,0,0],[0,0,1]]])
+        self.assertEqual(stroke(tri,tri-[0,.045,0],.09),45.)
+        self.assertIsNone(stroke(tri,tri-[0,.045,0],.0449))
+        self.assertIsNone(stroke(tri,tri+[.8,-.045,.8],.09))
+        along=tri[:,:,[0,2,1]]
+        self.assertEqual(stroke(along,along-[0,1.05,0],.09),50.)
+        self.assertIsNone(stroke(along,along+[0,-1.05,.001],.09))
+
+    def test_driver_slab(self):
+        # An obstacle can lie between the 4 and 8.5 mm sample circles.
+        target=np.array([[[.006,-.05,0],[.0061,-.05,0],[.006,-.05,.0001]]])
+        self.assertTrue(cylinder(target,0,0,-.09,0,.0085))
+        self.assertFalse(cylinder(target,0,0,-.04,0,.0085))
+        self.assertFalse(cylinder(target,0,0,-.09,0,.0059))
+        face=np.array([[[-1.,0,-1],[0,0,1],[1,0,-1]]])
+        self.assertTrue(cylinder(face,0,0,-.09,0,.0085))
+
+    def test_service_evidence(self):
+        for fault in ('tool','contact','missing'):
+            report=load(TRANSFER)
+            data=report['withdrawal']
+            if fault=='tool': data['tools'][4]['driver']=[]
+            if fault=='contact': data['first_contact_mm']['Fixed dog flange']=60
+            if fault=='missing': del data['first_contact_mm']['Fixed lug']
+            with self.assertRaises((AssertionError,KeyError)): check_transfer(report)
+
+    def test_installed_rim(self):
+        report=load(REPORT)
+        cases=report['cases']
+        self.assertGreater(cases['installed_tight']['net_rim_N'],0)
+        self.assertEqual(cases['installed_loose']['rim_range_um'],[50,50])
+        self.assertEqual(cases['installed']['net_rim_N'],0)
+        cases['2mm_contact_-1_loose']['initial_gap_um']=-50
+        with self.assertRaises(AssertionError):
+            validate(report,load(TRANSFER),load('tests/validation/support.json'))
 
     def test_saved_solution(self):
         insert,support=load(TRANSFER),load('tests/validation/support.json')

@@ -57,7 +57,7 @@ def render():
     views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
                closed=(.43,-1,.49),joint=(1,-.66,.47),unfastened=(.64,-1,.52),train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
                open_case=(.36,-1,.65),raking=(.39,-1,.49),
-               case_raking=(.46,1,.48),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
+               case_raking=(.46,1,.48),closed_raking=(.43,-1,.49),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
                idler=(.77,-1,.44),thrust=(.96,-.66,.35),carrier=(.93,-.62,.35))
     for title,direction in views.items():
         for o,base in parts.items():
@@ -75,11 +75,11 @@ def render():
                 if role=='screw': o.location.y-=.193
                 continue
             if tie:
-                o.hide_render=title not in ('face','closed','case','case_raking','open_case','open_raking','inside')
+                o.hide_render=title not in ('face','closed','closed_raking','case','case_raking','open_case','open_raking','inside')
                 if title in ('open_case','open_raking','inside'): o.hide_render=role!='post_aft'
                 continue
             if role.startswith('shell'):
-                o.hide_render=not (title in ('case','case_raking','closed') or
+                o.hide_render=not (title in ('case','case_raking','closed','closed_raking') or
                                    title in ('open_case','open_raking','inside') and role=='shell_aft')
                 continue
             o.hide_render=title=='inside' or (title=='train' and role!='rotor')

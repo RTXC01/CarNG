@@ -3,6 +3,7 @@ import bpy,bmesh
 import numpy as np
 from mathutils import Vector
 from math import radians
+from transfer import D
 
 
 def split_shape(case,side,wall,core,planes):
@@ -140,6 +141,11 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
                 alignment=f.normal.dot(n)
                 if abs(alignment)>.9:
                     normals[i]=n if alignment>0 else -n
+            # Keep long coplanar triangles around every machined opening
+            # exactly parallel to the panel, including inner tangent rows.
+            if abs(f.normal.y)>.999999 and all(abs(abs(mesh.vertices[j].co.y)-y)<1e-6
+                    for y in [wall if abs(f.center.y)>wall-D['wall']/2 else wall-D['wall']] for j in f.vertices):
+                for i in f.loop_indices: normals[i]=Vector((0,1 if f.normal.y>0 else -1,0))
         mesh.normals_split_custom_set(normals)
         ob.select_set(False)
         ob.hide_set(True)

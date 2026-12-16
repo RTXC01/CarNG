@@ -130,7 +130,10 @@ def plate(spacing,corner):
     return K,3*index[edge>0],E*T*edge[edge>0]/DEPTH,pts[edge>0]
 
 
-def solve(system,loads,rim,preload):
+def solve(system,loads,rim,preload,gap=0.):
+    # Positive gap is total free separation relative to seated post halves.
+    # Negative gap is initial interference, resolved in the same equilibrium.
+    assert not gap or rim=='contact'
     from scipy.sparse import diags
     from scipy.sparse.linalg import splu
     K,edge,kr,perimeter=system
@@ -147,13 +150,14 @@ def solve(system,loads,rim,preload):
         pull,k,tension,compression=joint(2*u[ties],preload)
         d=rhs*0
         d[ties]=2*k
+        travel=u[edge]+gap/2
         if rim=='joined':
             d[edge]=kr
         if rim=='contact':
-            d[edge]=kr*(u[edge]<=0)
+            d[edge]=kr*(travel<=0)
         residual=K@u-rhs
         residual[ties]+=pull
-        residual[edge]+=d[edge]*u[edge]
+        residual[edge]+=d[edge]*travel
         error=float(np.max(abs(residual[free])))
         if error<1e-4: break
         tangent=K+diags(d,format='csc')
@@ -164,7 +168,7 @@ def solve(system,loads,rim,preload):
     else:
         raise ArithmeticError((rim,step,error))
     # External force and first moments from edge reactions and center springs.
-    reaction=-d[edge]*u[edge]
+    reaction=-d[edge]*travel
     moment=np.zeros(2)
     if rim=='clamp':
         reaction=residual[edge]
@@ -174,14 +178,24 @@ def solve(system,loads,rim,preload):
     assert np.linalg.norm(moment)<.001,moment
     slope=u[:9].reshape(3,3)[:,1:]
     return dict(iterations=step,residual_bound_N_or_Nm=1e-4,preload_N=preload,
+                initial_gap_um=gap*1e6,compression_nodes=int(sum(reaction>0)),rim_nodes=len(edge),
                 net_rim_N=round(float(reaction.sum()),4),
                 max_rim_tension_MPa=round(float(max(-reaction/kr)*E/DEPTH/1e6),4) if rim=='joined' else None,
                 tilt_mrad=(1e3*np.linalg.norm(slope,axis=1)).round(5).tolist(),
                 gradients_mrad=(1e3*slope).round(5).tolist(),center_um=(u[:9:3]*1e6).round(4).tolist(),
                 tie_travel_um=(2e6*u[ties]).round(4).tolist(),bolt_N=tension.round(2).tolist(),
                 clamp_N=compression.round(2).tolist(),rim_range_um=(2e6*np.array(
-                    [min(u[edge]),max(u[edge])])).round(3).tolist(),
+                    [min(travel),max(travel)])).round(3).tolist(),
                 peak_nominal_MPa=round(float(max(tension)/J['stress_area']/1e6),3))
+
+
+def trials(fine_contact):
+    yield '',1.,0.
+    if fine_contact:
+        yield '_relaxed',.7,0.
+        for label,gap in [('_tight',-50e-6),('_loose',50e-6)]:
+            yield label,1.,gap
+            yield label+'_relaxed',.7,gap
 
 
 def study(insert,support):
@@ -194,10 +208,12 @@ def study(insert,support):
             for sign in (1,-1):
                 force,moment=reactions(sign,centroid)
                 name=f'{h*1000:g}mm_{rim}_{sign:+}'
-                cases[name]=solve(system,moment,rim,J['preload_N'])
-                if rim=='contact' and h==.002:
-                    cases[name+'_relaxed']=solve(system,moment,rim,.7*J['preload_N'])
+                for suffix,factor,gap in trials(rim=='contact' and h==.002):
+                    cases[name+suffix]=solve(system,moment,rim,factor*J['preload_N'],gap)
                 print(name,cases[name]['tilt_mrad'],min(cases[name]['clamp_N']),flush=True)
+        if h==.002:
+            for suffix,factor,gap in trials(True):
+                cases['installed'+suffix]=solve(system,np.zeros((3,2)),'contact',factor*J['preload_N'],gap)
         del system
     return dict(loads={str(sign):[a.round(6).tolist() for a in reactions(sign,centroid)] for sign in (1,-1)},
                 inputs={path:sha(path) for path in ('engineering/powertrain/joints.json',
@@ -212,15 +228,24 @@ def validate(report,insert,support):
     for path,digest in report['inputs'].items(): assert sha(path)==digest
     assert np.allclose(report['spring_MN_m'],np.array(springs())/1e6,atol=1e-5)
     cases=report['cases']
-    assert len(cases)==26
+    assert len(cases)==40
+    for suffix,factor,gap in trials(True):
+        row=cases['installed'+suffix]
+        assert row['initial_gap_um']==gap*1e6 and row['preload_N']==factor*J['preload_N']
+        if gap<0:
+            assert row['net_rim_N']>0 and min(row['rim_range_um'])<0
+        else:
+            assert row['net_rim_N']==0 and row['rim_range_um']==[gap*1e6]*2
+            assert np.allclose(row['bolt_N'],row['preload_N'])
     for sign in (-1,1):
         for saved,expected in zip(report['loads'][str(sign)],reactions(sign,report['centroid_mm']/1000),strict=True):
             assert np.allclose(saved,expected,rtol=0,atol=1e-6)
         for rim in ('free','contact','joined','clamp'):
             for mesh in ('5','3','2'):
-                for suffix in (('','_relaxed') if rim=='contact' and mesh=='2' else ('',)):
+                for suffix,factor,gap in trials(rim=='contact' and mesh=='2'):
                     row=cases[f'{mesh}mm_{rim}_{sign:+}'+suffix]
-                    expected=J['preload_N']*(.7 if suffix else 1)
+                    expected=J['preload_N']*factor
+                    assert row['initial_gap_um']==gap*1e6
                     assert row['preload_N']==expected and 0<row['iterations']<24
                     gradients=np.array(row['gradients_mrad'])
                     assert gradients.shape==(3,2)
@@ -232,7 +257,9 @@ def validate(report,insert,support):
                     assert abs(pull.sum()-row['net_rim_N'])<.12
                     assert abs(bolt.max()/J['stress_area']/1e6-row['peak_nominal_MPa'])<.001
                     if rim=='clamp': assert row['rim_range_um']==[0,0]
-                    if rim=='contact': assert row['net_rim_N']>0
+                    if rim=='contact':
+                        assert row['net_rim_N']>0 and 0<row['compression_nodes']<row['rim_nodes']
+                        assert min(row['rim_range_um'])<0<max(row['rim_range_um'])
                     if rim=='joined':
                         assert abs(row['max_rim_tension_MPa']-row['rim_range_um'][1]*E/DEPTH/2e12)<.001
 
