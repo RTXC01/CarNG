@@ -45,6 +45,19 @@ class Transfer(unittest.TestCase):
                 with self.subTest(key=key,name=name), self.assertRaises(AssertionError):
                     calculate(case)
 
+    def test_end_torsion(self):
+        from math import pi
+        data=calculate()
+        for name,od,bore,count in [('return',.092,.060,1),('output',.075,0,2)]:
+            support=data['supports'][name]
+            ends=support['end_shear_MPa']
+            self.assertEqual(len(ends),count)
+            stress=16*data['torque_Nm']*od/(pi*(od**4-bore**4))/1e6
+            for value in ends.values():
+                self.assertAlmostEqual(value,stress,delta=.051)
+                self.assertEqual(value,support['governing_nominal_shear_MPa'])
+                self.assertGreater(value,support['journal_shear_MPa'])
+
     def test_journal_facets_and_gearbox(self):
         from math import pi,cos
         rows=list(layout(S))
@@ -77,6 +90,8 @@ class Transfer(unittest.TestCase):
                                 ('sweep','proxy_min_um',0),('gearbox','production_mm',[60,90,25]),
                                 ('gearbox','bore_od_depth_mm',[60,92,24]),
                                 ('sweep','input_rays',0),('mesh','shell_kg',0),
+                                ('mesh','carrier_seat_rays',0),('mesh','shell_self_crossings',1),
+                                ('sweep','measured_after_stack_mm',.9),
                                 ('case','relieved_mm',.4),('sweep','measured_tip_gap_mm',.85),
                                 ('calculation','contact_ratio',2)]:
             data=load(REPORT)

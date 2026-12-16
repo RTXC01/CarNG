@@ -19,9 +19,9 @@ outside = S['outer_station']
 relief = half-S['tip_relief_axial']
 tip = R+MODULE
 mat_names = ('01  /  Ground steel','02  /  Web','03  /  Cut flank','04  /  Bronze seal',
-          '05  /  Billet carrier','06  /  Oxide')
+          '05  /  Billet carrier','06  /  Oxide','07  /  Satin casting')
 colors = [(.43,.48,.52),(.095,.12,.15),(.31,.36,.4),(.73,.24,.048),
-          (.052,.205,.239),(.018,.025,.033)]
+          (.052,.205,.239),(.018,.025,.033),(.095,.185,.21)]
 
 
 def sha(path):
@@ -53,6 +53,9 @@ def material(name,rgb):
     p['Base Color'].default_value = (*rgb,1)
     p['Metallic'].default_value = .79 if name!=mat_names[5] else .12
     p['Roughness'].default_value = .23 if name in mat_names[:1]+mat_names[2:4] else .35
+    if name==mat_names[6]:
+        p['Roughness'].default_value=.58
+        p['Metallic'].default_value=.54
     return m
 
 
@@ -126,7 +129,7 @@ def rings(a,role,section,slot):
     m.from_pydata(verts,[],faces)
     m.update()
     uv = m.uv_layers.new(name='Transfer')
-    for mat in materials: m.materials.append(mat)
+    for mat in materials[:6]: m.materials.append(mat)
     for p,coords,idx in zip(m.polygons,uvs,indices):
         p.material_index = idx
         for loop,co in zip(p.loop_indices,coords): uv.data[loop].uv = co
@@ -225,7 +228,12 @@ def build():
     info['gearbox']=master_interface()
     case = bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
     core=np.array(case.dimensions)/2-case.modifiers['Edge radius'].width
-    shapes = {side:split_shape(case,side,D['wall']) for side in (-1,1)}
+    planes=[(p.normal.copy(),p.normal.dot(p.center)) for p in case.data.polygons]
+    # Densify only the unsaved background copy.
+    bpy.data.objects['transfer'].modifiers['Edge radius'].segments=5
+    bpy.context.view_layer.update()
+    case=bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
+    shapes = {side:split_shape(case,side,D['wall'],core,planes) for side in (-1,1)}
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.name = 'STRATOS / Transfer insert'

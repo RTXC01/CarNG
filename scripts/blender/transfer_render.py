@@ -56,15 +56,17 @@ def render():
     cam.data.type='ORTHO'
     views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
                train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
-               open_case=(.36,-1,.65),raking=(.39,-1,.49))
+               open_case=(.36,-1,.65),raking=(.39,-1,.49),
+               case_raking=(.46,1,.48),open_raking=(.36,-1,.65),inside=(.23,-1,.44))
     for title,direction in views.items():
         for o,base in parts.items():
             o.location=base
             role=o['role']
             if role.startswith('shell'):
-                o.hide_render=not (title=='case' or title=='open_case' and role=='shell_aft')
+                o.hide_render=not (title in ('case','case_raking') or
+                                   title in ('open_case','open_raking','inside') and role=='shell_aft')
                 continue
-            o.hide_render=title=='train' and role!='rotor'
+            o.hide_render=title=='inside' or (title=='train' and role!='rotor')
             if title=='exploded' and role!='rotor':
                 o.location.y+=(-1 if role.endswith('fore') else 1)*dict(
                     bearing=.067,carrier=.135,seal=.189)[role.split('_')[0]]

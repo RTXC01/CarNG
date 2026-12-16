@@ -5,23 +5,33 @@ from mathutils import Vector
 from math import radians
 
 
-def split_shape(case,side,wall):
+def split_shape(case,side,wall,core,planes):
     bm=bmesh.new()
     bm.from_mesh(case.data)
     bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
         dist=1e-7,plane_co=(0,0,0),plane_no=(0,side,0),clear_inner=True)
     bm.normal_update()
     bm.verts.index_update()
-    outer=[tuple(v.co) for v in bm.verts]
-    inner=[]
+    outer,inner=[],[]
+    # Intersect radial lines with the original 98 support planes. The
+    # additional arc samples stay inside the original corner envelope.
     for v in bm.verts:
-        normals=[list(f.normal) for f in v.link_faces]
-        distances=[wall]*len(normals)
-        if v.is_boundary:
-            normals.append([0,1,0])
-            distances.append(0)
-        step=np.linalg.lstsq(normals,distances,rcond=None)[0]
-        inner.append(tuple(np.array(v.co)-step))
+        anchor=Vector(np.clip(v.co,-core,core))
+        n=(v.co-anchor).normalized()
+        def distance(inset):
+            return min((d-normal.dot(anchor)-inset)/normal.dot(n)
+                       for normal,d in planes if normal.dot(n)>1e-5)
+        # Round off the ridge vertices, leaving tangent planes unchanged.
+        blend=1-max(map(abs,n))
+        trim=.0006*blend
+        outer.append(tuple(anchor+n*(distance(0)-trim)))
+        # Move the tangent stations too: the offset of a faceted corner
+        # meets the panel short of the exterior's tangent point. Keeping
+        # that point fixed would thicken the entire planar end wall.
+        for i in range(3):
+            if abs(n[i])<1e-5 and abs(anchor[i])>1e-5:
+                anchor[i]-=np.sign(anchor[i])*.002
+        inner.append(tuple(anchor+n*(distance(wall)-trim)))
     n=len(outer)
     outside=[tuple(v.index for v in f.verts) for f in bm.faces]
     inside=[tuple(i+n for i in reversed(f)) for f in outside]
@@ -54,7 +64,7 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
             if i==0 and side==-1:
                 # The input alone traverses the front wall, inside the sleeve.
                 radius=rows[i]['bore']-.001
-            bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=radius,depth=.16,
+            bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=radius,depth=.16,
                 location=(x,center[1],z),rotation=(radians(90),0,0))
             tool=bpy.context.object
             tool.data.materials.append(mats[4])
@@ -103,7 +113,7 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
         bpy.context.view_layer.objects.active=ob
         bpy.ops.object.mode_set(mode='EDIT')
         bpy.ops.mesh.select_all(action='SELECT')
-        bpy.ops.uv.smart_project(angle_limit=radians(55),island_margin=.004,scale_to_bounds=True)
+        bpy.ops.uv.smart_project(angle_limit=radians(35),island_margin=.005,scale_to_bounds=True)
         bpy.ops.object.mode_set(mode='OBJECT')
         layer=ob.data.uv_layers.active
         layer.name='Transfer'
@@ -114,6 +124,9 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
         mesh=ob.data
         normals=[c.vector.copy() for c in mesh.corner_normals]
         for f in mesh.polygons:
+            outward=f.center-Vector(np.clip(f.center,-core,core))
+            if f.material_index==4 and f.normal.dot(outward)<-.028:
+                f.material_index=6
             for i in f.loop_indices:
                 v=mesh.vertices[mesh.loops[i].vertex_index].co
                 n=(v-Vector(np.clip(v,-core,core))).normalized()

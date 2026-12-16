@@ -6,7 +6,8 @@ from transfer import ROOT,AXES,R,H,S,D,layout,calculate
 from evidence import sha,load
 
 WORK=ROOT/'builds/transfer'
-VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking']
+VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking',
+       'case_raking','open_raking','inside']
 IMAGES=VIEWS+['overlay']
 FILES={'source':'blender/master/STRATOS_TRANSFER_SOURCE.blend',
        'product':'blender/production/STRATOS_TRANSFER.blend'}
@@ -51,6 +52,7 @@ def validate(info):
     assert info['calculation']==calculate()
     m=info['mesh']
     assert m['objects']==23 and m['triangles']<40000 and m['vertices']>0
+    assert m['shell_self_crossings']==0 and m['carrier_seat_rays']==288
     assert 0<m['uv']['area']<1 and m['uv']['minimum']>0 and m['uv']['overlaps']==0
     assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers'))-m['subtotal_kg'])<.002
     budget=load('engineering/chassis/budget.json')['kg_and_point']['splitter and housing'][0]
@@ -70,6 +72,7 @@ def validate(info):
     stack=info['calculation']['stack_mm']
     case=info['case']
     assert abs(case['relieved_mm']-stack-case['after_stack_mm'])<.0002
+    assert abs(s['measured_tip_gap_mm']-stack-s['measured_after_stack_mm'])<.0002
     assert min(case['relieved_mm'],s['measured_tip_gap_mm'])>stack+.25
 
 

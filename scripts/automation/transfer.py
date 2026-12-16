@@ -112,7 +112,18 @@ def calculate(s=S):
         span = 2*outer-b['C']
         slope = (2*peak)*span**2/(16*210e9*I)
         assert slope<s['catalog']['inclination']
-        shear = 0 if a['index']==1 else 2*torque*a['seat']/(pi*(a['seat']**4-a['bore']**4))
+        def torsion(radius):
+            assert radius>a['bore']
+            return 2*torque*radius/(pi*(radius**4-a['bore']**4))*1e-6
+        shear = 0 if a['index']==1 else torsion(a['seat'])
+        # Screen either output end at full torque, separately. No net idler
+        # shaft torque under the balanced spur assumption.
+        ends={}
+        if a['index']==0:
+            ends['gearbox_land']=torsion(D['return_OD']/2)
+        if a['index']==2:
+            for name in ('front_dog_neck','rear_prop_neck'):
+                ends[name]=torsion(D['transfer']['journal_OD']/2)
         bins = []
         for f,rpm,load in duty:
             frac = peak*load/b['Cr_N']
@@ -125,7 +136,9 @@ def calculate(s=S):
         supports[a['name']] = dict(bearing=a['key'],balanced_N=round(reaction,1),
             high_side_N=round(peak,1),required_C_N=round(C,1),required_C0_N=round(C0,1),
             basic_L10_h=round(life,1),static_ratio=round(b['C0r_N']/peak,3),
-            journal_shear_MPa=round(shear/1e6,1),journal_slope_mrad=round(slope*1000,4),
+            journal_shear_MPa=round(shear,1),journal_slope_mrad=round(slope*1000,4),
+            end_shear_MPa={name:round(value,1) for name,value in ends.items()},
+            governing_nominal_shear_MPa=round(max([shear,*ends.values()]),1),
             dimensions_mm={k:round(v*1000,3) for k,v in reserves.items()},speed_screen=bins)
     polar = profile(s)
     return dict(pitch_diameter_mm=round(2000*R,4),module_mm=round(1000*MODULE,4),

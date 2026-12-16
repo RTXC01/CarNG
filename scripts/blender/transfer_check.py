@@ -66,7 +66,9 @@ def check_uv(coords):
         A=a@axes.transpose(0,2,1)
         B=b@axes.transpose(0,2,1)
         span=np.minimum(A.max(axis=1),B.max(axis=1))-np.maximum(A.min(axis=1),B.min(axis=1))
-        assert np.all(span.min(axis=1)<=1e-12),'UV overlap'
+        if not np.all(span.min(axis=1)<=1e-12):
+            problem=int(np.argmax(span.min(axis=1)))
+            raise AssertionError(('UV overlap',i[problem],j[problem],a[problem],b[problem]))
     return dict(area=round(float(areas.sum()),6),minimum=float(areas.min()),overlaps=0)
 
 
@@ -94,6 +96,18 @@ def inspect(objects):
         coords+=data['uv']
         if role=='shell':
             assert (o.location-Vector(H['transfer']['center'])).length<1e-6
+            assert 6 in data['mat']
+            shell=BVHTree.FromPolygons(data['pos'],data['tri'],all_triangles=True)
+            for i,j in shell.overlap(shell):
+                assert set(data['tri'][i]).intersection(data['tri'][j]),(k,i,j)
+            # Check the wall seating surface on each carrier footprint.
+            side=1 if k.endswith('aft') else -1
+            for a,(x,z) in zip(rows,AXES):
+                radius=(a['boss']-.002+a['seal'])/2
+                for t in np.arange(48)*tau/48:
+                    origin=Vector((x+radius*cos(t),Y,z+radius*sin(t)))-o.location
+                    hit=shell.ray_cast(origin,Vector((0,side,0)))[0]
+                    assert hit and abs(side*hit.y-a['wall'])<1e-6,(k,hit)
             continue
         a=rows[o['station']]
         assert o['support']==a['key']
@@ -107,6 +121,10 @@ def inspect(objects):
             assert np.isclose(r[np.isclose(abs(y),half)].max(),tip-S['tip_relief_radial'])
             assert np.isclose(abs(y[np.isclose(r,a['pocket'])]).min(),a['web'])
             assert np.allclose([y.min(),y.max()],[a['start'],a['end']])
+            if a['index']==2:
+                # Verify both end sections used by the torsion screen.
+                for end in (a['start'],a['end']):
+                    assert abs(2*r[np.isclose(y,end)].max()-D['transfer']['journal_OD'])<1e-7
             assert all(f.normal.y*side>.999 for side in (-1,1) for f in m.polygons
                        if all(abs(y[i]-side*half)<1e-6 for i in f.vertices)),k
         else:
@@ -123,6 +141,7 @@ def inspect(objects):
     bearings=calculate()['six_bearings_kg']
     budget=json.loads((root/'engineering/chassis/budget.json').read_text())['kg_and_point']['splitter and housing'][0]
     return dict(objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
+        shell_self_crossings=0,carrier_seat_rays=48*len(rows)*2,
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
         shell_kg=round(shell,3),subtotal_kg=round(steel+carrier+bearings+shell,3),
         remaining_kg=round(budget-steel-carrier-bearings-shell,3))
@@ -208,6 +227,7 @@ def sweep(objects):
         assert not any(hits(0,offset*S['backlash']*.3/R))
         assert all(hits(0,offset*S['backlash']*.8/R))
     return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
+                measured_after_stack_mm=round(gap*1000-calculate()['stack_mm'],4),
                 support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,
                 proxy_min_um=round(float(min(gaps))*1e6,2),
                 measured_tip_gap_mm=round(gap*1000,4),input_rays=128,
