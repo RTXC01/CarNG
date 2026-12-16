@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageChops
 from transfer import ROOT,AXES,R,H,S,D,layout,calculate
 from evidence import sha,load
 from seal_track import expected as expected_tracks
-from joints import fit,locations,J
+from joints import fit as tie_fit,locations,J
 
 WORK=ROOT/'builds/transfer'
 VIEWS=['hero','face','aft','top','closed','joint','unfastened','train','exploded','case','open_case','raking',
@@ -56,13 +56,18 @@ def overlay():
 
 def validate(info):
     assert info['calculation']==calculate()
+    assert 0<info['case']['tangent_inset_mm']<50
+    access=info['access']
+    assert len(access)==len(locations())
+    assert all(0<=row['blocked']<=49 and sum(row['hits'].values())>=row['blocked'] for row in access)
+    assert any('primary' in row['hits'] for row in access)
     m=info['mesh']
     assert m['objects']==49 and m['triangles']<51000 and m['vertices']>0
     assert m['shell_self_crossings']==0 and m['carrier_seat_rays']==288
     assert 0<m['uv']['area']<1 and m['uv']['minimum']>0 and m['uv']['overlaps']==0
     seats=m['joints'].copy()
     assert seats.pop('seat_samples')==24*J['facets'] and seats.pop('post_land_samples')==16*J['facets']
-    assert 0<=seats.pop('max_seat_error_um')<1 and seats==fit()
+    assert 0<=seats.pop('max_seat_error_um')<1 and seats==tie_fit()
     assert .35<m['posts_kg']<.5 and .2<m['screws_kg']<.3
     assert 0<m['thrust_kg']<.2
     assert abs(sum(m[k+'_kg'] for k in ('rotors','bearings','shell','carriers','thrust','posts','screws'))-m['subtotal_kg'])<.0025

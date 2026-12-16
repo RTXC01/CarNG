@@ -152,6 +152,8 @@ def main(stage):
     response=support.STAGE if stage else support.REPORT
     result['files'][tests+'support.json']=support_digest(response,stage)
     result['files']['tests/test_support.py']=sha('tests/test_support.py')
+    import housing
+    result['files'].update(housing.audit(insert,load(response),stage))
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'

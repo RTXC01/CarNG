@@ -41,7 +41,8 @@ def measure_case():
     after = min(gap(relief,tip),gap(half,tip-S['tip_relief_radial']))
     reserve = after*1000-calculate()['stack_mm']
     assert reserve>.25,reserve
-    return dict(planes=len(planes),square_mm=round(gap(half,tip)*1000,4),
+    return dict(planes=len(planes),tangent_inset_mm=round(case.modifiers['Edge radius'].width*1000,4),
+                square_mm=round(gap(half,tip)*1000,4),
                 relieved_mm=round(after*1000,4),after_stack_mm=round(reserve,4))
 
 
@@ -209,6 +210,41 @@ def assembly(a):
             part('thrust',washer,(7 if side<0 else 8)-k)
 
 
+def access():
+    """Probe the 100 mm forward removal path against actual master obstacles."""
+    from joints import J, DEPTH, locations
+    from mathutils.bvhtree import BVHTree
+    deps=bpy.context.evaluated_depsgraph_get()
+    trees={}
+    for o in bpy.context.scene.objects:
+        if o.name=='transfer' or o.type not in ('CURVE','MESH'): continue
+        if not any(c.name[:2] in ('20','21','22','23','24','25','26') for c in o.users_collection): continue
+        ob=o.evaluated_get(deps)
+        ys=[(ob.matrix_world@Vector(v)).y for v in ob.bound_box]
+        if min(ys)>Y-DEPTH+.001 or max(ys)<Y-DEPTH-.1: continue
+        m=ob.to_mesh()
+        if m.polygons:
+            trees[o.name]=BVHTree.FromPolygons([ob.matrix_world@v.co for v in m.vertices],
+                                             [tuple(f.vertices) for f in m.polygons])
+        ob.to_mesh_clear()
+    report=[]
+    for x,z in locations():
+        count=0
+        hits={}
+        samples=[(0,0)]+[(r*cos(a),r*sin(a)) for r in (.004,J['head_radius']+.0005)
+                          for a in np.arange(24)*tau/24]
+        for dx,dz in samples:
+            origin=Vector((x+dx,Y-DEPTH+.0005,z+dz))
+            blocked=False
+            for key,tree in trees.items():
+                if tree.ray_cast(origin,Vector((0,-1,0)),.1005)[0] is not None:
+                    hits[key]=hits.get(key,0)+1
+                    blocked=True
+            count+=int(blocked)
+        report.append(dict(blocked=count,hits=hits))
+    return report
+
+
 def master_interface():
     # Measure the original unchamfered layout rings and gearbox front plane.
     def coords(name):
@@ -240,6 +276,7 @@ def build():
     assert master==json.loads(report.read_text())['master_sha256']
     info = dict(master=master,case=measure_case(),calculation=calculate(),blender=bpy.app.version_string)
     info['gearbox']=master_interface()
+    info['access']=access()
     case = bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
     core=np.array(case.dimensions)/2-case.modifiers['Edge radius'].width
     planes=[(p.normal.copy(),p.normal.dot(p.center)) for p in case.data.polygons]
