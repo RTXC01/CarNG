@@ -13,6 +13,15 @@ class Packaging(unittest.TestCase):
         self.shaft=read('tests/validation/rear_shaft.json')
         self.drive=read('tests/validation/drive_section.json')
 
+    def test_preview_pixel_change(self):
+        from PIL import Image
+        from reproduce import same_pixels
+        original=Image.new('RGB',(16,16))
+        changed=original.copy()
+        changed.putpixel((15,15),(0,1,0))
+        with self.assertRaisesRegex(AssertionError,'altered preview'):
+            same_pixels('altered preview',original,changed)
+
     def test_analysis_replay(self):
         self.assertEqual(report(self.check),read('tests/validation/packaging.json'))
 
@@ -31,6 +40,16 @@ class Packaging(unittest.TestCase):
             with self.subTest(field=field),patch.dict(H['joint_study'],{field:value}):
                 with self.assertRaises(AssertionError):interfaces(self.drive,self.shaft)
 
+    def test_stops_against_measured_travel(self):
+        # The old report contains plausible positive reserves for a different stop.
+        for key,value in [('slip_min',.744),('slip_max',.790),('slip_min',.735),('slip_max',.8)]:
+            with self.subTest(stop=key,value=value),patch.dict(H['joint_study'],{key:value}):
+                with self.assertRaises(AssertionError):interfaces(self.drive,self.shaft)
+
+    def test_reject_stale_allowances(self):
+        self.shaft['allowances']['compression_mm']+=1
+        with self.assertRaisesRegex(AssertionError,'stale shaft'):interfaces(self.drive,self.shaft)
+
     def test_reject_legacy_stack(self):
         d=copy.deepcopy(self.drive)
         d['transfer']['net_after_gap_and_seal_mm']=.5
@@ -48,6 +67,11 @@ class Packaging(unittest.TestCase):
         for keys,value in [
             (('service','socket_box_obstructions','Service bolt'),['frame']),
             (('architecture','connections','Rear torque stay'),[]),
+            (('architecture','connections','Rear torque stay'),['Cradle']),
+            (('architecture','connections','Rear torque stay'),['engine','Main longeron.001']),
+            (('architecture','fluid_contacts','Fuel feed'),['Belly pan']),
+            (('architecture','fluid_contacts','Fuel feed'),['Cell can','engine','Belly pan']),
+            (('architecture','fluid_contacts','Line ferrule'),['Cooling run.001']),
             (('architecture','fluid_gaps','Fuel feed','mm'),4),
             (('architecture','face_offsets_mm','CV register.001 / Final drive'),3)]:
             with self.subTest(error=keys):

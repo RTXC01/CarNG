@@ -10,7 +10,14 @@ def auto(name): call(sys.executable,'scripts/automation/'+name+'.py')
 def blender(src,*args,build=False):
     first='--factory-startup' if build else str(root/'builds/STRATOS_MASTER.blend')
     call('blender-launcher.exe','-b',first,'-t','11','--python-exit-code','1','-P',str(root/'scripts/blender'/src),*args)
+def same_pixels(name,a,b):
+    assert a.size==b.size,name
+    delta=ImageChops.difference(a,b)
+    print(name,delta.getextrema())
+    assert delta.getbbox() is None,name
+
 if __name__=='__main__':
+    if not __debug__:raise RuntimeError('Assertions required')
     main(False)
     call(sys.executable,'tests/test_packaging.py')
     expected=load('tests/validation/blockout.json')
@@ -41,11 +48,17 @@ if __name__=='__main__':
     saved=load('tests/validation/production.json')
     for k in ('vertices','triangles','materials','source_objects','origin_m'): assert part[k]==saved[k],k
     views=['hero','front','rear','side','top','chase','fit','gears','layout','packaging','raking','systems','frame','cell']
+    blender('compare_part.py',build=True)
+    log=(root/'builds/compare_part.log').read_text()
+    assert log.splitlines()[-1]=='OK',log
+    print(log)
+    preview=root/'renders/comparison/cell_production.png'
+    with Image.open(preview) as im: reference=im.convert('RGB')
     blender('part_preview.py','--','--stage')
-    assert Image.open(root/'renders/comparison/cell_production.png').size==(1200,800)
+    with Image.open(preview) as im: rebuilt=im.convert('RGB')
+    assert reference.size==(1200,800)
+    same_pixels('cell_production',reference,rebuilt)
     blender('render.py','--','builds/rebuilt','100','22',*views)
     for name in views:
         a,b=[Image.open(root/folder/(name+'.png')).convert('RGB') for folder in ('renders/progress','builds/rebuilt')]
-        delta=ImageChops.difference(a,b)
-        print(name,delta.getextrema())
-        assert delta.getbbox() is None,name
+        same_pixels(name,a,b)

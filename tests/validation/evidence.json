@@ -39,18 +39,20 @@
     "references/orthographic/top.png": "eeb9271b3a6db67427587bed3041387fa6adcfe5aaec1323d7236a348504b03c",
     "scripts/automation/calibrate.py": "060b348e22a20bc3d0765b25f5141267adbd6bdc4f26cd053fdf40bb6045ef16",
     "scripts/automation/compare.py": "cc080a6d0dbbee6141406e59e563a40fcc157260d219f25c411b30d04b9c2950",
-    "scripts/automation/driveline.py": "4737efb3c2a36500477895a7bffea0a371c6597ed5776fa83bf875d8ada31232",
-    "scripts/automation/evidence.py": "e0ddf754763ceaa51758f27317b21568de8e18a6d848effc25bac1e3e5da0b39",
+    "scripts/automation/contracts.py": "c1217c064ae04c09c2742862f60de6abd4ed7f4052c695640694d6f5ce87310d",
+    "scripts/automation/driveline.py": "baae9d09ea433e6ee997a3be7af063c3146a2d0619a110e19529994291bcc500",
+    "scripts/automation/evidence.py": "ba481f780327bf82686f352b370ca6abace76c79a7910acd610f728c2df8909e",
     "scripts/automation/linkage.py": "3d1b8c7924b555b4719fb9ae815e3247e503a4330bab23d02c3b1488e0c5cd0d",
-    "scripts/automation/package.py": "d37deaf7cb4f138e40e455acc41ee6b4d4f9be51dc5e11d7ce5830f22171bf15",
-    "scripts/automation/reproduce.py": "98fbbfe407e4e3d7749ff4030e7f3c6e50dd0370dbc3f32012cc4a01949e9535",
+    "scripts/automation/package.py": "e6bf83bee5323237a00be5d52ec2173d4db6d0450ad84d1bb32310f5ea0196c6",
+    "scripts/automation/reproduce.py": "ce3ef2585730732f50f60929211f40baccf383ed7ce11caffa708c6fd0495e73",
     "scripts/automation/section.py": "bd6b0fed6cff2d62d89ebc6d2c105e981e3021bcb80859af535ca70776812037",
     "scripts/beamng/benchmark.lua": "28d34a218c79e268fdea8a82aabb6f410e87849a60fc002e58b73c2bc9c55dfe",
-    "scripts/blender/architecture.py": "f2af3c3bf238a27b61c2a86eef44111d264a53140a1687c435327b39f8104f64",
+    "scripts/blender/architecture.py": "3b34720bb3dd1e2060c5113feffe3f049d57cd86c727f192efc8f118e5b9dc24",
     "scripts/blender/body.py": "f03d0fff594c6aabf4165ad054bd2a716cadd91db394b72452c615466957e612",
     "scripts/blender/build.py": "1021d5abe70799e4ba7b3930df072aa7f5d2a04642617e7cd9644cc93b92319c",
     "scripts/blender/cab.py": "1f29ee784713af788e99ac9df6717ed40f3fc04f894e62bda59ff842fb4e2737",
     "scripts/blender/check.py": "3c62088c3513ffb02ada1e5e6670a8d54deecef2059d9d6f385fbff29e3be9e9",
+    "scripts/blender/compare_part.py": "01334e9b2632c2a4633ccfe59be66698df632efb6577009fe2d35774bd56d08c",
     "scripts/blender/library.py": "c5e8a540684d22516df00af8d051207da364d5ecfdb9eaeeda5decc08dd0cb2f",
     "scripts/blender/occupants.py": "c60bbced783f33654ecc6fa027ea0a948229d330fde04362977d83e570997d7b",
     "scripts/blender/package.py": "0b1c00516ebe7866165b1dbf8e8fc814aeb34d309d5e99cba9ab20f8690a2f2b",
@@ -73,6 +75,6 @@
     "tests/validation/rear_shaft.json": "d0baa5290093d5d905de5a836a24fe1ee4792bf55c92b38b494d8bb6e4de8511",
     "tests/validation/plan.json": "74c1283199089ba202dd7c821c987cc2b1fa308ec49a54a079e4baf430e9df70",
     "tests/validation/packaging.json": "5ea1e48ed4cfa5a76e7c4960a4d1863a35a8f99c5c6f57fd354db7e65b3dfb35",
-    "tests/test_packaging.py": "a2725e35b965e3786a96ddd41cffcd7704b24dca6dfb46eae66b622036c37e17"
+    "tests/test_packaging.py": "42097b50d48cbec35a3982fd60ac7d4b75300ecd2a9092dcad254e926e903876"
   }
 }

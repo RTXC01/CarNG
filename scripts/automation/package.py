@@ -71,8 +71,12 @@ def ratings(metrics):
 def interfaces(metrics,shaft):
     j=H['joint_study']
     torque=metrics['transfer']['peak_input_Nm']*j['torque_factor']
-    theta=radians(max(v['angle_deg'] for v in metrics['rear_joint_demand'].values())+j['angle_allowance_deg'])
-    assert theta<=radians(j['working_deg'])
+    from contracts import shaft_margins
+    margins=shaft_margins(j,shaft)
+    assert margins==shaft['allowances'],'stale shaft allowances'
+    angles=[shaft['max_'+end][end+'_deg'] for end in ('pinion','transfer')]
+    assert angles==[metrics['rear_joint_demand'][end]['angle_deg'] for end in ('pinion','transfer')]
+    theta=radians(max(angles)+j['angle_allowance_deg'])
     boot=j['boot_offset']*cos(theta)-j['boot_radius']*sin(theta)-j['width']/2-j['bolt_height']
     # The internal slip tube is specified by the distance from the rear CV to its splined nose.
     stop=j['slip_start']
@@ -86,7 +90,7 @@ def interfaces(metrics,shaft):
     p=np.array(H['pinion'])-H['rear_output']
     p[1]-=2*(j['face_to_center']+j['register_release'])
     release=np.linalg.norm(p)-j['slip_min']
-    assert release>0 and min(shaft['allowances'].values())>0
+    assert release>0
     bench=max(D['input_engagement'],D['return_engagement'])+.005
     return dict(cv_demand_Nm=round(torque,1),projected_Nm=round(torque/cos(theta),1),
         boot_to_fastener_axial_mm=round(boot*1000,2),

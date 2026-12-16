@@ -37,10 +37,8 @@ for z in [-v['suspension']['front']['droop'],0,v['suspension']['front']['bump']]
     cases['front'].append(dict(z_mm=round(z*1000),camber_deg=round(math.degrees(math.atan2(a['M'][0,2],a['M'][0,0])),3),
        track_mm=round(2000*a['c'][0],2),spring_length_mm=round(1000*norm(a['foot']-h['front']['shockTop']),2)))
 assert cases['constraint_residual_mm']<1e-5
-cases['allowances']={'angle_margin_deg':round(j['working_deg']-j['angle_allowance_deg']-max(cases['max_transfer']['transfer_deg'],cases['max_pinion']['pinion_deg']),3),
- 'compression_mm':round(cases['shortest']['length_mm']-1000*(j['slip_min']+j['travel_allowance']),3),
- 'extension_mm':round(1000*(j['slip_max']-j['travel_allowance'])-cases['longest']['length_mm'],3)}
-assert min(cases['allowances'].values())>0
+from contracts import shaft_margins
+cases['allowances']=shaft_margins(j,cases)
 out=json.dumps(cases,indent=2)
 print(out)
 (root/'tests/validation/rear_shaft.json').write_text(out+'\n')

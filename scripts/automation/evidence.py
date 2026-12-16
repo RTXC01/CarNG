@@ -28,10 +28,8 @@ def screen(report,master):
         assert min(m[k][0] for k in ('helmet_to_tube_mm','helmet_to_roof_mm','helmet_to_headrest_mm'))>0
     assert len(report['interference'])==9
     arch=report['architecture']
-    assert len(arch['connections'])==28 and all(arch['connections'].values())
-    assert len(arch['fluid_contacts'])==7 and len(arch['face_offsets_mm'])==4
-    assert max(map(abs,arch['face_offsets_mm'].values()))<.01
-    assert len(arch['fluid_gaps'])==3 and min(t['mm'] for t in arch['fluid_gaps'].values())>10
+    from contracts import verify_architecture
+    verify_architecture(arch)
     assert arch['frame_stock']['segments']>100
     tools=report['service']['socket_box_obstructions']
     assert len(tools)==4 and not any(tools.values())

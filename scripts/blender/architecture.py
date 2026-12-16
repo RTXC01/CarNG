@@ -26,37 +26,11 @@ def verify(geometry,scene,h):
     def contacts(n):
         tree=geometry[n][1]
         return sorted(k for k,(a,t) in geometry.items() if t and n!=k and tree.overlap(t))
-    def family(prefix):
-        return [n for n in geometry if n.split('.')[0]==prefix]
-    paths={}
-    for prefix,mates,count in [('Cooling run',{'Line ferrule','engine','radiator'},2),
-                                ('Fuel feed',{'engine','Cell can'},1),
-                                ('Line ferrule',{'Cooling run'},4)]:
-        assert len(family(prefix))==count
-        for n in family(prefix):
-            paths[n]=contacts(n)
-            assert {k.split('.')[0] for k in paths[n]}==mates,(n,paths[n])
-    supports={}
-    for tag,mates,count in [
-        ('Cell bracket',['Cell saddle','Main longeron'],2),
-        ('Cell stud',['Cell strap','Cell saddle'],4),
-        ('Rear torque stay',['engine','Main longeron'],2),
-        ('Roof V',['Occupant cell','Bulkhead'],2),
-        ('Tail post',['Rear stay','Main longeron'],2),
-        ('Diff foot',['front_diff',('Diff tie','Diff strut')],4),
-        ('Diff strut',['Main longeron','Diff tie'],2),
-        ('Engine bearer',['Main longeron','engine'],2),
-        ('Service shoe',['Cassette bracket','Service bolt'],2),
-        ('Lower shock saddle',['Piston',('lower A arm','Box trailing arm','Wishbone web')],4),
-        ('Axle upper ear',['Upper link','Axle housing'],2)]:
-        assert len(family(tag))==count
-        for n in family(tag):
-            hits=contacts(n)
-            supports[n]=hits
-            assert all(any(k.startswith(m) for k in hits) for m in mates),(n,hits)
+    from contracts import SUPPORTS,FLUIDS,FACES,verify_architecture
+    paths={n:contacts(n) for n in FLUIDS}
+    supports={n:contacts(n) for n in SUPPORTS}
     gaps={}
-    for a,b,axis in [('transfer','CV register',1),('CV register.001','Final drive',1),
-                     ('Service shoe','transfer',2),('Service shoe.001','transfer',2)]:
+    for a,b,axis in FACES:
         distance=geometry[b][0][:,axis].min()-geometry[a][0][:,axis].max()
         gaps[a+' / '+b]=round(float(distance*1000),4)
         assert abs(distance)<.00001,gaps
@@ -75,5 +49,7 @@ def verify(geometry,scene,h):
                 if (arr.max(0)<np.minimum(a,b)-.10).any() or (arr.min(0)>np.maximum(a,b)+.10).any():continue
                 best=min(best,(min(tree.find_nearest(p)[-1] for p in pts)-r,key))
         margins[n]=dict(mm=round(1000*best[0],3),nearest=best[1])
-    return dict(connections=supports,fluid_contacts=paths,face_offsets_mm=gaps,
+    result=dict(connections=supports,fluid_contacts=paths,face_offsets_mm=gaps,
                 fluid_gaps=margins,frame_stock=tube_inventory(scene))
+    verify_architecture(result)
+    return result
