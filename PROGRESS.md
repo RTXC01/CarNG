@@ -1,6 +1,14 @@
 # Checkpoint • 2026-12-16
 
-## Phase 03 · Idler stiffness and stops
+## Phase 03 · Coupled idler supports
+
+Resumed 2d5fb7d. Checkpoints ae8f34e, fd85368 and 7a55407 led to the [production insert](blender/production/STRATOS_TRANSFER.blend) and [driven source](blender/master/STRATOS_TRANSFER_SOURCE.blend) at c98a089. Inspect the [carrier](renders/transfer/carrier.png), [thrust stack](renders/transfer/thrust.png), [coupled study](docs/SUPPORT.md) and [measurements](tests/validation/support.json). The vehicle master e1eb1eba, rear-mid V8 and gearbox, styling and hardpoints remain unchanged.
+
+Both support feet now reach 82 mm radius and the one-sided gap is 325 ± 20 µm. The earlier fit predicted binding under load. Minimum modeled hot gap across flared trials is 58.85 µm. Refined axis inclination is 0.432 mrad under assumed local restraint, with 1.404 mrad local surface slope. Distant restraint gives **1.820 mrad axis inclination**. The subtotal is 54.488 kg, 5.488 kg over allocation. All 34 tests passed. Replayed the numerical and geometry results. Both MCP services answered. BeamNG at the menu with zero vehicles. No deployment.
+
+Keep Phase 03 open. Next, establish restraint with actual cover joints and all three bearing reactions. Obtain roller and ring geometry, verify the impact of the new float, retention, lubrication and loaded tip clearance. Continue the [open hardware, mass and chassis checks](docs/KNOWN_ISSUES.md). Use [README](README.md) for reproduction. Earlier washer, support and mass figures below are historical.
+
+## Earlier Phase 03 · Idler stiffness and stops
 
 The second and final review of 12680d6 scored 9.0/10. The follow-up fixes validation of the severe result even when the summary is rebuilt. The 36 mm candidate still exceeds the reference under the severe pressure assumption. No third review.
 

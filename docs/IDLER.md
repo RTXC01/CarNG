@@ -2,7 +2,9 @@
 
 [Idler and washers](../renders/transfer/idler.png) · [Exploded supports](../renders/transfer/thrust.png) · [Solid calculation](../tests/validation/idler.json) · [Reopened assembly](../tests/validation/transfer.json)
 
-The 36 mm bore is a **candidate**. Retain the 90 mm journals, 14 mm web, bearing stations, 22 teeth, pitch radius and V8 layout. The 48 mm bore had little remaining inclination margin under uneven pressure. A 56 mm weight-saving trial exceeded the reference. Reducing the bore adds about 0.645 kg and two bronze washers add another 0.120 kg. The complete current transfer subtotal of 54.024 kg still excludes hardware and oil.
+The [coupled support study](SUPPORT.md) supersedes the earlier cover, travel and mass assumptions. The prescribed loads below remain useful for comparison.
+
+The 36 mm bore is a **candidate**. Retain the 90 mm journals, 14 mm web, bearing stations, 22 teeth, pitch radius and V8 layout. The 48 mm bore had little remaining inclination margin under uneven pressure. A 56 mm weight-saving trial exceeded the reference. Reducing the bore adds about 0.645 kg and two bronze washers add another 0.109 kg. The current transfer subtotal of 54.488 kg still excludes hardware and oil.
 
 ## Evidence behind the change
 
@@ -30,20 +32,20 @@ The 1 mm, order 48 edge case and 0.75 mm, order 64 repeat agree within 0.5% on t
 
 ## Axial stops
 
-The two 48 × 84 × 1.85 mm bronze rings have a 0.2 mm deep oil groove facing the rotor. Treat each as a stationary facing bonded to a solid inner cover, with bond and finish included in the installed thickness. The model omits the bond layer. Bond retention, anti-rotation, oil supply, axial loads, pressure × speed rating, wear and the ability to service the facings remain open. Other shafts still require their own restraints.
+The two 48 × 84 × 1.675 mm bronze rings have a 0.2 mm deep oil groove facing the rotor. Treat each as a stationary facing bonded to a solid inner cover, with bond and finish included in the installed thickness. The model omits the bond layer. Bond retention, anti-rotation, oil supply, axial loads, pressure × speed rating, wear and the ability to service the facings remain open. Other shafts still require their own restraints.
 
-After assembly, selectively fit each side to 0.150 ± 0.020 mm about the design center, measured at the two lands. This is a required fit assumption. The generic housing tolerances alone cannot deliver it. The calculation charges 110 K expansion of a steel half-length and bronze ring against a cold cover, plus up to 11.03 µm of elastic axial motion. At 12 and 18 µm/m/K the remaining hot centered gap is **46.67 µm**. The opposite limit heats the aluminum case alone at 23 µm/m/K, allowing **317.65 µm** one-sided travel including flex. Replacing the 250 µm movement term where exceeded leaves 0.928 mm estimated pocket reserve. Confirm distortion and thermal state separately.
+After assembly, selectively fit each side to 0.325 ± 0.020 mm about the design center, measured at the two lands. This is a required fit assumption. The generic housing tolerances alone cannot deliver it. The calculation charges 110 K expansion of a steel half-length and bronze ring against a cold cover, plus up to 11.03 µm of elastic axial motion. At 12 and 18 µm/m/K the remaining hot centered gap is **222.02 µm before cover deformation**. The opposite limit heats the aluminum case alone at 23 µm/m/K, allowing **492.65 µm** one-sided travel including flex. Replacing the 250 µm movement term where exceeded leaves 0.753 mm estimated pocket reserve. Confirm distortion and thermal state separately.
 
-The nominal Blender sweep moves the idler to ±140 µm, 10 µm short of each stop, for 96 steps per pitch. Both meshes, the eight local support parts and two covers are checked. The rotor deliberately intersects each washer at ±200 µm. A total of 192 paired land and backing probes check the cold geometry. These checks do not model hot displacement or thrust contact forces.
+The nominal Blender sweep moves the idler to ±315 µm, 10 µm short of each stop, for 96 steps per pitch. Both meshes, the eight local support parts and two covers are checked. The rotor deliberately intersects each washer at ±375 µm. A total of 192 paired land and backing probes check the cold geometry. These checks do not model hot displacement or thrust contact forces.
 
-The extended sweep adds 768 poses. It translates the idler in both directions to each listed limit for 96 angles per pitch. Each virtual facing is scaled axially at a fixed backing plane. At zero rotation, the rotor clears that stop 5 µm before it and overlaps 5 µm beyond. At the exact stop, intersection checks exclude the two intended thrust interfaces. The other six supports, two gears and both covers remain active. The 320 µm proxy rounds the thermal estimate upward and leaves all obstacles cold. It serves only as a travel check.
+The extended sweep adds 768 poses. It translates the idler in both directions to each listed limit for 96 angles per pitch. Each virtual facing is scaled axially at a fixed backing plane. At zero rotation, the rotor clears that stop 5 µm before it and overlaps 5 µm beyond. At the exact stop, intersection checks exclude the two intended thrust interfaces. The other six supports, two gears and both covers remain active. The 750 µm proxy covers the additional displacement from the coupled study and leaves all obstacles cold. It serves only as a travel check.
 
 | One-sided stroke | Idler tip to cover | Return / output mesh | Carrier | Bearing / seal |
 |---|---:|---:|---:|---:|
-| 130 µm, tight | 19.089 mm | 0.185 / 0.185 mm | 1.870 mm | 25 / 25 µm |
-| 150 µm, nominal | 19.071 mm | 0.185 / 0.185 mm | 1.850 mm | 25 / 25 µm |
-| 170 µm, loose | 19.053 mm | 0.185 / 0.185 mm | 1.830 mm | 25 / 25 µm |
-| 320 µm, thermal proxy | 18.918 mm | 0.185 / 0.185 mm | 1.680 mm | 25 / 25 µm |
+| 305 µm, tight | 18.931 mm | 0.185 / 0.185 mm | 1.695 mm | 25 / 25 µm |
+| 325 µm, nominal | 18.913 mm | 0.185 / 0.185 mm | 1.675 mm | 25 / 25 µm |
+| 345 µm, loose | 18.895 mm | 0.185 / 0.185 mm | 1.655 mm | 25 / 25 µm |
+| 750 µm, thermal proxy | 18.529 mm | 0.185 / 0.185 mm | 1.250 mm | 25 / 25 µm |
 
 These are sampled minima. The cover check uses the two tip envelope breaks every half degree. Each mesh check uses idler flank and tip vertices within 108 mm of the other axis against its triangles. The carrier check uses vertices in both directions, and the bearing and seal checks use the journal polygon at each part’s midplane. The latter are graphics clearances. Distances can miss closer points between samples. Full triangle intersection checks ran at every pose. The 0.417 mm centered margin in the [transfer record](TRANSFER.md) applies to the whole train after allowances.
 

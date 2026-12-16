@@ -124,3 +124,9 @@ The special-mode sequence rendered a baseline, repeated that camera after layout
 
 ## Clean index replay • 84782d4f
 On this host the disposable checkout reproduced all eleven 100% 22-sample views at zero maximum decoded RGB difference. The measured report matched in full after excluding the Blender binary SHA-256. Regenerated calibration, comparisons and both analytical reports passed the manifest. The verifier rejected six corrupted report variants, each missing a guide, wheel, interference entry, occupant, or packed image, or carrying a false master hash. See the [replay script](../scripts/automation/reproduce.py).
+
+## 2026-12-16 · Loaded carrier candidate c98a089
+
+The staged and committed audits and 34 tests passed. The [coupled report](../tests/validation/support.json) covers 15 solutions with independently checked pressure compatibility and resultant. All 20 [prescribed cases](../tests/validation/idler.json) were also recomputed. Replaying the coupled study reproduced the report. A separate Blender geometry replay matched the promoted materials, normals, UVs, driver, positions, mass and contact results. Visual review of the 16 production images included the overlay and alternate lighting. No pixel replay claimed for this revision.
+
+The [reopened mesh report](../tests/validation/transfer.json) has zero atlas overlaps, zero swept clashes and 39,764 triangles. The support checks include 192 outside foot probes, 384 neighboring gear comparisons, 192 near-stop positions and 768 limiting positions. The 750 µm extension leaves 1.250 mm sampled carrier gap. The [engineering record](SUPPORT.md) distinguishes those geometric checks from the failed distant-restraint and soft-foundation calculations. No in-game testing.
