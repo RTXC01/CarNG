@@ -5,7 +5,7 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-The [idler stiffness and travel study](docs/IDLER.md) covers the 40 mm bore, two grooved thrust washers and elastic calculations. View the [isolated idler](renders/transfer/idler.png) and [exploded stack](renders/transfer/thrust.png). The numerical replay uses SciPy 1.18.1 as described in the study.
+The [idler stiffness and travel study](docs/IDLER.md) covers the 36 mm bore, two grooved thrust washers and elastic calculations. View the [isolated idler](renders/transfer/idler.png) and [exploded stack](renders/transfer/thrust.png). The numerical replay uses SciPy 1.18.1 as described in the study.
 
 The [transfer hardware study](docs/TRANSFER.md) adds an [editable driven assembly](blender/master/STRATOS_TRANSFER_SOURCE.blend) and a [separate production mesh](blender/production/STRATOS_TRANSFER.blend) registered to the vehicle master. Inspect the [open case](renders/transfer/open_case.png), [supports](renders/transfer/exploded.png) and [pitch overlay](renders/transfer/overlay.png). The vehicle master retains the baseline pitch model. Run `python -m unittest discover -s tests -v` for the whole suite and `python scripts/automation/transfer_replay.py --render` to replay the transfer alone.
 
