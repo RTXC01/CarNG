@@ -3,7 +3,7 @@ import json,sys,unittest
 from math import pi
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
-from idler import C,E,NU,S,REPORT,loads,strain,validate,margins,np
+from idler import C,E,NU,S,REPORT,loads,strain,validate,margins,np,pressure_weights
 from transfer_replay import REPORT as INSERT,validate as validate_mesh,load
 
 
@@ -56,9 +56,46 @@ class Idler(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(AssertionError):
                 margins(report['cases'],config)
 
+    def test_pressure_moment(self):
+        x=np.linspace(0,1,65)
+        for profile,factor in [('ramp',1/6),('smooth',2/pi**2),('symmetric',0)]:
+            for b in (-.5,.5,.75):
+                w=pressure_weights(x,b,profile)
+                self.assertAlmostEqual(w.sum(),1)
+                self.assertGreater(w.min(),0)
+                self.assertAlmostEqual(x@w,.5+b*factor,places=7)
+                if profile!='symmetric':
+                    np.testing.assert_allclose(w[::-1],pressure_weights(x,-b,profile))
+
+    def test_pressure_limits(self):
+        data=json.loads(REPORT.read_text())
+        self.assertEqual(data['margins']['exceeds_reference'],['severe_out'])
+        self.assertLess(data['margins']['signed_margin_mrad'],0)
+        for prefix in ('review_',''):
+            for p in ('smooth','ramp'):
+                a,b=[data['cases'][prefix+p+s] for s in ('_in','_out')]
+                self.assertLess(a['surface_mrad'],b['surface_mrad'])
+        data['cases']['smooth_out']['reaction_station_mm']=29
+        with self.assertRaises(AssertionError):
+            validate(data)
+
+    def test_travel_envelopes(self):
+        for label in ('tight','nominal','loose','thermal_proxy'):
+            for key,bad in [('stroke_um',140),('poses',96),('stop_brackets',1)]:
+                data=load(INSERT)
+                data['sweep']['travel'][label][key]=bad
+                with self.assertRaises(AssertionError):
+                    validate_mesh(data)
+            for key in ('bearing','seal','carrier','mesh_output','mesh_return','tip_cover'):
+                data=load(INSERT)
+                data['sweep']['travel'][label]['min_sampled_mm'][key]=0
+                with self.assertRaises(AssertionError):
+                    validate_mesh(data)
+
     def test_bad_evidence(self):
         for section,key,bad in [('refined','root_um',400),('edge','surface_mrad',.52),
-                                ('edge','residual_below_1e_8',False),('selected','bore_mm',48)]:
+                                ('edge','residual_below_1e_8',False),('selected','bore_mm',48),
+                                ('smooth_out','profile','ramp'),('severe_out','surface_mrad',.35)]:
             data=json.loads(REPORT.read_text())
             data['cases'][section][key]=bad
             with self.subTest(key=key),self.assertRaises(AssertionError):

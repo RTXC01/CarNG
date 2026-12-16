@@ -189,10 +189,11 @@ def assembly(a):
         h = a['seal']
         # Circumscribe the journal even when polygon flats face moving vertices.
         q=a['proxy']
-        part('bearing',[(t,q,0),(t,u-.0006,2),(t+.0006,u,2),(outside,u,0),(outside,q,5)],0)
+        # Spend the buried bearing-envelope bevel on the visible seal lip.
+        part('bearing',[(t,q,0),(t,u,2),(outside,u,0),(outside,q,5)],0)
         part('carrier',[(t,u,4),(t,v-.001,0),(t+.001,v,4),
                         (w-.002,v,0),(w,v-.002,4),(w,h,5),(outside,h,4),(outside,u,4)],1)
-        part('seal',[(outside,q,5),(outside,h,5),(e,h,3),(e,q,5)],2)
+        part('seal',[(outside,q,5),(outside,h,5),(e,h,3),(e,h-.002,5),(e,q,5)],2)
         if a['index']==1:
             d=S['idler_thrust']
             inside,outside_r=d['inner'],d['outer']

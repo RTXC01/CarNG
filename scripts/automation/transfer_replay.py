@@ -64,6 +64,20 @@ def validate(info):
     assert s['surface_clashes']==0 and s['both_flanks_engage_at_ride'] and s['half_pitch_fault_detected']
     assert info['driver_cases']==5 and s['input_rays']>=128
     assert s['support_pairs']==20 and s['legacy_clashes_detected']==12
+    travel=s['travel']
+    fit=S['idler_thrust']['fit_each']*1e6
+    gap=S['idler_thrust']['float_each']*1e6
+    limits=dict(tight=gap-fit,nominal=gap,loose=gap+fit,thermal_proxy=320)
+    assert set(travel)==set(limits) and s['seal_bands']==6
+    for label,stroke in limits.items():
+        case=travel[label]
+        assert abs(case['stroke_um']-stroke)<.01 and case['stop_brackets']==2
+        assert case['poses']==2*s['steps_per_pitch']
+        clearance=case['min_sampled_mm']
+        assert set(clearance)=={'bearing','seal','carrier','mesh_output','mesh_return','tip_cover'}
+        assert min(clearance.values())>0 and clearance['tip_cover']>info['calculation']['stack_mm']
+        assert all(abs(clearance[key]-S['proxy_radial_gap']*1000)<.001 for key in ('bearing','seal'))
+        assert abs(clearance['carrier']-(1000*S['pocket_gap']-stroke/1000))<.002
     assert s['thrust_rays']==192 and s['overtravel_clashes']==2 and s['shifted_poses']==2*s['steps_per_pitch']
     assert len(s['end_gaps_um'])==2 and all(abs(g-S['idler_thrust']['float_each']*1e6)<.5
                                            for g in s['end_gaps_um'])

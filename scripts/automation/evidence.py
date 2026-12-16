@@ -90,7 +90,10 @@ def main(stage):
     result['files'].update(audit_transfer(master,stage))
     import idler
     calculation=idler.STAGED if stage else idler.REPORT
-    idler.validate(load(calculation))
+    study=load(calculation)
+    idler.validate(study)
+    insert=load('builds/transfer/checked.json' if stage else tests+'transfer.json')
+    assert insert['sweep']['travel']['thermal_proxy']['stroke_um']>=study['margins']['open_max_um']
     result['files'][tests+'idler.json']=sha(calculation)
     result['files']['tests/test_idler.py']=sha('tests/test_idler.py')
     path=tests+'evidence.json'

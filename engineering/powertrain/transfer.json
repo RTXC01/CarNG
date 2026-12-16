@@ -25,7 +25,7 @@
   "boss_wall": 0.006,
   "boss_clearance": 0.002,
   "seal_section": 0.006,
-  "idler_bore": 0.040,
+  "idler_bore": 0.036,
   "idler_thrust": {
     "inner": 0.024, "outer": 0.042, "float_each": 0.00015,
     "fit_each": 0.00002, "bronze_kg_m3": 8800,

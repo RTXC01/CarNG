@@ -1,7 +1,7 @@
 """Reopen both files, drive the three original rotors and sweep baked triangles."""
 import bpy, bmesh, json, traceback, sys, hashlib
 from pathlib import Path
-from math import tau,pi,sin,cos
+from math import tau,pi,sin,cos,hypot
 from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
@@ -140,6 +140,10 @@ def inspect(objects):
                 bounds[role]=[d['inner'],d['outer'],face,a['wall']]
                 groove=np.isclose(r,d['groove_radius'])
                 assert groove.sum()==2*N and np.allclose(abs(y[groove]),face+d['groove_depth'],atol=1e-7)
+            if role=='seal':
+                band=[v for f in m.polygons if f.material_index==3 for v in f.vertices]
+                assert np.allclose([r[band].min(),r[band].max()],[a['seal']-.002,a['seal']])
+                assert np.allclose(abs(y[band]),t+D['seal_width'])
             assert np.allclose([r.min(),r.max(),min(abs(y)),max(abs(y))],bounds[role],atol=1e-7)
             assert np.all(y*(1 if k.endswith('aft') else -1)>0)
     print(total_vol,count,file=log,flush=True)
@@ -155,6 +159,79 @@ def inspect(objects):
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
         shell_kg=round(shell,3),thrust_kg=round(thrust,3),subtotal_kg=round(subtotal,3),
         remaining_kg=round(budget-subtotal,3))
+
+
+def travel_screen(data,tree,station,objects,shells):
+    """Rigid offsets. Check exact axial stops independently of intended contact."""
+    d=S['idler_thrust']
+    fore,aft=('stratos_idler_thrust_'+end for end in ('fore','aft'))
+    fixed={name:bvh for name,bvh in station.items() if name not in (fore,aft)}
+    x,z=AXES[1]
+    samples=96
+    travel={}
+    p=np.asarray(data[1]['pos'])
+    radius=np.linalg.norm(p[:,[0,2]],axis=1)
+    teeth=[Vector(v) for v in p[radius>.08]]
+    carrier_points={name:[Matrix(objects[name]['world'])@Vector(v) for v in objects[name]['pos']]
+                    for name in fixed if '_carrier_' in name}
+    web=[Vector(v) for v in p[(radius<=rows[1]['pocket']+.0011)]]
+    for label,stroke in [('tight',d['float_each']-d['fit_each']),
+                         ('nominal',d['float_each']),('loose',d['float_each']+d['fit_each']),
+                         ('thermal_proxy',.00032)]:
+        # Select the installed facing thickness at the same backing plane.
+        # For the hot envelope only, use virtual stop planes with cold obstacles.
+        gaps={}
+        for side,key in ((-1,fore),(1,aft)):
+            ob=objects[key]
+            pts=np.array(ob['pos'])
+            a=rows[1]
+            factor=(a['wall']-a['end']-stroke)/(a['wall']-a['end']-d['float_each'])
+            pts[:,1]=side*a['wall']+factor*(pts[:,1]-side*a['wall'])
+            stop=BVHTree.FromPolygons([Matrix(ob['world'])@Vector(v) for v in pts],
+                                      ob['tri'],all_triangles=True)
+            assert not tree(1,0,side*(stroke-.000005)).overlap(stop)
+            assert tree(1,0,side*(stroke+.000005)).overlap(stop)
+            # At exact contact exclude just the intended thrust faces. Use the
+            # complete production triangles for all other intersection tests.
+            shift=side*stroke
+            def measure(name,values):
+                gaps[name]=min(gaps.get(name,1.),min(values))
+            measure('tip_cover',(shell.find_nearest(Vector((x+r*cos(t),Y+shift+s*w,z+r*sin(t))))[3]
+                    for shell in shells for s in (-1,1)
+                    for w,r in [(relief,tip),(half,tip-S['tip_relief_radial'])]
+                    for t in np.arange(720)*tau/720))
+            for j in range(samples):
+                theta=j*tau/N/samples
+                gear=tree(1,-theta,shift)
+                neighbors=[tree(0,theta),tree(2,theta)]
+                assert all(not gear.overlap(target) for target in [*fixed.values(),*shells,*neighbors])
+                M=Matrix(data[1]['world'])@Matrix.Rotation(-theta,4,'Y')
+                M.translation.y+=shift
+                # Sample the two tooth contact zones and each support separately.
+                rim=[M@v for v in teeth]
+                for other,i in zip(neighbors,(0,2)):
+                    ox,oz=AXES[i]
+                    pts=[q for q in rim if (q.x-ox)**2+(q.z-oz)**2<.108**2]
+                    measure('mesh_'+rows[i]['name'],(other.find_nearest(q)[3] for q in pts))
+                hub=[M@v for v in web]
+                for name,target in fixed.items():
+                    # The bearing and seal span the straight journal. Sample
+                    # actual polygon generators halfway along each contact band.
+                    kind=name.split('_')[2]
+                    if kind=='carrier':
+                        measure(kind,(target.find_nearest(q)[3] for q in hub))
+                        measure(kind,(gear.find_nearest(q)[3] for q in carrier_points[name]))
+                    else:
+                        section=objects[name]['pos']
+                        mid=(min(v[1] for v in section)+max(v[1] for v in section))/2
+                        ring=[q for q in hub if abs(q.y-Y-shift-a['web'])<1e-6 and
+                              abs(hypot(q.x-x,q.z-z)-a['seat'])<1e-6]
+                        assert len(ring)==3*N
+                        measure(kind,(target.find_nearest(Vector((q.x,Y+mid,q.z)))[3] for q in ring))
+        assert min(gaps.values())>0
+        travel[label]=dict(stroke_um=round(stroke*1e6,2),poses=2*samples,
+                           stop_brackets=2,min_sampled_mm={k:round(v*1000,5) for k,v in gaps.items()})
+    return travel
 
 
 def sweep(objects):
@@ -246,6 +323,7 @@ def sweep(objects):
                     raise AssertionError(('rotor / housing clash',i,j,theta,len(collision),
                                           [data[j]['pos'][v] for v in data[j]['tri'][u]]))
         return [bool(gears[i].overlap(gears[1])) for i in (0,2)]
+    travel=travel_screen(data,tree,supports[1],objects,shells)
     steps=96
     for j in range(steps):
         theta=j*tau/N/steps
@@ -263,7 +341,7 @@ def sweep(objects):
     return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
                 measured_after_stack_mm=round(gap*1000-calculate()['stack_mm'],4),
                 thrust_rays=len(readings),end_gaps_um=[round(float(f(readings))*1e6,1) for f in (min,max)],
-                overtravel_clashes=2,shifted_poses=steps*2,
+                overtravel_clashes=2,shifted_poses=steps*2,travel=travel,seal_bands=6,
                 support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,
                 proxy_min_um=round(float(min(gaps))*1e6,2),
                 measured_tip_gap_mm=round(gap*1000,4),input_rays=128,

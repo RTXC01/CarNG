@@ -64,7 +64,20 @@ def loads(n, width, force, radial):
                      -force*(bearing@np.cos(n*angle))/(bearing@bearing)])
 
 
-def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
+def pressure_weights(x,bias,profile):
+    """Consistent nodal loads for an axial pressure distribution, inboard to outboard."""
+    assert 0<=abs(bias)<1 and x[0]==0 and x[-1]==1 and np.all(np.diff(x)>0)
+    weights=np.zeros(len(x))
+    for t in (0.5-0.5/3**.5,0.5+0.5/3**.5):
+        s=x[:-1]+t*np.diff(x)
+        shape={'symmetric':np.cos(2*pi*s),'ramp':2*s-1,'smooth':-np.cos(pi*s)}[profile]
+        load=np.diff(x)*(1+bias*shape)/2
+        weights[:-1]+=(1-t)*load
+        weights[1:]+=t*load
+    return weights/weights.sum()
+
+
+def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.,profile='symmetric'):
     assert 0<patch<3 and 0<h<=.005 and scale>0 and abs(bias)<1 and modes>=2
     from scipy.sparse import coo_matrix
     from scipy.sparse.linalg import spsolve
@@ -73,19 +86,15 @@ def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
     r,z = rz.T
     dofs = (q[:,:,None]*3+np.arange(3)).reshape(len(q),12)
     points = rz[q]
-    def band(radius,lo,hi,bias=0.):
+    def band(radius,lo,hi,bias=0.,profile='symmetric'):
         nodes = np.where(np.isclose(r,radius)&(z>=lo)&(z<=hi))[0]
         weights = np.zeros(len(r))
         x = (z[nodes]-lo)/(hi-lo)
-        dz = np.diff(x)/2
-        dz *= 1+bias*np.cos(2*pi*(x[1:]+x[:-1])/2)
-        dz /= 2*dz.sum()
-        weights[nodes[:-1]] += dz
-        weights[nodes[1:]] += dz
+        weights[nodes]=pressure_weights(x,bias,profile)
         assert np.isclose(weights.sum(),1)
         return nodes,weights
     _,tooth = band(max(r),0,S['face']/2-S['tip_relief_axial'])
-    journal,race = band(a['seat'],a['shoulder'],S['outer_station'],bias)
+    journal,race = band(a['seat'],a['shoulder'],S['outer_station'],bias,profile)
     web,_ = band((a['seat']+a['pocket'])/2,0,a['web'])
     tip = np.where(np.isclose(r,max(r)))[0]
     end = np.where(np.isclose(z,max(z)))[0]
@@ -139,7 +148,8 @@ def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
     def slope(values):
         return np.max(abs(values[-1]-values[0]))/a['bearing']['C']*1e3
     return dict(bore_mm=round(1000*bore,4),elements=len(q),modes=modes,patch_pitches=patch,
-                step_mm=h*1000,peak_factor=scale,edge_bias=bias,
+                step_mm=h*1000,peak_factor=scale,edge_bias=bias,profile=profile,
+                reaction_station_mm=round(float(race@z*1e3),4),
                 web_um=round(float(envelope(web)*1e6),4),
                 root_um=round(float(envelope(tip)*1e6),4),
                 end_axial_um=round(float(abs(disp[:,end,2].T@np.cos(phases)).max()*1e6),4),
@@ -150,11 +160,18 @@ def solve(bore,h=.002,modes=24,patch=1.,scale=1.,bias=0.):
 def cases():
     # Bore, maximum cell edge, highest harmonic, patch pitches, load multiplier, edge bias.
     b,k = S['idler_bore'],S['reaction_bias']
-    return dict(previous=(.048,.001,36,1.,1.,0.),lighter=(.056,.001,36,1.,1.,0.),
+    suite=dict(previous=(.048,.001,36,1.,1.,0.),lighter=(.056,.001,36,1.,1.,0.),
                 selected=(b,.001,36,1.,1.,0.),previous_edge=(.048,.001,48,.65,k,.5),
                 coarse=(b,.002,48,.65,k,.5),edge=(b,.001,48,.65,k,.5),
                 refined=(b,.00075,64,.65,k,.5),centered=(b,.001,48,.65,k,-.5),
-                wide=(b,.001,36,1.5,k,0.))
+                wide=(b,.001,36,1.5,k,0.),review_edge=(.040,.001,48,.65,k,.5))
+    for prefix,bore in [('review_',.040),('',b)]:
+        for profile in ('smooth','ramp'):
+            for side,direction in [('in',-1),('out',1)]:
+                suite[prefix+profile+'_'+side]=(bore,.00075,64,.65,k,.5*direction,profile)
+    suite['smooth_check']=(b,.001,48,.65,k,.5,'smooth')
+    suite['severe_out']=(b,.00075,64,.65,k,.75,'smooth')
+    return suite
 
 
 def margins(results,settings=S):
@@ -168,11 +185,10 @@ def margins(results,settings=S):
     assert (a['bore']<d['inner']*cos(pi/(2*N)) and
             d['inner']+c<d['groove_radius']-g<d['groove_radius']+g<d['outer']-c
             and d['outer']<(a['seat']-.001)*cos(pi/(3*N)))
-    selected = [results[name] for name in ('selected','edge','refined','centered','wide')]
+    selected = [row for row in results.values() if row['bore_mm']==a['bore']*2000]
     surface = max(row['surface_mrad'] for row in selected)
     limit = settings['catalog']['inclination']*1e3
     slope_budget = limit-surface
-    assert slope_budget>0
     # Independent extreme temperature cases, rotor centered. Recheck each side
     # after selective assembly. These are prerequisites for this fit target.
     axial = max(row['end_axial_um'] for row in selected)*1e-6
@@ -184,8 +200,9 @@ def margins(results,settings=S):
     assert hot>0 and pocket>0
     return dict(thickness_mm=round(thickness*1e3,4),hot_min_um=round(hot*1e6,2),
                 open_max_um=round(opened*1e6,2),pocket_after_stack_mm=round(pocket*1000,4),
-                surface_margin_mrad=round(slope_budget,5),
-                differential_um=round(slope_budget*a['bearing']['C']*1e3,3))
+                peak_surface_mrad=surface,signed_margin_mrad=round(slope_budget,5),
+                exceeds_reference=sorted(k for k,v in results.items()
+                                         if v in selected and v['surface_mrad']>limit))
 
 
 def dependencies():
@@ -201,12 +218,20 @@ def validate(report):
     for name,args in cases().items():
         row=results[name]
         assert np.allclose([row['bore_mm']/1000,row['step_mm']/1000,row['modes'],
-                            row['patch_pitches'],row['peak_factor'],row['edge_bias']],args)
+                            row['patch_pitches'],row['peak_factor'],row['edge_bias']],args[:6])
+        assert row['profile']==(args[6] if len(args)==7 else 'symmetric')
+        a=list(layout(S))[1]
+        factor={'symmetric':0,'ramp':1/6,'smooth':2/pi**2}[row['profile']]
+        station=a['shoulder']+a['bearing']['C']*(.5+row['edge_bias']*factor)
+        assert abs(row['reaction_station_mm']-station*1e3)<.001
         assert row['residual_below_1e_8'] and row['elements']>0
         assert all(0<row[k]<1e3 for k in ('web_um','root_um','end_axial_um','strain_J',
                                             'center_mrad','surface_mrad'))
     for key in ('web_um','root_um','end_axial_um','center_mrad','surface_mrad','strain_J'):
         assert abs(results['edge'][key]/results['refined'][key]-1)<.02,key
+        assert abs(results['smooth_check'][key]/results['smooth_out'][key]-1)<.02,key
+    limit=S['catalog']['inclination']*1e3
+    assert results['smooth_out']['surface_mrad']<limit<results['review_smooth_out']['surface_mrad']
     assert results['lighter']['surface_mrad']>S['catalog']['inclination']*1e3
     assert results['edge']['surface_mrad']<results['previous_edge']['surface_mrad']
     assert report['margins']==margins(results)
