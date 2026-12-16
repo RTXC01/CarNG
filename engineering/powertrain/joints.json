@@ -1,0 +1,21 @@
+{
+  "status": "Transfer cover trial. XZ offsets from case center, repeated at 180 degrees. SI. Thread envelopes only.",
+  "offsets": [[0.243,-0.081],[0.084,0.081],[0.091,-0.078],[0.125,-0.078]],
+  "boss_radius": 0.009,
+  "clear_radius": 0.0045,
+  "thread_radius": 0.00405,
+  "shank_radius": 0.004,
+  "head_radius": 0.008,
+  "recess": 0.0003,
+  "socket_flats": 0.005,
+  "socket_depth": 0.003,
+  "length": 0.080,
+  "tapped_depth": 0.024,
+  "relief_radius": 0.006,
+  "stress_area": 0.0000366,
+  "preload_N": 14000,
+  "aluminum_Pa": 70000000000,
+  "steel_Pa": 210000000000,
+  "nu": 0.30,
+  "facets": 18
+}
