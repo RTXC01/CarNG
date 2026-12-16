@@ -64,7 +64,7 @@
     "scripts/blender/sweep.py": "ca3de679ac9387e70a650c97d87505c3c3a9b089a5f39f23bfa3a321c3adf616",
     "scripts/blender/trim.py": "e11f5c08d164f803660effaa8020b247acef39b8d98b3dc721a34ad1b413e5a4",
     "scripts/blender/wheels.py": "de85b2e1ac6e8b6ca1a344ca6ca0091d1493dfb7acf78b523e3134feab028c79",
-    "engineering/chassis/budget.json": "904b1dd46505b7bf71e278281dc75edeed4454dfcb7e4f33fa8fa7ecb9abd95e",
+    "engineering/chassis/budget.json": "402963672b9e088a5d4cb7cc26b5751308ad6475a06ab4d3389b51ed5513486b",
     "engineering/hardpoints.json": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a",
     "engineering/vehicle_spec.json": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d",
     "blender/production/STRATOS_CELL.blend": "6f50fb802c94b941b40d30d7e04fa6d2a886e391f9ce84d9ecba8c70473023e9",
