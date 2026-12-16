@@ -1,4 +1,12 @@
-# Phase 03 transfer evidence • 2026-12-16
+# Phase 03 idler evidence • 2026-12-16
+
+Resumed a clean e929b13. Verified both roots, 458.15 GiB free disk, 2,644,812 KiB free of 14,459,512 KiB, Blender 5.3.1, BeamNG 0.41.0.0.332972, Python 3.14.3, NumPy 2.4.4 and Git 2.53.0.windows.1. SciPy 1.18.1 was installed under ignored builds/solver. The live Blender MCP read the clean master and the production library. Its CLI helper could not locate the Store executable under the name blender. Used the project launcher for isolated Blender builds. Native get_status returned no level and zero vehicles twice. No game files changed. No Stratos JBeam exists for driving, damage or matched benchmark tests.
+
+The [latest assembly](../tests/validation/transfer.json) has 25 manifold meshes, 19,880 vertices, 39,764 triangles and 68.90% atlas coverage. Inspected 14 rendered views including the separate idler and exploded supports plus the overlay. Checked five driver poses, 96 pitch samples at center, 192 shifted poses, 20 local rotor/support pairs, 192 land and backing probes, intentional overtravel both directions and the prior fault tests. The evidence audit and 23 tests passed. See [nine elastic cases and fit assumptions](IDLER.md). Earlier evidence below applies to historical binaries.
+
+The clean checkout of eb4f6d4 reproduced all nine elastic cases. Blender rebuilt both transfer files with the same geometry digest and measurements, and every one of the 15 decoded RGB comparisons matched exactly. The replay excludes binary file identities.
+
+## Earlier Phase 03 transfer evidence • 2026-12-16
 
 Started from a clean d889929. Rechecked the game and user paths, BeamNG 0.41.0.0.332972, Blender 5.3.1, Python 3.14.3, Git 2.53.0.windows.1, 1,965,360 KiB free of 14,459,512 KiB and 473.28 GiB free disk. Used seven threads for background Blender. Live Blender MCP at both inspections showed the unmodified e1eb1eba master, 1,084 objects. Native BeamNG get_status before and after the asset work returned no level, zero vehicles, time scale 1. No deployment, simulation, telemetry, damage, stability test or new official comparison.
 

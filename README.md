@@ -5,6 +5,8 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
+The [idler stiffness and travel study](docs/IDLER.md) covers the 40 mm bore, two grooved thrust washers and elastic calculations. View the [isolated idler](renders/transfer/idler.png) and [exploded stack](renders/transfer/thrust.png). The numerical replay uses SciPy 1.18.1 as described in the study.
+
 The [transfer hardware study](docs/TRANSFER.md) adds an [editable driven assembly](blender/master/STRATOS_TRANSFER_SOURCE.blend) and a [separate production mesh](blender/production/STRATOS_TRANSFER.blend) registered to the vehicle master. Inspect the [open case](renders/transfer/open_case.png), [supports](renders/transfer/exploded.png) and [pitch overlay](renders/transfer/overlay.png). The vehicle master retains the baseline pitch model. Run `python -m unittest discover -s tests -v` for the whole suite and `python scripts/automation/transfer_replay.py --render` to replay the transfer alone.
 
 Inspect the [bare frame](renders/progress/frame.png), [cooling and fuel routes](renders/progress/systems.png), and [engineering record](docs/PACKAGING.md). Collections 24–26 hold frame fittings, forward cell and line envelopes. Open [STRATOS_CELL.blend](blender/production/STRATOS_CELL.blend) for the single UV-mapped part or see the [production render](renders/comparison/cell_production.png). Its material slots still use studio shaders. The master remains editable. Run `python tests/test_packaging.py -v` for nine fast checks on the promoted reports.
@@ -34,10 +36,11 @@ blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-c
 blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking fit hero-fit gears hero-gears cell hero-cell systems hero-systems frame hero-frame
 python scripts/automation/compare.py --stage
 python scripts/automation/transfer_replay.py --stage
+python scripts/automation/idler.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
-The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and the thirteen PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
+The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and idler.json to tests/validation/idler.json, then the fifteen PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 
 Require fresh OK logs for build, check and production. Review builds/check.json and the renders before promoting a new candidate and its report. The geometry modules are evaluated in build.py's shared Blender namespace. Windows Arial supplies the comparison type. See [progress](PROGRESS.md) and [measured results](docs/TEST_RESULTS.md).
 

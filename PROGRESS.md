@@ -1,6 +1,12 @@
 # Checkpoint • 2026-12-16
 
-## Phase 03 · Transfer hardware
+## Phase 03 · Idler stiffness and stops
+
+Resumed e929b13 and promoted the [40 mm bore and grooved thrust facings](docs/IDLER.md) at eb4f6d4. Inspect the [idler](renders/transfer/idler.png), [stack](renders/transfer/thrust.png), [source](blender/master/STRATOS_TRANSFER_SOURCE.blend), [production file](blender/production/STRATOS_TRANSFER.blend), [fit report](tests/validation/transfer.json) and [elastic results](tests/validation/idler.json). The master e1eb1eba, rear-mid V8, gearbox, styling and hardpoints are unchanged. Both MCP services answered. The game was at the menu with zero vehicles. No deployment.
+
+The 25 meshes retain 39,764 triangles. The selected case reaches 0.3843 mrad under the pressure sensitivity screen. The nominal 150 µm washer gaps cleared 192 shifted poses. The estimated subtotal is 53.829 kg, 4.829 kg over its allocation. Keep Phase 03 open. Next, resolve relative housing and bearing motion within 4.63 µm across the journal, cover fastening, washer retention and hot lubrication. Check actual tooth deflection and web fatigue, thermal speed limits, remaining thrust support, prop ratings, high pinion and mass. Read [current issues](docs/KNOWN_ISSUES.md) and run the [audit and tests](README.md). Historical transfer figures below describe earlier revisions.
+
+## Earlier Phase 03 · Transfer hardware
 
 Second and final review of 73d2ef2 scored 9.0/10. The subsequent corrections extend torsion checks to the smaller shaft ends, refine both covers and add three inspection views. The revised production cover leaves **0.417 mm** estimated tip reserve after stack. Check under-load deflection before accepting this clearance. No third review.
 

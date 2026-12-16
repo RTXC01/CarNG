@@ -41,3 +41,5 @@ Shape-preserving cubic sections replace linear shoulder interpolation. The new h
 ## 2026-12-16 • Phase 03
 
 Keep the engine and automatic behind the seats. Package the forward cell aft of the front suspension to shift load forward and retain both vertical spares. Validate the choice against frontal impact and heat tests. Keep the 22-tooth transfer with 56 mm face provisional pending rating. Reserve a high pinion with fixed CVs plus a sliding shaft. The [engineering record](PACKAGING.md) distinguishes catalog dimensions, modeled travel and loads from unverified capability.
+
+The separate 64 mm transfer candidate uses a 40 mm idler bore after [testing the web and shaft together](IDLER.md). Accept the estimated 0.571 kg increase for this study while targeting greater stiffness. Revisit after checking the actual bearing pressure and cover support. Keep the original vehicle master and its provisional 56 mm pitch model separate.
