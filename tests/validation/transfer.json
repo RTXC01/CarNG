@@ -68,7 +68,7 @@
         "basic_L10_h": 463.9,
         "static_ratio": 2.278,
         "journal_shear_MPa": 0,
-        "journal_slope_mrad": 0.0662,
+        "journal_slope_mrad": 0.0633,
         "end_shear_MPa": {},
         "governing_nominal_shear_MPa": 0,
         "dimensions_mm": {
@@ -154,27 +154,28 @@
       25.0
     ]
   },
-  "source": "d0aa8f2f0906c0b6b9c41b31df3d2ed7709903f6e1db50f6c2541d821b1e8fb9",
-  "product": "99a27a27fbf2ce8e8578c69f380f14f619d5ccab2a96fe7ced3cd5c8564fb25e",
+  "source": "88150ec0067e694491c4284c5fae54d129f458281674611bcec341bbdea73414",
+  "product": "e365a82e127db63c5a2ca87225b7a8fb01ce1c69ed02e3cf52fe6f3daf072fda",
   "driver_cases": 5,
   "max_normal_component_delta": 0.0,
   "mesh": {
-    "objects": 23,
+    "objects": 25,
     "vertices": 19880,
     "triangles": 39764,
     "shell_self_crossings": 0,
     "carrier_seat_rays": 288,
     "uv": {
-      "area": 0.724552,
-      "minimum": 1.384561443273924e-08,
+      "area": 0.688981,
+      "minimum": 1.9799734296555016e-08,
       "overlaps": 0
     },
-    "rotors_kg": 41.85,
+    "rotors_kg": 42.3,
     "carriers_kg": 1.38,
     "bearings_kg": 3.222,
     "shell_kg": 6.807,
-    "subtotal_kg": 53.258,
-    "remaining_kg": -4.258
+    "thrust_kg": 0.12,
+    "subtotal_kg": 53.829,
+    "remaining_kg": -4.829
   },
   "sweep": {
     "pairs": 2,
@@ -183,13 +184,20 @@
     "rotor_shell_pairs": 6,
     "half_pitch_fault_detected": true,
     "measured_after_stack_mm": 0.4173,
-    "support_pairs": 18,
+    "thrust_rays": 192,
+    "end_gaps_um": [
+      150.0,
+      150.0
+    ],
+    "overtravel_clashes": 2,
+    "shifted_poses": 192,
+    "support_pairs": 20,
     "legacy_clashes_detected": 12,
     "proxy_min_um": 25.0,
     "measured_tip_gap_mm": 1.4215,
     "input_rays": 128,
     "both_flanks_engage_at_ride": true
   },
-  "geometry_sha256": "25e5ab5ed420f79fc43773b3e37f40a1ce350ad2db734af9d9f60ed2aca56b28",
+  "geometry_sha256": "c44417e5e454ca99a51faa7d1e054147d18d7e2caa8e1f712554c12e6ae26c06",
   "unit_normal_fault_detected": true
 }

@@ -88,6 +88,11 @@ def main(stage):
     result['files']['tests/test_packaging.py']=sha('tests/test_packaging.py')
     from transfer_replay import audit as audit_transfer
     result['files'].update(audit_transfer(master,stage))
+    import idler
+    calculation=idler.STAGED if stage else idler.REPORT
+    idler.validate(load(calculation))
+    result['files'][tests+'idler.json']=sha(calculation)
+    result['files']['tests/test_idler.py']=sha('tests/test_idler.py')
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'

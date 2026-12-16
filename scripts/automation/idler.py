@@ -2,6 +2,7 @@
 import sys, json
 from math import pi, ceil, cos
 from transfer import ROOT, S, D, R, N, MODULE, layout, calculate, np
+from evidence import sha
 
 REPORT = ROOT/'tests/validation/idler.json'
 STAGED = ROOT/'builds/transfer/idler.json'
@@ -187,7 +188,14 @@ def margins(results,settings=S):
                 differential_um=round(slope_budget*a['bearing']['C']*1e3,3))
 
 
+def dependencies():
+    return {path:sha(path) for path in ('scripts/automation/idler.py','scripts/automation/transfer.py',
+            'scripts/automation/section.py','scripts/automation/linkage.py','engineering/hardpoints.json',
+            'engineering/vehicle_spec.json','engineering/powertrain/transfer.json')}
+
+
 def validate(report):
+    assert report['inputs']==dependencies()
     results=report['cases']
     assert set(results)==set(cases())
     for name,args in cases().items():
@@ -211,7 +219,7 @@ if __name__=='__main__':
     for name,args in cases().items():
         results[name]=solve(*args)
         print(name,results[name],flush=True)
-    report=dict(cases=results,margins=margins(results))
+    report=dict(inputs=dependencies(),cases=results,margins=margins(results))
     print(report['margins'])
     validate(report)
     if '--stage' in sys.argv:
