@@ -1,0 +1,29 @@
+{
+  "status": "Phase 03 internal candidate. Master case, centres, output interfaces and tooth count fixed.",
+  "catalog": {
+    "title": "NTN Needle Roller Bearings 2300E",
+    "url": "https://www.ntnglobal.com/en/products/catalog/pdf/2300E_all.pdf",
+    "sha256": "35ead463a972b8abf9c854ee8251feeaad1f37320a5e7f28e0336abd2322d30d",
+    "consulted": "2026-12-16",
+    "ordinary_P_over_C": 0.09,
+    "inclination": 0.0005,
+    "bearings": {
+      "NK90/25R": {"page":"B-65","Fw":0.090,"D":0.110,"C":0.025,"Cr_N":71500,"C0r_N":128000,"oil_rpm":4400,"Da_max":0.105,"kg":0.426},
+      "RNA5916": {"page":"B-66","Fw":0.090,"D":0.110,"C":0.040,"Cr_N":115000,"C0r_N":223000,"oil_rpm":4400,"Da_max":0.105,"kg":0.787},
+      "RNA4914R": {"page":"B-65","Fw":0.080,"D":0.100,"C":0.030,"Cr_N":85500,"C0r_N":156000,"oil_rpm":5000,"Da_max":0.095,"kg":0.460}
+    }
+  },
+  "supports": ["NK90/25R","RNA5916","RNA4914R"],
+  "face": 0.064,
+  "pressure_deg": 25,
+  "backlash": 0.0004,
+  "outer_station": 0.049,
+  "pocket_gap": 0.002,
+  "boss_wall": 0.006,
+  "boss_clearance": 0.002,
+  "seal_section": 0.006,
+  "idler_bore": 0.048,
+  "reaction_bias": 1.10,
+  "steel_kg_m3": 7850,
+  "housing_kg_m3": 2700
+}
