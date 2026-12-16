@@ -5,7 +5,7 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Inspect the [bare frame](renders/progress/frame.png), [cooling and fuel routes](renders/progress/systems.png), and [engineering record](docs/PACKAGING.md). Collections 24–26 hold frame fittings, forward cell and line envelopes. Open [STRATOS_CELL.blend](blender/production/STRATOS_CELL.blend) for the single UV-mapped part or see the [production render](renders/comparison/cell_production.png). Its material slots still use studio shaders. The master remains editable. Run `python tests/test_packaging.py -v` for six fast checks on the promoted reports.
+Inspect the [bare frame](renders/progress/frame.png), [cooling and fuel routes](renders/progress/systems.png), and [engineering record](docs/PACKAGING.md). Collections 24–26 hold frame fittings, forward cell and line envelopes. Open [STRATOS_CELL.blend](blender/production/STRATOS_CELL.blend) for the single UV-mapped part or see the [production render](renders/comparison/cell_production.png). Its material slots still use studio shaders. The master remains editable. Run `python tests/test_packaging.py -v` for nine fast checks on the promoted reports.
 
 ## Inspection
 The first two collections hold running wheels and spares. Collections 20–23 hold the frame, suspension, powertrain and seats. Hide 30–35 to expose the package. Individual wire travel guides in 90 are hidden in the viewport and excluded from renders. Unhide selected guides in the Outliner. Collection 91 exposes journals, hollow return, bearings, seals and dog clutch. Collection 92 contains occupant guides. See the [occupant section](renders/progress/fit.png), [pitch train](renders/progress/gears.png), [dimensioned drive](renders/comparison/drive_section.png) and [panel and guard overlay](renders/comparison/top_layers.png). Camera and studio objects are hidden to declutter modeling.
@@ -41,7 +41,7 @@ Run `python scripts/automation/evidence.py` for the committed master without reg
 
 
 ## Reproduction from a clean Git index
-The read-only evidence command checks the committed masks, source files, JSON, reports and manifests, and compares all eight repeated hero images. To repeat the entire build in a **new disposable checkout** use the following from the project root. The reproduction script rewrites reference crops, analytical reports and comparisons in that copy. Allow a few minutes on CPU. Exact RGB is specific to the recorded Blender, CPU and denoiser environment.
+The read-only evidence command checks the committed masks, source files, JSON, reports and manifests, and compares all eight repeated hero images. To repeat the entire build in a **new disposable checkout** use the following from the project root. The reproduction script rewrites reference crops, analytical reports and comparisons in that copy. Allow a few minutes on CPU. The replay opens both production files in background Blender, compares transforms, vertices, triangles, UV corners, corner normals and material bindings, then compares the production preview and 14 master views pixel by pixel. It checks intentional changes on a temporary in-memory mesh. Exact RGB is specific to the recorded Blender, CPU and denoiser environment.
 
 ~~~powershell
 $repro = "builds/repro-$(Get-Date -Format yyyyMMddHHmmss)"
