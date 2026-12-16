@@ -1,3 +1,11 @@
+# Phase 03 transfer evidence • 2026-12-16
+
+Started from a clean d889929. Rechecked the game and user paths, BeamNG 0.41.0.0.332972, Blender 5.3.1, Python 3.14.3, Git 2.53.0.windows.1, 1,965,360 KiB free of 14,459,512 KiB and 473.28 GiB free disk. Used seven threads for background Blender. Live Blender MCP at both inspections showed the unmodified e1eb1eba master, 1,084 objects. Native BeamNG get_status before and after the asset work returned no level, zero vehicles, time scale 1. No deployment, simulation, telemetry, damage, stability test or new official comparison.
+
+The [transfer report](../tests/validation/transfer.json) covers both reopened files. The production copy has 23 manifold meshes, 19,710 vertices, 39,424 triangles, six studio slots and 76.79% shared UV tile coverage without detected overlap. Five commanded driver angles, 128 input rays, 192 mesh-pair and 576 rotor-to-cover samples passed. The half-pitch error was detected at both meshes. See [loads and limits](TRANSFER.md). Reviewed [assembled](../renders/transfer/hero.png), [front](../renders/transfer/face.png), [rear](../renders/transfer/aft.png), [top](../renders/transfer/top.png), [bare train](../renders/transfer/train.png), [exploded](../renders/transfer/exploded.png), [closed](../renders/transfer/case.png), [open](../renders/transfer/open_case.png), [raking](../renders/transfer/raking.png) and [overlay](../renders/transfer/overlay.png) views.
+
+After deterministic face ordering, clean replay of 3e1df52 matched the geometry record and decoded RGB for all ten images. Local log in builds/repro-transfer-20261216130213/builds/transfer-replay.log. Fifteen fast tests cover both the master and the transfer. No rerun of vehicle suspension poses was needed for an independent insert at unchanged stations. The previous master checks remain in the audit.
+
 # Phase 03 evidence • 2026-12-16
 
 The [geometry report](../tests/validation/blockout.json) and [audit](../tests/validation/evidence.json) now refer to master e1eb1eba. The earlier Phase 02 measurements below are historical. See b6c2a7c for their files.

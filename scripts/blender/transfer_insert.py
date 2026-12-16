@@ -198,9 +198,12 @@ def save(path):
 def build():
     global materials,collection
     assert bpy.app.background and __debug__
-    assert Path(bpy.data.filepath).resolve()==(root/'blender/master/STRATOS_MASTER.blend').resolve()
+    stage='--stage' in sys.argv
+    expected=root/('builds' if stage else 'blender/master')/'STRATOS_MASTER.blend'
+    assert Path(bpy.data.filepath).resolve()==expected.resolve()
     master = sha(bpy.data.filepath)
-    assert master==json.loads((root/'tests/validation/blockout.json').read_text())['master_sha256']
+    report=root/('builds/check.json' if stage else 'tests/validation/blockout.json')
+    assert master==json.loads(report.read_text())['master_sha256']
     info = dict(master=master,case=measure_case(),calculation=calculate(),blender=bpy.app.version_string)
     case = bpy.data.objects['transfer'].evaluated_get(bpy.context.evaluated_depsgraph_get())
     shapes = {side:split_shape(case,side,D['wall']) for side in (-1,1)}

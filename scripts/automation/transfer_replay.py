@@ -66,28 +66,52 @@ def validate(info):
     assert min(case['relieved_mm'],s['measured_tip_gap_mm'])>stack+.25
 
 
-def audit(master):
-    info=load(REPORT)
+def audit(master,stage=False):
+    report=WORK/'checked.json' if stage else REPORT
+    info=load(report)
     assert info['master']==master
     validate(info)
+    files={REPORT:sha(report),'tests/test_transfer.py':sha('tests/test_transfer.py')}
     for key,file in FILES.items():
-        assert info[key]==sha(file),key
-    return {p:sha(p) for p in [*FILES.values(),REPORT,'tests/test_transfer.py',
-            *['renders/transfer/'+name+'.png' for name in IMAGES]]}
+        files[file]=sha(WORK/Path(file).name if stage else file)
+        assert info[key]==files[file],key
+    for name in IMAGES:
+        path='renders/transfer/'+name+'.png'
+        files[path]=sha(WORK/(name+'.png') if stage else path)
+    if stage:
+        assert load(WORK/'stage.json')==files,'Stage the transfer for the current candidate'
+    return files
 
 
-def run(render):
+def run(render,stage=False):
     WORK.mkdir(exist_ok=True)
+    master='builds/STRATOS_MASTER.blend' if stage else 'blender/master/STRATOS_MASTER.blend'
+    if stage:
+        render=True
+        (WORK/'stage.json').write_text('{}')
     for script,log in [('insert','build'),('check','check'),('render','render')]:
         if script=='render' and not render: break
-        source=str(ROOT/'blender/master/STRATOS_MASTER.blend') if script=='insert' else '--factory-startup'
+        source=str(ROOT/master) if script=='insert' else '--factory-startup'
         logpath=WORK/(log+'.log')
         logpath.write_text('PENDING')
         subprocess.run(['blender-launcher.exe','-b',source,'-t','7','--python-exit-code','1',
-            '-P',str(ROOT/f'scripts/blender/transfer_{script}.py')],cwd=ROOT,check=True)
+            '-P',str(ROOT/f'scripts/blender/transfer_{script}.py'),'--',
+            '--stage' if stage else '--replay'],cwd=ROOT,check=True)
         assert logpath.read_text().splitlines()[-1]=='OK',logpath
     actual=load(WORK/'checked.json')
     validate(actual)
+    assert actual['master']==sha(master)
+    if render:
+        assert (WORK/'render.log').read_text().splitlines()==VIEWS+['OK']
+        overlay()
+    if stage:
+        files={REPORT:sha(WORK/'checked.json'),'tests/test_transfer.py':sha('tests/test_transfer.py')}
+        for key,file in FILES.items(): files[file]=sha(WORK/Path(file).name)
+        for name in IMAGES: files['renders/transfer/'+name+'.png']=sha(WORK/(name+'.png'))
+        (WORK/'stage.json').write_text(json.dumps(files,indent=2))
+        audit(sha(master),True)
+        print('Staged the transfer for visual inspection in',WORK)
+        return
     saved=load(REPORT)
     audit(sha('blender/master/STRATOS_MASTER.blend'))
     for key in FILES:
@@ -96,7 +120,6 @@ def run(render):
     assert saved==actual,[key for key in saved if saved[key]!=actual.get(key)]
     print('Reopened geometry, materials, UVs, mass, driver and contact checks match.')
     if render:
-        overlay()
         for name in IMAGES:
             a,b=[Image.open(path/(name+'.png')).convert('RGB') for path in (ROOT/'renders/transfer',WORK)]
             assert a.size==b.size and ImageChops.difference(a,b).getbbox() is None,name
@@ -105,4 +128,4 @@ def run(render):
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('Assertions required')
-    run('--render' in sys.argv)
+    run('--render' in sys.argv,'--stage' in sys.argv)

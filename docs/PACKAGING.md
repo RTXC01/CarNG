@@ -1,5 +1,7 @@
 # Phase 03 engineering record · 16 December 2026
 
+For the newer 25° transfer insert, catalog support data, measured housing margins and mass substitution, see [transfer hardware](TRANSFER.md). The following describes the 20° pitch baseline in the vehicle master.
+
 The [frame](../renders/progress/frame.png), [fluid routes](../renders/progress/systems.png), [section](../renders/comparison/drive_section.png) and [package elevation](../renders/comparison/powertrain.png) show the current design. The two seats, rear-mid V8 and folded automatic remain at the Phase 02 stations. Coordinates and geometric allowances are in [hardpoints](../engineering/hardpoints.json). All load cases below are engineering screens.
 
 ## Support and service

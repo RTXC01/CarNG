@@ -1,12 +1,20 @@
 # Checkpoint • 2026-12-16
 
+## Phase 03 · Transfer hardware
+
+Start with the [open case](renders/transfer/open_case.png), [transfer record](docs/TRANSFER.md), [source](blender/master/STRATOS_TRANSFER_SOURCE.blend), [production assembly](blender/production/STRATOS_TRANSFER.blend) and [tests](tests/validation/transfer.json). Checkpoints 4e9cb9d through 3e1df52 preserve the signed drivetrain layout and master e1eb1eba. The new insert is a separate candidate with a driven 22–22–22 train, split covers and six catalog-sized radial supports. The live master and its earlier pitch geometry are unchanged. No road or suspension hardpoints changed. Both MCP services responded. No Stratos simulation or deployment.
+
+The insert clears both gear pairs and both covers at 96 sampled positions per pitch. Measured tip clearance is 1.590 mm before allowances. The 25° design screens at 1.819 GPa and the idler at 464 basic rating hours. The measured-volume subtotal is 53.225 kg against 49 kg allocated. Phase 03 stays open. Prioritize idler web and support deflection, thermal and speed limits under load, gear fatigue, axial retention, clamping, mass and service. Obtain torque at angle and speed for both CV systems and verify the high pinion and front steering limits before freezing the chassis. Run the evidence audit and complete suite in [README](README.md) first.
+
+## Earlier architecture baseline
+
 Phase 03 architecture pass delivered at d198fd8 with audit correction 96775f8. The [master](blender/master/STRATOS_MASTER.blend) e1eb1eba reopened through Blender MCP. The owner selected the rear-mid V8 **and automatic behind the seats**. Keep the two seats, orange shoulders, lit nose, dark intake roof, long travel and two upright spares. Preserve hand edits and use [README](README.md) to stage builds before promotion.
 
 The front cell is editable in collection 25 and baked separately as [STRATOS_CELL.blend](blender/production/STRATOS_CELL.blend), 2,740 triangles, one UV set. See the [production image](renders/comparison/cell_production.png), [frame](renders/progress/frame.png), [routes](renders/progress/systems.png), [engineering notes](docs/PACKAGING.md), [results](docs/TEST_RESULTS.md) and [issues](docs/KNOWN_ISSUES.md). The master retains studio materials. No game mesh deployment, JBeam or vehicle simulation. Native BeamNG MCP reported the menu and zero vehicles. The original Phase 02 checkpoint is b6c2a7c. Its 24-tooth output and face-to-face shaft figures are obsolete.
 
 Tests passed for 48 nominal wheel cases, 468 front and 392 rear moving wheel positions, 729 rear shaft poses, 28 geometric support checks, four socket corridors and a five-volume cassette drop. The updated 22-tooth transfer retains 1.996 mm after assumed stack and heat. A high-pinion proposal lowers shaft span to 51.79 mm at 34.401° peak. The full estimate is 2,314.14 kg and 57.31% rear. The clean Windows checkout reproduced the geometry report apart from binary hash and all 14 full master renders at zero RGB difference. Run `python scripts/automation/evidence.py` and `python tests/test_packaging.py -v` before changes.
 
-**Next work** — keep Phase 03 open for hardware substantiation. Prioritize a feasible 92/112 mm sleeve support, 100 kN dynamic and 133.51 kN static idler support, 1.97 GPa contact demand, high-pinion gearset and CV torque/speed at angle. Resolve the 43.24° front joint, protection and access, then reconcile the mass estimate before freezing the frame. Carry revised stations into Phase 04 steering and articulation plots. See [roadmap](ROADMAP.md).
+The original 92/112 mm sleeve reservation and 1.97 GPa contact estimate remain the comparison baseline. Use the [roadmap](ROADMAP.md) for the open work.
 
 ## Phase 03 review corrections · 16 December
 
