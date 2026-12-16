@@ -1,7 +1,11 @@
 # Stratos Prerunner
-Phase 02 • editable, full-scale rear-mid blockout for a future BeamNG.drive mod.
+Phase 03 • editable rear-mid chassis and mechanical package for a future BeamNG.drive mod.
 
 Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [powertrain](renders/comparison/powertrain.png) or [bare chassis](renders/progress/packaging.png). The mod directory remains empty until the rolling chassis phase.
+
+## Phase 03
+
+Inspect the [bare frame](renders/progress/frame.png), [cooling and fuel routes](renders/progress/systems.png), and [engineering record](docs/PACKAGING.md). Collections 24–26 hold frame fittings, forward cell and line envelopes. Open [STRATOS_CELL.blend](blender/production/STRATOS_CELL.blend) for the single UV-mapped part or see the [production render](renders/comparison/cell_production.png). Its material slots still use studio shaders. The master remains editable. Run `python tests/test_packaging.py -v` for six fast checks on the promoted reports.
 
 ## Inspection
 The first two collections hold running wheels and spares. Collections 20–23 hold the frame, suspension, powertrain and seats. Hide 30–35 to expose the package. Individual wire travel guides in 90 are hidden in the viewport and excluded from renders. Unhide selected guides in the Outliner. Collection 91 exposes journals, hollow return, bearings, seals and dog clutch. Collection 92 contains occupant guides. See the [occupant section](renders/progress/fit.png), [pitch train](renders/progress/gears.png), [dimensioned drive](renders/comparison/drive_section.png) and [panel and guard overlay](renders/comparison/top_layers.png). Camera and studio objects are hidden to declutter modeling.
@@ -19,21 +23,25 @@ blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" --python-exit-code 1 
 Get-Content builds/check.log
 python scripts/automation/driveline.py
 python scripts/automation/section.py
-blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- renders/progress 100 22 hero side front rear top chase packaging raking layout fit gears
+python scripts/automation/package.py --stage
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" --python-exit-code 1 -P "$PWD/scripts/blender/production.py"
+Get-Content builds/production.log
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 9 --python-exit-code 1 -P "$PWD/scripts/blender/part_preview.py" -- --stage
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- renders/progress 100 22 hero side front rear top chase packaging raking layout fit gears cell systems frame
 blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/masks 100 4 side front rear top side-body side-guards top-body top-guards front-body front-guards rear-body rear-guards
-blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking fit hero-fit gears hero-gears
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking fit hero-fit gears hero-gears cell hero-cell systems hero-systems frame hero-frame
 python scripts/automation/compare.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
-Require fresh OK logs for build and check. Review builds/check.json and the renders before promoting a new candidate and its report. The geometry modules are evaluated in build.py's shared Blender namespace. Windows Arial supplies the comparison type. See [progress](PROGRESS.md) and [measured results](docs/TEST_RESULTS.md).
+Require fresh OK logs for build, check and production. Review builds/check.json and the renders before promoting a new candidate and its report. The geometry modules are evaluated in build.py's shared Blender namespace. Windows Arial supplies the comparison type. See [progress](PROGRESS.md) and [measured results](docs/TEST_RESULTS.md).
 
 ## Audit
-Run `python scripts/automation/evidence.py` for the committed master without regenerating anything. The staged audit needs both the mask and order-test renders. After visual inspection promote builds/STRATOS_MASTER.blend and builds/check.json together to blender/master/STRATOS_MASTER.blend and tests/validation/blockout.json. Protect any hand edits first. The JSON inputs use CRLF on checkout. For collection 91 turn off the case meshes in 22 and unhide the pitch geometry in the Outliner. No auto-run scripts are required. The packed JSON texts are snapshots. Edit the external JSON files for regeneration.
+Run `python scripts/automation/evidence.py` for the committed master without regenerating anything. The staged audit needs both the mask and order-test renders. After visual inspection promote builds/STRATOS_MASTER.blend and builds/check.json together to blender/master/STRATOS_MASTER.blend and tests/validation/blockout.json. Promote builds/STRATOS_CELL.blend to blender/production/STRATOS_CELL.blend and builds/production.json to tests/validation/production.json with the same candidate. Protect any hand edits first. The JSON inputs use CRLF on checkout. For collection 91 turn off the case meshes in 22 and unhide the pitch geometry in the Outliner. No auto-run scripts are required. The packed JSON texts are snapshots. Edit the external JSON files for regeneration.
 
 
 ## Reproduction from a clean Git index
-The read-only evidence command checks the committed masks, source files, JSON, reports and manifests, and compares all five repeated hero images. To repeat the entire build in a **new disposable checkout** use the following from the project root. The reproduction script rewrites reference crops, analytical reports and comparisons in that copy. Allow a few minutes on CPU. Exact RGB is specific to the recorded Blender, CPU and denoiser environment.
+The read-only evidence command checks the committed masks, source files, JSON, reports and manifests, and compares all eight repeated hero images. To repeat the entire build in a **new disposable checkout** use the following from the project root. The reproduction script rewrites reference crops, analytical reports and comparisons in that copy. Allow a few minutes on CPU. Exact RGB is specific to the recorded Blender, CPU and denoiser environment.
 
 ~~~powershell
 $repro = "builds/repro-$(Get-Date -Format yyyyMMddHHmmss)"

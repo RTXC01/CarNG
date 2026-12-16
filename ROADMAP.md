@@ -4,7 +4,9 @@ A check indicates that the listed exit evidence exists. Reopen any gate affected
 - [x] 00 Environment. Both MCP services respond, versions, add-on status, RAM and disk recorded. Local Git, directories and persistent notes established.
 - [x] 01 Foundation. Source preserved, five views extracted, four calibrated, official TT2 measured, machine-readable scale, hardpoints and uncertainty documented.
 - [x] 02 Blockout. Reopened editable rear-mid master with lights and packed plates. Six camera views, four overlays and alternate illumination inspected. Scale within 1 mm, nominal and solved travel sweeps, helmet study, cassette extraction, layered masks and packaging results recorded.
-- [ ] 03 Packaging and chassis. Resolve transfer axial reserve, prove drivetrain fit and joint sizing, component mounting, service paths and mass budget. Review triangulated frame and inspect cutaways against clearances.
+- [ ] 03 Packaging and chassis. Prove drivetrain fit and joint sizing, component mounting, service paths and mass budget. Review triangulated frame and inspect cutaways against clearances.
+  - [x] Architecture pass. [Frame and package](docs/PACKAGING.md), transfer tolerance stack, rear CV envelope and slip motion, mounts, fluid corridors, service boxes, mass sensitivity and separate forward cell production mesh.
+  - [ ] Before freeze, substantiate high-pinion set, actual CV torque at angle and speed, sleeve and idler bearings and gear life. Resolve front CV angle, remaining service hardware, heat protection and 14.14 kg estimated overage. Feed any changed hardpoints back through the sweeps.
 - [ ] 04 Kinematics. Sweep both suspensions, articulation and steering. Plot toe, camber, motion ratios, axle migration, shaft plunge and interference for the full travel range.
 - [ ] 05 Rolling chassis. Original node/beam structure spawns, settles for 60 s without instability, supports steering, suspension and tire pressure checks. Record masses.
 - [ ] 06 Driveable prototype. Log acceleration, reverse, braking, six gears, manual override and both drive modes. Confirm cooling and failure paths.

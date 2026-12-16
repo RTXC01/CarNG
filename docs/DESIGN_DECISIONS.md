@@ -37,3 +37,7 @@ Use the original stroke and rendered silhouette at the same 160 px/m registratio
 [Layered plan](../renders/comparison/top_layers.png) separates body and lamp panels in cyan from guards and slider tubes in red. Black crosses mark the measured reference. [Scan lines](../tests/validation/plan.json) record the outermost covered row at each column. The guard spans alone differ by +11, −3 and −8 px at the nose, waist and tail. The front opening and high spares remain compromises for travel. The thinner skid, recessed mesh and narrower hoop retain recovery hardware. The front bumper ends moved forward after a lock and bump collision. The final exposed tube gap needs loaded verification.
 
 Shape-preserving cubic sections replace linear shoulder interpolation. The new headlight uses separate continuous corner and horizontal guides. Straps run tangent to the tire from the fore crossmember to the rear hoop, with buckle and clevis geometry. The front pack moved forward to clear the pickup bridges. Both the under-bank automatic and the V8 remain behind the seats.
+
+## 2026-12-16 • Phase 03
+
+Keep the engine and automatic behind the seats. Package the forward cell aft of the front suspension to shift load forward and retain both vertical spares. Validate the choice against frontal impact and heat tests. Keep the 22-tooth transfer with 56 mm face provisional pending rating. Reserve a high pinion with fixed CVs plus a sliding shaft. The [engineering record](PACKAGING.md) distinguishes catalog dimensions, modeled travel and loads from unverified capability.

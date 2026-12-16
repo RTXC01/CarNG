@@ -1,5 +1,7 @@
-# 2026 Stratos Prerunner • Phase 02
+# 2026 Stratos Prerunner • Phase 03
 Original two-door, two-seat desert pickup. The owner selected a rear-mid V8 **and transmission behind the seats**. This supersedes the first front-engine study. No production or game physics sign-off is implied.
+
+[Phase 03 packaging](PACKAGING.md) records current working assumptions and estimates. The curb target is unchanged.
 
 ## Model datums
 The authoritative entry point is [vehicle_spec.json](../engineering/vehicle_spec.json). It links [hardpoints.json](../engineering/hardpoints.json). All coordinates are metres. Positive X is vehicle left, positive Y points aft and positive Z up. The origin lies on the ground below the front axle center. Mirror side-specific hardpoints across X=0. Powertrain offsets are signed, never mirrored. The ground plane passes through unloaded nominal tire contact. Add loaded deflection in the simulation phase.

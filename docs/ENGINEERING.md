@@ -9,7 +9,11 @@ Installed archive content/vehicles/racetruck.zip, read in place. The TT2 default
 * Node sums by part origin include 1,095 kg frame, 202 kg V8, 142 kg front suspension, 196 kg rear suspension and about 267 kg fuel tank group. Group attribution can absorb other components. Do not equate group totals to measured hardware weights. See [native measurements](../references/engineering/tt2.json).
 
 
-## Package and torque route
+## Current design
+
+Use [Phase 03 mechanical package](PACKAGING.md) for all current dimensions, shaft, load, mass and service conclusions. The archival study below predates the new transfer face and tooth count, CV centers, high pinion and tower supports. Links to generated files show their latest revisions. See Git b6c2a7c for the original figures and illustrations.
+
+## Phase 02 archive • package and torque route
 The firewall midplane is Y 1.949. The converter begins at Y 2.110, the V8 block at 2.256. Both sit ahead of the rear axle. The gearbox occupies Y 2.230–2.800 beneath the left bank. Open [the dimensioned section](../renders/comparison/drive_section.png), [load calculations](../tests/validation/drive_section.json) and the pitch solids in Blender collection 91. The pitch circles represent a packaging study. They do not model meshing tooth profiles.
 
 1. With the flywheel forward, the converter turbine drives a 54 mm shaft forward to Y 2.053. A 36–44–36 drop train puts drive on X 155, Z 622 mm. Two external meshes preserve rotation. Torque runs aft through the hollow return to a six-speed automatic.

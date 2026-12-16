@@ -11,3 +11,9 @@ Reopened Phase 02 after the first independent critique. Found the continuous sha
 
 ## 2026-12-15 • Motion, occupant and service studies
 Reworked the front wishbones, dampers, bumper, skid, LED mask and plan taper. Replaced nominal guides with solved wheel positions. Checked rim, knuckle, CV, web and damper proxies. Added helmet, grip and pedal studies, a paired dog coupling with support and seal envelopes, a combined removal sweep and an updated dimensioned section. Reviewed the six exterior images, five supplemental views and registered comparisons. Confirmed the reopened file over MCP and reproduced the results from a clean Git index. Native game remained at the menu. The release work and Stratos simulation remain ahead.
+
+## 2026-12-16 • Mechanical packaging
+
+Preserved five existing changes in f8b2694. Verified the clean Phase 02 binary and both live MCPs. Promoted d198fd8 with triangulated supports, high pinion and fixed CV envelopes, separate sliding shaft study, four tool corridors, forward fuel module, cooling and fuel reservations and load and mass calculations. Resolved differential tie and bulkhead crossings, close prop and line approaches, a 3 mm register gap, boot clearance and unconnected tail ends. Staged and reopened the separate UV mesh, corrected its cropped preview and reviewed the full image record. Blender now has the promoted master open. BeamNG remained at the menu. No deployment.
+
+The first disposable checkout flagged the mass budget LF/CRLF difference. Rebound the digest in 96775f8. The fresh index replay matched measured geometry and all fourteen full master views. Production was regenerated from the candidate and checked for topology, UV integrity and matching part counts. Known issues and rating requirements remain in PACKAGING.md and KNOWN_ISSUES.md.

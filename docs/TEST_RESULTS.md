@@ -1,3 +1,15 @@
+# Phase 03 evidence • 2026-12-16
+
+The [geometry report](../tests/validation/blockout.json) and [audit](../tests/validation/evidence.json) now refer to master e1eb1eba. The earlier Phase 02 measurements below are historical. See b6c2a7c for their files.
+
+- Blender MCP 5.3.1 reopened 1,084 objects across 20 collections, 905,416 evaluated vehicle triangles and four packed references. Confirmed the signed pinion station, 22-tooth transfer, 27 editable fuel module objects and rear-mid powertrain. The live master remained clean. Native BeamNG get_status returned the menu, zero vehicles, time scale 1 at both checks. Verified game 0.41.0.0.332972, Windows game and user paths, Python 3.14.3 and Git 2.53.0.windows.1. Initial free RAM 969,592 KiB of 14,459,512 KiB, C drive 509,712,039,936 bytes free. Used limited-thread CPU rendering. No Stratos simulation, deployment or game-file changes.
+- Exterior bounds and crown gaps held at Phase 02 values. Passed all 48 fixed cases and 468 front and 392 rear moving wheel screens, with no tested surface overlaps. Front and rear damper-to-rail minima were 41.198 and 22.316 mm. Rear tire-to-damper reached 47.095 mm. Shaft-to-sump and shaft-to-link reached 31.198 and 205.771 mm. Roof braces reduced helmet clearance to 61.55 mm. See [shaft report](../tests/validation/rear_shaft.json) and [load model](../tests/validation/packaging.json).
+- No reported obstructions in the four bolt access boxes or the combined pack drop. Required contact checks and fluid clearance screens passed. The two coolant runs and fuel feed reached 18.145, 16.923 and 13.313 mm. See [interpretation and limits](PACKAGING.md).
+- Inspected all six exterior views, raking light, cutaways, four overlays and separated layers. Fourteen master views at 22 samples. Eight hero repeats at 40% and two samples showed zero maximum decoded RGB difference. The [production bake](../tests/validation/production.json) was reopened and rendered in the same studio. It has 1,424 vertices, 2,740 triangles, five slots and one UV set covering about 60% of the tile. The bake checked manifold edges, nonzero geometric and UV triangle areas, in-bounds coordinates and triangle UV overlap.
+- Six fast tests cover replay, mounting centers, adverse slip and angle changes, the legacy stack, mass balance and deliberate clearance, connection and tool errors. Run `python tests/test_packaging.py -v` and `python scripts/automation/evidence.py`.
+
+A clean checkout of 96775f8 reproduced the calibrated crops, comparisons, analytical reports and saved geometry (excluding the binary digest), matched production counts and rendered all 14 full master views with zero maximum RGB difference. The replay log is local in builds/repro-p3-20261216122719/builds/replay.log. Exact pixels are host-specific.
+
 # Phase 00–02 evidence • 2026-12-15
 
 ## Environment
