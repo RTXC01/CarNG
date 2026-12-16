@@ -154,8 +154,8 @@
       25.0
     ]
   },
-  "source": "79fc1b988777e0ba338aca9cdc0f26855d9a09d62d3ee51290fca6e05148cd2a",
-  "product": "fe6df43c56246ce24f88618cd5cf6792108f7d1bbd34ffa173644d0680579155",
+  "source": "e5a7e0e6b03725649bc20b6f08ae492edd6620020235186712df9ddac903b3f2",
+  "product": "51a543c118e5b716838c090e89f4e338c83c5662069c01803cfd38d057cfcd3c",
   "driver_cases": 5,
   "max_normal_component_delta": 0.0,
   "mesh": {
@@ -164,18 +164,32 @@
     "triangles": 39764,
     "shell_self_crossings": 0,
     "carrier_seat_rays": 288,
+    "flare_profiles_mm": {
+      "aft": [
+        34.5,
+        61.0,
+        54.0,
+        82.0
+      ],
+      "fore": [
+        34.5,
+        61.0,
+        54.0,
+        82.0
+      ]
+    },
     "uv": {
       "area": 0.688981,
       "minimum": 1.9633925596451718e-08,
       "overlaps": 0
     },
     "rotors_kg": 42.495,
-    "carriers_kg": 1.38,
+    "carriers_kg": 1.855,
     "bearings_kg": 3.222,
     "shell_kg": 6.807,
-    "thrust_kg": 0.12,
-    "subtotal_kg": 54.024,
-    "remaining_kg": -5.024
+    "thrust_kg": 0.109,
+    "subtotal_kg": 54.488,
+    "remaining_kg": -5.488
   },
   "sweep": {
     "pairs": 2,
@@ -184,64 +198,66 @@
     "rotor_shell_pairs": 6,
     "half_pitch_fault_detected": true,
     "measured_after_stack_mm": 0.4173,
+    "flare_seat_rays": 192,
+    "neighbor_flare_checks": 384,
     "thrust_rays": 192,
     "end_gaps_um": [
-      150.0,
-      150.0
+      325.0,
+      325.0
     ],
     "overtravel_clashes": 2,
     "shifted_poses": 192,
     "travel": {
       "tight": {
-        "stroke_um": 130.0,
+        "stroke_um": 305.0,
         "poses": 192,
         "stop_brackets": 2,
         "min_sampled_mm": {
-          "tip_cover": 19.08919,
+          "tip_cover": 18.93111,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
           "seal": 0.02496,
-          "carrier": 1.87016
+          "carrier": 1.69516
         }
       },
       "nominal": {
-        "stroke_um": 150.0,
+        "stroke_um": 325.0,
         "poses": 192,
         "stop_brackets": 2,
         "min_sampled_mm": {
-          "tip_cover": 19.07099,
+          "tip_cover": 18.91303,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
           "seal": 0.02496,
-          "carrier": 1.85013
+          "carrier": 1.67513
         }
       },
       "loose": {
-        "stroke_um": 170.0,
+        "stroke_um": 345.0,
         "poses": 192,
         "stop_brackets": 2,
         "min_sampled_mm": {
-          "tip_cover": 19.05289,
+          "tip_cover": 18.89505,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
           "seal": 0.02496,
-          "carrier": 1.8301
+          "carrier": 1.6551
         }
       },
       "thermal_proxy": {
-        "stroke_um": 320.0,
+        "stroke_um": 750.0,
         "poses": 192,
         "stop_brackets": 2,
         "min_sampled_mm": {
-          "tip_cover": 18.91753,
+          "tip_cover": 18.52941,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
           "seal": 0.02496,
-          "carrier": 1.68014
+          "carrier": 1.25003
         }
       }
     },
@@ -253,6 +269,6 @@
     "input_rays": 128,
     "both_flanks_engage_at_ride": true
   },
-  "geometry_sha256": "9e543bfdbcf4df7765e6f8c5ec75a78f0c062428e57ce57c62c2a62afde81dae",
+  "geometry_sha256": "9da55910e803932855e0ca154d33a7c6a92d65df5a029c9a2cf2f2cd1db002dc",
   "unit_normal_fault_detected": true
 }

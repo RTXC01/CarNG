@@ -6,7 +6,7 @@
     "scripts/automation/linkage.py": "3d1b8c7924b555b4719fb9ae815e3247e503a4330bab23d02c3b1488e0c5cd0d",
     "engineering/hardpoints.json": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a",
     "engineering/vehicle_spec.json": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d",
-    "engineering/powertrain/transfer.json": "8fdf89fdc4d62a690e7a2efcb69b7027283a90174b0ec12869aa123e9b4ddd42"
+    "engineering/powertrain/transfer.json": "0f3176937c4b286e533fb39c0a24180f9d4fe0ce4735097379f22cb92286fafd"
   },
   "cases": {
     "previous": {
@@ -371,10 +371,10 @@
     }
   },
   "margins": {
-    "thickness_mm": 1.85,
-    "hot_min_um": 46.67,
-    "open_max_um": 317.65,
-    "pocket_after_stack_mm": 0.9282,
+    "thickness_mm": 1.675,
+    "hot_min_um": 222.02,
+    "open_max_um": 492.65,
+    "pocket_after_stack_mm": 0.7532,
     "peak_surface_mrad": 0.51893,
     "signed_margin_mrad": -0.01893,
     "exceeds_reference": [
