@@ -78,7 +78,7 @@ for key in ('engine','gearbox','transfer','front_diff','converter','primary','ra
     else:
         ob=box(key,spec['center'],spec['size'],case if key in ['transfer','primary'] else metal,.043)
     ob['purpose']='Keep-out volume'
-rod('Propeller shaft',H['rear_output'],H['pinion'],H['shaft_radius'],tube)
+
 rod('Front prop',(H['front_output'][0],H['drive_section']['dog']['center'][1]-.054,H['front_output'][2]),H['front_diff']['center'],.035,tube)
 for s in sides:
     box('Cam cover',(s*.252,2.655,1.328),(.164,.677,.127),copper,.018)
@@ -87,7 +87,7 @@ for s in sides:
     rod('Cooling fan',(s*.194,ry+.03,rz),(s*.194,ry+.112,rz),.18,black,32,.01)
     rail('Engine bearer',H['bearer'],.027,tube)
     # Link the two lower rail stations with a removable transmission support.
-    rail('Cassette bracket',[(.409,2.033,.423),(.345,2.166,.429),(.264,2.166,.438)],.021,metal)
+    rail('Cassette bracket',[(.409,2.033,.423),(.345,2.166,.429),(.271,2.166,.438)],.021,metal)
     for letter in 'AB':
         rail('Pickup bridge',[H['front']['lower'+letter],H['front']['upper'+letter],(.416,H['front']['upper'+letter][1],.893)],.022,tube)
     rail('Tower foot',[(.416,-.32,.90),(.323,-.269,.62),(.27,-.197,.44)],.028,tube)

@@ -51,17 +51,17 @@
       187.607,
       187.607
     ],
-    "transverse_module_mm": 7.8169,
-    "radial_tip_to_wall_mm": 5.38,
-    "bearing_end_clearance_mm": 3.5,
-    "net_after_gap_and_seal_mm": 0.5,
+    "transverse_module_mm": 8.5276,
+    "radial_tip_to_wall_mm": 4.669,
+    "bearing_end_clearance_mm": 6.0,
+    "net_after_gap_and_seal_mm": 3.0,
     "end_bearing_reaction_kN": 35.081,
     "idler_bearing_reaction_kN": 65.931,
     "peak_input_Nm": 6184.5,
     "tangential_kN": 65.931,
     "radial_kN": 23.997,
     "nominal_solid_shear_MPa": 74.66,
-    "lewis_screen_MPa": 395.05
+    "lewis_screen_MPa": 394.46
   },
   "return_shear_MPa": 49.38,
   "signed_output_Nm_no_losses": [
@@ -82,14 +82,14 @@
   },
   "rear_joint_demand": {
     "pinion": {
-      "angle_deg": 34.612,
+      "angle_deg": 34.401,
       "peak_Nm": 6184.5,
-      "projected_lever_equivalent_Nm": 7514.42
+      "projected_lever_equivalent_Nm": 7495.42
     },
     "transfer": {
-      "angle_deg": 34.08,
+      "angle_deg": 33.883,
       "peak_Nm": 6184.5,
-      "projected_lever_equivalent_Nm": 7466.89
+      "projected_lever_equivalent_Nm": 7449.61
     }
   },
   "service": {

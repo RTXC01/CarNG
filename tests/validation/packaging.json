@@ -1,0 +1,144 @@
+{
+  "master_sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "mass": {
+    "estimated_usable_L": 46.99,
+    "fuel_kg": 35.01,
+    "curb": {
+      "kg": 2314.14,
+      "over_target_kg": 14.14,
+      "cg_m": [
+        0.00459,
+        1.83403,
+        0.86368
+      ],
+      "front_kg": 987.83,
+      "rear_kg": 1326.32,
+      "rear_pct": 57.31
+    },
+    "empty": {
+      "kg": 2279.14,
+      "over_target_kg": -20.86,
+      "cg_m": [
+        0.00466,
+        1.85499,
+        0.86151
+      ],
+      "front_kg": 957.96,
+      "rear_kg": 1321.18,
+      "rear_pct": 57.97
+    },
+    "rear_tank_counterfactual": {
+      "kg": 2314.14,
+      "over_target_kg": 14.14,
+      "cg_m": [
+        0.00459,
+        1.90011,
+        0.86368
+      ],
+      "front_kg": 940.04,
+      "rear_kg": 1374.1,
+      "rear_pct": 59.38
+    },
+    "thin": {
+      "kg": 2264.88,
+      "over_target_kg": -35.12,
+      "cg_m": [
+        0.00469,
+        1.83113,
+        0.85946
+      ],
+      "front_kg": 968.85,
+      "rear_kg": 1296.02,
+      "rear_pct": 57.22
+    },
+    "heavy": {
+      "kg": 2374.77,
+      "over_target_kg": 74.77,
+      "cg_m": [
+        0.00447,
+        1.83745,
+        0.86862
+      ],
+      "front_kg": 1011.17,
+      "rear_kg": 1363.6,
+      "rear_pct": 57.42
+    },
+    "low_assumptions": {
+      "kg": 2062.28,
+      "over_target_kg": -237.72,
+      "cg_m": [
+        0.00464,
+        1.83017,
+        0.86167
+      ],
+      "front_kg": 882.8,
+      "rear_kg": 1179.47,
+      "rear_pct": 57.19
+    },
+    "high_assumptions": {
+      "kg": 2577.37,
+      "over_target_kg": 277.37,
+      "cg_m": [
+        0.00453,
+        1.83771,
+        0.86613
+      ],
+      "front_kg": 1097.23,
+      "rear_kg": 1480.15,
+      "rear_pct": 57.43
+    }
+  },
+  "drive": {
+    "primary": {
+      "hot_growth_mm": 0.0752,
+      "remaining_mm": 1.9998,
+      "factored_root_MPa": 239.4,
+      "pitch_contact_MPa": 1056.9,
+      "roller_support": {
+        "end": {
+          "peak_kN": 14.32,
+          "required_C0_kN": 21.47,
+          "required_C_kN": 16.08
+        },
+        "idler": {
+          "peak_kN": 26.91,
+          "required_C0_kN": 40.36,
+          "required_C_kN": 28.46
+        }
+      }
+    },
+    "transfer": {
+      "hot_growth_mm": 0.0792,
+      "remaining_mm": 1.9958,
+      "factored_root_MPa": 527.1,
+      "pitch_contact_MPa": 1967.9,
+      "roller_support": {
+        "end": {
+          "peak_kN": 47.36,
+          "required_C0_kN": 71.04,
+          "required_C_kN": 53.21
+        },
+        "idler": {
+          "peak_kN": 89.01,
+          "required_C0_kN": 133.51,
+          "required_C_kN": 100.0
+        }
+      }
+    }
+  },
+  "shaft": {
+    "cv_demand_Nm": 8349.1,
+    "projected_Nm": 10509.9,
+    "boot_to_fastener_axial_mm": 7.69,
+    "stub_shear_MPa": 436.85,
+    "slip_shear_MPa": 155.88,
+    "full_extension_engagement_mm": 120.0,
+    "collapsed_bottom_mm": 75.0,
+    "flange_release_remaining_mm": 29.83,
+    "bench_draw_mm": 42.0,
+    "bench_spline_gaps_mm": [
+      5.0,
+      17.0
+    ]
+  }
+}

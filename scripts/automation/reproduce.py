@@ -12,6 +12,7 @@ def blender(src,*args,build=False):
     call('blender-launcher.exe','-b',first,'-t','11','--python-exit-code','1','-P',str(root/'scripts/blender'/src),*args)
 if __name__=='__main__':
     main(False)
+    call(sys.executable,'tests/test_packaging.py')
     expected=load('tests/validation/blockout.json')
     for section in ['guides','wheel_bounds','interference','occupants','packed','master_sha256']:
         test=copy.deepcopy(expected)
@@ -25,6 +26,7 @@ if __name__=='__main__':
     auto('calibrate')
     auto('driveline')
     auto('section')
+    auto('package')
     auto('compare')
     main(False)
     blender('build.py',build=True)
@@ -34,7 +36,13 @@ if __name__=='__main__':
     for record in [actual,expected]: del record['master_sha256']
     assert expected==actual,[k for k in actual if actual[k]!=expected.get(k)]
     print('Rebuilt geometry matches the complete report except file identity')
-    views=['hero','front','rear','side','top','chase','fit','gears','layout','packaging','raking']
+    blender('production.py')
+    part=load('builds/production.json')
+    saved=load('tests/validation/production.json')
+    for k in ('vertices','triangles','materials','source_objects','origin_m'): assert part[k]==saved[k],k
+    views=['hero','front','rear','side','top','chase','fit','gears','layout','packaging','raking','systems','frame','cell']
+    blender('part_preview.py','--','--stage')
+    assert Image.open(root/'renders/comparison/cell_production.png').size==(1200,800)
     blender('render.py','--','builds/rebuilt','100','22',*views)
     for name in views:
         a,b=[Image.open(root/folder/(name+'.png')).convert('RGB') for folder in ('renders/progress','builds/rebuilt')]

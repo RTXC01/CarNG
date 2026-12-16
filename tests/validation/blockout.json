@@ -1,8 +1,8 @@
 {
-  "master_sha256": "84782d4f508120450c42fe7092135960f9f73c7082bb0af4541fbc8eda110ea3",
+  "master_sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "blender": "5.3.1",
-  "evaluated_triangles": 878148,
-  "objects": 997,
+  "evaluated_triangles": 905416,
+  "objects": 1084,
   "bounds_m": [
     [
       -1.225000023841858,
@@ -101,19 +101,28 @@
       "Engine bearer",
       "Cam cover.001",
       "Head rib.003",
-      "Engine bearer.001"
+      "Engine bearer.001",
+      "Rear torque stay",
+      "Rear torque stay.001",
+      "Cooling run",
+      "Cooling run.001",
+      "Fuel feed"
     ],
     "gearbox": [
       "transfer"
     ],
     "transfer": [
       "gearbox",
-      "Propeller shaft"
+      "CV register"
     ],
     "front_diff": [
       "Inner stub",
       "Inner stub.001",
-      "Front prop"
+      "Front prop",
+      "Diff foot",
+      "Diff foot.001",
+      "Diff foot.002",
+      "Diff foot.003"
     ],
     "Rear sump": [
       "engine"
@@ -134,7 +143,9 @@
     ],
     "radiator": [
       "Cooling fan",
-      "Cooling fan.001"
+      "Cooling fan.001",
+      "Cooling run",
+      "Cooling run.001"
     ],
     "primary": [
       "converter"
@@ -229,6 +240,246 @@
     "front": 0.03437,
     "rear": 0.04815
   },
+  "architecture": {
+    "connections": {
+      "Cell bracket": [
+        "Cell saddle",
+        "Diff strut",
+        "Main longeron",
+        "Shock bridge",
+        "Tower rear foot"
+      ],
+      "Cell bracket.001": [
+        "Cell saddle.001",
+        "Diff strut.001",
+        "Main longeron.001",
+        "Shock bridge.001",
+        "Tower rear foot.001"
+      ],
+      "Cell stud": [
+        "Cell saddle",
+        "Cell strap"
+      ],
+      "Cell stud.001": [
+        "Cell saddle",
+        "Cell strap"
+      ],
+      "Cell stud.002": [
+        "Cell saddle.001",
+        "Cell strap.001"
+      ],
+      "Cell stud.003": [
+        "Cell saddle.001",
+        "Cell strap.001"
+      ],
+      "Rear torque stay": [
+        "Main longeron",
+        "Rear hoop",
+        "engine"
+      ],
+      "Rear torque stay.001": [
+        "Main longeron.001",
+        "Rear hoop.001",
+        "engine"
+      ],
+      "Roof V": [
+        "Bulkhead diagonal",
+        "Bulkhead.003",
+        "Bulkhead.004",
+        "Occupant cell",
+        "Rear stay",
+        "Roof V.001"
+      ],
+      "Roof V.001": [
+        "Bulkhead diagonal.001",
+        "Bulkhead.003",
+        "Bulkhead.004",
+        "Occupant cell.001",
+        "Rear stay.001",
+        "Roof V"
+      ],
+      "Tail post": [
+        "Bulkhead.002",
+        "Cradle",
+        "Cradle upright",
+        "Main longeron",
+        "Rear stay"
+      ],
+      "Tail post.001": [
+        "Bulkhead.002",
+        "Cradle upright.001",
+        "Cradle.001",
+        "Main longeron.001",
+        "Rear stay.001"
+      ],
+      "Diff foot": [
+        "Diff strut",
+        "front_diff"
+      ],
+      "Diff foot.001": [
+        "Diff tie",
+        "front_diff"
+      ],
+      "Diff foot.002": [
+        "Diff strut",
+        "front_diff"
+      ],
+      "Diff foot.003": [
+        "Diff tie.001",
+        "front_diff"
+      ],
+      "Diff strut": [
+        "Bulkhead.001",
+        "Cell bracket",
+        "Diff foot",
+        "Diff foot.002",
+        "Diff tie",
+        "Diff tie.001",
+        "Main longeron",
+        "Shock bridge",
+        "Tower foot",
+        "Tower rear foot"
+      ],
+      "Diff strut.001": [
+        "Bulkhead.001",
+        "Cell bracket.001",
+        "Diff tie",
+        "Diff tie.001",
+        "Main longeron.001",
+        "Shock bridge.001",
+        "Tower foot.001",
+        "Tower rear foot.001"
+      ],
+      "Engine bearer": [
+        "Main longeron",
+        "engine"
+      ],
+      "Engine bearer.001": [
+        "Main longeron.001",
+        "engine"
+      ],
+      "Service shoe": [
+        "Cassette bracket",
+        "Service bolt",
+        "Service bolt.001"
+      ],
+      "Service shoe.001": [
+        "Cassette bracket.001",
+        "Service bolt.002",
+        "Service bolt.003"
+      ],
+      "Lower shock saddle": [
+        "Piston",
+        "Piston.001",
+        "Wishbone web",
+        "lower A arm"
+      ],
+      "Lower shock saddle.001": [
+        "Axle housing",
+        "Box trailing arm",
+        "Piston.002",
+        "Piston.003"
+      ],
+      "Lower shock saddle.002": [
+        "Piston.004",
+        "Piston.005",
+        "Wishbone web.001",
+        "lower A arm.001"
+      ],
+      "Lower shock saddle.003": [
+        "Axle housing",
+        "Box trailing arm.001",
+        "Piston.006",
+        "Piston.007"
+      ],
+      "Axle upper ear": [
+        "Axle housing",
+        "Upper link"
+      ],
+      "Axle upper ear.001": [
+        "Axle housing",
+        "Upper link.001"
+      ]
+    },
+    "fluid_contacts": {
+      "Cooling run": [
+        "Line ferrule",
+        "Line ferrule.001",
+        "engine",
+        "radiator"
+      ],
+      "Cooling run.001": [
+        "Line ferrule.002",
+        "Line ferrule.003",
+        "engine",
+        "radiator"
+      ],
+      "Fuel feed": [
+        "Cell can",
+        "engine"
+      ],
+      "Line ferrule": [
+        "Cooling run"
+      ],
+      "Line ferrule.001": [
+        "Cooling run"
+      ],
+      "Line ferrule.002": [
+        "Cooling run.001"
+      ],
+      "Line ferrule.003": [
+        "Cooling run.001"
+      ]
+    },
+    "face_offsets_mm": {
+      "transfer / CV register": 0.0,
+      "CV register.001 / Final drive": 0.0,
+      "Service shoe / transfer": 0.0001,
+      "Service shoe.001 / transfer": 0.0001
+    },
+    "fluid_gaps": {
+      "Cooling run": {
+        "mm": 18.145,
+        "nearest": "Main longeron"
+      },
+      "Cooling run.001": {
+        "mm": 16.923,
+        "nearest": "Fuel feed"
+      },
+      "Fuel feed": {
+        "mm": 13.313,
+        "nearest": "primary"
+      }
+    },
+    "frame_stock": {
+      "segments": 176,
+      "length_m": 86.111,
+      "thin_1p6": {
+        "mass_kg": 203.869,
+        "center": [
+          0.0,
+          1.96821,
+          1.05876
+        ]
+      },
+      "nominal_2p0": {
+        "mass_kg": 253.137,
+        "center": [
+          0.0,
+          1.96813,
+          1.05857
+        ]
+      },
+      "heavy_2p5": {
+        "mass_kg": 313.767,
+        "center": [
+          -0.0,
+          1.96804,
+          1.05834
+        ]
+      }
+    }
+  },
   "motion": {
     "max_outer_cv_deg": 43.237,
     "front_shaft_range_mm": [
@@ -273,28 +524,36 @@
         "mm": 9.701,
         "case": "front -1 -260 mm -32 deg"
       },
+      "front_damper_to_rail": {
+        "mm": 41.198,
+        "case": "front +1 -260 mm +0 deg"
+      },
       "upper_arm_to_shocks": {
         "mm": 14.287,
         "case": "front +1 -260 mm +0 deg"
       },
       "shaft_to_sump": {
-        "mm": 73.252,
+        "mm": 31.198,
         "case": "rear L 300 R 300 mm"
       },
       "rear_tire_to_body_vertices": {
         "mm": 22.498,
         "case": "rear L 300 R -350 mm"
       },
-      "rear_tire_to_damper": {
-        "mm": 45.828,
+      "rear_damper_to_rail": {
+        "mm": 22.316,
         "case": "rear L 300 R -350 mm"
+      },
+      "rear_tire_to_damper": {
+        "mm": 47.095,
+        "case": "rear L -350 R 300 mm"
       },
       "links_to_sump": {
         "mm": 96.277,
         "case": "rear L 300 R 300 mm"
       },
       "shaft_to_links": {
-        "mm": 214.489,
+        "mm": 205.771,
         "case": "rear L -350 R -350 mm"
       },
       "axle_to_spares": {
@@ -311,8 +570,8 @@
   "occupants": {
     "R": {
       "helmet_to_tube_mm": [
-        76.29,
-        "Occupant cell"
+        61.55,
+        "Roof V"
       ],
       "helmet_to_roof_mm": [
         114.95,
@@ -346,8 +605,8 @@
     },
     "L": {
       "helmet_to_tube_mm": [
-        76.37,
-        "Occupant cell.001"
+        61.55,
+        "Roof V.001"
       ],
       "helmet_to_roof_mm": [
         114.94,
@@ -397,10 +656,45 @@
     "removed": [
       "Bulkhead.009",
       "Belly pan",
-      "Propeller shaft",
       "Front prop",
       "Cassette bracket",
-      "Cassette bracket.001"
+      "Cassette bracket.001",
+      "CV register",
+      "CV housing",
+      "CV socket",
+      "CV socket.001",
+      "CV socket.002",
+      "CV socket.003",
+      "CV socket.004",
+      "CV socket.005",
+      "CV register.001",
+      "CV housing.001",
+      "CV socket.006",
+      "CV socket.007",
+      "CV socket.008",
+      "CV socket.009",
+      "CV socket.010",
+      "CV socket.011",
+      "CV stub",
+      "CV boot",
+      "CV boot.001",
+      "CV boot.002",
+      "CV boot.003",
+      "CV stub.001",
+      "CV boot.004",
+      "CV boot.005",
+      "CV boot.006",
+      "CV boot.007",
+      "Propeller shaft",
+      "Slip barrel",
+      "Slip collar",
+      "Slip collar.001",
+      "Service shoe",
+      "Service bolt",
+      "Service bolt.001",
+      "Service shoe.001",
+      "Service bolt.002",
+      "Service bolt.003"
     ],
     "collisions": [],
     "swept_bounds_m": {
@@ -465,7 +759,13 @@
         ]
       ]
     },
-    "fixed_count": 757
+    "fixed_count": 809,
+    "socket_box_obstructions": {
+      "Service bolt": [],
+      "Service bolt.001": [],
+      "Service bolt.002": [],
+      "Service bolt.003": []
+    }
   },
   "guides": {
     "FR Bump -32\u00b0": {

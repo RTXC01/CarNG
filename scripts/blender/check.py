@@ -41,7 +41,7 @@ try:
         ob,data,arr=getmesh(o)
         ntri+=len(data.loop_triangles)
         tree=None
-        if key in ['20','21','22','23','30','31','32','33','34','35'] or o.name.startswith(('Rock slider','Main longeron','Rear stay','Rear hoop','Cradle')):
+        if key in ['20','21','22','23','24','25','26','30','31','32','33','34','35'] or o.name.startswith(('Rock slider','Main longeron','Rear stay','Rear hoop','Cradle')):
             tree=BVHTree.FromPolygons(arr.tolist(),[tuple(t.vertices) for t in data.loop_triangles],all_triangles=True)
         geometry[o.name]=(arr,tree)
         ob.to_mesh_clear()
@@ -61,10 +61,10 @@ try:
     for name in ['engine','gearbox','transfer','front_diff','Rear sump','supercharger','converter','radiator','primary']:
         tree=geometry[name][1]
         report['package_contacts'][name]=[n for n,(a,t) in geometry.items() if t and n!=name and tree.overlap(t)]
-    interfaces={'engine':{'Rear sump','converter','supercharger','Cam cover','Head rib','Engine bearer'},
+    interfaces={'engine':{'Rear torque stay','Cooling run','Fuel feed','Rear sump','converter','supercharger','Cam cover','Head rib','Engine bearer'},
         'Rear sump':{'engine'},'supercharger':{'engine','Blower rib','Cam cover','Head rib'},
-        'gearbox':{'primary','transfer'},'transfer':{'Front prop','Propeller shaft','primary','gearbox','converter'},
-        'front_diff':{'Inner stub','Half shaft','Front prop'},'radiator':{'Cooling fan'},
+        'gearbox':{'primary','transfer'},'transfer':{'CV register','Service shoe','Front prop','Propeller shaft','primary','gearbox','converter'},
+        'front_diff':{'Diff foot','Inner stub','Half shaft','Front prop'},'radiator':{'Cooling run','Cooling fan'},
         'primary':{'gearbox','transfer','converter'},'converter':{'engine','primary','transfer'}}
     report['interference']={n:[k for k in hits if k.split('.')[0] not in interfaces[n]] for n,hits in report['package_contacts'].items()}
     report['packed']=[im.name for im in bpy.data.images if im.packed_file]
@@ -106,12 +106,13 @@ try:
                     hits.append(name+' / '+n)
         # Rigid circular prop envelope between output and translated pinion.
         q=np.array(h['rear_output'])
-        p=np.array(h['pinion'])+[0,0,dz]
+        q=q+[0,h['joint_study']['face_to_center'],0]
+        p=np.array(h['pinion'])+[0,-h['joint_study']['face_to_center'],dz]
         axis=(p-q)/np.linalg.norm(p-q)
         u=np.cross(axis,[0,0,1])
         u/=np.linalg.norm(u)
         b=np.cross(axis,u)
-        ring=[.038*(u*math.cos(t)+b*math.sin(t)) for t in np.arange(32)*math.tau/32]
+        ring=[h['shaft_radius']*(u*math.cos(t)+b*math.sin(t)) for t in np.arange(32)*math.tau/32]
         prop=BVHTree.FromPolygons([tuple(c+r) for c in (q,p) for r in ring],[(k,(k+1)%32,32+(k+1)%32,32+k) for k in range(32)])
         for n,(arr,t) in geometry.items():
             if t and n.startswith(('gearbox','Rear sump','engine','Engine bearer','Upper link','Main longeron','Rear bulkhead','Belly pan','primary')) and prop.overlap(t):
@@ -124,6 +125,7 @@ try:
         report['crown_gap_at_bump'][end]=round(min(d for d in rays if d is not None)-R-v['suspension'][end]['bump'],5)
     import runpy
     sweep=runpy.run_path(str(root/'scripts/blender/sweep.py'))
+    report['architecture']=runpy.run_path(str(root/'scripts/blender/architecture.py'))['verify'](geometry,sc,h)
     report['motion']=sweep['swept'](geometry)
     report['occupants']=runpy.run_path(str(root/'scripts/blender/occupants.py'))['check_fit'](sc,geometry,getmesh,h)
     report['service']=runpy.run_path(str(root/'scripts/blender/service.py'))['extract'](geometry,h)

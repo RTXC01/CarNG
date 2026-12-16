@@ -24,7 +24,7 @@ with (out/'render.log').open('w') as log:
         for token in args[3:] or ['hero','side','front','rear','top','chase']:
             now=time.time()
             mode=token.split('-')[0]
-            name={'packaging':'hero','raking':'chase','layout':'side','fit':'side','gears':'hero'}.get(mode,mode)
+            name={'packaging':'hero','raking':'chase','layout':'side','fit':'side','gears':'hero','cell':'hero','systems':'hero','frame':'hero'}.get(mode,mode)
             layer=token.partition('-')[2]
             for collection in sc.collection.children:
                 if collection.name[:2] in ('91','92'):
@@ -43,6 +43,13 @@ with (out/'render.log').open('w') as log:
                 if mode=='fit':
                     hide = group not in ('20','23','80','81','92') and o.name!='Composite roof'
                     hide |= o.name.startswith(('Rock slider','Occupant cell.001','Wing','Harness','Sill','Rear stay','Rear hoop','Cross brace'))
+                if mode=='cell':
+                    hide=group not in ('25','80','81')
+                if mode=='systems':
+                    hide=group not in ('22','24','25','26','80','81') or o.name.startswith(('Tower','Trailing','Pickup','Pivot','Link tower','Roof V','Tail post'))
+                if mode=='frame':
+                    hide=group not in ('20','24','80','81') and not o.name.startswith(('Tower','Trailing','Pickup','Pivot','Link tower','Shock tower','Cassette','Engine bearer'))
+                    hide |= o.name.startswith(('Belly pan','Rear bulkhead','Cockpit floor','Driveline tunnel'))
                 if mode=='gears':
                     hide=group not in ('80','81','91')
                 if layer in ('body','guards') and o.type in ('MESH','CURVE'):
@@ -53,7 +60,7 @@ with (out/'render.log').open('w') as log:
             bpy.data.objects['Rim'].data.energy=1200 if mode=='raking' else 580
             bpy.data.objects['Strip'].data.size_y=.24 if mode=='raking' else 1.1
             sc.camera=cam=bpy.data.objects[name]
-            if mode in ('fit','gears'):
+            if mode in ('fit','gears','cell','systems','frame'):
                 from mathutils import Vector
                 original=cam
                 cam=original.copy()
@@ -65,6 +72,13 @@ with (out/'render.log').open('w') as log:
                     cam.location.y=1.315
                     cam.location.z=1.282
                     cam['height']=655
+                elif mode in ('cell','systems','frame'):
+                    t,offset={'cell':((0,.47,1.005),(.88,-1.34,.83)),
+                        'systems':((0,1.27,.854),(6.1,-2.61,3.8)),
+                        'frame':((0,1.65,1.01),(7.7,-3.84,5.14))}[mode]
+                    t=Vector(t)
+                    cam.location=t+Vector(offset)
+                    cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler()
                 else:
                     t=Vector((.008,2.117,.79))
                     cam.location=t+Vector((1.21,-1.47,.66))
@@ -79,7 +93,7 @@ with (out/'render.log').open('w') as log:
             file=out/(token+'.png')
             sc.render.filepath=str(file)
             bpy.ops.render.render(write_still=True)
-            if mode in ('fit','gears'):
+            if mode in ('fit','gears','cell','systems','frame'):
                 sc.camera=original
                 bpy.data.objects.remove(cam,do_unlink=True)
             manifest['renders'][file.name]=digest(file)

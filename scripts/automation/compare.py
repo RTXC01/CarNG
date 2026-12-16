@@ -23,7 +23,7 @@ for name in ['front','rear','side','top']:
     plate=Image.blend(plate,Image.composite(rendered,plate,mask),.205)
     plate.paste((0,135,164),mask=rim)
     d=ImageDraw.Draw(plate)
-    d.text((18,12),name.upper()+'    /    02',font=font(17,True),fill='#2d343b')
+    d.text((18,12),name.upper()+'    /    03',font=font(17,True),fill='#2d343b')
     d.text((18,plate.height-35),'Concept with model outline',font=font(14),fill='#007989')
     w,h=plate.size
     p=v['view']['ppm']
@@ -67,8 +67,8 @@ sheet('comparison',[['side','top'],['front','rear']],(720,394))
 im=Image.open(root/'renders/progress/layout.png').convert('RGB')
 d=ImageDraw.Draw(im)
 d.text((24,20),'STRATOS    /    REAR-MID PACKAGING',font=font(19,True),fill='#172631')
-d.text((24,47),'Left elevation     •     static volumes     /     02',font=font(15),fill='#223847')
-for label,x,y,tx,ty in [('Front radiator',136,214,105,127),('V8 + blower',635,172,644,90),
+d.text((24,47),'Left elevation     •     static volumes     /     03',font=font(15),fill='#223847')
+for label,x,y,tx,ty in [('Fuel cell',284,246,308,156),('Front radiator',136,214,105,127),('V8 + blower',635,172,644,90),
                          ('Twin spares',800,126,823,63),('Front differential',202,334,126,412),
                          ('Transfer case',558,330,466,412),('6-speed automatic',602,331,633,389),
                          ('Rear axle',722,352,807,412)]:

@@ -24,7 +24,7 @@ def build():
     sc.name='STRATOS  •  Packaging'
     sc.unit_settings.system='METRIC'
     sc.unit_settings.length_unit='METERS'
-    for name in ['library','wheels','structure','body','cab','trim','rig','studio']:
+    for name in ['library','wheels','structure','body','cab','trim','package','rig','studio']:
         path=src/(name+'.py')
         exec(compile(path.read_text(encoding="utf-8"),str(path),'exec'),globals())
 if __name__=='__main__':

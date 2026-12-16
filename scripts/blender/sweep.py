@@ -58,6 +58,9 @@ def swept(geometry):
             static[end,sign]=fixed_pts[(abs(fixed_pts[:,1]-y)<.83)&(fixed_pts[:,0]*sign>.48)]
     rails=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
         ('Main longeron','Rear hoop','Rear stay','Front truss','Bulkhead','Engine bearer','Link tower','Shock bridge','Shock tower tie','Pickup bridge','Hood crown','Wheel tub'))]
+    extras=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(('Tail post','Cell ','Diff ','Roof V','Rear torque','Service ','Cooling run','Fuel feed','Line ferrule'))]
+    rails+=extras
+    fixed+=extras
     def wheel(c,axis,side,end,shock_base,shock_top):
         counts[end]+=1
         obstacle(end,ringmesh(c-B*axis,c+B*axis,R),fixed)
@@ -81,6 +84,8 @@ def swept(geometry):
     frontgroups=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
         ('Main longeron','Front truss','Shock bridge','radiator','front_diff','Cooling fan','Skid plate','Bumper mount','Bulkhead'))]
     pickups=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(('Pickup bridge','Pivot sleeve','Tower foot','Tower rear foot','Main longeron','Belly pan','Skid plate'))]
+    pickups+=extras
+    frontgroups+=extras
     f=H['front']
     cvAngles=[]
     cvLengths=[]
@@ -151,11 +156,12 @@ def swept(geometry):
                         record('front_arms_to_casing',np.maximum(dist,V['wheel']['bead']/2-radial)-r)
     r=H['rear']
     sp=H['spare']
-    center=np.array(H['rear_output'])
+    joint=H['joint_study']
     sump=np.array([0,sum(H['engine']['sump_y'])/2,(H['engine']['crankcase_z']+.016+H['engine']['center'][2]-H['engine']['size'][2]/2)/2])
     half=np.array([H['engine']['sump_half_width'],np.ptp(H['engine']['sump_y'])/2,H['engine']['crankcase_z']+.016-sump[2]])
     pathgroups=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
         ('gearbox','engine','Rear sump','Engine bearer','Main longeron','Rear bulkhead','Belly pan','primary','Cradle','Tail skid','Skid stay','Bulkhead','Saddle','Spare saddle','Rear hoop'))]
+    pathgroups+=extras
     dzs=heights('rear',.05)
     for left in dzs:
         for right in dzs:
@@ -163,9 +169,19 @@ def swept(geometry):
             a=rear(left,right)
             err=max(err,a['residual'])
             c,M=a['c'],a['M']
+            center=a['output']
             prop=line(center,a['pinion'])
+            shaft_axis=(a['pinion']-center)/a['length']
+            for face,axis in [(center,np.eye(3)[1]),(a['pinion'],-M[:,1])]:
+                obstacle('rear CV',ringmesh(face-joint['face_to_center']*axis,face+(joint['width']/2+joint['bolt_height'])*axis,joint['outer_radius']),pathgroups)
+            for face,axis in [(center,shaft_axis),(a['pinion'],-shaft_axis)]:
+                boot=face+joint['boot_offset']*axis
+                obstacle('rear boot',ringmesh(boot,boot+axis*.052,joint['boot_radius']),pathgroups)
+            start=center+joint["slip_start"]*shaft_axis
+            obstacle('slip sleeve',ringmesh(start,start+joint['slip_length']*shaft_axis,joint['collar_radius']),pathgroups)
             obstacle('shaft',ringmesh(center,a['pinion'],H['shaft_radius']),pathgroups)
-            record('shaft_to_sump',box_dist(prop,sump,half)-H['shaft_radius'])
+            radii=np.where((samples[:,0]*a['length']>=joint["slip_start"])&(samples[:,0]*a['length']<=joint["slip_start"]+joint['slip_length']),joint['collar_radius'],H['shaft_radius'])
+            record('shaft_to_sump',box_dist(prop,sump,half)-radii)
             for i,sign in enumerate([1,-1]):
                 mirror=np.array([sign,1,1])
                 j=a['mounts'][i]
@@ -180,8 +196,8 @@ def swept(geometry):
                 for k,rad in [(i,.064),(i+2,.032)]:
                     p=line(a['frame'][k],a['mounts'][k])
                     record('links_to_sump',box_dist(p,sump,half)-rad)
-                    record('shaft_to_links',norm(prop[:,None,:]-p[None,:,:],axis=2)-rad-H['shaft_radius'])
-                    obstacle('rear link',ringmesh(p[0],p[-1],rad),[(n,t) for n,t in pathgroups if n.startswith(('gearbox','engine','Rear sump','Engine bearer','primary','Main longeron','Bulkhead','Rear hoop'))])
+                    record('shaft_to_links',norm(prop[:,None,:]-p[None,:,:],axis=2)-rad-radii[:,None])
+                    obstacle('rear link',ringmesh(p[0],p[-1],rad),[(n,t) for n,t in pathgroups if (n,t) in extras or n.startswith(('gearbox','engine','Rear sump','Engine bearer','primary','Main longeron','Bulkhead','Rear hoop'))])
             for name,start,end,radius in [('tube',[-.967,0,0],[.967,0,0],.087),
                     ('diff',[0,-.185,0],[0,.086,0],.168),('lid',[0,.057,0],[0,.111,0],.133)]:
                 p=c+M@start

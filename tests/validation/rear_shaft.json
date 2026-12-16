@@ -1,56 +1,56 @@
 {
   "fixed_xy": {
-    "three_point_span_mm": 102.09,
-    "continuous_span_mm": 105.81,
-    "rise_at_shortest_mm": 77.7
+    "three_point_span_mm": 90.15,
+    "continuous_span_mm": 90.85,
+    "rise_at_shortest_mm": 32.7
   },
   "cases": 729,
   "shortest": {
     "left_mm": -350,
     "right_mm": 300,
-    "length_mm": 790.946,
-    "pinion_deg": 12.984,
-    "transfer_deg": 14.255,
+    "length_mm": 740.807,
+    "pinion_deg": 14.33,
+    "transfer_deg": 14.96,
     "pitch_deg": -2.831,
     "residual_mm": 1.6475709685437323e-10
   },
   "longest": {
     "left_mm": -350,
     "right_mm": -350,
-    "length_mm": 858.994,
-    "pinion_deg": 34.612,
-    "transfer_deg": 34.08,
+    "length_mm": 792.597,
+    "pinion_deg": 34.401,
+    "transfer_deg": 33.883,
     "pitch_deg": 0.594,
     "residual_mm": 4.6629367034256575e-12
   },
   "ride": {
     "left_mm": 0,
     "right_mm": 0,
-    "length_mm": 815.261,
-    "pinion_deg": 16.423,
-    "transfer_deg": 16.423,
+    "length_mm": 761.314,
+    "pinion_deg": 16.753,
+    "transfer_deg": 16.753,
     "pitch_deg": 0.0,
     "residual_mm": 0.0
   },
   "max_transfer": {
     "left_mm": -350,
     "right_mm": -350,
-    "length_mm": 858.994,
-    "pinion_deg": 34.612,
-    "transfer_deg": 34.08,
+    "length_mm": 792.597,
+    "pinion_deg": 34.401,
+    "transfer_deg": 33.883,
     "pitch_deg": 0.594,
     "residual_mm": 4.6629367034256575e-12
   },
   "max_pinion": {
     "left_mm": -350,
     "right_mm": -350,
-    "length_mm": 858.994,
-    "pinion_deg": 34.612,
-    "transfer_deg": 34.08,
+    "length_mm": 792.597,
+    "pinion_deg": 34.401,
+    "transfer_deg": 33.883,
     "pitch_deg": 0.594,
     "residual_mm": 4.6629367034256575e-12
   },
-  "sampled_span_mm": 68.048,
+  "sampled_span_mm": 51.79,
   "constraint_residual_mm": 9.913558862706395e-08,
   "front": [
     {
@@ -71,5 +71,10 @@
       "track_mm": 2041.23,
       "spring_length_mm": 705.33
     }
-  ]
+  ],
+  "allowances": {
+    "angle_margin_deg": 2.599,
+    "compression_mm": 10.807,
+    "extension_mm": 27.403
+  }
 }

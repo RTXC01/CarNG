@@ -1,0 +1,22 @@
+{
+  "uv_overlaps": 0,
+  "master_sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "triangles": 2740,
+  "vertices": 1424,
+  "uv_area": 0.5996465967673255,
+  "smallest_uv_triangle": 6.378403227813578e-08,
+  "materials": [
+    "03 / Graphite composite",
+    "08 / Machined alloy",
+    "02 / Copper edge",
+    "07 / Gunmetal",
+    "09 / Titanium grey"
+  ],
+  "origin_m": [
+    0.0,
+    0.4699999988079071,
+    1.0049999952316284
+  ],
+  "source_objects": 27,
+  "part_sha256": "6f50fb802c94b941b40d30d7e04fa6d2a886e391f9ce84d9ecba8c70473023e9"
+}

@@ -16,7 +16,7 @@ def check_fit(sc,geom,getmesh,h):
         ob,data,pts=getmesh(o)
         ob.to_mesh_clear()
         eye=sc.objects['Eye '+side].location
-        sides=['Occupant cell','Bulkhead','Rear stay','Rear hoop']
+        sides=['Roof V','Occupant cell','Bulkhead','Rear stay','Rear hoop']
         roof=['Composite roof','Painted cant rail']
         measures={'helmet_to_tube_mm':nearest(pts,*sides),'helmet_to_roof_mm':nearest(pts,*roof),
                   'helmet_to_headrest_mm':nearest(pts,'Head restraint')}

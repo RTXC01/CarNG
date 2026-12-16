@@ -27,13 +27,23 @@ def screen(report,master):
         assert not m['horizontal_blocker'] and min(l['knee_gap_mm'] for l in m['Leg'])>0
         assert min(m[k][0] for k in ('helmet_to_tube_mm','helmet_to_roof_mm','helmet_to_headrest_mm'))>0
     assert len(report['interference'])==9
+    arch=report['architecture']
+    assert len(arch['connections'])==28 and all(arch['connections'].values())
+    assert len(arch['fluid_contacts'])==7 and len(arch['face_offsets_mm'])==4
+    assert max(map(abs,arch['face_offsets_mm'].values()))<.01
+    assert len(arch['fluid_gaps'])==3 and min(t['mm'] for t in arch['fluid_gaps'].values())>10
+    assert arch['frame_stock']['segments']>100
+    tools=report['service']['socket_box_obstructions']
+    assert len(tools)==4 and not any(tools.values())
+    assert min(report['crown_gap_at_bump'].values())>.02
+    assert report['motion']['max_constraint_error_mm']<1e-5
 
 def main(stage):
     tests='tests/validation/'
     master=sha(('builds/' if stage else 'blender/master/')+'STRATOS_MASTER.blend')
     source='builds/check.json' if stage else tests+'blockout.json'
     screen(load(source),master)
-    modes=['layout','packaging','raking','fit','gears']
+    modes=['layout','packaging','raking','fit','gears','cell','systems','frame']
     views=['side','front','rear','top']
     names={'progress':views+['hero','chase']+modes,
            'order':['hero-baseline']+modes+['hero-'+m for m in modes],
@@ -44,6 +54,7 @@ def main(stage):
         prefix='builds/'+group if stage and group!='progress' else dest
         record=load(prefix+'/render_manifest.json')
         assert record['master_sha256']==master
+        assert (record['percent'],record['samples'])=={'progress':(100,22),'order':(40,2),'masks':(100,4)}[group]
         assert set(record['renders'])=={n+'.png' for n in expected}
         for name,val in record['renders'].items():
             assert sha(prefix+'/'+name)==val,name
@@ -63,9 +74,19 @@ def main(stage):
         for file in sorted((root/folder).rglob('*')):
             if file.suffix in ('.png','.jpeg','.json','.lua','.py'):
                 result['files'][file.relative_to(root).as_posix()]=sha(file)
-    for file in ['drive_section','rear_shaft','plan']:
+    from package import report
+    assert load(tests+'packaging.json')==report(load(source))
+    product='blender/production/STRATOS_CELL.blend'
+    bake=load('builds/production.json' if stage else tests+'production.json')
+    assert bake['master_sha256']==master and bake['part_sha256']==sha('builds/STRATOS_CELL.blend' if stage else product)
+    assert 0<bake['triangles']<4000 and 0<bake['uv_area']<1 and bake['smallest_uv_triangle']>0
+    assert len(bake['materials'])==5 and bake['uv_overlaps']==0
+    result['files'][product]=bake['part_sha256']
+    result['files'][tests+'production.json']=sha('builds/production.json' if stage else tests+'production.json')
+    for file in ['drive_section','rear_shaft','plan','packaging']:
         p=tests+file+'.json'
         result['files'][p]=sha(p)
+    result['files']['tests/test_packaging.py']=sha('tests/test_packaging.py')
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'

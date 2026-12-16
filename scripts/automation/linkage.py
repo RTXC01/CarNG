@@ -44,8 +44,11 @@ def rear(left,right):
     x=solve(error,[0,0,(left+right)/2,0,(right-left)/(2*W),0])
     c,M=pose(x)
     pinion=c+M@(np.array(H['pinion'])-origin)
-    prop=pinion-H['rear_output']
-    return dict(c=c,M=M,frame=anchors,mounts=(axle-origin)@M.T+c,pinion=pinion,
+    inset=H['joint_study']['face_to_center']
+    pinion=pinion-inset*M[:,1]
+    output=np.array(H['rear_output'])+inset*unit[1]
+    prop=pinion-output
+    return dict(c=c,M=M,frame=anchors,output=output,mounts=(axle-origin)@M.T+c,pinion=pinion,
                 length=norm(prop),transfer_deg=angle(prop,unit[1]),pinion_deg=angle(prop,M[:,1]),
                 residual=max(abs(error(x))),pitch=degrees(x[3]))
 def front(dz,steer=0):

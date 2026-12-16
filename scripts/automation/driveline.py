@@ -4,8 +4,11 @@ import math,json
 root=Path(__file__).resolve().parents[2]
 v=json.loads((root/'engineering/vehicle_spec.json').read_text())
 h=json.loads((root/'engineering'/v['layout']).read_text())
-start=h['rear_output']
-p=h['pinion']
+j=h['joint_study']
+start=h['rear_output'].copy()
+p=h['pinion'].copy()
+start[1]+=j['face_to_center']
+p[1]-=j['face_to_center']
 horizontal=math.dist(start[:2],p[:2])
 from linkage import rear, heights, norm, front
 sus=v["suspension"]["rear"]
@@ -34,8 +37,10 @@ for z in [-v['suspension']['front']['droop'],0,v['suspension']['front']['bump']]
     cases['front'].append(dict(z_mm=round(z*1000),camber_deg=round(math.degrees(math.atan2(a['M'][0,2],a['M'][0,0])),3),
        track_mm=round(2000*a['c'][0],2),spring_length_mm=round(1000*norm(a['foot']-h['front']['shockTop']),2)))
 assert cases['constraint_residual_mm']<1e-5
-assert max(cases['max_transfer']['transfer_deg'],cases['max_pinion']['pinion_deg'])<40
-assert cases['sampled_span_mm']<100
+cases['allowances']={'angle_margin_deg':round(j['working_deg']-j['angle_allowance_deg']-max(cases['max_transfer']['transfer_deg'],cases['max_pinion']['pinion_deg']),3),
+ 'compression_mm':round(cases['shortest']['length_mm']-1000*(j['slip_min']+j['travel_allowance']),3),
+ 'extension_mm':round(1000*(j['slip_max']-j['travel_allowance'])-cases['longest']['length_mm'],3)}
+assert min(cases['allowances'].values())>0
 out=json.dumps(cases,indent=2)
 print(out)
 (root/'tests/validation/rear_shaft.json').write_text(out+'\n')
