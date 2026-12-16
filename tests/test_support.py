@@ -9,7 +9,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
 from support import (ROOT, np, S, A, FT, CASES, MESHES, REPORT, mapped_strain, strips,
                      cover, profile_check, validate, balance, contact, summary)
 from transfer_replay import validate as validate_mesh, load, REPORT as INSERT
-from evidence import support_digest
+from evidence import support_digest, publish
+from seal_track import track
 
 sys.path.append(str(ROOT/'builds/solver'))
 try:
@@ -103,6 +104,9 @@ class Carrier(unittest.TestCase):
         row['seat_um'][0][i:]=[v+80 for v in row['seat_um'][0][i:]]
         row['summary']=summary(row,CASES['no_ring'])
         self.assertAlmostEqual(row['summary']['hot_land_um'],138.8546,places=4)
+        for entry in edited['envelope']:
+            if entry[:-3]==row['parameters']:
+                entry[-3:]=[row['summary'][k] for k in ('hot_land_um','open_um','circle_fit_mrad')]
         validate(edited)  # radial equilibrium alone cannot detect this change
         with TemporaryDirectory() as tmp, patch('support.study',return_value=actual) as solve:
             path=Path(tmp)/'altered.json'
@@ -110,6 +114,40 @@ class Carrier(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'no_ring'):
                 support_digest(path,stage=True)
             solve.assert_called_once_with()
+
+    def test_combined_limits(self):
+        data=json.loads(REPORT.read_text())
+        grid=data['envelope']
+        self.assertEqual(len(set(tuple(r[:-3]) for r in grid)),162)
+        self.assertAlmostEqual(min(r[-3] for r in grid),53.7104)
+        self.assertAlmostEqual(max(r[-2] for r in grid),660.9531)
+        self.assertAlmostEqual(data['cases']['combined_fine']['summary']['hot_land_um'],53.8202)
+        grid.pop()
+        with self.assertRaises(AssertionError): validate(data)
+
+    def test_seal_track(self):
+        data=load(INSERT)
+        travel=data['sweep']['travel']['thermal_proxy']['seal_tracks']
+        for key in ('fore_aft','aft_fore'):
+            self.assertEqual(travel[key]['band_overlap_mm'],1.25)
+            self.assertEqual(travel[key]['outer_margin_mm'],.0458)
+        for offset in (.0001,.0004,.001):
+            with self.assertRaises(AssertionError):
+                track((.007,.051),(.049,.051),-.00075,offset=offset)
+        travel['fore_aft']['outer_margin_mm']=.2
+        with self.assertRaises(AssertionError): validate_mesh(data)
+
+    def test_rollback_on_write_error(self):
+        with TemporaryDirectory() as tmp:
+            dest=Path(tmp)/'mask'
+            dest.write_bytes(b'old')
+            new=Path(tmp)/'order'
+            blocked=Path(tmp)/'manifest'
+            blocked.mkdir()
+            with self.assertRaises(OSError):
+                publish({dest:b'changed',new:b'new',blocked:b'inaccessible'})
+            self.assertEqual(dest.read_bytes(),b'old')
+            self.assertFalse(new.exists())
 
     def test_bad_evidence(self):
         for fault in ('axial','gauge','load','balance','peak','clamp','hot'):

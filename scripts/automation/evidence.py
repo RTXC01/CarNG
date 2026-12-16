@@ -1,6 +1,7 @@
 """Audit one staged or committed master and recompute image order regressions."""
 from pathlib import Path
-import json,hashlib,sys,shutil
+import json,hashlib,sys
+from tempfile import NamedTemporaryFile
 from PIL import Image,ImageChops
 root=Path(__file__).resolve().parents[2]
 def sha(p):
@@ -24,6 +25,7 @@ def support_digest(path,stage):
             sys.path.pop(0)
         if report!=replay:
             changed=[k for k in support.CASES if report['cases'][k]!=replay['cases'][k]]
+            if report['envelope']!=replay['envelope']: changed.append('envelope')
             raise ValueError(f'Coupled support replay differs in {changed}. Regenerate support.py --stage.')
     return hashlib.sha256(raw).hexdigest()
 
@@ -57,7 +59,38 @@ def screen(report,master):
     assert min(report['crown_gap_at_bump'].values())>.02
     assert report['motion']['max_constraint_error_mm']<1e-5
 
+def publish(changes):
+    """Replace only after validation. Restore earlier files on a write failure."""
+    def replace(path,data):
+        path.parent.mkdir(exist_ok=True,parents=True)
+        with NamedTemporaryFile(dir=path.parent,delete=False) as out:
+            temp=Path(out.name)
+            try:
+                out.write(data)
+            except BaseException:
+                out.close()
+                temp.unlink(missing_ok=True)
+                raise
+        try:
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+    previous={}
+    try:
+        for path,data in changes.items():
+            old=path.read_bytes() if path.exists() else None
+            if old!=data:
+                replace(path,data)
+                previous[path]=old
+    except BaseException:
+        for path,old in reversed(previous.items()):
+            if old is None: path.unlink()
+            else: replace(path,old)
+        raise
+
+
 def main(stage):
+    pending={}
     tests='tests/validation/'
     master=sha(('builds/' if stage else 'blender/master/')+'STRATOS_MASTER.blend')
     source='builds/check.json' if stage else tests+'blockout.json'
@@ -78,14 +111,13 @@ def main(stage):
         for name,val in record['renders'].items():
             assert sha(prefix+'/'+name)==val,name
         if dest!=prefix:
-            (root/dest).mkdir(exist_ok=True)
             for name in [*record['renders'],'render_manifest.json']:
-                if not (root/dest/name).exists() or sha(dest+'/'+name)!=sha(prefix+'/'+name):
-                    shutil.copyfile(root/prefix/name,root/dest/name)
-        result['files'][dest+'/render_manifest.json']=sha(dest+'/render_manifest.json')
-    baseline=pixels(tests+'order/hero-baseline.png')
+                pending[root/dest/name]=(root/prefix/name).read_bytes()
+        result['files'][dest+'/render_manifest.json']=sha(prefix+'/render_manifest.json')
+    order='builds/order/' if stage else tests+'order/'
+    baseline=pixels(order+'hero-baseline.png')
     for mode in modes:
-        im=pixels(tests+'order/hero-'+mode+'.png')
+        im=pixels(order+'hero-'+mode+'.png')
         delta=ImageChops.difference(baseline,im)
         result['order_test'][mode]=max(b for a,b in delta.getextrema())
         assert delta.getbbox() is None,mode
@@ -124,7 +156,8 @@ def main(stage):
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'
         assert (root/'builds/build.log').read_text().strip()=='OK '+str(load(source)['objects'])
-        (root/path).write_text(json.dumps(result,indent=2)+'\n')
+        pending[root/path]=(json.dumps(result,indent=2)+'\n').replace('\n','\r\n').encode()
+        publish(pending)
     audit=load(path)
     for file,digest in audit['files'].items(): assert result['files'].get(file)==digest,file
     assert result==audit

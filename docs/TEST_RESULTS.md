@@ -134,3 +134,7 @@ The [reopened mesh report](../tests/validation/transfer.json) has zero atlas ove
 ## Coupled support review corrections
 
 The full-circumference regression confirms the first radial harmonic to within 0.0000051 mrad for all 15 cases. An 80 µm offset to the no-ring backing displacements with recomputed summary raised the indicated gap from 58.8546 to 138.8546 µm. A real rerun rejected the altered report. The genuine staged and ordinary audits and all 36 tests passed.
+
+## Combined tolerances and seal edges
+
+Blender reopened both promoted inserts. The only report additions were the axial seal track results. Both radial edge samples retain the 25 µm graphics gap and the full-width working track retains 45.8 µm axial reserve under the assumed stack. The combined grid minimum was 53.7104 µm and refinement gave 53.8202 µm. The full staged audit rejected a reconstructed 80 µm offset including its matching grid entry before publication. Every validation file retained its digest. A separate regression exercises rollback on a write failure. Genuine staged and committed audits and 39 tests passed.

@@ -51,3 +51,7 @@ At ae8f34e coupled the idler to a deformable support and compression-only bearin
 ## 2026-12-16 · First coupled support review
 
 The 8.6/10 review of 641e580 identified ambiguity in the inclination metric and an unchecked axial field during manifest refresh. Added a radial circle fit and a full-turn least-squares regression. Withdrew the inclination conclusion. All flared circle fits exceed the reference. Required complete solver replay for coupled evidence refresh and verified rejection of the 80 µm alteration with a rebuilt summary. The corrected audit and 36 tests pass. Production geometry unchanged.
+
+## 2026-12-16 · Second and final coupled support review
+
+7a6a8c7 scored 9.0/10. Checked the full proposed seal track at both edges against the reopened mesh. Added 162 combined assumptions and refined the most restrictive gap case. Deferred publication of order images, masks and their manifests until after replay, with rollback on write failure. The fault injection rejected edited axial fields before any tracked write. All 39 tests passed. Blender MCP confirmed the clean master, BeamNG MCP reported zero vehicles. No geometry changes, deployment or third review.

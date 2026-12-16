@@ -211,6 +211,84 @@
       "tight": {
         "stroke_um": 305.0,
         "poses": 192,
+        "seal_tracks": {
+          "fore_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.1908,
+            "outer_margin_mm": 1.1008,
+            "stack_mm": 0.7542
+          },
+          "fore_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.695,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.8008,
+            "outer_margin_mm": 0.4908,
+            "stack_mm": 0.7542
+          },
+          "aft_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.695,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.8008,
+            "outer_margin_mm": 0.4908,
+            "stack_mm": 0.7542
+          },
+          "aft_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.1908,
+            "outer_margin_mm": 1.1008,
+            "stack_mm": 0.7542
+          }
+        },
         "stop_brackets": 2,
         "min_sampled_mm": {
           "tip_cover": 18.93111,
@@ -224,6 +302,84 @@
       "nominal": {
         "stroke_um": 325.0,
         "poses": 192,
+        "seal_tracks": {
+          "fore_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.1708,
+            "outer_margin_mm": 1.1208,
+            "stack_mm": 0.7542
+          },
+          "fore_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.675,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.8208,
+            "outer_margin_mm": 0.4708,
+            "stack_mm": 0.7542
+          },
+          "aft_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.675,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.8208,
+            "outer_margin_mm": 0.4708,
+            "stack_mm": 0.7542
+          },
+          "aft_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.1708,
+            "outer_margin_mm": 1.1208,
+            "stack_mm": 0.7542
+          }
+        },
         "stop_brackets": 2,
         "min_sampled_mm": {
           "tip_cover": 18.91303,
@@ -237,6 +393,84 @@
       "loose": {
         "stroke_um": 345.0,
         "poses": 192,
+        "seal_tracks": {
+          "fore_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.1508,
+            "outer_margin_mm": 1.1408,
+            "stack_mm": 0.7542
+          },
+          "fore_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.655,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.8408,
+            "outer_margin_mm": 0.4508,
+            "stack_mm": 0.7542
+          },
+          "aft_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.655,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.8408,
+            "outer_margin_mm": 0.4508,
+            "stack_mm": 0.7542
+          },
+          "aft_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 41.1508,
+            "outer_margin_mm": 1.1408,
+            "stack_mm": 0.7542
+          }
+        },
         "stop_brackets": 2,
         "min_sampled_mm": {
           "tip_cover": 18.89505,
@@ -250,6 +484,84 @@
       "thermal_proxy": {
         "stroke_um": 750.0,
         "poses": 192,
+        "seal_tracks": {
+          "fore_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 40.7458,
+            "outer_margin_mm": 1.5458,
+            "stack_mm": 0.7542
+          },
+          "fore_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.25,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 42.2458,
+            "outer_margin_mm": 0.0458,
+            "stack_mm": 0.7542
+          },
+          "aft_fore": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 1.25,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 42.2458,
+            "outer_margin_mm": 0.0458,
+            "stack_mm": 0.7542
+          },
+          "aft_aft": {
+            "land_mm": [
+              7.0,
+              51.0
+            ],
+            "band_mm": [
+              49.0,
+              51.0
+            ],
+            "lip_mm": [
+              49.25,
+              49.45
+            ],
+            "band_overlap_mm": 2.0,
+            "local_margin_mm": 0.1,
+            "inner_margin_mm": 40.7458,
+            "outer_margin_mm": 1.5458,
+            "stack_mm": 0.7542
+          }
+        },
         "stop_brackets": 2,
         "min_sampled_mm": {
           "tip_cover": 18.52941,

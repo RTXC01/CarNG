@@ -6,6 +6,7 @@ from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
 from transfer_insert import work,root,rows,product,editable,sha,AXES,Y,N,D,S,H,np,tip,half,relief,calculate
+from seal_track import track
 
 def rotors():
     return [bpy.data.objects['stratos_'+a['name']+'_rotor'] for a in rows]
@@ -194,6 +195,7 @@ def travel_screen(data,tree,station,objects,shells):
         # Select the installed facing thickness at the same backing plane.
         # For the hot envelope only, use virtual stop planes with cold obstacles.
         gaps={}
+        tracks={}
         for side,key in ((-1,fore),(1,aft)):
             ob=objects[key]
             pts=np.array(ob['pos'])
@@ -207,6 +209,17 @@ def travel_screen(data,tree,station,objects,shells):
             # At exact contact exclude just the intended thrust faces. Use the
             # complete production triangles for all other intersection tests.
             shift=side*stroke
+            # Recover both straight-land endpoints from all production
+            # generators. Rotation preserves the axial intervals exactly.
+            for tag,sense in [('fore',-1),('aft',1)]:
+                journal=p[(sense*p[:,1]>0)&(abs(radius-a['seat'])<1e-7)]
+                stations=sense*journal[:,1]
+                assert len(stations)==6*N
+                assert all(sum(abs(stations-y)<1e-7)==3*N for y in (min(stations),max(stations)))
+                section=objects['stratos_idler_seal_'+tag]['pos']
+                ends=[sense*v[1] for v in section]
+                name=('fore_' if side<0 else 'aft_')+tag
+                tracks[name]=track((min(stations),max(stations)),(min(ends),max(ends)),sense*shift)
             def measure(name,values):
                 gaps[name]=min(gaps.get(name,1.),min(values))
             measure('tip_cover',(shell.find_nearest(Vector((x+r*cos(t),Y+shift+s*w,z+r*sin(t))))[3]
@@ -228,8 +241,8 @@ def travel_screen(data,tree,station,objects,shells):
                     measure('mesh_'+rows[i]['name'],(other.find_nearest(q)[3] for q in pts))
                 hub=[M@v for v in web]
                 for name,target in fixed.items():
-                    # The bearing and seal span the straight journal. Sample
-                    # actual polygon generators halfway along each contact band.
+                    # Check the bearing midplane and both seal track edges.
+                    # The outboard seal body can extend beyond the journal.
                     kind=name.split('_')[2]
                     if kind=='carrier':
                         measure(kind,(target.find_nearest(q)[3] for q in hub))
@@ -240,9 +253,15 @@ def travel_screen(data,tree,station,objects,shells):
                         ring=[q for q in hub if abs(q.y-Y-shift-a['web'])<1e-6 and
                               abs(hypot(q.x-x,q.z-z)-a['seat'])<1e-6]
                         assert len(ring)==3*N
-                        measure(kind,(target.find_nearest(Vector((q.x,Y+mid,q.z)))[3] for q in ring))
+                        planes=[mid]
+                        if kind=='seal':
+                            sense=-1 if name.endswith('_fore') else 1
+                            key=('fore_' if side<0 else 'aft_')+name.split('_')[-1]
+                            planes=[sense*v/1000 for v in tracks[key]['lip_mm']]
+                        measure(kind,(target.find_nearest(Vector((q.x,Y+y,q.z)))[3]
+                                      for y in planes for q in ring))
         assert min(gaps.values())>0
-        travel[label]=dict(stroke_um=round(stroke*1e6,2),poses=2*samples,
+        travel[label]=dict(stroke_um=round(stroke*1e6,2),poses=2*samples,seal_tracks=tracks,
                            stop_brackets=2,min_sampled_mm={k:round(v*1000,5) for k,v in gaps.items()})
     return travel
 

@@ -1,5 +1,6 @@
 """Coupled journal, compression-only bearing foundation and local end cover. SI."""
 import json, sys
+from itertools import product
 from math import ceil, pi
 from idler import (S, D, ROOT, N, C, E, np, grid, loads, calculate, layout,
                    strain, dependencies, sha)
@@ -269,23 +270,38 @@ CASES = dict(flare=BASE,straight=('main',.095,False,*BASE[3:]),
              thin=(*BASE[:3],.0015,*BASE[4:]),no_ring=(*BASE[:3],0.,*BASE[4:]),
              soft=(*BASE[:4],.5e12,*BASE[5:]),stiff=(*BASE[:4],2e12,*BASE[5:]),
              tight=(*BASE[:5],0.,0.),loose=(*BASE[:5],25e-6,0.),
-             crowned=(*BASE[:6],20e-6))
+             crowned=(*BASE[:6],20e-6),
+             combined=(*BASE[:3],0.,BASE[4],0.,20e-6),
+             combined_fine=('fine',*BASE[1:3],0.,BASE[4],0.,20e-6))
+
+
+def combinations():
+    for clamp,ring,k,slack,crown in product((.085,.095,.115),(0.,.0015,.003),
+                                            (.5e12,1e12,2e12),(0.,10e-6,25e-6),(0.,20e-6)):
+        yield ('main',clamp,True,ring,k,slack,crown)
 
 
 def study():
     from functools import lru_cache
     cached = lru_cache(None)(compliance)
     results = {}
-    for key,args in CASES.items():
+    def run(args):
         mesh,clamp,flare,ring,*contact_args = args
         h,m,k,angles = MESHES[mesh]
         shaft = cached(h,m,k)
         cover_response = cached(h,m,k,clamp,flare,ring) if clamp else shaft*0
         result = contact(shaft,cover_response,angles,*contact_args)
-        values=summary(result,args)
+        return result,summary(result,args)
+    for key,args in CASES.items():
+        result,values=run(args)
         results[key] = dict(parameters=list(args),summary=values,**result)
         print(key,values,flush=True)
-    return dict(inputs={**dependencies(),'scripts/automation/support.py':sha('scripts/automation/support.py')},
+    envelope=[]
+    for args in combinations():
+        _,values=run(args)
+        envelope.append([*args,values['hot_land_um'],values['open_um'],values['circle_fit_mrad']])
+    return dict(envelope=envelope,
+                inputs={**dependencies(),'scripts/automation/support.py':sha('scripts/automation/support.py')},
                 clearance=profile_check(**S['idler_flare']),
                 meshes={k:list(v) for k,v in MESHES.items()},cases=results)
 
@@ -309,7 +325,17 @@ def validate(report):
             assert values['hot_land_um']>0
     assert rows['rigid']['cover_mrad']==0
     metrics=('relative_mrad','circle_fit_mrad','material_mean_mrad','centroid_mm','peak_MPa','closure_um')
-    for base,fine in [('flare','fine'),('straight','straight_fine')]:
+    table=report['envelope']
+    assert [row[:-3] for row in table]==[list(args) for args in combinations()]
+    for row in table:
+        hot,opened,circle=row[-3:]
+        assert 0<hot<opened<S['idler_thrust']['travel_proxy']*1e6 and 0<circle<10
+    for key,args in CASES.items():
+        if args[0]=='main' and args[2]:
+            assert [*args,*(rows[key][k] for k in ('hot_land_um','open_um','circle_fit_mrad'))] in table
+    assert min(row[-3] for row in table)==rows['combined']['hot_land_um']
+    assert max(row[-2] for row in table)==rows['combined']['open_um']
+    for base,fine in [('flare','fine'),('straight','straight_fine'),('combined','combined_fine')]:
         for field in metrics:
             assert abs(rows[base][field]/rows[fine][field]-1)<.06,(base,field)
     for new,old in [('flare','straight'),('fine','straight_fine')]:

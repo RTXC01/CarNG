@@ -5,7 +5,7 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [coupled support study](docs/SUPPORT.md) and [carrier detail](renders/transfer/carrier.png). The revised washers and flared carriers remain provisional. Run `python scripts/automation/support.py` for the fifteen coupled cases.
+Start with the [coupled support study](docs/SUPPORT.md) and [carrier detail](renders/transfer/carrier.png). The revised washers and flared carriers remain provisional. Run `python scripts/automation/support.py` for 17 detailed cases and the 162-case combined sweep.
 
 The [idler stiffness and travel study](docs/IDLER.md) covers the 36 mm bore, two grooved thrust washers and elastic calculations. View the [isolated idler](renders/transfer/idler.png) and [exploded stack](renders/transfer/thrust.png). The numerical replay uses SciPy 1.18.1 as described in the study.
 
@@ -44,7 +44,7 @@ python scripts/automation/support.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
-The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays all 15 coupled solutions before accepting a new manifest. The ordinary audit uses the saved manifest.
+The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases and combined sweep before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest.
 
 The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and both idler.json and support.json to tests/validation/, then the sixteen PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 

@@ -47,7 +47,7 @@ The extended sweep adds 768 poses. It translates the idler in both directions to
 | 345 µm, loose | 18.895 mm | 0.185 / 0.185 mm | 1.655 mm | 25 / 25 µm |
 | 750 µm, thermal proxy | 18.529 mm | 0.185 / 0.185 mm | 1.250 mm | 25 / 25 µm |
 
-These are sampled minima. The cover check uses the two tip envelope breaks every half degree. Each mesh check uses idler flank and tip vertices within 108 mm of the other axis against its triangles. The carrier check uses vertices in both directions, and the bearing and seal checks use the journal polygon at each part’s midplane. The latter are graphics clearances. Distances can miss closer points between samples. Full triangle intersection checks ran at every pose. The 0.417 mm centered margin in the [transfer record](TRANSFER.md) applies to the whole train after allowances.
+These are sampled minima. The cover check uses the two tip envelope breaks every half degree. Each mesh check uses idler flank and tip vertices within 108 mm of the other axis against its triangles. The carrier check uses vertices in both directions, and the journal polygon is checked at the bearing midplane and both proposed [seal track edges](SUPPORT.md). The latter are graphics clearances. Distances can miss closer points between samples. Full triangle intersection checks ran at every pose. The 0.417 mm centered margin in the [transfer record](TRANSFER.md) applies to the whole train after allowances.
 
 ## Reproduction
 

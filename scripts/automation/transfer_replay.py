@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageChops
 from transfer import ROOT,AXES,R,H,S,D,layout,calculate
 from evidence import sha,load
+from seal_track import expected as expected_tracks
 
 WORK=ROOT/'builds/transfer'
 VIEWS=['hero','face','aft','top','train','exploded','case','open_case','raking',
@@ -78,6 +79,7 @@ def validate(info):
         case=travel[label]
         assert abs(case['stroke_um']-stroke)<.01 and case['stop_brackets']==2
         assert case['poses']==2*s['steps_per_pitch']
+        assert case['seal_tracks']==expected_tracks(stroke/1e6)
         clearance=case['min_sampled_mm']
         assert set(clearance)=={'bearing','seal','carrier','mesh_output','mesh_return','tip_cover'}
         assert min(clearance.values())>0 and clearance['tip_cover']>info['calculation']['stack_mm']
