@@ -124,6 +124,7 @@ try:
         rays=[tree.ray_cast((x,y,R),(0,0,1))[3] for name,(a,tree) in geometry.items() if tree and name.startswith(('Basalt','Wheel tub')) for x in np.linspace(W-B,W+B,41)]
         report['crown_gap_at_bump'][end]=round(min(d for d in rays if d is not None)-R-v['suspension'][end]['bump'],5)
     import runpy
+    sys.path.insert(0,str(root/'scripts/automation'))
     sweep=runpy.run_path(str(root/'scripts/blender/sweep.py'))
     report['architecture']=runpy.run_path(str(root/'scripts/blender/architecture.py'))['verify'](geometry,sc,h)
     report['motion']=sweep['swept'](geometry)

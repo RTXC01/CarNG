@@ -27,6 +27,10 @@ def verify(geometry,scene,h):
         tree=geometry[n][1]
         return sorted(k for k,(a,t) in geometry.items() if t and n!=k and tree.overlap(t))
     from contracts import SUPPORTS,FLUIDS,FACES,verify_architecture
+    required=set(SUPPORTS)|set(FLUIDS)
+    families={n.partition('.')[0] for n in required}
+    actual={n for n in geometry if n.partition('.')[0] in families}
+    assert required==actual,required^actual
     paths={n:contacts(n) for n in FLUIDS}
     supports={n:contacts(n) for n in SUPPORTS}
     gaps={}

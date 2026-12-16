@@ -32,7 +32,8 @@ def screen(report,master):
     verify_architecture(arch)
     assert arch['frame_stock']['segments']>100
     tools=report['service']['socket_box_obstructions']
-    assert len(tools)==4 and not any(tools.values())
+    assert set(tools)=={'Service bolt','Service bolt.001','Service bolt.002','Service bolt.003'}
+    assert not any(tools.values())
     assert min(report['crown_gap_at_bump'].values())>.02
     assert report['motion']['max_constraint_error_mm']<1e-5
 

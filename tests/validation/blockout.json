@@ -249,37 +249,9 @@
         "Shock bridge",
         "Tower rear foot"
       ],
-      "Cell bracket.001": [
-        "Cell saddle.001",
-        "Diff strut.001",
-        "Main longeron.001",
-        "Shock bridge.001",
-        "Tower rear foot.001"
-      ],
-      "Cell stud": [
-        "Cell saddle",
-        "Cell strap"
-      ],
-      "Cell stud.001": [
-        "Cell saddle",
-        "Cell strap"
-      ],
-      "Cell stud.002": [
-        "Cell saddle.001",
-        "Cell strap.001"
-      ],
-      "Cell stud.003": [
-        "Cell saddle.001",
-        "Cell strap.001"
-      ],
       "Rear torque stay": [
         "Main longeron",
         "Rear hoop",
-        "engine"
-      ],
-      "Rear torque stay.001": [
-        "Main longeron.001",
-        "Rear hoop.001",
         "engine"
       ],
       "Roof V": [
@@ -290,43 +262,12 @@
         "Rear stay",
         "Roof V.001"
       ],
-      "Roof V.001": [
-        "Bulkhead diagonal.001",
-        "Bulkhead.003",
-        "Bulkhead.004",
-        "Occupant cell.001",
-        "Rear stay.001",
-        "Roof V"
-      ],
       "Tail post": [
         "Bulkhead.002",
         "Cradle",
         "Cradle upright",
         "Main longeron",
         "Rear stay"
-      ],
-      "Tail post.001": [
-        "Bulkhead.002",
-        "Cradle upright.001",
-        "Cradle.001",
-        "Main longeron.001",
-        "Rear stay.001"
-      ],
-      "Diff foot": [
-        "Diff strut",
-        "front_diff"
-      ],
-      "Diff foot.001": [
-        "Diff tie",
-        "front_diff"
-      ],
-      "Diff foot.002": [
-        "Diff strut",
-        "front_diff"
-      ],
-      "Diff foot.003": [
-        "Diff tie.001",
-        "front_diff"
       ],
       "Diff strut": [
         "Bulkhead.001",
@@ -340,22 +281,8 @@
         "Tower foot",
         "Tower rear foot"
       ],
-      "Diff strut.001": [
-        "Bulkhead.001",
-        "Cell bracket.001",
-        "Diff tie",
-        "Diff tie.001",
-        "Main longeron.001",
-        "Shock bridge.001",
-        "Tower foot.001",
-        "Tower rear foot.001"
-      ],
       "Engine bearer": [
         "Main longeron",
-        "engine"
-      ],
-      "Engine bearer.001": [
-        "Main longeron.001",
         "engine"
       ],
       "Service shoe": [
@@ -363,10 +290,25 @@
         "Service bolt",
         "Service bolt.001"
       ],
-      "Service shoe.001": [
-        "Cassette bracket.001",
-        "Service bolt.002",
-        "Service bolt.003"
+      "Axle upper ear": [
+        "Axle housing",
+        "Upper link"
+      ],
+      "Cell stud": [
+        "Cell saddle",
+        "Cell strap"
+      ],
+      "Cell stud.001": [
+        "Cell saddle",
+        "Cell strap"
+      ],
+      "Diff foot": [
+        "Diff strut",
+        "front_diff"
+      ],
+      "Diff foot.001": [
+        "Diff tie",
+        "front_diff"
       ],
       "Lower shock saddle": [
         "Piston",
@@ -380,6 +322,72 @@
         "Piston.002",
         "Piston.003"
       ],
+      "Cell bracket.001": [
+        "Cell saddle.001",
+        "Diff strut.001",
+        "Main longeron.001",
+        "Shock bridge.001",
+        "Tower rear foot.001"
+      ],
+      "Rear torque stay.001": [
+        "Main longeron.001",
+        "Rear hoop.001",
+        "engine"
+      ],
+      "Roof V.001": [
+        "Bulkhead diagonal.001",
+        "Bulkhead.003",
+        "Bulkhead.004",
+        "Occupant cell.001",
+        "Rear stay.001",
+        "Roof V"
+      ],
+      "Tail post.001": [
+        "Bulkhead.002",
+        "Cradle upright.001",
+        "Cradle.001",
+        "Main longeron.001",
+        "Rear stay.001"
+      ],
+      "Diff strut.001": [
+        "Bulkhead.001",
+        "Cell bracket.001",
+        "Diff tie",
+        "Diff tie.001",
+        "Main longeron.001",
+        "Shock bridge.001",
+        "Tower foot.001",
+        "Tower rear foot.001"
+      ],
+      "Engine bearer.001": [
+        "Main longeron.001",
+        "engine"
+      ],
+      "Service shoe.001": [
+        "Cassette bracket.001",
+        "Service bolt.002",
+        "Service bolt.003"
+      ],
+      "Axle upper ear.001": [
+        "Axle housing",
+        "Upper link.001"
+      ],
+      "Cell stud.003": [
+        "Cell saddle.001",
+        "Cell strap.001"
+      ],
+      "Cell stud.002": [
+        "Cell saddle.001",
+        "Cell strap.001"
+      ],
+      "Diff foot.002": [
+        "Diff strut",
+        "front_diff"
+      ],
+      "Diff foot.003": [
+        "Diff tie.001",
+        "front_diff"
+      ],
       "Lower shock saddle.002": [
         "Piston.004",
         "Piston.005",
@@ -391,38 +399,30 @@
         "Box trailing arm.001",
         "Piston.006",
         "Piston.007"
-      ],
-      "Axle upper ear": [
-        "Axle housing",
-        "Upper link"
-      ],
-      "Axle upper ear.001": [
-        "Axle housing",
-        "Upper link.001"
       ]
     },
     "fluid_contacts": {
+      "Fuel feed": [
+        "Cell can",
+        "engine"
+      ],
       "Cooling run": [
         "Line ferrule",
         "Line ferrule.001",
         "engine",
         "radiator"
       ],
-      "Cooling run.001": [
-        "Line ferrule.002",
-        "Line ferrule.003",
-        "engine",
-        "radiator"
-      ],
-      "Fuel feed": [
-        "Cell can",
-        "engine"
-      ],
       "Line ferrule": [
         "Cooling run"
       ],
       "Line ferrule.001": [
         "Cooling run"
+      ],
+      "Cooling run.001": [
+        "Line ferrule.002",
+        "Line ferrule.003",
+        "engine",
+        "radiator"
       ],
       "Line ferrule.002": [
         "Cooling run.001"
@@ -438,6 +438,10 @@
       "Service shoe.001 / transfer": 0.0001
     },
     "fluid_gaps": {
+      "Fuel feed": {
+        "mm": 13.313,
+        "nearest": "primary"
+      },
       "Cooling run": {
         "mm": 18.145,
         "nearest": "Main longeron"
@@ -445,10 +449,6 @@
       "Cooling run.001": {
         "mm": 16.923,
         "nearest": "Fuel feed"
-      },
-      "Fuel feed": {
-        "mm": 13.313,
-        "nearest": "primary"
       }
     },
     "frame_stock": {

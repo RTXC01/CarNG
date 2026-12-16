@@ -13,8 +13,8 @@ def blender(src,*args,build=False):
 def same_pixels(name,a,b):
     assert a.size==b.size,name
     delta=ImageChops.difference(a,b)
+    assert delta.getbbox() is None,(name,delta.getextrema())
     print(name,delta.getextrema())
-    assert delta.getbbox() is None,name
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
