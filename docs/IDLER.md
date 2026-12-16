@@ -49,6 +49,8 @@ These are sampled minima. The cover check uses the two tip envelope breaks every
 
 ## Reproduction
 
+The final review exposed a case where rebuilding the summary could hide a changed severe slope. The validator now cross-checks the three smooth profiles at identical resolution. With fixed total reaction and a linear elastic solid, each signed slope at bias +0.75 equals 1.25 times the slope at +0.5 minus 0.25 times the slope at −0.5. The translation reference cancels between journal ends. The triangle inequality and its reverse therefore bound the largest absolute slope, even if its angular location changes. The rounded surface data give a lower bound of approximately 0.51891 mrad including rounding tolerance. The severe case must also remain flagged for this baseline. These checks complement the numerical replay.
+
 Use the ordinary evidence audit and unit tests without SciPy. To recompute the twenty numerical cases, use Python 3.14 and NumPy 2.4.4. Install the solver dependency in the ignored build directory if needed.
 
 ~~~powershell

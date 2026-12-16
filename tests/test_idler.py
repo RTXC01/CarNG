@@ -79,6 +79,15 @@ class Idler(unittest.TestCase):
         with self.assertRaises(AssertionError):
             validate(data)
 
+    def test_recomputed_severe_summary(self):
+        for value in (.35,.501,.8):
+            data=json.loads(REPORT.read_text())
+            data['cases']['severe_out']['surface_mrad']=value
+            data['margins']=margins(data['cases'])
+            self.assertEqual(data['margins']['exceeds_reference'],[] if value<.5 else ['severe_out'])
+            with self.subTest(value=value),self.assertRaisesRegex(AssertionError,'pressure superposition'):
+                validate(data)
+
     def test_travel_envelopes(self):
         for label in ('tight','nominal','loose','thermal_proxy'):
             for key,bad in [('stroke_um',140),('poses',96),('stop_brackets',1)]:

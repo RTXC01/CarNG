@@ -2,6 +2,8 @@
 
 ## Phase 03 · Idler stiffness and stops
 
+The second and final review of 12680d6 scored 9.0/10. The follow-up fixes validation of the severe result even when the summary is rebuilt. The 36 mm candidate still exceeds the reference under the severe pressure assumption. No third review.
+
 Resumed e929b13 and revised the [idler and grooved thrust facings](docs/IDLER.md) to a 36 mm bore after the first 8.4/10 review of 3f964df. The 40 mm candidate at eb4f6d4 is superseded. Inspect the [idler](renders/transfer/idler.png), [stack](renders/transfer/thrust.png), [source](blender/master/STRATOS_TRANSFER_SOURCE.blend), [production file](blender/production/STRATOS_TRANSFER.blend), [fit report](tests/validation/transfer.json) and [elastic results](tests/validation/idler.json). The master e1eb1eba, rear-mid V8, gearbox, styling and hardpoints are unchanged. Both MCP services answered. The game was at the menu with zero vehicles. No deployment.
 
 The 25 meshes retain 39,764 triangles. The 36 mm bore reaches 0.457 mrad with a smooth outward pressure bias and **0.519 mrad in the severe case**. No housing tilt budget is established. Checked 192 near-stop poses plus 768 at the cold limits and an assumed 320 µm travel envelope. The estimated subtotal is 54.024 kg, 5.024 kg over its allocation. Keep Phase 03 open. Next, resolve the bearing pressure distribution and relative housing motion, cover fastening, washer retention and hot lubrication. Check actual tooth deflection and web fatigue, thermal speed limits, remaining thrust support, prop ratings, high pinion and mass. Read [current issues](docs/KNOWN_ISSUES.md) and run the [audit and tests](README.md). Historical transfer figures below describe earlier revisions.

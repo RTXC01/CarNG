@@ -232,6 +232,18 @@ def validate(report):
         assert abs(results['smooth_check'][key]/results['smooth_out'][key]-1)<.02,key
     limit=S['catalog']['inclination']*1e3
     assert results['smooth_out']['surface_mrad']<limit<results['review_smooth_out']['surface_mrad']
+    # On this fixed mesh each signed end-to-end slope is affine in pressure
+    # bias. Its maximum absolute value over angles must therefore be convex.
+    # The translation gauge cancels in the end difference. Allow for each
+    # magnitude being rounded to 0.00001 mrad independently.
+    inward,outward,severe=(results[k] for k in ('smooth_in','smooth_out','severe_out'))
+    for key in ('surface_mrad','center_mrad'):
+        fraction=(severe['edge_bias']-outward['edge_bias'])/(outward['edge_bias']-inward['edge_bias'])
+        lower=outward[key]+fraction*(outward[key]-inward[key])
+        upper=outward[key]+fraction*(outward[key]+inward[key])
+        tolerance=(2+2*fraction)*.000005+1e-10
+        assert lower-tolerance<=severe[key]<=upper+tolerance,('pressure superposition',key)
+    assert severe['surface_mrad']>limit, 'Revisit the severe-load failure before changing the baseline'
     assert results['lighter']['surface_mrad']>S['catalog']['inclination']*1e3
     assert results['edge']['surface_mrad']<results['previous_edge']['surface_mrad']
     assert report['margins']==margins(results)
