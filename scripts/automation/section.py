@@ -128,15 +128,15 @@ def draw():
         ax.spines[['top','right']].set_visible(False)
         ax.set_xlabel('Y  /  mm aft',fontsize=8)
         if j==0:
-            band(ax,1998,2267,0,D['primary']['journal_OD']*500,orange)
-            band(ax,2115,2255,D['return_bore']*500,D['return_OD']*500,blue)
+            band(ax,1998,(H['rear_output'][1]+D['input_engagement'])*1000,0,D['primary']['journal_OD']*500,orange)
+            band(ax,2115,(H['rear_output'][1]+D['return_engagement'])*1000,D['return_bore']*500,D['return_OD']*500,blue)
             section(ax,'primary',2,orange)
             section(ax,'transfer',0,blue)
         else:
             section(ax,'transfer',2,blue)
             y=D['dog']['center'][1]*1000
             band(ax,y-54,y-6,0,37.5,orange)
-            band(ax,y-6,2225,0,37.5,blue)
+            band(ax,y-6,H['rear_output'][1]*1000,0,37.5,blue)
             band(ax,y-32,y-9,37.5,49,orange)
             band(ax,y-19,y-9,49,66,orange)
             band(ax,y-9,y+7,50,64,'#aa8436')

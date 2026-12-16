@@ -56,6 +56,8 @@ def swept(geometry):
     for end,y in [('front',0),('rear',L)]:
         for sign in [-1,1]:
             static[end,sign]=fixed_pts[(abs(fixed_pts[:,1]-y)<.83)&(fixed_pts[:,0]*sign>.48)]
+    rails=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
+        ('Main longeron','Rear hoop','Rear stay','Front truss','Bulkhead','Engine bearer','Link tower','Shock bridge','Shock tower tie','Pickup bridge','Hood crown','Wheel tub'))]
     def wheel(c,axis,side,end,shock_base,shock_top):
         counts[end]+=1
         obstacle(end,ringmesh(c-B*axis,c+B*axis,R),fixed)
@@ -64,9 +66,17 @@ def swept(geometry):
             a=shock_base+[0,dy,0]
             d=shock_top+[0,dy,0]
             pts=line(a,d)
+            if end=='rear' or case.endswith('+0 deg'):
+                for j,k,rad in [(0,.45,.024),(.45,.918,.081 if i==0 else .077),(.918,1,.048)]:
+                    # Only the last part of the upper eye connects to the tower.
+                    gaps=[(n,t) for n,t in rails if k<1 or not n.startswith(('Shock bridge','Shock tower tie'))]
+                    obstacle(end+' shock '+str(j),ringmesh(a+j*(d-a),a+k*(d-a),rad),gaps)
             radius=np.where(samples[:,0]<.45,.024,.081 if i==0 else .064)
             radius[(samples[:,0]>=.45)&(samples[:,0]<=.49)]=.077
             radius[(samples[:,0]>=.88)&(samples[:,0]<=.92)]=.077
+            if end=='rear' or case.endswith('+0 deg'):
+                railgap=np.array([min(t.find_nearest(v)[3] for n,t in rails if n.startswith('Main longeron')) for v in pts])
+                record(end+'_damper_to_rail',railgap-radius)
             record(end+'_tire_to_damper',cyl_dist(pts,c,axis)-radius)
     frontgroups=[(n,t) for n,(a,t) in geometry.items() if t and n.startswith(
         ('Main longeron','Front truss','Shock bridge','radiator','front_diff','Cooling fan','Skid plate','Bumper mount','Bulkhead'))]
@@ -160,9 +170,12 @@ def swept(geometry):
                 mirror=np.array([sign,1,1])
                 j=a['mounts'][i]
                 fixed_end=a['frame'][i]
-                # Pickup follows the lower link at constant longitudinal fraction.
-                fraction=(r['shockFoot'][1]-r['lowerFrame'][1])/(r['lowerAxle'][1]-r['lowerFrame'][1])
-                foot=np.array(r['shockFoot'])*mirror+fraction*(j-np.array(r['lowerAxle'])*mirror)
+                # Apply the shortest rotation carrying the rest link to the moving link.
+                u=np.array(r['lowerAxle'])*mirror-fixed_end
+                v=j-fixed_end
+                offset=np.array(r['shockFoot'])*mirror-fixed_end
+                k=np.cross(u,v)/(norm(u)*norm(v))
+                foot=fixed_end+offset+np.cross(k,offset)+np.cross(k,np.cross(k,offset))/(1+u@v/(norm(u)*norm(v)))
                 wheel(c+M[:,0]*W*sign,M[:,0],sign,'rear',foot,np.array(r['shockTop'])*mirror)
                 for k,rad in [(i,.064),(i+2,.032)]:
                     p=line(a['frame'][k],a['mounts'][k])

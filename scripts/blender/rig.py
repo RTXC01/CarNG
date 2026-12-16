@@ -30,10 +30,13 @@ for key,m in [('primary',copper),('transfer',case)]:
             annulus(key+' bearing',x,a,end,z,journal,drive['bearing_OD']/2,silver)
             annulus(key+' seal',x,end,end+side*design['seal_width'],z,journal,journal+.006,black)
         if concentric:
-            annulus('Hollow output sleeve',x,center-.055,2.255,z,design['return_bore']/2,journal,case)
+            annulus('Hollow output sleeve',x,center-.055,H['rear_output'][1]+design['return_engagement'],z,design['return_bore']/2,journal,case)
         else:
-            end=2.267 if key=='primary' and i==2 else center+.055
-            start=2.047 if key=='transfer' and i==2 else center-.055
+            end=center+.055
+            if (key,i)==('primary',0):end=H['converter']['center'][1]-H['converter']['size'][1]/2
+            if (key,i)==('primary',2):end=H['rear_output'][1]+design['input_engagement']
+            if (key,i)==('transfer',2):end=H['rear_output'][1]
+            start=design['dog']['center'][1]-.006 if key=='transfer' and i==2 else center-.055
             rod(key+' journal '+str(i+1),(x,start,z),(x,end,z),journal,metal,48,.001)
 dog=design['dog']
 x,y,z=dog['center']

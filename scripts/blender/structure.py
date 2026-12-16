@@ -5,8 +5,8 @@ for s in sides:
     rail('Occupant cell',H['cage'])
     rail('Sill',[(.8,.77,.627),(.721,2.269,.61)],.043)
     rail('Rock slider',[(.765,.75,.631),(.967,.873,.631),(1.04,1.023,.642),(1.04,2.174,.642),(.97,2.319,.642),(.7,2.408,.631)],.031,tube)
-    rail('Shock bridge',[H['rail'][1],H['front']['shockTop'],(.772,.688,1.398)])
-    rail('Front truss',[(.465,.533,.458),H['front']['shockTop'],(.473,-.688,.849)])
+    rail('Shock bridge',H['front']['tower'])
+    rail('Front truss',[H['front']['tower'][4],(.671,.658,1.331),(.772,.688,1.366)])
     rail('Rear stay',[(.586,1.932,1.834),(.595,2.344,1.712),(.574,3.124,1.507),(.512,3.56,1.344),(.5,4.118,1.019)],.032)
     rail('Rear hoop',[H["rail"][10],(.574,3.124,1.507),(.595,2.344,1.712),H["rail"][9]],.029)
     rail('Cross brace',[(.59,2.355,1.706),(-.565,3.107,1.507)],.024)
@@ -49,8 +49,12 @@ for s in sides:
             else: rod('Bypass tube',lerp(a,c,.50)+Vector((s*.049,0,0)),c+Vector((s*.049,0,0)),.014,red)
     # Reinforcement webs and rear axle inspection cover
     slab('Wishbone web',reflect(s,H['front']['web']),(0,0,-.045),silver,.01)
-    pipe('Shock tower tie',reflect(s,[(.655,2.375,.681),(.58,2.862,1.434),(.55,3.333,1.025)]),.031,metal)
-    pipe('Damper support',reflect(s,[(.536,-.22,.91),(.577,0,1.269),(.578,.18,1.183)]),.03,tube)
+    rail('Shock tower tie',H['rear']['tower'],.031,metal)
+    for axle in ['front','rear']:
+        u=Vector(H[axle]['shockFoot'])
+        rail('Lower shock saddle',[u+Vector((0,d,0)) for d in (-.122,.12)],.036,metal)
+        if axle=='rear':
+            rail('Axle upper ear',[(.259,L,R),H['rear']['upperAxle']],.048,metal)
 rod('Final drive cover',(0,L+.057,R),(0,L+.111,R),.133,tube,12,.023)
 for t in arc(0,tau,12)[:-1]:
     x,z=.105*cos(t),R+.105*sin(t)
@@ -85,9 +89,9 @@ for s in sides:
     # Link the two lower rail stations with a removable transmission support.
     rail('Cassette bracket',[(.409,2.033,.423),(.345,2.166,.429),(.264,2.166,.438)],.021,metal)
     for letter in 'AB':
-        rail('Pickup bridge',[H['front']['lower'+letter],H['front']['upper'+letter],(.474,H['front']['upper'+letter][1],.893)],.022,tube)
-    rail('Tower foot',[(.47,-.32,.90),(.323,-.269,.62),(.27,-.197,.44)],.028,tube)
-    rail('Tower rear foot',[(.474,.316,.887),(.321,.25,.656),(.27,.255,.44)],.028,tube)
+        rail('Pickup bridge',[H['front']['lower'+letter],H['front']['upper'+letter],(.416,H['front']['upper'+letter][1],.893)],.022,tube)
+    rail('Tower foot',[(.416,-.32,.90),(.323,-.269,.62),(.27,-.197,.44)],.028,tube)
+    rail('Tower rear foot',[(.416,.316,.887),(.321,.25,.656),(.27,.255,.44)],.028,tube)
     for letter in 'AB':
         for k,radius in [('lower',.046),('upper',.037)]:
             x,y,z=H['front'][k+letter]
