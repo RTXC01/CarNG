@@ -17,5 +17,16 @@
   "aluminum_Pa": 70000000000,
   "steel_Pa": 210000000000,
   "nu": 0.30,
-  "facets": 24
+  "facets": 24,
+  "reinforcement": {
+    "status": "Trial only. Film properties assumed. No strength or life rating.",
+    "outer_flare": {"start": 0.0345, "foot_radius": 0.0675},
+    "film": 0.0002,
+    "bevel": 0.00085,
+    "density_kg_m3": 1200,
+    "modulus_Pa": 1800000000,
+    "weak_modulus_Pa": 180000000,
+    "thickness_variation": 0.00005,
+    "defect_length": 0.060
+  }
 }

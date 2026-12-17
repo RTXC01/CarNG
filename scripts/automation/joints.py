@@ -4,6 +4,7 @@ import json
 from transfer import ROOT, AXES, R, MODULE, H, D, S, calculate, np
 
 J = json.loads((ROOT/'engineering/powertrain/joints.json').read_text())
+REINFORCEMENT = J["reinforcement"]
 CENTER = np.array(H['transfer']['center'])
 DEPTH = H['transfer']['size'][1]/2
 LAND = DEPTH-D['wall']
