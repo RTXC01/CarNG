@@ -31,6 +31,8 @@ For each screw the [master probe](../scripts/blender/transfer_insert.py) casts 4
 
 The rays missed the driver obstructions. The [continuous volume check](../scripts/automation/withdrawal.py) clips each obstacle triangle to the full swept axial slab and tests its XZ projection against the cylinder, including edge and interior hits. Bound the rotating screw by 8.5 mm radius over its full installed length and 90 mm withdrawal. Use a coaxial 24 mm OD extension, 80 mm long, moving the same distance. The tip includes a 0.5 mm face allowance. Compare only to surrounding master geometry. The envelope excludes the tool handle. Holes, threads and head contact are separate fit checks. This screen assumes no initial containment in another solid.
 
+The swept cylinders determine tool and screw obstructions. The 100 mm rays are retained as a separate diagnostic and may miss obstacles between samples. The validator accepts additional contacts in either volume even when every ray misses. It checks previously confirmed conflicts against this master.
+
 The six primary obstructions remain. Even with the primary unit removed, the extension meets the rear bulkhead at ties 2, 5, 7 and 8 and the cockpit floor at 5. For the cover itself, move all 19 fore pieces together including bearings and thrust washer. Intersect each moving triangle against external triangles over the entire 90 mm stroke using time intervals on face normals, edge cross products and coplanar edge normals. Exclude the primary unit and its integral input, replaced transfer and stationary insert internals. Include the separate dog and evaluate each obstacle independently. The [stored contacts](../tests/validation/transfer.json) show the fixed dog flange at 34.0 mm, lugs at 50.0 mm, sliding flange and sleeve at 66.0 mm and a cooling run at 76.31 mm. No other external surface crosses that stroke in this configuration.
 
 Remove the cassette for bench access. Disconnect cooling and remove primary and dog hardware before withdrawing the forward assembly. The render illustrates order. Validate shaft and bearing disengagement, the removal of those obstacles, handle access, sealant release, dowels and the full sequence separately. The existing vehicle service box check covers the cassette mounts only.
@@ -70,6 +72,19 @@ The 5, 3 and 2 mm grids capture the same sensitivity. The positive contact idler
 
 ## Next decision
 
+Reject the eight-tie configuration for freeze. Across all six fine contact cases at full preload, even the one-sided outward displacement exceeds the 6 mm plate thickness. The regression records this as a reason to reopen the design. Neither the 0.4173 mm unloaded gear reserve nor the earlier local hot gap establishes a positive loaded clearance. Require a coupled large-displacement solution with measured or tolerance-derived spatial rim variation before claiming either clearance.
+
 Design a perimeter load path and reinforce the outer bearing seats while preserving the gear envelope. Test restraint from the mating primary drive and gearbox explicitly. Model both covers, compliant joints, apertures and bearing contact together before adjusting the idler again. Resolve mass and access alongside stiffness. Keep the [other open checks](KNOWN_ISSUES.md) active.
 
 Run the commands in [README](../README.md) with one BLAS thread. The staged audit repeats the housing calculation against the selected transfer geometry and the validated local solution. The [tests](../tests/test_housing.py) include element patches, reversal, separate joint states, tolerance failures and damaged records.
+
+## Matched reflection check
+
+The [paired crops](../renders/comparison/transfer_reflections.png) retain a fixed camera, exposure and shaft silhouette. The strip light moves from 320 to 190 to 60 mm below the case center. At each position the second column disables glossy-ray visibility of the output rotor alone. The patch beside the projecting shaft disappears in all three pairs. This identifies the main patch as a shaft reflection. Review the separate withdrawal-view streaks and aperture transitions again during surface finishing. The right column triples absolute RGB differences for visibility.
+
+After staging the transfer, these commands reproduce the diagnostic under builds/transfer without changing the saved production file.
+
+~~~powershell
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/transfer_render.py" -- --reflections
+python scripts/automation/reflections.py
+~~~

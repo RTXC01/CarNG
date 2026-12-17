@@ -59,19 +59,25 @@ def validate(info):
     assert 0<info['case']['tangent_inset_mm']<50
     access=info['access']
     assert len(access)==len(locations())
-    assert all(0<=row['blocked']<=49 and sum(row['hits'].values())>=row['blocked'] for row in access)
-    assert any('primary' in row['hits'] for row in access)
+    # Rays are a diagnostic with a different reach. Only the continuous
+    # volumes decide screw and tool access, independently of one another.
+    for row in access:
+        counts=list(row['hits'].values())
+        assert all(isinstance(n,int) and 0<n<=49 for n in counts)
+        assert max(counts,default=0)<=row['blocked']<=min(49,sum(counts))
     service=info['withdrawal']
     assert service['stroke_mm']==90 and service['fore_parts']==19 and service['fore_triangles']>12000
     hits=service['first_contact_mm']
     assert set(hits).issubset(service['obstacles']) and len(service['tools'])==8
-    for i,(tools,rays) in enumerate(zip(service['tools'],access),1):
+    for i,tools in enumerate(service['tools'],1):
         assert set(tools)=={'screw','driver'}
-        assert tools['screw']==(['primary'] if i in (1,2,3,4,6,7) else [])
-        assert set(tools['screw'])<=set(tools['driver'])<=set(service['obstacles'])
-        assert ('Rear bulkhead' in tools['driver'])==(i in (2,5,7,8))
-        assert ('Cockpit floor' in tools['driver'])==(i==5)
-        assert bool(rays['blocked'])==bool(tools['screw'])
+        for names in tools.values():
+            assert names==sorted(set(names)) and set(names)<=set(service['obstacles'])
+        # Preserve known conflicts while allowing additional swept contacts.
+        if i in (1,2,3,4,6,7):
+            assert all('primary' in names for names in tools.values())
+        if i in (2,5,7,8): assert 'Rear bulkhead' in tools['driver']
+        if i==5: assert 'Cockpit floor' in tools['driver']
     assert all(0<=time<=service['stroke_mm'] for time in hits.values())
     assert abs(min(hits.values())-34)<.001 and hits['Fixed dog flange']==min(hits.values())
     assert abs(hits['Cooling run']-76.3107)<.001

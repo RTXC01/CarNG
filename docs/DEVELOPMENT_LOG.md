@@ -67,3 +67,7 @@ GPT-6.2 Sol scored 4590476 at 8.7/10. At 71a9960 added rim fit sensitivity, proj
 ## 2026-12-17 ? Revised housing verification
 
 The full staged calculation replay, ordinary audit and all 49 tests passed. Blender 5.3.1 MCP inspected the saved libraries without disturbing the new unsaved startup scene. The master has 1,084 objects. Both transfer files have 49 meshes including eight screws and sixteen post halves. Native beamng-game MCP 1.0.0 on loopback 29292 returned no level or vehicles on BeamNG 0.41.0.0.332972. No deployment or simulation.
+
+## 2026-12-17 ? Final housing review
+
+GPT-6.2 Sol scored 261ffb4 at 9.0/10. Corrected the service validator to retain continuous obstructions independent of ray agreement. Added tests for a missed tab and for the invalid small-deflection range. Kept loaded clearances unverified. Captured six matched renders to isolate the shaft reflection. All 51 tests passed. No third review.

@@ -158,3 +158,7 @@ Measured the reopened flat panels at |Y − 2.170| = 54 and 60 mm within 1 µm. 
 ## 2026-12-17 ? Revised housing verification
 
 The full staged calculation replay, ordinary audit and all 49 tests passed. Blender 5.3.1 MCP inspected the saved libraries without disturbing the new unsaved startup scene. The master has 1,084 objects. Both transfer files have 49 meshes including eight screws and sixteen post halves. Native beamng-game MCP 1.0.0 on loopback 29292 returned no level or vehicles on BeamNG 0.41.0.0.332972. No deployment or simulation.
+
+## Final housing corrections
+
+The service regression now allows a narrow obstruction between rays even when all eight ray bundles report clear. An unknown obstacle still fails validation. A second regression confirms that the maximum one-sided displacement exceeds plate thickness in every fine nominal-preload contact case and that reduced preload unloads a post at every fit and direction. The housing remains rejected for freeze. The [paired glossy-ray comparison](../renders/comparison/transfer_reflections.png) found maximum absolute channel differences of 79, 104 and 120 levels across the three light positions. The projecting shaft accounts for the nearby bright patch. All 51 tests passed.

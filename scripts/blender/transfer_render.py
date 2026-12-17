@@ -6,6 +6,8 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0,str(Path(__file__).parent))
 from transfer_insert import work, product, H, sha
 
+diagnostic='--reflections' in sys.argv
+
 def render():
     report=json.loads((work/'build.json').read_text())
     assert sha(product)==report['product'] and bpy.app.background
@@ -60,6 +62,7 @@ def render():
                case_raking=(.46,1,.48),closed_raking=(.43,-1,.49),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
                idler=(.77,-1,.44),thrust=(.96,-.66,.35),carrier=(.93,-.62,.35))
     for title,direction in views.items():
+        if diagnostic and title!='closed_raking': continue
         for o,base in parts.items():
             o.location=base
             role=o['role']
@@ -96,7 +99,7 @@ def render():
                 if role!='rotor':
                     offset=dict(bearing=.057,carrier=.116,seal=.172,thrust=.235)[role.split('_')[0]]
                     o.location.y+=(-1 if role.endswith('fore') else 1)*(.068 if title=='idler' else offset)
-        if title=='raking':
+        if title=='raking' or diagnostic:
             lights[0].data.energy=.35
             lights[1].data.energy=30
             lights[3].data.size_y=.035
@@ -114,12 +117,29 @@ def render():
         if title=='face':
             (work/'projection.json').write_text(json.dumps(dict(
                 x=cam.location.x,z=cam.location.z,width=cam.data.ortho_scale)))
+        if diagnostic:
+            # Keep camera, exposure and shaft silhouette fixed. Change just
+            # glossy-ray visibility of the output rotor within each pair.
+            sc.render.resolution_percentage=60
+            shaft=bpy.data.objects['stratos_output_rotor']
+            strip=lights[3]
+            for index,height in enumerate((-.32,-.19,-.06)):
+                offset=Vector((.32,-.55,height))
+                strip.location=center+offset
+                strip.rotation_euler=(-offset).to_track_quat('-Z','Y').to_euler()
+                for glossy in (True,False):
+                    shaft.visible_glossy=glossy
+                    name=f'strip_{index}_{int(glossy)}'
+                    sc.render.filepath=str(work/(name+'.png'))
+                    bpy.ops.render.render(write_still=True)
+                    print(name,flush=True,file=log)
+            continue
         sc.render.filepath=str(work/(title+'.png'))
         bpy.ops.render.render(write_still=True)
         print(title,flush=True,file=log)
     print('OK',file=log)
 
-with (work/'render.log').open('w') as log:
+with (work/('reflections.log' if diagnostic else 'render.log')).open('w') as log:
     try:render()
     except Exception:
         traceback.print_exc(file=log)

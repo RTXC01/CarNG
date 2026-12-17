@@ -72,7 +72,7 @@ class Cover(unittest.TestCase):
     def test_geometry_evidence(self):
         saved=load(TRANSFER)
         check_transfer(saved)
-        self.assertEqual([i+1 for i,a in enumerate(saved['access']) if a['blocked']],[1,2,3,4,6,7])
+        self.assertEqual([i+1 for i,a in enumerate(saved['withdrawal']['tools']) if a['screw']],[1,2,3,4,6,7])
         for path in [('mesh','joints','seat_samples'),('mesh','joints','max_seat_error_um'),
                      ('mesh','joints','engagement_mm'),('mesh','screws_kg'),('sweep','gear_post_pairs')]:
             data=copy.deepcopy(saved)
@@ -100,6 +100,21 @@ class Cover(unittest.TestCase):
         face=np.array([[[-1.,0,-1],[0,0,1],[1,0,-1]]])
         self.assertTrue(cylinder(face,0,0,-.09,0,.0085))
 
+    def test_sweep_only_hit(self):
+        report=load(TRANSFER)
+        # Miss every primary obstruction with sparse rays. Add a thin tab
+        # between rays on the previously clear fifth screw path.
+        report['access']=[dict(blocked=0,hits={}) for _ in locations()]
+        service=report['withdrawal']
+        tab=np.array([[[.006,-.05,0],[.0061,-.05,0],[.006,-.05,.0001]]])
+        self.assertTrue(cylinder(tab,0,0,-.09,.0803,.0085))
+        service['obstacles'].append('Tab')
+        service['tools'][4]['screw']=['Tab']
+        service['tools'][4]['driver'].append('Tab')
+        check_transfer(report)
+        service['obstacles'].remove('Tab')
+        with self.assertRaises(AssertionError): check_transfer(report)
+
     def test_service_evidence(self):
         for fault in ('tool','contact','missing'):
             report=load(TRANSFER)
@@ -118,6 +133,18 @@ class Cover(unittest.TestCase):
         cases['2mm_contact_-1_loose']['initial_gap_um']=-50
         with self.assertRaises(AssertionError):
             validate(report,load(TRANSFER),load('tests/validation/support.json'))
+
+    def test_contact_screen_outside_small_deflection_range(self):
+        # Pin the rejection evidence. Revisit the engineering decision if
+        # geometry changes and these cases cease to be disqualifying.
+        cases=load(REPORT)['cases']
+        for sign in ('+1','-1'):
+            for fit in ('','_tight','_loose'):
+                key='2mm_contact_'+sign+fit
+                row=cases[key]
+                one_side=(row['rim_range_um'][1]-row['initial_gap_um'])*.5e-6
+                self.assertGreater(one_side,T)
+                self.assertIn(0,cases[key+'_relaxed']['clamp_N'])
 
     def test_saved_solution(self):
         insert,support=load(TRANSFER),load('tests/validation/support.json')

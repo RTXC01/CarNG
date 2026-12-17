@@ -26,6 +26,7 @@
     "renders/comparison/side_layers.png": "e633ffea08a7cb29a5d51478dc2e8a3515268d4c9c9420aae271ae8ee4530e44",
     "renders/comparison/top.png": "6d59ca330b5cf6c40b074fb4d4a7c8e6240432c2146deb673ec3dd70a2f332be",
     "renders/comparison/top_layers.png": "a3e69d6ea7a7d360b5c0caf2ddaf6cdb79b1dbc39058a016f39f51282126db54",
+    "renders/comparison/transfer_reflections.png": "4f4e51a1f82c4daa6708e517d10b35c01eebcf5f67e0ee8de0eecfe2cb91ab45",
     "references/calibrated/front.png": "5653537bf7522487c1a3a41be4160e00c9a35ad139c32436c1e19933c61b229c",
     "references/calibrated/rear.png": "5d9bd0d3bc0fcf91627acdad4ff78297d4ddc0f371edc1f57584f0bd92c9d612",
     "references/calibrated/side.png": "0c7d8d6956d0d33bf5e51d89db2e0f3f9064133a68706885f4aefa60d91a6463",
@@ -47,12 +48,13 @@
     "scripts/automation/joints.py": "a3f9660044187f721475cb409bfc90d972e00aa626a991fea0b31b99e68edeaa",
     "scripts/automation/linkage.py": "3d1b8c7924b555b4719fb9ae815e3247e503a4330bab23d02c3b1488e0c5cd0d",
     "scripts/automation/package.py": "e6bf83bee5323237a00be5d52ec2173d4db6d0450ad84d1bb32310f5ea0196c6",
+    "scripts/automation/reflections.py": "7092e90a8429000ff79a60b4a631ebeebd96e9da4b8214aed5b9c8d74f736f9f",
     "scripts/automation/reproduce.py": "f7764eedbbc52114c13b0bf418e4d8857b4578cd55be507406d1af881c42ef0a",
     "scripts/automation/seal_track.py": "0652c18829354263fb90140873c91bd7db8ee43fb21301759dbe722c3651f2db",
     "scripts/automation/section.py": "bd6b0fed6cff2d62d89ebc6d2c105e981e3021bcb80859af535ca70776812037",
     "scripts/automation/support.py": "859ba9e9769077200f7aa4b9d72159f1d661cc4e765698154576720bc11f11f5",
     "scripts/automation/transfer.py": "b19788f3b7c410767abe0ed36dbeffa24e91140c52abd259b88cae9d288c91fc",
-    "scripts/automation/transfer_replay.py": "56f3a7008302269ac8e7f4c60b352e5278259841f8aa30d97b1ada41b98e641a",
+    "scripts/automation/transfer_replay.py": "dbd26c4e8a839189546e6f9ed75bcab83f738373fda30559081098f06b009e60",
     "scripts/automation/withdrawal.py": "dc44016247fdf46a55fc41d84997301b1681fe39bbd4a5293f60112043961588",
     "scripts/beamng/benchmark.lua": "28d34a218c79e268fdea8a82aabb6f410e87849a60fc002e58b73c2bc9c55dfe",
     "scripts/blender/architecture.py": "0e51748ed2b06e276c1f7c97767a7d6d9acddc5b74d1c84e2249f15052b96e39",
@@ -76,7 +78,7 @@
     "scripts/blender/transfer_check.py": "56c7026c3d5e99cd751f8ad813595f58a4eaaff4224a46a8c9bc043a36d1ba25",
     "scripts/blender/transfer_insert.py": "8ccfaac90cd644f4a014ec36ff6b30f9829f05aa5ebbf6594074b727b04037d4",
     "scripts/blender/transfer_joints.py": "b2d320de1cc6bb6e7814d9d8a706dee07dfa67ebea6ceaf42404b06eb17c78f6",
-    "scripts/blender/transfer_render.py": "18ef33c841045868505542a7a3070b01f65439434e424f7d877a33871f11fbed",
+    "scripts/blender/transfer_render.py": "e9f1f8b4b03f2c017a9567be7e6563d3b354706fb39a84b3fdf4f934d621e568",
     "scripts/blender/trim.py": "e11f5c08d164f803660effaa8020b247acef39b8d98b3dc721a34ad1b413e5a4",
     "scripts/blender/wheels.py": "de85b2e1ac6e8b6ca1a344ca6ca0091d1493dfb7acf78b523e3134feab028c79",
     "engineering/chassis/budget.json": "402963672b9e088a5d4cb7cc26b5751308ad6475a06ab4d3389b51ed5513486b",
@@ -120,6 +122,6 @@
     "tests/validation/support.json": "775a8f304452d723da2a92d8d2e0b589109bb8be4e8d8b25b3d63d57bc6479b7",
     "tests/test_support.py": "f6548ba8215c8773084bf71a68b3174f15fc8e6b80e727e8122a1374d5bd707c",
     "tests/validation/housing.json": "832cd1ff7802f6fa0220c02aca73fab3dbb091b6ffc8cdc3a4a81e189cf53a65",
-    "tests/test_housing.py": "65ec43585e4624107e614a11393d109eada5ae99edbdaed423cd3b535b97ca5c"
+    "tests/test_housing.py": "607b0b70e32d226d134cbd9e0a0f1215189f3e60805d453760da64fa2b1e4853"
   }
 }
