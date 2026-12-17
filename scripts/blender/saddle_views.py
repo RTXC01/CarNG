@@ -52,7 +52,7 @@ def render(work,product,insert,master,log):
     cam.data.type='ORTHO'
     views=dict(fork=((.8,-1,.7),.345,.45),raking=((.8,-1,.7),.345,.45),
                underside=((.6,-.9,-1),.34,.45),side=((1,0,0),.30,.45),
-               released=((.5,-1,.32),.425,.394),anchor=((.28,-.45,-1),.32,.409),
+               released=((.5,-1,.32),.425,.394),anchor=((.28,-.45,-1),.38,.447),
                installed=((.62,1,-.38),.48,.503),overlay=((0,1,0),.30,.489),
                nose=((-1,-.58,-.34),.425,.504))
     for title,(direction,width,z) in views.items():

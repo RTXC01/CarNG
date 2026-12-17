@@ -15,6 +15,9 @@ source=work/'STRATOS_SADDLE_SOURCE.blend'
 product=work/'STRATOS_SADDLE.blend'
 master=root/'blender/master/STRATOS_MASTER.blend'
 insert=root/'blender/production/STRATOS_TRANSFER.blend'
+if '--stage' in sys.argv:
+    master=root/'builds/STRATOS_MASTER.blend'
+    insert=root/'builds/transfer/STRATOS_TRANSFER.blend'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -112,7 +115,8 @@ def build():
     alloy=material('Saddle • anodized amber',(.67,.147,.024),.78,.29)
     dark=material('Support • graphite',(.07,.105,.134),.63,.37)
     steel=material('Drive • bright steel',(.37,.45,.51),.89,.23)
-    fork=block((OUT,Y,(BASE+LOW)/2),(P['arm_offset']*2,P['bridge_span_y'],BASE-LOW))
+    # Terminate the raised bridge just inside each arm, below the tube end.
+    fork=block((OUT,Y,(BASE+LOW)/2),(P['arm_offset']*2-.010,P['bridge_span_y'],BASE-LOW))
     for x in ARMS: cut(fork,arm(x),'UNION')
     shoe=block((X,Y,Z),P['shoe_size'])
     # Match the end plane of the angled cassette tube, leaving its center fixed.
@@ -140,7 +144,9 @@ def build():
     for o in list(bpy.context.scene.objects):
         assert len(o.modifiers)==3
         mesh=bpy.data.meshes.new_from_object(o.evaluated_get(g),depsgraph=g)
-        ref[o.name]=[tuple(v.co) for v in mesh.vertices]
+        ref[o.name]=([tuple(v.co) for v in mesh.vertices],
+                     [tuple(f.vertices) for f in mesh.polygons],
+                     [tuple(c.vector) for c in mesh.corner_normals])
         o.modifiers.clear()
         o.data=mesh
     bpy.ops.object.select_all(action='SELECT')
@@ -158,7 +164,9 @@ def build():
     record={}
     for o in sorted(bpy.context.scene.objects,key=lambda o:o.name):
         data=raw(o)
-        assert not o.modifiers and data['pos']==ref[o.name] and len(o.data.uv_layers)==1
+        pos,faces,normals=ref[o.name]
+        assert not o.modifiers and data['pos']==pos and len(o.data.uv_layers)==1
+        assert faces==data['tri'] and abs(np.array(data['normal'])-normals).max()<.0003
         assert all(len(f)==3 for f in data['tri'])
         tree=BVHTree.FromPolygons(data['pos'],data['tri'],all_triangles=True)
         for i,j in tree.overlap(tree):
@@ -191,6 +199,39 @@ def geometry(o,g):
     return points,tree
 
 
+def prove_cover(triangles,boxes):
+    """Subtract closed boxes from each triangle by convex half-space clipping."""
+    def subtract(poly,lo,hi):
+        if np.any(np.max(poly,0)<lo) or np.any(np.min(poly,0)>hi):
+            yield poly
+            return
+        for sign,bound in ((1,lo),(-1,hi)):
+            for axis,limit in enumerate(bound):
+                signed=[sign*(p[axis]-limit) for p in poly]
+                if min(signed)>=0: continue
+                if max(signed)<=0:
+                    yield poly
+                    return
+                inside=[]
+                outside=[]
+                for i,p in enumerate(poly):
+                    a,b=signed[i-1],signed[i]
+                    if a*b<0:
+                        q=p+(poly[i-1]-p)*b/(b-a)
+                        inside.append(q)
+                        outside.append(q)
+                    if b>=0: inside.append(p)
+                    if b<=0: outside.append(p)
+                yield outside
+                poly=inside
+    for tri in triangles:
+        pieces=[tri]
+        for lo,hi in boxes:
+            pieces=[piece for poly in pieces for piece in subtract(poly,lo,hi)]
+            if not pieces: break
+        assert not pieces,pieces[0]
+
+
 def inspect(report,log):
     bpy.ops.wm.open_mainfile(filepath=str(master),load_ui=False)
     sc=bpy.context.scene
@@ -213,6 +254,32 @@ def inspect(report,log):
     parts={name:nearby.pop(name) for name in report['parts']}
     fork=parts['stratos_fork'][1]
     shoe=parts['stratos_shoe'][1]
+    fasteners=[]
+    for i,x in enumerate(SCREWS):
+        bolt,thread=parts['stratos_anchor_'+str(i)]
+        ring,washer=parts['stratos_ring_'+str(i)]
+        assert not thread.overlap(fork) and not thread.overlap(shoe)
+        assert abs(bolt[:,2].min()-LOW+.012)<1e-6
+        assert abs(ring[:,2].min()-LOW+.002)<1e-6 and abs(ring[:,2].max()-LOW)<1e-6
+        # Probe both bores from the screw axis. Use the actual faceted surfaces.
+        gaps=[]
+        for b,z in [(washer,LOW-.001),(fork,LOW+.009),(shoe,BASE+.010)]:
+            pairs=[]
+            for a in np.arange(144)*np.pi/72:
+                d=Vector((np.cos(a),np.sin(a),0))
+                p=Vector((x,Y,z))
+                r1=thread.ray_cast(p,d,.008)[3]
+                r2=b.ray_cast(p,d,.008)[3]
+                assert r2>r1>0
+                pairs.append((r2-r1)*1000)
+            gaps.append(round(min(pairs),5))
+        end=shoe.ray_cast(Vector((x,Y,BASE)),Vector((0,0,1)),.03)[0]
+        engagement=bolt[:,2].max()-BASE
+        bottom=end.z-bolt[:,2].max()
+        assert engagement>.020 and bottom>.004
+        fasteners.append(dict(bore_margins_mm=gaps,engagement_mm=round(float(engagement*1000),4),
+                              bottom_mm=round(float(bottom*1000),4)))
+    report['anchors']=fasteners
     for name,(a,b) in nearby.items():
         assert not fork.overlap(b),name
         if name not in ('Cassette bracket','stratos_shell_fore','stratos_shell_aft','stratos_bond'):
@@ -253,22 +320,31 @@ def inspect(report,log):
     # Split the risers clear of the tangential shell face by the cold gap.
     boxes=[]
     def box(x,w,y0,y1,z):
-        boxes.append((np.array([x-w/2,y0,-1.]),np.array([x+w/2,y1,z])))
-    box(OUT,2*P['arm_offset'],Y-.026,Y+.026,BASE)
+        boxes.append((np.array([x-w/2,y0,-1.])-.0000005,np.array([x+w/2,y1,z])+.0000005))
+    span=P['bridge_span_y']/2+.002
+    box(OUT,2*P['arm_offset']-.0098,Y-span,Y+span,BASE+.000001)
     for x in ARMS:
-        box(x,WIDTH,CENTER[1]-.093,CENTER[1]+.093,BASE-.003)
+        box(x,WIDTH,CENTER[1]-.093,CENTER[1]+.093,BASE-.002)
         for s in (-1,1):
-            box(x,WIDTH,*sorted(CENTER[1]+s*np.array([.048,.093])),.435)
+            box(x,WIDTH,*sorted(CENTER[1]+s*np.array([.046,.093])),.435)
             box(x,WIDTH,*sorted(CENTER[1]+s*np.array([CONTACT,.093])),TOP)
     def clashes(lo,hi):
         tree=BVHTree.FromPolygons([[x,y,z] for x in (lo[0],hi[0]) for y in (lo[1],hi[1]) for z in (lo[2],hi[2])],
             [(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)])
         return [name for name,(a,b) in nearby.items() if np.all(a.min(0)<hi) and np.all(a.max(0)>lo)
                 and (tree.overlap(b) or np.any(np.all((lo<a)&(a<hi),axis=1)))]
+    triangles=f[[tuple(t.vertices) for t in bpy.data.objects['stratos_fork'].data.polygons]]
+    prove_cover(triangles,boxes)
+    report['sweep_triangles']=len(triangles)
     for bounds in boxes: assert not clashes(*bounds),(bounds,clashes(*bounds))
+    # Verify a finite reserve to the angled support tube, including bevels.
+    for lo,hi in boxes:
+        assert 'Cassette bracket' not in clashes(lo-.00035,hi+.00035)
+    report['tube_sweep_reserve_mm']=.35
     for x in SCREWS:
         box(x,.032,Y-.016,Y+.016,LOW-.002)
         assert not clashes(*boxes[-1])
+        assert np.all(abs(x-ARMS)>WIDTH/2+.016)
     assert 'stratos_shell_aft' in clashes(np.array([ARMS[1]-.005,2.229,-1]),np.array([ARMS[1]+.005,2.24,TOP]))
     report.update(screened=count,nearby=sorted(nearby),swept_boxes=len(boxes),penetration_detected=True)
     print(report,file=log,flush=True)

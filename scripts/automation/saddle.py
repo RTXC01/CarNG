@@ -1,0 +1,209 @@
+"""Paired plate screen with compliant curved returns and unilateral fork toes."""
+import sys,json
+from bond import (ROOT,E,T,J,S,R,CENTER,DEPTH,TIES,annulus,plate,reactions,joint,np,load,sha)
+from saddle_layout import P,ARMS,Y,Z,BASE,LOW,PAD,WIDTH,CONTACT
+
+WORK=ROOT/'builds/saddle'
+REPORT=ROOT/'tests/validation/saddle_load.json'
+# Fore fraction, cold gap multiplier, mount stiffness multiplier, film shear, membrane length.
+TRIALS={'free':(.55,1,0,True,.1),'fork':(.55,1,1,True,.1),
+        'balanced':(.5,1,1,True,.1),'aft':(.45,1,1,True,.1),
+        'soft':(.55,1,.1,True,.1),'tight':(.55,.25,1,True,.1),
+        'loose':(.55,3,1,True,.1),'slip':(.55,1,1,False,.1),
+        'restrained':(.55,1,1,True,.01),'flexible':(.55,1,1,True,1.)}
+
+
+def section(corner,shear=True,span=.1,steps=32):
+    """Unit-width end flexibility. Frame axes radial, aft and CCW rotation.
+    Transfer end resultants to the film mid-plane before adding flexibilities.
+    """
+    r=corner-T/2
+    d=DEPTH-T/2
+    h=R['film']
+    b=T-2*R['bevel']
+    assert 0<r<d-h/2
+    interval=np.pi/(2*steps)
+    a=(np.arange(steps)+.5)*interval
+    radial=r*np.sin(a)
+    y=d-r*(1-np.cos(a))
+    straight=d-r-h/2
+    # Two-point integration in the straight terminal leg is exact.
+    radial=np.r_[radial,r,r]
+    y=np.r_[y,h/2+straight*(1+np.array([-1,1])/np.sqrt(3))/2]
+    dl=np.r_[np.full(steps,r*interval),straight/2,straight/2]
+    a=np.r_[a,np.pi/2,np.pi/2]
+    one=np.ones_like(a)
+    film=np.diag([h*2*(1+.35)/b,h/b,12*h/b**3])/R['modulus_Pa']
+    flex=film.copy()
+    for sign in (-1,1):
+        axial=np.array([np.cos(a),-sign*np.sin(a),0*one])
+        transverse=np.array([sign*np.sin(a),np.cos(a),0*one])
+        bend=np.array([sign*y,r-radial,one])
+        for basis,compliance in ((axial,1/(E*T)),(transverse,2*(1+J['nu'])/(E*T*5/6)),
+                                 (bend,12/(E*T**3))):
+            flex+=compliance*(basis*dl)@basis.T
+        flex[0,0]+=span/(E*T)
+    # Aft minus fore, w and radial gradient are positive outwards on each plate.
+    B=np.array([[0,-d,0,d],[1,r,1,r],[0,1,0,1]])
+    inv=np.linalg.inv(flex)
+    if not shear:
+        inv[:]=0
+        inv[1:,1:]=np.linalg.inv(flex[1:,1:])
+    return B.T@inv@B,inv@B
+
+
+def support_flex(factor):
+    # Uniform L-shaped cantilever idealization per arm. Virtual work from a
+    # unit axial pad force, with axial, bending and Timoshenko shear terms.
+    h=PAD-(LOW+BASE)/2
+    b=P['toe_depth']
+    t=P['arm_depth']
+    length=CONTACT+b/2-P['bridge_span_y']/2
+    arm=(4*h**3/(WIDTH*b**3)+h*2*(1+J['nu'])/(WIDTH*b*5/6)
+         +length/(WIDTH*t)+12*length*h*h/(WIDTH*t**3))/E
+    mount=(1/P['mount_stiffness']+(PAD-Z)**2/P['pitch_stiffness'])/factor
+    signs=np.repeat([-1,1],2)
+    return np.eye(4)*arm+mount*np.outer(signs,signs)
+
+
+def contact(flex,over):
+    """Complementary pressure and remaining gap at the four average patches."""
+    for bits in range(16):
+        active=(bits & (1<<np.arange(4)))!=0
+        p=np.zeros(4)
+        p[active]=np.linalg.solve(flex[np.ix_(active,active)],over[active])
+        gap=flex@p-over
+        if min(p)>=0 and min(gap)>-1e-11 and max(abs(gap*p))<1e-8:
+            return p,np.maximum(gap,0)
+    raise ArithmeticError('No feasible contact set')
+
+
+def discretize(mm,corner):
+    from scipy.sparse import block_diag,coo_matrix
+    pads=[]
+    def capture(pts,grid,tr):
+        xs,zs=pts[grid[0],0],pts[grid[:,0],1]
+        for x in ARMS:
+            # Average bilinear interpolation over the gauged 12 by 6 mm land.
+            terms=np.zeros(tr.shape[0])
+            for dx in np.linspace(-.006,.006,7):
+                for dz in np.linspace(-.003,.003,5):
+                    a,b=[np.interp(v,axis,np.arange(len(axis))) for v,axis in
+                         zip(np.array([x+dx,PAD+dz])-CENTER[::2],(xs,zs))]
+                    for i in [int(a),int(a)+1]:
+                        for j in [int(b),int(b)+1]:
+                            terms[3*grid[j,i]]+=(1-abs(a-i))*(1-abs(b-j))/35
+            pads.append(terms@tr)
+    K,edge,_,xy=plate(mm*.001,corner,R['outer_flare']['foot_radius'],capture=capture)
+    n=K.shape[0]
+    # At a corner assign half a segment to each touching edge independently.
+    strips=[]
+    for axis in (0,1):
+        for end in (min(xy[:,axis]),max(xy[:,axis])):
+            ids=np.flatnonzero(xy[:,axis]==end)
+            step=np.diff(xy[ids,1-axis])
+            assert min(step)>0
+            wt=(np.r_[step,0]+np.r_[0,step])/2
+            strips.extend((edge[i],axis,np.sign(end),w) for i,w in zip(ids,wt))
+    idx,axis,sign,length=np.array(strips).T
+    dof=np.stack([idx,idx+axis+1,idx+n,idx+n+axis+1],axis=1).astype(int)
+    D=coo_matrix((np.tile(np.stack([sign*0+1,sign],axis=1),(1,2)).ravel(),
+                  (np.arange(dof.size),dof.ravel())),shape=(dof.size,2*n)).tocsr()
+    pair=coo_matrix(pads)
+    return K,block_diag((pair,pair),format='csr'),D,length
+
+
+def solve(system,corner,centroid,shear,span,trials):
+    from scipy.sparse import bmat,diags,kron
+    from scipy.sparse.linalg import splu
+    K,pads,D,length=system
+    n=K.shape[0]
+    constants,stress=section(corner,shear,span)
+    k=np.zeros(n)
+    k[TIES]=joint(np.zeros(8),J['preload_N'])[1]
+    C=diags(k)
+    single=K+C+diags(np.r_[annulus(1),np.zeros(n-3)])
+    A=bmat([[single,C],[C,single]],format='csc')+D.T@kron(diags(length),constants,format='csr')@D
+    factor=splu(A.tocsc(),permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0,options={'SymmetricMode':True})
+    influence=factor.solve(pads.T.toarray())
+    patch=pads@influence
+    assert np.linalg.eigvalsh(patch).min()>0 and abs(patch-patch.T).max()<1e-12
+    for name in trials:
+        fraction,gap,factor_k,_,_=TRIALS[name]
+        for sign in (1,-1):
+            B=np.zeros((2,n))
+            moment=reactions(sign,centroid)[1]/S['reaction_bias']
+            for row,scale in zip(B,(2*fraction,2-2*fraction)):
+                row[:9].reshape(3,3)[:,1:]=scale*moment
+            B=B.ravel()
+            u=factor.solve(B)
+            force=np.zeros(4)
+            remain=None
+            if factor_k:
+                compliance=support_flex(factor_k)
+                initial=P['cold_gap']*gap
+                force,remain=contact(patch+compliance,pads@u-initial)
+                u-=influence@force
+                assert max(abs(remain-(initial+compliance@force-pads@u)))<1e-10
+            residual=max(abs(A@u+pads.T@force-B))
+            assert residual<1e-4
+            q=u.reshape(2,n)
+            travel=q[:,TIES].sum(axis=0)
+            pull,_,bolt,post=joint(travel,.7*J['preload_N'])
+            assert min(bolt)>0 and min(post)>0 and max(abs(pull-k[TIES]*travel))<1e-6
+            resultants=(D@u).reshape(-1,4)@stress.T
+            # Axial equilibrium of each plate, positive outwards. The same
+            # seam normal and post tension act inward on each half.
+            root=q[:,0]*annulus(1)[0]
+            balance=root+force.reshape(2,2).sum(axis=1)+sum(pull)+length@resultants[:,1]
+            assert max(abs(balance))<.001
+            work=float(B@u)
+            stored=float(u@(A@u))
+            if factor_k: stored+=force@compliance@force+initial*sum(force)
+            assert abs(work-stored)<1e-6
+            b=T-2*R['bevel']
+            normal=resultants[:,1]/b
+            bending=abs(resultants[:,2])*6/b**2
+            slope=q[:,:9].reshape(2,3,3)[:,:,1:]
+            arm_stress=max(force)*6*(PAD-(BASE+LOW)/2)/(WIDTH*P['toe_depth']**2)
+            yield name,sign,dict(pad_N=force.round(4).tolist(),
+                imbalance_N=round(float(max(abs(balance))),9),
+                work_error_J=round(float(abs(work-stored)),10),
+                gap_um=None if remain is None else (remain*1e6).round(5).tolist(),
+                arm_reference_MPa=round(float(arm_stress/1e6),4),
+                peak_mm=(abs(q[:,::3]).max(axis=1)*1e3).round(5).tolist(),
+                center_um=(q[:,:9:3]*1e6).round(4).tolist(),
+                tilt_mrad=(np.linalg.norm(slope,axis=2)*1000).round(5).tolist(),
+                peak_shear_MPa=round(float(max(abs(resultants[:,0]))/b/1e6),6),
+                peak_peel_MPa=round(float(max(normal+bending)/1e6),6),
+                clamp_min_N=round(float(min(post)),3),residual=round(float(residual),9))
+
+
+def study(stage=False):
+    directory=ROOT/('builds/transfer' if stage else 'tests/validation')
+    insert=load(directory/('checked.json' if stage else 'transfer.json'))
+    corner=insert['case']['tangent_inset_mm']/1000
+    centroid=load(directory/'support.json')['cases']['fine']['summary']['centroid_mm']/1000
+    cases={}
+    for mm in (5,3,2):
+        system=discretize(mm,corner)
+        for shear,span in dict.fromkeys(v[3:] for v in TRIALS.values()):
+            names=[k for k,v in TRIALS.items() if v[3:]==(shear,span)]
+            for name,sign,data in solve(system,corner,centroid,shear,span,names):
+                key=f'{mm}_{name}_{sign:+}'
+                cases[key]=data
+                print(key,data['pad_N'],data['peak_mm'],data['peak_peel_MPa'],flush=True)
+        del system
+    return dict(cases=cases,corner_mm=corner*1e3,centroid_mm=centroid*1e3,
+                model=insert['geometry_sha256'],inputs={k:sha(k) for k in (
+                'scripts/automation/saddle.py','scripts/automation/saddle_layout.py',
+                'scripts/automation/housing.py','engineering/powertrain/saddle.json')})
+
+
+if __name__=='__main__':
+    assert __debug__
+    sys.path.insert(0,str(ROOT/'builds/solver'))
+    WORK.mkdir(exist_ok=True)
+    data=study('--stage' in sys.argv)
+    if '--stage' in sys.argv: (WORK/REPORT.name).write_text(json.dumps(data,indent=2)+'\n')
+    else: assert data==load(REPORT)

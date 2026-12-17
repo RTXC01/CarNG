@@ -85,7 +85,7 @@ def joint(delta,preload):
     return tension-compression,k*kt/(k+kt),tension,compression
 
 
-def plate(spacing,corner,outer_radius=None):
+def plate(spacing,corner,outer_radius=None,*,capture=None):
     from scipy.sparse import coo_matrix
     # Boundary at tangent to the master corner. Rounded return is represented
     # separately by its restraint, not included in the flat bending span.
@@ -129,6 +129,8 @@ def plate(spacing,corner,outer_radius=None):
         edge[line]+=length
         edge[line[[0,-1]]]-=length/2
     assert outside[edge>0].all()
+    if capture is not None:
+        capture(pts,grid,tr)
     return K,3*index[edge>0],E*T*edge[edge>0]/DEPTH,pts[edge>0]
 
 
