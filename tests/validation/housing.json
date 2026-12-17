@@ -62,7 +62,7 @@
     ]
   },
   "inputs": {
-    "engineering/powertrain/joints.json": "51fbb9349231e07e64d0018b369f14a880ee714d5418dae1b57c4bed276d0a8a",
+    "engineering/powertrain/joints.json": "f20ddf18a721b68163d60e4cdc90fb89b2f007ad4907abd6311f87eb9396acf9",
     "scripts/automation/housing.py": "a6c280b241ad54f23ba51b38057d452536ebf7f6a7b803feb11c7a3f7e98561e",
     "scripts/automation/joints.py": "9567681c186c0e7a3562e1243abf447fb0c942e64ce38f890bbf65c58d81ada8"
   },

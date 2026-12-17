@@ -42,6 +42,8 @@ blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-c
 blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 11 --python-exit-code 1 -P "$PWD/scripts/blender/render.py" -- builds/order 40 2 hero-baseline layout hero-layout packaging hero-packaging raking hero-raking fit hero-fit gears hero-gears cell hero-cell systems hero-systems frame hero-frame
 python scripts/automation/compare.py --stage
 python scripts/automation/transfer_replay.py --stage
+blender-launcher.exe -b "$PWD/builds/STRATOS_MASTER.blend" -t 3 --python-exit-code 1 -P "$PWD/tests/inspect_annulus.py" -- --stage
+Get-Content builds/annulus.log
 python scripts/automation/idler.py --stage
 $env:OPENBLAS_NUM_THREADS=1
 python scripts/automation/support.py --stage
@@ -52,9 +54,9 @@ python scripts/automation/evidence.py --stage
 
 The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep and both housing solutions before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest.
 
-The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and idler.json, support.json housing.json and bond.json to tests/validation/, then the 21 PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
+The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and the reports idler.json, support.json, housing.json, bond.json and annulus.json to tests/validation/, then the 21 PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 
-Check the assumed mating ring centerlines against the promoted assembly in background Blender. Require a fresh OK after the four 360-ray groups in builds/annulus.log.
+Recheck the shared restraint radius and all-angle radial bounds against the promoted assembly in background Blender. Require a fresh OK after four 360-ray groups and five radial bounds in builds/annulus.log. The stage command above records hashes and measurements in builds/transfer/annulus.json. This command compares the actual geometry to the saved record.
 
 ~~~powershell
 blender-launcher.exe -b "$PWD/blender/master/STRATOS_MASTER.blend" -t 3 --python-exit-code 1 -P "$PWD/tests/inspect_annulus.py"

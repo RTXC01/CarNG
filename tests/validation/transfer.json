@@ -399,8 +399,8 @@
       "Dog lug.011": 50.0002
     }
   },
-  "source": "6dbe0ebfd7c3c27fe5016c12ae3e96bc87759a026476c6f32c429c8cb8bc79a0",
-  "product": "8b4b2a77565629ef0565a7db3a8aef205780c25b6001fc2c22a0b6fcec28e522",
+  "source": "d492fb7c35f88e8bdda7ce1228c18cd61dd2bc7847c813c636ed2bb9197ad9a5",
+  "product": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "driver_cases": 5,
   "max_normal_component_delta": 0.0,
   "mesh": {
@@ -654,8 +654,14 @@
           }
         },
         "stop_brackets": 2,
+        "reinforcement_pairs": 960,
         "min_sampled_mm": {
           "tip_cover": 18.93111,
+          "film": 30.01913,
+          "return_flare_fore": 21.84767,
+          "return_flare_aft": 21.84767,
+          "output_flare_fore": 28.11645,
+          "output_flare_aft": 28.11645,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
@@ -745,8 +751,14 @@
           }
         },
         "stop_brackets": 2,
+        "reinforcement_pairs": 960,
         "min_sampled_mm": {
           "tip_cover": 18.91303,
+          "film": 30.01913,
+          "return_flare_fore": 21.84767,
+          "return_flare_aft": 21.84767,
+          "output_flare_fore": 28.10623,
+          "output_flare_aft": 28.10623,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
@@ -836,8 +848,14 @@
           }
         },
         "stop_brackets": 2,
+        "reinforcement_pairs": 960,
         "min_sampled_mm": {
           "tip_cover": 18.89505,
+          "film": 30.01913,
+          "return_flare_fore": 21.84767,
+          "return_flare_aft": 21.84767,
+          "output_flare_fore": 28.09602,
+          "output_flare_aft": 28.09602,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,
@@ -927,8 +945,14 @@
           }
         },
         "stop_brackets": 2,
+        "reinforcement_pairs": 960,
         "min_sampled_mm": {
           "tip_cover": 18.52941,
+          "film": 30.01913,
+          "return_flare_fore": 21.84767,
+          "return_flare_aft": 21.84767,
+          "output_flare_fore": 27.89051,
+          "output_flare_aft": 27.89051,
           "mesh_return": 0.18476,
           "mesh_output": 0.1848,
           "bearing": 0.02496,

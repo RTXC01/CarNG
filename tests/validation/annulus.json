@@ -1,0 +1,47 @@
+{
+  "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "product": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+  "source": "d492fb7c35f88e8bdda7ce1228c18cd61dd2bc7847c813c636ed2bb9197ad9a5",
+  "radius_mm": 60.0,
+  "faces": {
+    "primary": {
+      "hits": 360,
+      "max_error_um": 0.0,
+      "measured_radius_mm": [
+        59.999971,
+        60.00003
+      ]
+    },
+    "stratos_shell_fore": {
+      "hits": 360,
+      "max_error_um": 0.23842,
+      "measured_radius_mm": [
+        59.999971,
+        60.00003
+      ]
+    },
+    "gearbox": {
+      "hits": 360,
+      "max_error_um": 0.0,
+      "measured_radius_mm": [
+        59.999971,
+        60.00003
+      ]
+    },
+    "stratos_shell_aft": {
+      "hits": 360,
+      "max_error_um": 0.0,
+      "measured_radius_mm": [
+        59.999971,
+        60.00003
+      ]
+    }
+  },
+  "radial_lower_mm": {
+    "film": 30.01813,
+    "output_flare_fore": 17.77473,
+    "output_flare_aft": 17.77473,
+    "return_flare_fore": 17.77474,
+    "return_flare_aft": 17.77474
+  }
+}

@@ -77,3 +77,7 @@ GPT-6.2 Sol scored 261ffb4 at 9.0/10. Corrected the service validator to retain 
 Resumed 84d0bc9. Checked the game and user roots, 481.54 GiB free disk and 1,103,816 KiB free of 14,459,512 KiB RAM. Used Python 3.14.3, the local SciPy 1.18.1 wheel and Blender 5.3.1. Baseline audit and 51 tests passed. Native BeamNG MCP answered twice with no level or vehicles on 0.41.0.0.332972. No deployment. Blender MCP inspected the saved libraries without disturbing the live startup scene.
 
 Built the [bonded land and outer feet](BOND.md) through d327304. Added unilateral aluminum contact after a missing strip closed in the first calculation. Corrected the exploded front group and updated the idler regression for the six named carriers. The 21 inspection images, 48 new paired cases, previous studies, 58 tests, four mating planes and both audits were checked. Keep the candidate unapproved for hardware freeze.
+
+## 2026-12-17 ? Reinforced housing review corrections
+
+GPT-6.2 Sol scored 5eb2375 at 8.8/10. At e9952a3, extended axial travel to the film and outer flares, shared the restraint radius and bound the probe to the asset hashes. Separated physical bare gap and adhesive deformation from plate movement. Rebuilt and reopened both transfer files with the revised joint input. Verified the same geometry digest and identical RGB values across all 21 views. The independent annulus check and 61 tests passed. No vehicle changes or deployment. Keep the hardware design open.
