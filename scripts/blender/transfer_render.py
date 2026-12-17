@@ -63,6 +63,7 @@ def render():
                idler=(.77,-1,.44),thrust=(.96,-.66,.35),carrier=(.93,-.62,.35))
     for title,direction in views.items():
         if diagnostic and title!='closed_raking': continue
+        if '--withdrawal' in sys.argv and title!='unfastened': continue
         for o,base in parts.items():
             o.location=base
             role=o['role']
@@ -80,8 +81,7 @@ def render():
                 continue
             if title=='unfastened':
                 o.hide_render=False
-                if role=='shell_fore': o.location.y-=.088
-                if role=='post_fore': o.location.y-=.088
+                if role.endswith('_fore'): o.location.y-=.090
                 if role=='screw': o.location.y-=.193
                 continue
             if tie:
@@ -146,7 +146,7 @@ def render():
         print(title,flush=True,file=log)
     print('OK',file=log)
 
-with (work/('reflections.log' if diagnostic else 'render.log')).open('w') as log:
+with (work/('reflections.log' if diagnostic else 'withdrawal.log' if '--withdrawal' in sys.argv else 'render.log')).open('w') as log:
     try:render()
     except Exception:
         traceback.print_exc(file=log)

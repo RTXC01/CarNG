@@ -154,6 +154,8 @@ def main(stage):
     result['files']['tests/test_support.py']=sha('tests/test_support.py')
     import housing
     result['files'].update(housing.audit(insert,load(response),stage))
+    import bond_audit
+    result['files'].update(bond_audit.audit(insert,load(response),stage))
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'

@@ -85,7 +85,7 @@ def joint(delta,preload):
     return tension-compression,k*kt/(k+kt),tension,compression
 
 
-def plate(spacing,corner):
+def plate(spacing,corner,outer_radius=None):
     from scipy.sparse import coo_matrix
     # Boundary at tangent to the master corner. Rounded return is represented
     # separately by its restraint, not included in the flat bending span.
@@ -99,6 +99,8 @@ def plate(spacing,corner):
     quads=first[:,None]+[0,1,nx+2,nx+1]
     centers=np.vstack([AXES,locations()])-CENTER[::2]
     radii=[ROWS[0]['boss']-.002,S['idler_flare']['foot_radius'],ROWS[2]['boss']-.002]+[J['boss_radius']]*8
+    if outer_radius is not None:
+        radii[0]=radii[2]=outer_radius
     index=np.full(len(pts),-1)
     for i,(p,r) in enumerate(zip(centers,radii)):
         selected=np.linalg.norm(pts-p,axis=1)<=r

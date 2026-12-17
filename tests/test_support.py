@@ -170,7 +170,7 @@ class Carrier(unittest.TestCase):
         for field in ('flare_seat_rays','neighbor_flare_checks','fore','aft'):
             data=load(INSERT)
             if field in ('fore','aft'):
-                data['mesh']['flare_profiles_mm'][field][3]-=2
+                data['mesh']['flare_profiles_mm']['idler_carrier_'+field][3]-=2
             else:
                 data['sweep'][field]-=1
             with self.assertRaises(AssertionError):
