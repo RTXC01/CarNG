@@ -23,8 +23,8 @@ def profile():
     """Counterpart arms share the same millable YZ profile."""
     inner=CONTACT+.003
     outer=CONTACT+P['toe_depth']
-    half=[(.040,LOW),(.076,LOW+.008),(.093,BASE+.013),(.093,.447),
+    half=[(.040,LOW-.003),(.076,LOW+.008),(.093,BASE+.013),(.093,.447),
           (outer,TOP-.004),(outer-.004,TOP),(CONTACT,TOP),
           (CONTACT,TOP-P['toe_height']),(inner,TOP-P['toe_height']-.003),
-          (inner,.431),(.049,BASE)]
+          (inner,.431),(.049,BASE-.003)]
     return [(CENTER[1]+s*y,z) for s in (1,-1) for y,z in (half if s==1 else reversed(half))]

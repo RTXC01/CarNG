@@ -587,10 +587,11 @@ def verify():
     info['unit_normal_fault_detected']=True
     (work/'checked.json').write_text(json.dumps(info,indent=2)+'\n')
 
-with (work/'check.log').open('w') as log:
-    try:
-        verify()
-        print('OK',file=log)
-    except Exception:
-        traceback.print_exc(file=log)
-        raise
+if __name__=='__main__':
+    with (work/'check.log').open('w') as log:
+        try:
+            verify()
+            print('OK',file=log)
+        except Exception:
+            traceback.print_exc(file=log)
+            raise
