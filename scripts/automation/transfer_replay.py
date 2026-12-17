@@ -128,7 +128,10 @@ def validate(info):
         assert case['poses']==2*s['steps_per_pitch']
         assert case['seal_tracks']==expected_tracks(stroke/1e6)
         clearance=case['min_sampled_mm']
-        assert set(clearance)=={'bearing','seal','carrier','mesh_output','mesh_return','tip_cover'}
+        flares={shaft+'_flare_'+tag for shaft in ('return','output') for tag in ('fore','aft')}
+        assert case['reinforcement_pairs']==5*case['poses']
+        assert set(clearance)=={'bearing','seal','carrier','mesh_output','mesh_return','tip_cover','film'}|flares
+        assert 25<clearance['film']<35 and all(15<clearance[name]<35 for name in flares)
         assert min(clearance.values())>0 and clearance['tip_cover']>info['calculation']['stack_mm']
         assert all(abs(clearance[key]-S['proxy_radial_gap']*1000)<.001 for key in ('bearing','seal'))
         assert abs(clearance['carrier']-(1000*S['pocket_gap']-stroke/1000))<.002

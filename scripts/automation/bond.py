@@ -8,7 +8,7 @@ REPORT=ROOT/'tests/validation/bond.json'
 STAGE=ROOT/'builds/transfer/bond.json'
 TIES=3*np.arange(3,11)
 # Hypothetical annular support centered on the return at the two flush faces.
-RADIUS=.060
+RADIUS=R['restraint_radius']
 BASE=1.e9
 # fore and aft foundation multiplier, reaction split, film modulus key, taper, defect
 VARIANTS={
@@ -129,6 +129,20 @@ def solve_pair(system,centroid,variant):
             assert abs(force+root[side,0])<.01
             total=moment+root[side,1:]+root[side,0]*(AXES[0]-CENTER[::2])
             assert np.linalg.norm(total-B[side,:9,j].reshape(3,3)[:,1:].sum(axis=0))<.001
+        # The edge displacement includes compression of the returns.
+        # Recover deformation only on the active adhesive, and separately
+        # reconstruct the actual gap at every missing strip after contact.
+        bonded=area>0
+        change=traction[bonded]*film[bonded]/R[key]
+        bare=[]
+        if void:
+            ids=np.flatnonzero(missing>1e-12)
+            bare_gap=film[ids]+opening[edge[ids]]+contact[ids,j]*(2*DEPTH-film[ids])/(E*T*missing[ids])
+            assert min(bare_gap)>-1e-11 and max(abs(contact[ids,j]*bare_gap))<1e-8
+            for i,gap in zip(ids,bare_gap):
+                bare.append([round(float(xy[i,0])*1000,6),round(float(missing[i])*1000,7),
+                             round(float(opening[edge[i]])*1e6,6),round(float(contact[i,j]),6),
+                             round(max(0,float(gap))*1e6,6)])
         slopes=u[:,:9].reshape(2,3,3)[:,:,1:]
         yield sign,dict(tilt_mrad=(np.linalg.norm(slopes,axis=2)*1000).round(5).tolist(),
             gradients_mrad=(slopes*1000).round(5).tolist(),center_um=(u[:,:9:3]*1e6).round(4).tolist(),
@@ -139,7 +153,9 @@ def solve_pair(system,centroid,variant):
             tension_MPa=round(float(max(traction))/1e6,5),compression_MPa=round(float(-min(traction))/1e6,5),
             peak_xz_mm=(1000*xy[traction.argmax()]).round(3).tolist(),
             peak_strain=round(float(max(abs(traction)))/R[key],8),
-            edge_opening_um=(1e6*np.array([min(opening[edge]),max(opening[edge])])).round(4).tolist(),
+            film_change_um=(1e6*np.array([min(change),max(change)])).round(5).tolist(),
+            bare_strips=bare,bare_gap_um=[min(a[-1] for a in bare),max(a[-1] for a in bare)] if bare else None,
+            plate_edge_sum_um=(1e6*np.array([min(opening[edge]),max(opening[edge])])).round(4).tolist(),
             active_mm2=round(float(sum(area))*1e6,4))
 
 
@@ -157,7 +173,7 @@ def study(insert,support):
                     cases[key]=data
                     print(key,data['tilt_mrad'],data['tension_MPa'],flush=True)
             del system
-    return dict(geometry=insert['geometry_sha256'],centroid_mm=centroid*1000,
+    return dict(geometry=insert['geometry_sha256'],restraint_radius_mm=1000*RADIUS,centroid_mm=centroid*1000,
         inputs={p:sha(p) for p in ('scripts/automation/bond.py','scripts/automation/housing.py',
             'scripts/automation/joints.py','engineering/powertrain/joints.json')},cases=cases)
 

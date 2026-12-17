@@ -5,7 +5,7 @@ import sys, unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
 from bond import (ROOT, np, R, E, T, DEPTH, REPORT, BASE, RADIUS, annulus,
                   bare_contact, strips, load, solve_pair, plate, VARIANTS)
-from bond_audit import validate
+from bond_audit import validate, validate_annulus, check_split
 from transfer_replay import validate as check_mesh
 
 INSERT=load('tests/validation/transfer.json')
@@ -74,6 +74,49 @@ class Bond(unittest.TestCase):
             change=deepcopy(data)
             change['cases']['2_flare_void_+1'][key]=0
             with self.assertRaises(AssertionError): validate(change,INSERT,SUPPORT)
+
+    def test_reinforcements_at_stops(self):
+        for label in ('tight','nominal','loose','thermal_proxy'):
+            for name in ('film','output_flare_fore','output_flare_aft','return_flare_fore','return_flare_aft','count'):
+                bad=deepcopy(INSERT)
+                row=bad['sweep']['travel'][label]
+                self.assertEqual(row['reinforcement_pairs'],960)
+                if name=='count': row['reinforcement_pairs']-=1
+                else: row['min_sampled_mm'][name]=0
+                with self.subTest(stop=label,part=name),self.assertRaises(AssertionError):
+                    check_mesh(bad)
+
+    def test_mating_evidence(self):
+        record=load(REPORT.parent/'annulus.json')
+        validate_annulus(record,INSERT)
+        for key in ('master','source','product','radius_mm','faces'):
+            altered=deepcopy(record)
+            altered[key]=0 if key!='faces' else {}
+            with self.assertRaises(AssertionError): validate_annulus(altered,INSERT)
+        for part in ('film','output_flare_aft'):
+            altered=deepcopy(record)
+            altered['radial_lower_mm'][part]=100
+            with self.assertRaises(AssertionError): validate_annulus(altered,INSERT)
+        for key in record['faces']:
+            altered=deepcopy(record)
+            altered['faces'][key]['measured_radius_mm'][1]+=.01
+            with self.assertRaises(AssertionError): validate_annulus(altered,INSERT)
+
+    def test_split_contact_and_deformation(self):
+        cases=load(REPORT)['cases']
+        for sign in ('+1','-1'):
+            row=cases['2_flare_void_'+sign]
+            self.assertEqual(row['bare_gap_um'][0]==0,sign=='+1')
+            self.assertLess(row['film_change_um'][1],row['plate_edge_sum_um'][1])
+            for key in ('plate_edge_sum_um','bare_gap_um','film_change_um','bare_strips'):
+                bad=deepcopy(row)
+                if key=='bare_strips':
+                    # Damage an interior strip while retaining both extremes.
+                    bad[key][len(bad[key])//2][-1]+=.01
+                elif key=='plate_edge_sum_um': bad[key]=bad['film_change_um']
+                else: bad[key][1]+=.1
+                with self.subTest(sign=sign,field=key),self.assertRaises(AssertionError):
+                    check_split(bad,'modulus_Pa',0,True)
 
     def test_design_tradeoff(self):
         c=load(REPORT)['cases']

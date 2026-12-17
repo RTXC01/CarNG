@@ -6,7 +6,57 @@ from bond import (ROOT, R, T, E, J, S, AXES, CENTER, VARIANTS, np, annulus,
 from transfer import H
 
 
+def validate_annulus(record,insert):
+    for key in ('master','source','product'):
+        assert record[key]==insert[key]
+    assert record['radius_mm']==bond.RADIUS*1000
+    assert set(record['faces'])=={'primary','gearbox','stratos_shell_fore','stratos_shell_aft'}
+    bounds=record['radial_lower_mm']
+    assert set(bounds)=={'film','return_flare_fore','return_flare_aft','output_flare_fore','output_flare_aft'}
+    for k,v in bounds.items():
+        assert 0<v<=min(case['min_sampled_mm'][k] for case in insert['sweep']['travel'].values())
+    for face in record['faces'].values():
+        assert face['hits']==360 and 0<=face['max_error_um']<1
+        lo,hi=face['measured_radius_mm']
+        assert lo<=hi and max(abs(lo-record['radius_mm']),abs(hi-record['radius_mm']))<.001
+
+
+def check_split(row,key,taper,void):
+    low,high=row['plate_edge_sum_um']
+    assert low<0<high
+    changes=np.array(row['film_change_um'])
+    stress=np.array([-row['compression_MPa'],row['tension_MPa']])*1e6
+    # Thickness at the stress extremum bounds each deformation extremum.
+    deviation=abs(taper)*R['thickness_variation']
+    assert changes.shape==(2,)
+    assert np.all(abs(changes-1e6*R['film']*stress/R[key])<=1e6*deviation*abs(stress)/R[key]+.0001)
+    assert low<changes[0]<0<changes[1]<high
+    # Uniform thickness makes the stress and displacement extrema coincide
+    # on bonded strips. A partially covered node can also carry bare contact.
+    if taper==0:
+        wall=(2*bond.DEPTH-R['film'])*(T-2*R['bevel'])/(E*T)
+        extrema=changes+1e6*wall*stress
+        expected=[*extrema,*(a[2] for a in row['bare_strips'])]
+        assert np.allclose([low,high],[min(expected),max(expected)],atol=.0001,rtol=0)
+    bare=row['bare_strips']
+    if not void:
+        assert bare==[] and row['bare_gap_um'] is None
+        return
+    x,width,edge,force,gap=np.array(bare).T
+    assert min(width)>0 and abs(sum(width)-R['defect_length']*1000)<1e-5
+    assert all(np.diff(x)>0) and min(force)>=0 and min(gap)>=0
+    assert abs(sum(force)-row['contact_N'])<.0001
+    assert np.count_nonzero(force)==row['contact_nodes']
+    assert max(force*gap)<.001 and row['bare_gap_um']==[min(gap),max(gap)]
+    assert low-.0001<=min(edge)<=max(edge)<=high+.0001
+    # Compression of both returns restores part of the closing movement.
+    assert taper==0
+    expected=1e6*R['film']+edge+force*(2*bond.DEPTH-R['film'])*1e9/(E*T*width)
+    assert np.allclose(gap,expected,rtol=0,atol=.0001)
+
+
 def validate(data,insert,support):
+    assert data['restraint_radius_mm']==1000*R['restraint_radius']
     assert data['geometry']==insert['geometry_sha256']
     assert abs(data['centroid_mm']-support['cases']['fine']['summary']['centroid_mm'])<1e-8
     assert data['inputs']=={p:sha(p) for p in ('scripts/automation/bond.py','scripts/automation/housing.py',
@@ -57,8 +107,7 @@ def validate(data,insert,support):
                     assert np.all(site<=half+1e-6) and min(abs(half-site))<1e-6
                     assert (row['contact_N']>0)==(row['contact_nodes']>0)==(void and sign==1)
                     assert row['contact_N']>=0 and row['contact_nodes']>=0
-                    low,high=row['edge_opening_um']
-                    assert low<0<high
+                    check_split(row,key,taper,void)
                     if name=='balanced':
                         assert row['gradients_mrad'][0]==row['gradients_mrad'][1]
                         assert row['center_um'][0]==row['center_um'][1]
@@ -67,16 +116,19 @@ def validate(data,insert,support):
                         # leave the opening and tie response invariant.
                         if kind=='flare' and mm!=5:
                             other=cases[f'{mm}_flare_balanced_{sign:+}']
-                            for field in ('edge_opening_um','tie_travel_um','tension_MPa'):
+                            for field in ('plate_edge_sum_um','film_change_um','tie_travel_um','tension_MPa'):
                                 assert np.allclose(row[field],other[field],rtol=0,atol=.0001)
 
 
 def audit(insert,support,stage):
     path=bond.STAGE if stage else bond.REPORT
+    record=path.parent/'annulus.json'
+    validate_annulus(load(record),insert)
     report=load(path)
     validate(report,insert,support)
     if stage:
         sys.path.insert(0,str(ROOT/'builds/solver'))
         try: assert report==bond.study(insert,support),'Restage the two-cover solution'
         finally: sys.path.pop(0)
-    return {'tests/validation/bond.json':sha(path),'tests/test_bond.py':sha('tests/test_bond.py')}
+    return {'tests/validation/annulus.json':sha(record),'tests/inspect_annulus.py':sha('tests/inspect_annulus.py'),
+            'tests/validation/bond.json':sha(path),'tests/test_bond.py':sha('tests/test_bond.py')}

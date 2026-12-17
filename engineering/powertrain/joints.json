@@ -21,6 +21,7 @@
   "reinforcement": {
     "status": "Trial only. Film properties assumed. No strength or life rating.",
     "outer_flare": {"start": 0.0345, "foot_radius": 0.0675},
+    "restraint_radius": 0.060,
     "film": 0.0002,
     "bevel": 0.00085,
     "density_kg_m3": 1200,

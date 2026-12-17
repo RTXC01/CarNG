@@ -274,7 +274,7 @@ def check_ties(objects):
     return result
 
 
-def travel_screen(data,tree,station,objects,shells):
+def travel_screen(data,tree,station,objects,shells,film,outer):
     """Rigid offsets. Check exact axial stops independently of intended contact."""
     d=S['idler_thrust']
     fore,aft=('stratos_idler_thrust_'+end for end in ('fore','aft'))
@@ -285,6 +285,16 @@ def travel_screen(data,tree,station,objects,shells):
     p=np.asarray(data[1]['pos'])
     radius=np.linalg.norm(p[:,[0,2]],axis=1)
     teeth=[Vector(v) for v in p[radius>.08]]
+    # Each straight tip generator spans both sides of the film for every
+    # tested axial shift. Sample its exact midplane intercept as well as
+    # the full-height and relieved edge vertices facing the four flares.
+    generators=p[(abs(radius-tip)<1e-7)&(p[:,1]>0)]
+    assert len(generators)>=2*N
+    for px,py,pz in generators:
+        assert abs(py-relief)<1e-7 and any(np.linalg.norm(p-[px,-py,pz],axis=1)<1e-7)
+    assert relief>d['travel_proxy']+RIM['film']/2
+    edges=[Vector(v) for v in p[radius>tip-S['tip_relief_radial']-1e-7]]
+    assert len(outer)==4
     carrier_points={name:[Matrix(objects[name]['world'])@Vector(v) for v in objects[name]['pos']]
                     for name in fixed if '_carrier_' in name}
     web=[Vector(v) for v in p[(radius<=rows[1]['pocket']+.0011)]]
@@ -295,6 +305,7 @@ def travel_screen(data,tree,station,objects,shells):
         # For the hot envelope only, use virtual stop planes with cold obstacles.
         gaps={}
         tracks={}
+        pairs=0
         for side,key in ((-1,fore),(1,aft)):
             ob=objects[key]
             pts=np.array(ob['pos'])
@@ -329,9 +340,18 @@ def travel_screen(data,tree,station,objects,shells):
                 theta=j*tau/N/samples
                 gear=tree(1,-theta,shift)
                 neighbors=[tree(0,theta),tree(2,theta)]
-                assert all(not gear.overlap(target) for target in [*fixed.values(),*shells,*neighbors])
+                assert all(not gear.overlap(target) for target in [*fixed.values(),*shells,*neighbors,film,*outer])
                 M=Matrix(data[1]['world'])@Matrix.Rotation(-theta,4,'Y')
                 M.translation.y+=shift
+                pairs+=1+len(outer)
+                measure('film',(film.find_nearest(M@Vector((px,-shift,pz)))[3] for px,_,pz in generators))
+                points=[M@v for v in edges]
+                for i,foot in enumerate(outer):
+                    index=(0,2)[i//2]
+                    ox,oz=AXES[index]
+                    measure(rows[index]['name']+'_flare_'+('fore','aft')[i%2],
+                            (foot.find_nearest(q)[3] for q in points
+                             if (q.x-ox)**2+(q.z-oz)**2<.12**2 and (q.y-Y)*(-1 if i%2==0 else 1)>0))
                 # Sample the two tooth contact zones and each support separately.
                 rim=[M@v for v in teeth]
                 for other,i in zip(neighbors,(0,2)):
@@ -361,7 +381,7 @@ def travel_screen(data,tree,station,objects,shells):
                                       for y in planes for q in ring))
         assert min(gaps.values())>0
         travel[label]=dict(stroke_um=round(stroke*1e6,2),poses=2*samples,seal_tracks=tracks,
-                           stop_brackets=2,min_sampled_mm={k:round(v*1000,5) for k,v in gaps.items()})
+                           stop_brackets=2,reinforcement_pairs=pairs,min_sampled_mm={k:round(v*1000,5) for k,v in gaps.items()})
     return travel
 
 
@@ -454,7 +474,6 @@ def sweep(objects):
                     raise AssertionError(('rotor / housing clash',i,j,theta,len(collision),
                                           [data[j]['pos'][v] for v in data[j]['tri'][u]]))
         return [bool(gears[i].overlap(gears[1])) for i in (0,2)]
-    travel=travel_screen(data,tree,supports[1],objects,shells)
     cones=[supports[1]['stratos_idler_carrier_'+s] for s in ('fore','aft')]
     shell_by_tag={k.split('_')[-1]:v for k,v in zip(
         (name for name in objects if name.startswith('stratos_shell_')),shells)}
@@ -489,6 +508,7 @@ def sweep(objects):
                 wall=shell_by_tag[tag].ray_cast(start,axis)[0]
                 hit=foot.ray_cast(start+axis*.07,-axis)[0]
                 assert hit and wall and abs(hit.y-wall.y)<1e-6
+    travel=travel_screen(data,tree,supports[1],objects,shells,film,outer)
     steps=96
     for j in range(steps):
         theta=j*tau/N/steps
@@ -502,7 +522,7 @@ def sweep(objects):
         for sign in (-1,1):
             moved=tree(1,-theta,sign*(d['float_each']-.00001))
             assert all(not moved.overlap(other) for other in
-                       [*supports[1].values(),*shells,tree(0,theta),tree(2,theta)])
+                       [*supports[1].values(),*shells,tree(0,theta),tree(2,theta),film,*outer])
     assert all(hits(0,pi/N))
     # Backlash must be finite in both directions. Equal pitch radian conversion.
     from transfer import R
