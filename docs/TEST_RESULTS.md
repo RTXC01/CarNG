@@ -1,3 +1,7 @@
+# Phase 03 reinforced transfer evidence ? 17 December 2026
+
+[Geometry](../tests/validation/transfer.json) and [two-plate results](../tests/validation/bond.json) passed staged and committed audits. The [study](BOND.md) records method and limits. Checked 576 flare seating rays, 288 gear-to-film pairs, 768 neighboring gear-to-flare pairs and the prior travel, joint, driver, seal and withdrawal checks. No sampled rotor clash. Rigid after-stack tip reserve remains 0.4173 mm. The [annulus check](../tests/inspect_annulus.py) found 1,440 mating face hits within 0.24 ?m. All 58 tests passed, including a face exchange and a closed-form contact case. Reviewed 21 PNGs, including alternate light and overlay. The unfastened view now moves the complete 19-piece assembly. The narrow film UVs require finishing. No BeamNG vehicle test.
+
 # Phase 03 idler evidence • 2026-12-16
 
 Resumed a clean e929b13. Verified both roots, 458.15 GiB free disk, 2,644,812 KiB free of 14,459,512 KiB, Blender 5.3.1, BeamNG 0.41.0.0.332972, Python 3.14.3, NumPy 2.4.4 and Git 2.53.0.windows.1. SciPy 1.18.1 was installed under ignored builds/solver. The live Blender MCP read the clean master and the production library. Its CLI helper could not locate the Store executable under the name blender. Used the project launcher for isolated Blender builds. Native get_status returned no level and zero vehicles throughout the checks. No game files changed. No Stratos JBeam exists for driving, damage or matched benchmark tests.

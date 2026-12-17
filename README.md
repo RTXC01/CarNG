@@ -5,7 +5,9 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [fastened cover study](docs/HOUSING.md), [closed cover](renders/transfer/closed.png) and [withdrawal view](renders/transfer/unfastened.png). The ties fit, but the outer seats and perimeter need more restraint. Run `python scripts/automation/housing.py` with one BLAS thread for 40 global plate cases.
+Start with the [reinforced cover trial](docs/BOND.md) and [bond and carrier view](renders/transfer/lands.png). The new feet reduce rotation but raise bond stress. The housing remains open for redesign. Run `python scripts/automation/bond.py` with one BLAS thread for the 48 paired cases.
+
+See the earlier [fastened cover study](docs/HOUSING.md), [closed cover](renders/transfer/closed.png) and [withdrawal view](renders/transfer/unfastened.png). The ties fit, but the outer seats and perimeter need more restraint. Run `python scripts/automation/housing.py` with one BLAS thread for 40 global plate cases.
 
 The [coupled support study](docs/SUPPORT.md) and [carrier detail](renders/transfer/carrier.png) explain the local bearing model. The revised washers and flared carriers remain provisional. Run `python scripts/automation/support.py` for 17 detailed cases and the 162-case combined sweep.
 
@@ -44,12 +46,20 @@ python scripts/automation/idler.py --stage
 $env:OPENBLAS_NUM_THREADS=1
 python scripts/automation/support.py --stage
 python scripts/automation/housing.py --stage
+python scripts/automation/bond.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
-The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep and housing solutions before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest.
+The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep and both housing solutions before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest.
 
-The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and idler.json, support.json and housing.json to tests/validation/, then the twenty PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
+The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and idler.json, support.json housing.json and bond.json to tests/validation/, then the 21 PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
+
+Check the assumed mating ring centerlines against the promoted assembly in background Blender. Require a fresh OK after the four 360-ray groups in builds/annulus.log.
+
+~~~powershell
+blender-launcher.exe -b "$PWD/blender/master/STRATOS_MASTER.blend" -t 3 --python-exit-code 1 -P "$PWD/tests/inspect_annulus.py"
+Get-Content builds/annulus.log
+~~~
 
 Require fresh OK logs for build, check and production. Review builds/check.json and the renders before promoting a new candidate and its report. The geometry modules are evaluated in build.py's shared Blender namespace. Windows Arial supplies the comparison type. See [progress](PROGRESS.md) and [measured results](docs/TEST_RESULTS.md).
 

@@ -1,6 +1,14 @@
 # Checkpoint • 2026-12-17
 
-## Phase 03 · Fastened transfer covers
+## Phase 03 ? Reinforced transfer split
+
+Resumed clean 84d0bc9. Checkpoints 37c74c2, 4f1a080, 0c12cc9 and d327304 add the [driven source](blender/master/STRATOS_TRANSFER_SOURCE.blend), [production assembly](blender/production/STRATOS_TRANSFER.blend), [rear land view](renders/transfer/lands.png), [withdrawal](renders/transfer/unfastened.png) and [paired study](docs/BOND.md). The master e1eb1eba, rear-mid V8 and gearbox, styling and hardpoints remain unchanged.
+
+Both outer feet now reach 67.5 mm. The split holds a 200 ?m trial film. Reviewed 21 images and reopened 50 meshes with 50,396 triangles. The full staged replay, read-only audit, annulus probe and 58 tests passed. Blender 5.3.1 and native BeamNG MCP responded. The game was at the menu with zero vehicles. No deployment.
+
+Keep Phase 03 open. Wider feet reduce rotation but raise film traction. The 55/45 hypothesis drives 5.45 mm common movement on 6 mm panels. Loss of 60 mm of adhesive produces bare contact in one direction and a 116 MPa elastic peak on reversal. These screens cannot qualify the joint. Partial mass is 55.468 kg. Provide mechanical support near the output and shear transfer across the split. Test nonlinear curved walls, actual attachments and bearing contact before relying on loaded clearances. Revisit [service, shaft and mass issues](docs/KNOWN_ISSUES.md). Reproduce with [README](README.md). Earlier measurements below are historical.
+
+## Earlier Phase 03 · Fastened transfer covers
 
 Resumed d4335f2. Checkpoints 194f7a3, b5363b0, 9ac2bd6 and a25d5c6 add eight recessed ties, sixteen split posts and the drilled cover to the [driven source](blender/master/STRATOS_TRANSFER_SOURCE.blend) and [production assembly](blender/production/STRATOS_TRANSFER.blend). Inspect the [closed cover](renders/transfer/closed.png), [withdrawal view](renders/transfer/unfastened.png), [registered overlay](renders/transfer/overlay.png), [measurements](tests/validation/transfer.json) and [housing study](docs/HOUSING.md). The rear-mid V8, automatic, styling, hardpoints and master e1eb1eba are unchanged.
 

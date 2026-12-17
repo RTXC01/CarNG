@@ -71,3 +71,9 @@ The full staged calculation replay, ordinary audit and all 49 tests passed. Blen
 ## 2026-12-17 ? Final housing review
 
 GPT-6.2 Sol scored 261ffb4 at 9.0/10. Corrected the service validator to retain continuous obstructions independent of ray agreement. Added tests for a missed tab and for the invalid small-deflection range. Kept loaded clearances unverified. Captured six matched renders to isolate the shaft reflection. All 51 tests passed. No third review.
+
+## 2026-12-17 ? Two-cover trial
+
+Resumed 84d0bc9. Checked the game and user roots, 481.54 GiB free disk and 1,103,816 KiB free of 14,459,512 KiB RAM. Used Python 3.14.3, the local SciPy 1.18.1 wheel and Blender 5.3.1. Baseline audit and 51 tests passed. Native BeamNG MCP answered twice with no level or vehicles on 0.41.0.0.332972. No deployment. Blender MCP inspected the saved libraries without disturbing the live startup scene.
+
+Built the [bonded land and outer feet](BOND.md) through d327304. Added unilateral aluminum contact after a missing strip closed in the first calculation. Corrected the exploded front group and updated the idler regression for the six named carriers. The 21 inspection images, 48 new paired cases, previous studies, 58 tests, four mating planes and both audits were checked. Keep the candidate unapproved for hardware freeze.

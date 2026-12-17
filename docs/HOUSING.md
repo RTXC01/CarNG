@@ -4,6 +4,8 @@
 
 **Do not freeze this housing.** Eight recessed screws fit the available gear valleys and corners. A transverse plate calculation raises concerns about the outer bearings and separation of the perimeter. The eight ties alone do not establish adequate restraint. Assemble the transfer on the bench before installing the primary drive and dog hardware. Keep the cooling line detached during cover removal.
 
+For the subsequent flared outer seats and bonded split, see the [two-cover trial](BOND.md). The geometry counts and transfer mass on this page refer to checkpoint 84d0bc9.
+
 ## Assembly
 
 The [editable assembly](../blender/master/STRATOS_TRANSFER_SOURCE.blend) retains three driven rotors. Show the Housing collection objects for the closed case. The [production assembly](../blender/production/STRATOS_TRANSFER.blend) contains 49 closed, triangulated meshes with split normals and one checked atlas. The 50,204 triangles include 10,440 added for the drilled cover, screws and posts. These are inspection assets. Optimize the exterior and hidden internals separately before export. The prior 39,764-triangle geometry survives in the preceding checkpoint. The vehicle master, rear-mid engine and automatic, installation envelope and signed axes remain fixed.
