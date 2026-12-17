@@ -1,0 +1,22 @@
+{
+  "status": "Removable output saddle trial, SI. Nominal cold fit. No allowable or fatigue rating.",
+  "arm_offset": 0.059,
+  "arm_width": 0.016,
+  "arm_depth": 0.022,
+  "toe_depth": 0.018,
+  "toe_top": 0.514,
+  "toe_height": 0.010,
+  "cold_gap": 0.00008,
+  "bridge_span_y": 0.052,
+  "shoe_size": [0.089,0.069,0.044],
+  "screw_offset": 0.023,
+  "clear_radius": 0.0066,
+  "tap_radius": 0.0061,
+  "tap_depth": 0.026,
+  "bolt_radius": 0.006,
+  "bolt_grip": 0.045,
+  "shoe_density": 2700,
+  "fastener_density": 7850,
+  "mount_stiffness": 30000000,
+  "pitch_stiffness": 80000
+}
