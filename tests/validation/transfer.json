@@ -201,8 +201,206 @@
       "hits": {}
     }
   ],
-  "source": "88ac30f05c935b6ad67031c4ba10b74b69873d0c68d5c61526d951f896a0f73a",
-  "product": "c5f24886c2cb8c213c56541b326faa72a61022d61608c5bf315827b4256491ad",
+  "withdrawal": {
+    "tools": [
+      {
+        "screw": [
+          "primary"
+        ],
+        "driver": [
+          "primary"
+        ]
+      },
+      {
+        "screw": [
+          "primary"
+        ],
+        "driver": [
+          "Rear bulkhead",
+          "primary"
+        ]
+      },
+      {
+        "screw": [
+          "primary"
+        ],
+        "driver": [
+          "primary"
+        ]
+      },
+      {
+        "screw": [
+          "primary"
+        ],
+        "driver": [
+          "primary"
+        ]
+      },
+      {
+        "screw": [],
+        "driver": [
+          "Cockpit floor",
+          "Rear bulkhead"
+        ]
+      },
+      {
+        "screw": [
+          "primary"
+        ],
+        "driver": [
+          "primary"
+        ]
+      },
+      {
+        "screw": [
+          "primary"
+        ],
+        "driver": [
+          "Rear bulkhead",
+          "primary"
+        ]
+      },
+      {
+        "screw": [],
+        "driver": [
+          "Rear bulkhead"
+        ]
+      }
+    ],
+    "fore_parts": 19,
+    "fore_triangles": 12256,
+    "obstacles": [
+      "Belly pan",
+      "Box trailing arm",
+      "Box trailing arm.001",
+      "Bulkhead diagonal",
+      "Bulkhead diagonal.001",
+      "Bulkhead.003",
+      "Bulkhead.004",
+      "Bulkhead.005",
+      "Bulkhead.006",
+      "Bulkhead.007",
+      "Bulkhead.009",
+      "Cassette bracket",
+      "Cassette bracket.001",
+      "Cockpit floor",
+      "Cockpit floor.001",
+      "Cooling run",
+      "Cooling run.001",
+      "Cross brace",
+      "Cross brace.001",
+      "Dog lug",
+      "Dog lug.001",
+      "Dog lug.002",
+      "Dog lug.003",
+      "Dog lug.004",
+      "Dog lug.005",
+      "Dog lug.006",
+      "Dog lug.007",
+      "Dog lug.008",
+      "Dog lug.009",
+      "Dog lug.010",
+      "Dog lug.011",
+      "Engine bearer",
+      "Engine bearer.001",
+      "Fixed dog flange",
+      "Fixed lug",
+      "Fixed lug.001",
+      "Fixed lug.002",
+      "Fixed lug.003",
+      "Fixed lug.004",
+      "Fixed lug.005",
+      "Fixed lug.006",
+      "Fixed lug.007",
+      "Fixed lug.008",
+      "Fixed lug.009",
+      "Fixed lug.010",
+      "Fixed lug.011",
+      "Front dog input",
+      "Front prop",
+      "Fuel feed",
+      "Harness",
+      "Harness.001",
+      "Harness.002",
+      "Harness.003",
+      "Link tower",
+      "Link tower.001",
+      "Lower shock saddle.001",
+      "Lower shock saddle.003",
+      "Main longeron",
+      "Main longeron.001",
+      "Occupant cell",
+      "Occupant cell.001",
+      "Progressive spring.001",
+      "Progressive spring.003",
+      "Rear bulkhead",
+      "Rear hoop",
+      "Rear hoop.001",
+      "Rear stay",
+      "Rear stay.001",
+      "Rear torque stay",
+      "Rear torque stay.001",
+      "Rock slider",
+      "Rock slider.001",
+      "Roof V",
+      "Roof V.001",
+      "Service bolt",
+      "Service bolt.001",
+      "Service bolt.002",
+      "Service bolt.003",
+      "Service shoe",
+      "Service shoe.001",
+      "Shock tower tie",
+      "Shock tower tie.001",
+      "Sill",
+      "Sill.001",
+      "Sliding dog flange",
+      "Sliding dog sleeve",
+      "Steering rim",
+      "Steering spoke",
+      "Steering spoke.001",
+      "Steering spoke.002",
+      "Trailing pickup",
+      "Trailing pickup.001",
+      "Upper link",
+      "Upper link.001",
+      "converter",
+      "primary"
+    ],
+    "stroke_mm": 90,
+    "first_contact_mm": {
+      "Cooling run": 76.3107,
+      "Sliding dog sleeve": 66.0002,
+      "Sliding dog flange": 66.0002,
+      "Fixed dog flange": 34.0002,
+      "Fixed lug": 50.0002,
+      "Dog lug": 50.0002,
+      "Fixed lug.001": 50.0002,
+      "Dog lug.001": 50.0002,
+      "Fixed lug.002": 50.0002,
+      "Dog lug.002": 50.0002,
+      "Fixed lug.003": 50.0002,
+      "Dog lug.003": 50.0002,
+      "Fixed lug.004": 50.0002,
+      "Dog lug.004": 50.0002,
+      "Fixed lug.005": 50.0002,
+      "Dog lug.005": 50.0002,
+      "Fixed lug.006": 50.0002,
+      "Dog lug.006": 50.0002,
+      "Fixed lug.007": 50.0002,
+      "Dog lug.007": 50.0002,
+      "Fixed lug.008": 50.0002,
+      "Dog lug.008": 50.0002,
+      "Fixed lug.009": 50.0002,
+      "Dog lug.009": 50.0002,
+      "Fixed lug.010": 50.0002,
+      "Dog lug.010": 50.0002,
+      "Fixed lug.011": 50.0002,
+      "Dog lug.011": 50.0002
+    }
+  },
+  "source": "510f80ab2cb695286f8c9df53eb3e197a21cfa5faa5f1a82bfc2d369366d57e9",
+  "product": "d62d72fc69fc402035d9521b4fafd034d53430585e432bb7e34bf7e91449deb6",
   "driver_cases": 5,
   "max_normal_component_delta": 0.0,
   "mesh": {

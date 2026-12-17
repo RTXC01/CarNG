@@ -63,7 +63,7 @@
   },
   "inputs": {
     "engineering/powertrain/joints.json": "b043e94bdb2e0b48c8e0d19ac727b215ee9268bc5fc9460dc6121ae6509eb1ae",
-    "scripts/automation/housing.py": "70f147f99b5a31d357731eb97f59a9a4fba63352f5f87464eea7a9aad8ecc7de",
+    "scripts/automation/housing.py": "696a82beda793ef95852108308176bd10c370b02616da5e977bc1a6dbc579cf1",
     "scripts/automation/joints.py": "a3f9660044187f721475cb409bfc90d972e00aa626a991fea0b31b99e68edeaa"
   },
   "geometry": "fd9f119bb2cdb9ee5f61d735bd966e62a491967a3b9746a32670af682268a967",
@@ -77,7 +77,10 @@
     "5mm_free_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 284,
       "net_rim_N": 0.0,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -143,7 +146,10 @@
     "5mm_free_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 284,
       "net_rim_N": 0.0,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -209,7 +215,10 @@
     "5mm_contact_+1": {
       "iterations": 12,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 84,
+      "rim_nodes": 284,
       "net_rim_N": 55397.6604,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -275,7 +284,10 @@
     "5mm_contact_-1": {
       "iterations": 13,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 84,
+      "rim_nodes": 284,
       "net_rim_N": 55695.4833,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -341,7 +353,10 @@
     "5mm_joined_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 137,
+      "rim_nodes": 284,
       "net_rim_N": -5005.7797,
       "max_rim_tension_MPa": 31.7413,
       "tilt_mrad": [
@@ -407,7 +422,10 @@
     "5mm_joined_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 129,
+      "rim_nodes": 284,
       "net_rim_N": -9510.564,
       "max_rim_tension_MPa": 30.1756,
       "tilt_mrad": [
@@ -473,7 +491,10 @@
     "5mm_clamp_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 144,
+      "rim_nodes": 284,
       "net_rim_N": -2515.7901,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -539,7 +560,10 @@
     "5mm_clamp_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 140,
+      "rim_nodes": 284,
       "net_rim_N": -4653.8447,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -605,7 +629,10 @@
     "3mm_free_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 472,
       "net_rim_N": 0.0,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -671,7 +698,10 @@
     "3mm_free_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 472,
       "net_rim_N": 0.0,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -737,7 +767,10 @@
     "3mm_contact_+1": {
       "iterations": 13,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 140,
+      "rim_nodes": 472,
       "net_rim_N": 55443.6279,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -803,7 +836,10 @@
     "3mm_contact_-1": {
       "iterations": 13,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 138,
+      "rim_nodes": 472,
       "net_rim_N": 55789.1514,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -869,7 +905,10 @@
     "3mm_joined_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 225,
+      "rim_nodes": 472,
       "net_rim_N": -5051.3155,
       "max_rim_tension_MPa": 31.2464,
       "tilt_mrad": [
@@ -935,7 +974,10 @@
     "3mm_joined_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 213,
+      "rim_nodes": 472,
       "net_rim_N": -9600.5346,
       "max_rim_tension_MPa": 26.4864,
       "tilt_mrad": [
@@ -1001,7 +1043,10 @@
     "3mm_clamp_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 240,
+      "rim_nodes": 472,
       "net_rim_N": -2542.2977,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1067,7 +1112,10 @@
     "3mm_clamp_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 238,
+      "rim_nodes": 472,
       "net_rim_N": -4758.679,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1133,7 +1181,10 @@
     "2mm_free_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 708,
       "net_rim_N": 0.0,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1199,7 +1250,10 @@
     "2mm_free_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 708,
       "net_rim_N": 0.0,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1265,7 +1319,10 @@
     "2mm_contact_+1": {
       "iterations": 12,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 211,
+      "rim_nodes": 708,
       "net_rim_N": 55823.4744,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1332,6 +1389,9 @@
       "iterations": 12,
       "residual_bound_N_or_Nm": 0.0001,
       "preload_N": 9800.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 211,
+      "rim_nodes": 708,
       "net_rim_N": 55519.3312,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1394,10 +1454,289 @@
       ],
       "peak_nominal_MPa": 458.506
     },
+    "2mm_contact_+1_tight": {
+      "iterations": 12,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": -50.0,
+      "compression_nodes": 233,
+      "rim_nodes": 708,
+      "net_rim_N": 58934.8907,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        45.75692,
+        3.13446,
+        16.38123
+      ],
+      "gradients_mrad": [
+        [
+          28.06522,
+          36.13916
+        ],
+        [
+          -0.3884,
+          -3.1103
+        ],
+        [
+          -13.69282,
+          8.99173
+        ]
+      ],
+      "center_um": [
+        2462.1543,
+        83.1301,
+        702.3022
+      ],
+      "tie_travel_um": [
+        93.6454,
+        124.8942,
+        44.1213,
+        -54.691,
+        126.945,
+        47.9806,
+        -12.1174,
+        49.6287
+      ],
+      "bolt_N": [
+        18497.59,
+        19998.41,
+        16119.05,
+        11373.31,
+        20096.9,
+        16304.41,
+        13418.03,
+        16383.56
+      ],
+      "clamp_N": [
+        5369.88,
+        2490.06,
+        9933.89,
+        19040.18,
+        2301.07,
+        9578.23,
+        15116.7,
+        9426.34
+      ],
+      "rim_range_um": [
+        -119.533,
+        13919.022
+      ],
+      "peak_nominal_MPa": 549.096
+    },
+    "2mm_contact_+1_tight_relaxed": {
+      "iterations": 12,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": -50.0,
+      "compression_nodes": 233,
+      "rim_nodes": 708,
+      "net_rim_N": 58479.6615,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        45.83739,
+        3.13421,
+        16.51099
+      ],
+      "gradients_mrad": [
+        [
+          28.08016,
+          36.22941
+        ],
+        [
+          -0.36045,
+          -3.11341
+        ],
+        [
+          -13.81428,
+          9.04314
+        ]
+      ],
+      "center_um": [
+        2470.4727,
+        84.278,
+        709.3842
+      ],
+      "tie_travel_um": [
+        93.8462,
+        138.0043,
+        44.3874,
+        -54.7783,
+        140.2257,
+        47.8072,
+        -12.354,
+        49.968
+      ],
+      "bolt_N": [
+        14307.24,
+        17318.26,
+        11931.83,
+        7169.11,
+        17487.4,
+        12096.08,
+        9206.66,
+        12199.86
+      ],
+      "clamp_N": [
+        1151.37,
+        0.0,
+        5709.37,
+        14848.23,
+        0.0,
+        5394.21,
+        10938.52,
+        5195.08
+      ],
+      "rim_range_um": [
+        -119.164,
+        13950.415
+      ],
+      "peak_nominal_MPa": 477.798
+    },
+    "2mm_contact_+1_loose": {
+      "iterations": 9,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": 50.0,
+      "compression_nodes": 199,
+      "rim_nodes": 708,
+      "net_rim_N": 53107.9782,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        46.83711,
+        3.57377,
+        16.90183
+      ],
+      "gradients_mrad": [
+        [
+          29.05484,
+          36.73596
+        ],
+        [
+          -0.52041,
+          -3.53567
+        ],
+        [
+          -13.78963,
+          9.77334
+        ]
+      ],
+      "center_um": [
+        2549.6673,
+        84.9401,
+        718.0343
+      ],
+      "tie_travel_um": [
+        88.4263,
+        116.5307,
+        46.5357,
+        -57.0297,
+        115.9933,
+        42.984,
+        -20.8616,
+        46.2622
+      ],
+      "bolt_N": [
+        18246.93,
+        19596.73,
+        16235.01,
+        11260.98,
+        19570.92,
+        16064.43,
+        12998.06,
+        16221.87
+      ],
+      "clamp_N": [
+        5850.86,
+        3260.82,
+        9711.38,
+        19255.71,
+        3310.35,
+        10038.7,
+        15922.55,
+        9736.6
+      ],
+      "rim_range_um": [
+        -118.35,
+        14418.125
+      ],
+      "peak_nominal_MPa": 535.43
+    },
+    "2mm_contact_+1_loose_relaxed": {
+      "iterations": 10,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": 50.0,
+      "compression_nodes": 198,
+      "rim_nodes": 708,
+      "net_rim_N": 52928.1936,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        46.88219,
+        3.57317,
+        16.96522
+      ],
+      "gradients_mrad": [
+        [
+          29.06413,
+          36.78608
+        ],
+        [
+          -0.50557,
+          -3.53722
+        ],
+        [
+          -13.85067,
+          9.79682
+        ]
+      ],
+      "center_um": [
+        2554.2351,
+        85.5162,
+        721.5024
+      ],
+      "tie_travel_um": [
+        88.5343,
+        123.877,
+        46.675,
+        -57.0789,
+        122.685,
+        42.8973,
+        -20.9667,
+        46.415
+      ],
+      "bolt_N": [
+        14052.12,
+        16242.58,
+        12041.7,
+        7058.62,
+        16151.83,
+        11860.27,
+        8793.01,
+        12029.22
+      ],
+      "clamp_N": [
+        1640.9,
+        0.0,
+        5498.55,
+        15060.25,
+        0.0,
+        5846.7,
+        11732.24,
+        5522.51
+      ],
+      "rim_range_um": [
+        -118.135,
+        14435.597
+      ],
+      "peak_nominal_MPa": 443.786
+    },
     "2mm_contact_-1": {
       "iterations": 13,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 205,
+      "rim_nodes": 708,
       "net_rim_N": 56296.6293,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1464,6 +1803,9 @@
       "iterations": 13,
       "residual_bound_N_or_Nm": 0.0001,
       "preload_N": 9800.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 206,
+      "rim_nodes": 708,
       "net_rim_N": 56029.4114,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1526,10 +1868,289 @@
       ],
       "peak_nominal_MPa": 521.529
     },
+    "2mm_contact_-1_tight": {
+      "iterations": 12,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": -50.0,
+      "compression_nodes": 228,
+      "rim_nodes": 708,
+      "net_rim_N": 59450.3255,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        9.707,
+        3.10802,
+        69.54222
+      ],
+      "gradients_mrad": [
+        [
+          8.15869,
+          -5.25943
+        ],
+        [
+          0.73773,
+          3.0192
+        ],
+        [
+          -42.19328,
+          -55.27972
+        ]
+      ],
+      "center_um": [
+        495.4675,
+        61.6869,
+        3471.496
+      ],
+      "tie_travel_um": [
+        105.2541,
+        50.3311,
+        -9.4102,
+        44.4257,
+        105.4658,
+        142.475,
+        42.8145,
+        -57.2723
+      ],
+      "bolt_N": [
+        19055.13,
+        16417.3,
+        13548.05,
+        16133.67,
+        19065.3,
+        20842.77,
+        16056.29,
+        11249.33
+      ],
+      "clamp_N": [
+        4300.05,
+        9361.62,
+        14867.22,
+        9905.84,
+        4280.54,
+        869.86,
+        10054.32,
+        19278.07
+      ],
+      "rim_range_um": [
+        -121.079,
+        20625.478
+      ],
+      "peak_nominal_MPa": 569.475
+    },
+    "2mm_contact_-1_tight_relaxed": {
+      "iterations": 12,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": -50.0,
+      "compression_nodes": 228,
+      "rim_nodes": 708,
+      "net_rim_N": 59105.1301,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        9.71929,
+        3.10356,
+        69.71129
+      ],
+      "gradients_mrad": [
+        [
+          8.17827,
+          -5.25171
+        ],
+        [
+          0.68603,
+          3.02679
+        ],
+        [
+          -42.22333,
+          -55.4694
+        ]
+      ],
+      "center_um": [
+        495.3535,
+        64.0146,
+        3488.4973
+      ],
+      "tie_travel_um": [
+        105.2626,
+        50.1589,
+        -9.7037,
+        44.3066,
+        105.8274,
+        168.0725,
+        43.3233,
+        -57.4237
+      ],
+      "bolt_N": [
+        14855.54,
+        12209.02,
+        9333.95,
+        11927.95,
+        14882.67,
+        19607.69,
+        11880.73,
+        7042.06
+      ],
+      "clamp_N": [
+        99.26,
+        5177.49,
+        10694.27,
+        5716.82,
+        47.21,
+        0.0,
+        5807.43,
+        15092.02
+      ],
+      "rim_range_um": [
+        -121.466,
+        20690.306
+      ],
+      "peak_nominal_MPa": 535.729
+    },
+    "2mm_contact_-1_loose": {
+      "iterations": 9,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": 50.0,
+      "compression_nodes": 194,
+      "rim_nodes": 708,
+      "net_rim_N": 53573.4511,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        10.13692,
+        3.55203,
+        70.72343
+      ],
+      "gradients_mrad": [
+        [
+          8.17059,
+          -5.99988
+        ],
+        [
+          0.8699,
+          3.44386
+        ],
+        [
+          -43.28773,
+          -55.92831
+        ]
+      ],
+      "center_um": [
+        503.5639,
+        63.2661,
+        3566.8249
+      ],
+      "tie_travel_um": [
+        93.8124,
+        44.5044,
+        -18.6246,
+        41.5642,
+        100.761,
+        134.4362,
+        45.1379,
+        -59.4301
+      ],
+      "bolt_N": [
+        18505.61,
+        16137.45,
+        13105.5,
+        15996.24,
+        18839.34,
+        20456.69,
+        16167.88,
+        11145.7
+      ],
+      "clamp_N": [
+        5354.49,
+        9898.58,
+        15716.4,
+        10169.55,
+        4714.12,
+        1610.7,
+        9840.2,
+        19476.93
+      ],
+      "rim_range_um": [
+        -118.802,
+        21162.335
+      ],
+      "peak_nominal_MPa": 558.926
+    },
+    "2mm_contact_-1_loose_relaxed": {
+      "iterations": 9,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": 50.0,
+      "compression_nodes": 194,
+      "rim_nodes": 708,
+      "net_rim_N": 53341.0427,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        10.14575,
+        3.54813,
+        70.85789
+      ],
+      "gradients_mrad": [
+        [
+          8.18606,
+          -5.9937
+        ],
+        [
+          0.83148,
+          3.44933
+        ],
+        [
+          -43.31441,
+          -56.07765
+        ]
+      ],
+      "center_um": [
+        503.4833,
+        64.9241,
+        3580.0238
+      ],
+      "tie_travel_um": [
+        93.8212,
+        44.378,
+        -18.7833,
+        41.4608,
+        101.0336,
+        154.742,
+        45.5112,
+        -59.5472
+      ],
+      "bolt_N": [
+        14306.03,
+        11931.38,
+        8897.88,
+        11791.28,
+        14652.43,
+        18592.69,
+        11985.81,
+        6940.07
+      ],
+      "clamp_N": [
+        1153.68,
+        5710.24,
+        11531.02,
+        5979.08,
+        488.99,
+        0.0,
+        5605.81,
+        15287.72
+      ],
+      "rim_range_um": [
+        -119.107,
+        21213.43
+      ],
+      "peak_nominal_MPa": 507.997
+    },
     "2mm_joined_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 335,
+      "rim_nodes": 708,
       "net_rim_N": -5017.2541,
       "max_rim_tension_MPa": 29.8328,
       "tilt_mrad": [
@@ -1595,7 +2216,10 @@
     "2mm_joined_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 320,
+      "rim_nodes": 708,
       "net_rim_N": -9554.1605,
       "max_rim_tension_MPa": 28.4039,
       "tilt_mrad": [
@@ -1661,7 +2285,10 @@
     "2mm_clamp_+1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 358,
+      "rim_nodes": 708,
       "net_rim_N": -2603.0872,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1727,7 +2354,10 @@
     "2mm_clamp_-1": {
       "iterations": 1,
       "residual_bound_N_or_Nm": 0.0001,
-      "preload_N": 14000,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 353,
+      "rim_nodes": 708,
       "net_rim_N": -4747.7851,
       "max_rim_tension_MPa": null,
       "tilt_mrad": [
@@ -1789,6 +2419,420 @@
         0.0
       ],
       "peak_nominal_MPa": 389.347
+    },
+    "installed": {
+      "iterations": 0,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 708,
+      "net_rim_N": 0.0,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradients_mrad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "center_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tie_travel_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bolt_N": [
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0
+      ],
+      "clamp_N": [
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0
+      ],
+      "rim_range_um": [
+        0.0,
+        0.0
+      ],
+      "peak_nominal_MPa": 382.514
+    },
+    "installed_relaxed": {
+      "iterations": 0,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": 0.0,
+      "compression_nodes": 0,
+      "rim_nodes": 708,
+      "net_rim_N": 0.0,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradients_mrad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "center_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tie_travel_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bolt_N": [
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0
+      ],
+      "clamp_N": [
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0
+      ],
+      "rim_range_um": [
+        0.0,
+        0.0
+      ],
+      "peak_nominal_MPa": 267.76
+    },
+    "installed_tight": {
+      "iterations": 9,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": -50.0,
+      "compression_nodes": 489,
+      "rim_nodes": 708,
+      "net_rim_N": 9466.2604,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        0.31628,
+        0.00447,
+        0.33409
+      ],
+      "gradients_mrad": [
+        [
+          0.19444,
+          0.24945
+        ],
+        [
+          -0.00447,
+          1e-05
+        ],
+        [
+          -0.19411,
+          -0.27192
+        ]
+      ],
+      "center_um": [
+        13.9111,
+        12.0882,
+        11.3741
+      ],
+      "tie_travel_um": [
+        14.4893,
+        10.4294,
+        6.0159,
+        3.0283,
+        14.1823,
+        10.3807,
+        6.1306,
+        2.8701
+      ],
+      "bolt_N": [
+        14695.89,
+        14500.9,
+        14288.93,
+        14145.44,
+        14681.15,
+        14498.56,
+        14294.44,
+        14137.84
+      ],
+      "clamp_N": [
+        12664.7,
+        13038.85,
+        13445.59,
+        13720.92,
+        12692.99,
+        13043.34,
+        13435.02,
+        13735.5
+      ],
+      "rim_range_um": [
+        -11.415,
+        40.356
+      ],
+      "peak_nominal_MPa": 401.527
+    },
+    "installed_tight_relaxed": {
+      "iterations": 9,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": -50.0,
+      "compression_nodes": 489,
+      "rim_nodes": 708,
+      "net_rim_N": 9466.2604,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        0.31628,
+        0.00447,
+        0.33409
+      ],
+      "gradients_mrad": [
+        [
+          0.19444,
+          0.24945
+        ],
+        [
+          -0.00447,
+          1e-05
+        ],
+        [
+          -0.19411,
+          -0.27192
+        ]
+      ],
+      "center_um": [
+        13.9111,
+        12.0882,
+        11.3741
+      ],
+      "tie_travel_um": [
+        14.4893,
+        10.4294,
+        6.0159,
+        3.0283,
+        14.1823,
+        10.3807,
+        6.1306,
+        2.8701
+      ],
+      "bolt_N": [
+        10495.89,
+        10300.9,
+        10088.93,
+        9945.44,
+        10481.15,
+        10298.56,
+        10094.44,
+        9937.84
+      ],
+      "clamp_N": [
+        8464.7,
+        8838.85,
+        9245.59,
+        9520.92,
+        8492.99,
+        8843.34,
+        9235.02,
+        9535.5
+      ],
+      "rim_range_um": [
+        -11.415,
+        40.356
+      ],
+      "peak_nominal_MPa": 286.773
+    },
+    "installed_loose": {
+      "iterations": 0,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 14000.0,
+      "initial_gap_um": 50.0,
+      "compression_nodes": 0,
+      "rim_nodes": 708,
+      "net_rim_N": 0.0,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradients_mrad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "center_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tie_travel_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bolt_N": [
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0
+      ],
+      "clamp_N": [
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0,
+        14000.0
+      ],
+      "rim_range_um": [
+        50.0,
+        50.0
+      ],
+      "peak_nominal_MPa": 382.514
+    },
+    "installed_loose_relaxed": {
+      "iterations": 0,
+      "residual_bound_N_or_Nm": 0.0001,
+      "preload_N": 9800.0,
+      "initial_gap_um": 50.0,
+      "compression_nodes": 0,
+      "rim_nodes": 708,
+      "net_rim_N": 0.0,
+      "max_rim_tension_MPa": null,
+      "tilt_mrad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradients_mrad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "center_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tie_travel_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bolt_N": [
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0
+      ],
+      "clamp_N": [
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0,
+        9800.0
+      ],
+      "rim_range_um": [
+        50.0,
+        50.0
+      ],
+      "peak_nominal_MPa": 267.76
     }
   }
 }

@@ -1,8 +1,8 @@
 # Phase 03 · Fastened transfer covers
 
-[Closed](../renders/transfer/closed.png) · [Withdrawal](../renders/transfer/unfastened.png) · [Single tie](../renders/transfer/joint.png) · [Rear half](../renders/transfer/inside.png) · [Axes and ties](../renders/transfer/overlay.png) · [Geometry](../tests/validation/transfer.json) · [Plate calculation](../tests/validation/housing.json)
+[Closed](../renders/transfer/closed.png) · [Grazing reflection](../renders/transfer/closed_raking.png) · [Withdrawal](../renders/transfer/unfastened.png) · [Single tie](../renders/transfer/joint.png) · [Rear half](../renders/transfer/inside.png) · [Axes and ties](../renders/transfer/overlay.png) · [Geometry](../tests/validation/transfer.json) · [Plate calculation](../tests/validation/housing.json)
 
-**Do not freeze this housing.** Eight recessed screws fit the available gear valleys and corners. A transverse plate calculation raises concerns about the outer bearings and separation of the perimeter. The eight ties alone do not establish adequate restraint. Plan to assemble the transfer on the bench before installing the primary drive.
+**Do not freeze this housing.** Eight recessed screws fit the available gear valleys and corners. A transverse plate calculation raises concerns about the outer bearings and separation of the perimeter. The eight ties alone do not establish adequate restraint. Assemble the transfer on the bench before installing the primary drive and dog hardware. Keep the cooling line detached during cover removal.
 
 ## Assembly
 
@@ -16,7 +16,7 @@ The covers now weigh an estimated 6.793 kg. Posts add 0.414 kg and screws 0.262 
 
 ## Removal access
 
-For each screw the [master probe](../scripts/blender/transfer_insert.py) casts 49 forward rays through 100 mm, starting 0.5 mm inside the face to catch flush obstacles. Samples include the center, 4 mm radius and 8.5 mm radius. Test the evaluated frame, suspension, powertrain except the superseded transfer, cockpit, fittings, cell and fluid objects in collections 20–26. All coordinates below are global X and Z in mm.
+For each screw the [master probe](../scripts/blender/transfer_insert.py) casts 49 forward rays through 100 mm, starting 0.5 mm inside the face to catch flush obstacles. Samples include the center, 4 mm radius and 8.5 mm radius. Include the dog parts from collection 91. Test the evaluated frame, suspension, powertrain except the superseded transfer, cockpit, fittings, cell and fluid objects in collections 20–26. All coordinates below are global X and Z in mm.
 
 | Tie | X | Z | Rays blocked by primary |
 |---|---:|---:|---:|
@@ -29,7 +29,11 @@ For each screw the [master probe](../scripts/blender/transfer_insert.py) casts 4
 | 7 | −122 | 675.5 | 14 |
 | 8 | −156 | 675.5 | 0 |
 
-No other sampled obstacles appeared. Fit the covers and ties before the primary unit. Remove that unit before withdrawing the screws. Validate spline disengagement, tool volume, sealant release, locating dowels and the full cassette sequence separately. The withdrawal render illustrates part order. The existing vehicle service box check covers the cassette mounts only.
+The rays missed the driver obstructions. The [continuous volume check](../scripts/automation/withdrawal.py) clips each obstacle triangle to the full swept axial slab and tests its XZ projection against the cylinder, including edge and interior hits. Bound the rotating screw by 8.5 mm radius over its full installed length and 90 mm withdrawal. Use a coaxial 24 mm OD extension, 80 mm long, moving the same distance. The tip includes a 0.5 mm face allowance. Compare only to surrounding master geometry. The envelope excludes the tool handle. Holes, threads and head contact are separate fit checks. This screen assumes no initial containment in another solid.
+
+The six primary obstructions remain. Even with the primary unit removed, the extension meets the rear bulkhead at ties 2, 5, 7 and 8 and the cockpit floor at 5. For the cover itself, move all 19 fore pieces together including bearings and thrust washer. Intersect each moving triangle against external triangles over the entire 90 mm stroke using time intervals on face normals, edge cross products and coplanar edge normals. Exclude the primary unit and its integral input, replaced transfer and stationary insert internals. Include the separate dog and evaluate each obstacle independently. The [stored contacts](../tests/validation/transfer.json) show the fixed dog flange at 34.0 mm, lugs at 50.0 mm, sliding flange and sleeve at 66.0 mm and a cooling run at 76.31 mm. No other external surface crosses that stroke in this configuration.
+
+Remove the cassette for bench access. Disconnect cooling and remove primary and dog hardware before withdrawing the forward assembly. The render illustrates order. Validate shaft and bearing disengagement, the removal of those obstacles, handle access, sealant release, dowels and the full sequence separately. The existing vehicle service box check covers the cassette mounts only.
 
 ## Load path
 
@@ -41,7 +45,7 @@ At the eight post locations impose the total relative movement 2w between cover 
 
 ## Restraint sensitivity
 
-The four alternatives use the same ties. Free edges ignore the return entirely and can cross. Contact edges transfer compression alone through axial strips of wall thickness over 60 mm per side. Joined edges carry both signs through those strips. Clamped edges fix displacement and rotation. Joined and clamped edges are theoretical comparisons. The 2 mm results below report **foot rotation** in mrad, independent of the earlier local journal-to-raceway circle fit. Do not add these magnitudes to that fit or use them as a supplier pass/fail test.
+The four reference alternatives use the same ties with **zero initial rim gap and zero installed rim compression**. Preload balances locally at the posts. The sensitivity below changes the stress-free edge fit. Free edges ignore the return entirely and can cross. Contact edges transfer compression alone through axial strips of wall thickness over 60 mm per side. Joined edges carry both signs through those strips. Clamped edges fix displacement and rotation. Joined and clamped edges are theoretical comparisons. The 2 mm results below report **foot rotation** in mrad, independent of the earlier local journal-to-raceway circle fit. Do not add these magnitudes to that fit or use them as a supplier pass/fail test.
 
 | Edge | Sign | Return | Idler | Output | Minimum post compression, kN |
 |---|---|---:|---:|---:|---:|
@@ -56,7 +60,13 @@ The four alternatives use the same ties. Free edges ignore the return entirely a
 
 Contact-only edges predict 14–21 mm peak relative opening. This exceeds the small-deflection regime. Treat the large free and contact responses as warnings only. In the contact screen one or two joints lose compression at 9.8 kN preload. Peak nominal screw stress at 14 kN preload reaches 564 MPa. Neither preload is a torque specification. A hypothetical joined edge cuts motion substantially but asks for nearly 30 MPa peak tensile traction on a full 6 mm section. The actual bevel reduces the sealing land. No bonded joint has been selected.
 
-The 5, 3 and 2 mm grids capture the same sensitivity. The positive contact idler rotation changes from 3.893 to 3.617 to 3.356 mrad. The last step changes the negative clamped idler estimate by about 9%. Stair-stepped footprint boundaries limit precision. The combined 26 trials give a design screen only. Actual bearing inclination, oil film, hot gaps and loaded tip clearance require coupled local and global motion.
+### Installed rim fit
+
+At 2 mm spacing solve zero load and both torque senses with nominal and reduced preload. Set the total initial mismatch to −50, 0 or +50 µm, as exploratory values. For signed gap g and outward movement w at one edge, the strip compresses when w + g/2 is negative. The recorded rim range is 2w + g. A negative value represents elastic shortening. Contact counts refer to nodes, with unequal lengths per node. The solver enforces combined equilibrium from the stress-free rim in each case.
+
+With 50 µm interference, 489 of 708 edge nodes carry compression before torque, returning 9.47 kN in total. With a 50 µm gap the idle rim carries none. At full preload under positive torque, interference versus clearance changes active nodes from 233 to 199 and idler tilt from 3.13 to 3.57 mrad. Under negative torque the minimum remaining post force falls to 0.87 kN with interference. At 9.8 kN preload, two ties unload for positive torque and one for negative at all three fits. The same small-deflection limitation applies. This sweep does not justify choosing a joint from contact force alone.
+
+The 5, 3 and 2 mm grids capture the same sensitivity. The positive contact idler rotation changes from 3.893 to 3.617 to 3.356 mrad. The last step changes the negative clamped idler estimate by about 9%. Stair-stepped footprint boundaries limit precision. The combined 40 trials give a design screen only. Actual bearing inclination, oil film, hot gaps and loaded tip clearance require coupled local and global motion.
 
 ## Next decision
 

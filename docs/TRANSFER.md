@@ -16,7 +16,7 @@ python -m unittest discover -s tests -v
 python scripts/automation/transfer_replay.py --render
 ~~~
 
-Omit `--render` for the geometry replay. The runner writes under builds/transfer and compares against the promoted files. Keep any staged hand edits elsewhere before replay. Build, check and render logs must end with OK. Fresh binary digests can vary. The comparison covers geometry, transforms, UVs, quantized split normals, material assignments, calculated margins, swept contacts and optionally all eighteen rendered views plus the overlay at decoded RGB level. Pixel equality is specific to this machine. The master digest is a dependency. To promote a changed vehicle master, regenerate and review its matching insert and refresh the paired reports and manifest together. A stale insert fails the evidence audit.
+Omit `--render` for the geometry replay. The runner writes under builds/transfer and compares against the promoted files. Keep any staged hand edits elsewhere before replay. Build, check and render logs must end with OK. Fresh binary digests can vary. The comparison covers geometry, transforms, UVs, quantized split normals, material assignments, calculated margins, swept contacts and optionally all nineteen rendered views plus the overlay at decoded RGB level. Pixel equality is specific to this machine. The master digest is a dependency. To promote a changed vehicle master, regenerate and review its matching insert and refresh the paired reports and manifest together. A stale insert fails the evidence audit.
 
 ## Load path and bearing selection
 

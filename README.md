@@ -5,7 +5,7 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [fastened cover study](docs/HOUSING.md), [closed cover](renders/transfer/closed.png) and [withdrawal view](renders/transfer/unfastened.png). The ties fit, but the outer seats and perimeter need more restraint. Run `python scripts/automation/housing.py` with one BLAS thread for 26 global plate cases.
+Start with the [fastened cover study](docs/HOUSING.md), [closed cover](renders/transfer/closed.png) and [withdrawal view](renders/transfer/unfastened.png). The ties fit, but the outer seats and perimeter need more restraint. Run `python scripts/automation/housing.py` with one BLAS thread for 40 global plate cases.
 
 The [coupled support study](docs/SUPPORT.md) and [carrier detail](renders/transfer/carrier.png) explain the local bearing model. The revised washers and flared carriers remain provisional. Run `python scripts/automation/support.py` for 17 detailed cases and the 162-case combined sweep.
 
@@ -49,7 +49,7 @@ python scripts/automation/evidence.py --stage
 
 The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep and housing solutions before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest.
 
-The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and idler.json, support.json and housing.json to tests/validation/, then the nineteen PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
+The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and idler.json, support.json and housing.json to tests/validation/, then the twenty PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 
 Require fresh OK logs for build, check and production. Review builds/check.json and the renders before promoting a new candidate and its report. The geometry modules are evaluated in build.py's shared Blender namespace. Windows Arial supplies the comparison type. See [progress](PROGRESS.md) and [measured results](docs/TEST_RESULTS.md).
 

@@ -59,3 +59,11 @@ The 8.6/10 review of 641e580 identified ambiguity in the inclination metric and 
 ## 2026-12-16 · Transfer housing
 
 Started from clean d4335f2. Baseline audit and 39 tests passed. Laid out ties at 194f7a3 and added drilled geometry, 16 posts and eight recessed screws at b5363b0. Corrected the cutter material, object ray return handling and a validation name collision during staging. At 9ac2bd6 measured removal paths and solved the plate response. The primary obstructed six paths. The contact-only rim trial exceeded small-deflection assumptions, so added a joined boundary comparison and a reduced-preload check. Keep these limitations open. Promoted a25d5c6 with a separate driven source, production copy and 19 reviewed images. Fresh geometry and pixels reproduced. All 45 tests passed. Both MCP services answered. The master stayed clean and the game stayed at the menu.
+
+## 2026-12-16 · First housing review
+
+GPT-6.2 Sol scored 4590476 at 8.7/10. At 71a9960 added rim fit sensitivity, projected cylinder intersections and continuous triangle sweeps. The driver requires additional access. The fixed dog blocks extraction even with the primary removed. Disconnect the cooling line and remove dog hardware before attempting cover withdrawal on the bench. Inspected both flat panels and added a grazing light view of the forward shell. See [measurements](TEST_RESULTS.md).
+
+## 2026-12-17 ? Revised housing verification
+
+The full staged calculation replay, ordinary audit and all 49 tests passed. Blender 5.3.1 MCP inspected the saved libraries without disturbing the new unsaved startup scene. The master has 1,084 objects. Both transfer files have 49 meshes including eight screws and sixteen post halves. Native beamng-game MCP 1.0.0 on loopback 29292 returned no level or vehicles on BeamNG 0.41.0.0.332972. No deployment or simulation.
