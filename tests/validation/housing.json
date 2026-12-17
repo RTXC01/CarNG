@@ -63,7 +63,7 @@
   },
   "inputs": {
     "engineering/powertrain/joints.json": "f20ddf18a721b68163d60e4cdc90fb89b2f007ad4907abd6311f87eb9396acf9",
-    "scripts/automation/housing.py": "a6c280b241ad54f23ba51b38057d452536ebf7f6a7b803feb11c7a3f7e98561e",
+    "scripts/automation/housing.py": "49a5d0f18d9e5d31d6a828f780e1ef8fb18b3403db2888da4a0d9aa453842d4c",
     "scripts/automation/joints.py": "9567681c186c0e7a3562e1243abf447fb0c942e64ce38f890bbf65c58d81ada8"
   },
   "geometry": "387aff3b576e309ea575feb3372be0a00b19eaa8055334648a72dfdedb6f07d0",

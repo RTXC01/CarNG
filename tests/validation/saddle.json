@@ -1,0 +1,108 @@
+{
+  "parts": {
+    "stratos_anchor_0": {
+      "kg": 0.06015,
+      "triangles": 620,
+      "digest": "72ad31475f5d9fe598c26a2d24007150c8b0a05a1d017b2a2990bbea63707de4"
+    },
+    "stratos_anchor_1": {
+      "kg": 0.06015,
+      "triangles": 620,
+      "digest": "88f34e35ce54bdef1b54fbfa92b297fdff639d6d6b766f7608f8ecb34fefb321"
+    },
+    "stratos_fork": {
+      "kg": 1.005843,
+      "triangles": 1926,
+      "digest": "82b473e003c7c29bfd773281ac2e1b6e856486356f150cb303617c0d4c128369"
+    },
+    "stratos_ring_0": {
+      "kg": 0.004904,
+      "triangles": 576,
+      "digest": "bd41facdb62b43b63a35c99347225f66721a375af0ebc85ce3605b7c9c7d2c39"
+    },
+    "stratos_ring_1": {
+      "kg": 0.004904,
+      "triangles": 576,
+      "digest": "18c06b4bf1f436e08d8c8bee0961fa589b2b4e66fb218bacea606c39bf40dde8"
+    },
+    "stratos_shoe": {
+      "kg": 0.698023,
+      "triangles": 684,
+      "digest": "b71ec13d4458a42f8c6d072d200ea6ab43da5b459ecd4220da915c9e191d88c3"
+    }
+  },
+  "uv": {
+    "area": 0.406058,
+    "minimum": 1.0629490621028026e-08,
+    "overlaps": 0
+  },
+  "source": "974badc3602e1acd01528ff6724e96e9bbf74b12a1a0b3ea9077f54ef951f67e",
+  "product": "fc2b85a0772a54cf39ec543565d97d09c03ac85ef247356943a95106b97aaa9d",
+  "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+  "blender": "5.3.1",
+  "anchors": [
+    {
+      "bore_margins_mm": [
+        0.54525,
+        0.59481,
+        0.09908
+      ],
+      "engagement_mm": 21.0,
+      "bottom_mm": 5.0
+    },
+    {
+      "bore_margins_mm": [
+        0.54525,
+        0.59481,
+        0.09908
+      ],
+      "engagement_mm": 21.0,
+      "bottom_mm": 5.0
+    }
+  ],
+  "pad_gap_um": [
+    [
+      80.109,
+      80.109
+    ],
+    [
+      80.109,
+      80.109
+    ],
+    [
+      80.109,
+      80.109
+    ],
+    [
+      80.109,
+      80.109
+    ]
+  ],
+  "rays": 280,
+  "cv_margin_mm": 3.9843,
+  "sweep_triangles": 1926,
+  "tube_sweep_reserve_mm": 0.35,
+  "screened": 1022,
+  "nearby": [
+    "Belly pan",
+    "Bulkhead.009",
+    "CV housing",
+    "CV register",
+    "Cassette bracket",
+    "Cooling run",
+    "Fuel feed",
+    "stratos_bond",
+    "stratos_output_bearing_aft",
+    "stratos_output_bearing_fore",
+    "stratos_output_carrier_aft",
+    "stratos_output_carrier_fore",
+    "stratos_output_rotor",
+    "stratos_output_seal_aft",
+    "stratos_output_seal_fore",
+    "stratos_shell_aft",
+    "stratos_shell_fore"
+  ],
+  "swept_boxes": 13,
+  "penetration_detected": true
+}

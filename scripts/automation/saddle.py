@@ -13,7 +13,7 @@ TRIALS={'free':(.55,1,0,True,.1),'fork':(.55,1,1,True,.1),
         'restrained':(.55,1,1,True,.01),'flexible':(.55,1,1,True,1.)}
 
 
-def section(corner,shear=True,span=.1,steps=32):
+def section(corner,shear=True,span=.1,steps=128):
     """Unit-width end flexibility. Frame axes radial, aft and CCW rotation.
     Transfer end resultants to the film mid-plane before adding flexibilities.
     """

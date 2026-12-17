@@ -156,6 +156,8 @@ def main(stage):
     result['files'].update(housing.audit(insert,load(response),stage))
     import bond_audit
     result['files'].update(bond_audit.audit(insert,load(response),stage))
+    import saddle_audit
+    result['files'].update(saddle_audit.audit(insert,load(response),stage))
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'
