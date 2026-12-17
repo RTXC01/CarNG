@@ -56,7 +56,7 @@ def render():
         lights.append(add(d,loc))
     sc.camera=cam=add(bpy.data.cameras.new('Inspection'),(0,-2,0))
     cam.data.type='ORTHO'
-    views=dict(hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
+    views=dict(lands=(.22,-1,.49),hero=(.39,-1,.49),face=(0,-1,0),aft=(0,1,0),top=(0,-.001,1),
                closed=(.43,-1,.49),joint=(1,-.66,.47),unfastened=(.64,-1,.52),train=(-.38,-1,.42),exploded=(.34,-1,.72),case=(.46,1,.48),
                open_case=(.36,-1,.65),raking=(.39,-1,.49),
                case_raking=(.46,1,.48),closed_raking=(.43,-1,.49),open_raking=(.36,-1,.65),inside=(.23,-1,.44),
@@ -67,6 +67,13 @@ def render():
             o.location=base
             role=o['role']
             tie='tie' in o
+            if title=='lands':
+                o.hide_render=role not in ('bond','shell_aft','post_aft','carrier_aft')
+                if role=='bond': o.location.y-=.056
+                continue
+            if role=='bond':
+                o.hide_render=title not in ('closed','closed_raking','case','case_raking','unfastened')
+                continue
             if title=='joint':
                 o.hide_render=not tie or o.get('tie')!=1
                 if tie: o.location.y+=dict(screw=-.109,post_fore=-.015,post_aft=.012)[role]

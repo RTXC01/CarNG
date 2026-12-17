@@ -7,7 +7,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
 from transfer_insert import work,root,rows,product,editable,sha,AXES,Y,N,D,S,H,np,tip,half,relief,calculate
 from seal_track import track
-from joints import J, DEPTH, LAND, fit, locations
+from joints import REINFORCEMENT as RIM, J, DEPTH, LAND, fit, locations
 
 def rotors():
     return [bpy.data.objects['stratos_'+a['name']+'_rotor'] for a in rows]
@@ -28,7 +28,7 @@ def open_file(path):
     expected={'stratos_'+a['name']+'_'+role for a in rows for role in
         ['rotor']+[part+'_'+s for part in ('seal','bearing','carrier') for s in ('fore','aft')]}
     expected.update(f'stratos_{role}_{i:02}' for i in range(1,9) for role in ('screw','post_fore','post_aft'))
-    assert set(bpy.data.objects.keys())==expected|{'stratos_shell_fore','stratos_shell_aft',
+    assert set(bpy.data.objects.keys())==expected|{'stratos_bond','stratos_shell_fore','stratos_shell_aft',
                                                    'stratos_idler_thrust_fore','stratos_idler_thrust_aft'}
     return {o.name:raw(o) for o in bpy.data.objects}
 
@@ -99,7 +99,7 @@ def inspect(objects):
         data=objects[k]
         count+=len(data['tri'])
         coords+=data['uv']
-        if role in ('post','screw'): continue
+        if role in ('post','screw','bond'): continue
         if role=='shell':
             assert (o.location-Vector(H['transfer']['center'])).length<1e-6
             assert 6 in data['mat']
@@ -139,8 +139,8 @@ def inspect(objects):
             bounds=dict(bearing=[a['proxy'],a['od'],a['shoulder'],t],
                         carrier=[a['seal'],a['boss'],a['shoulder'],a['wall']],
                         seal=[a['proxy'],a['seal'],t,t+D['seal_width']])
-            if role=='carrier' and a['index']==1:
-                flare=S['idler_flare']
+            if role=='carrier':
+                flare=S['idler_flare'] if a['index']==1 else RIM['outer_flare']
                 bounds[role][1]=flare['foot_radius']
                 start=np.isclose(abs(y),flare['start'],rtol=0,atol=1e-7)
                 end=np.isclose(r,flare['foot_radius'],rtol=0,atol=1e-7)
@@ -149,7 +149,7 @@ def inspect(objects):
                 band=[f for f in data['tri'] if all((start|end)[i] for i in f)]
                 assert len(band)==6*N and all(any(start[i] for i in f) and any(end[i] for i in f)
                                                for f in band)
-                flares[k.split('_')[-1]]=[round(float(v)*1000,4) for v in
+                flares[k.removeprefix('stratos_')]=[round(float(v)*1000,4) for v in
                     (abs(y[start]).mean(),r[start].mean(),abs(y[end]).mean(),r[end].mean())]
             if role=='thrust':
                 d=S['idler_thrust']
@@ -170,15 +170,47 @@ def inspect(objects):
     thrust=total_vol['thrust']*S['idler_thrust']['bronze_kg_m3']
     posts=total_vol['post']*S['housing_kg_m3']
     screws=total_vol['screw']*S['steel_kg_m3']
-    subtotal=posts+screws+steel+carrier+shell+thrust+calculate()['six_bearings_kg']
+    film=total_vol['bond']*RIM['density_kg_m3']
+    subtotal=film+posts+screws+steel+carrier+shell+thrust+calculate()['six_bearings_kg']
     bearings=calculate()['six_bearings_kg']
     budget=json.loads((root/'engineering/chassis/budget.json').read_text())['kg_and_point']['splitter and housing'][0]
-    return dict(objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
+    return dict(bond=inspect_bond(total_vol['bond']),film_kg=round(film,6),objects=len(objects),vertices=sum(len(v['pos']) for v in objects.values()),triangles=count,
         shell_self_crossings=0,carrier_seat_rays=48*len(rows)*2,flare_profiles_mm=flares,
         uv=check_uv(coords),rotors_kg=round(steel,3),carriers_kg=round(carrier,3),bearings_kg=bearings,
         joints=check_ties(objects),posts_kg=round(posts,3),screws_kg=round(screws,3),
         shell_kg=round(shell,3),thrust_kg=round(thrust,3),subtotal_kg=round(subtotal,3),
         remaining_kg=round(budget-subtotal,3))
+
+
+def inspect_bond(volume):
+    h=RIM['film']/2
+    film=bpy.data.objects['stratos_bond']
+    assert (film.location-Vector(H['transfer']['center'])).length<1e-6
+    assert all(abs(abs(v.co.y)-h)<1e-8 for v in film.data.vertices)
+    def land(o,y):
+        tris=[f for f in o.data.polygons if all(abs(o.data.vertices[i].co.y-y)<1e-7 for i in f.vertices)]
+        edges=set()
+        for f in tris:
+            a,b,c=[tuple(o.data.vertices[i].co.xz) for i in f.vertices]
+            for pair in ((a,b),(b,c),(c,a)): edges.symmetric_difference_update([tuple(sorted(pair))])
+        return np.array(sorted(edges)),sum(f.area for f in tris)
+    for tag,sign in [('fore',-1),('aft',1)]:
+        shell=bpy.data.objects['stratos_shell_'+tag]
+        assert all(sign*v.co.y>=h-1e-7 for v in shell.data.vertices)
+        edge,area=land(shell,sign*h)
+        strip,face=land(film,sign*h)
+        assert len(edge)==48 and np.allclose(edge,strip,rtol=0,atol=1e-7)
+        assert abs(area-face)<1e-8 and abs(volume-2*h*area)<1e-11
+    # Straight sections give the working width for the strip calculation.
+    long=edge[np.linalg.norm(edge[:,0]-edge[:,1],axis=1)>.15]
+    assert len(long)==8
+    widths=[]
+    for axis in (0,1):
+        spans=long[np.ptp(long[:,:,axis],axis=1)<1e-7,0,axis]
+        widths.extend(np.diff(np.sort(spans))[::2])
+    assert np.allclose(widths,D['wall']-2*RIM['bevel'],atol=1e-7)
+    return dict(boundary_edges=len(edge),area_mm2=round(area*1e6,3),
+                width_mm=round(min(widths)*1000,4),film_um=round(2*h*1e6,3))
 
 
 def check_ties(objects):
@@ -440,11 +472,30 @@ def sweep(objects):
     posts=[BVHTree.FromPolygons([Matrix(o['world'])@Vector(p) for p in o['pos']],o['tri'],
               all_triangles=True) for name,o in objects.items() if name.startswith('stratos_post_')]
     assert len(posts)==16
+    bond=objects['stratos_bond']
+    film=BVHTree.FromPolygons([Matrix(bond['world'])@Vector(p) for p in bond['pos']],
+                              bond['tri'],all_triangles=True)
+    outer=[]
+    for i in (0,2):
+        x,z=AXES[i]
+        for tag,sign in [('fore',-1),('aft',1)]:
+            foot=supports[i]['stratos_'+rows[i]['name']+'_carrier_'+tag]
+            outer.append(foot)
+            assert not any(foot.overlap(p) for p in posts)
+            for angle in np.arange(96)*tau/96:
+                r=RIM['outer_flare']['foot_radius']-.0002
+                start=Vector((x+r*cos(angle),Y,z+r*sin(angle)))
+                axis=Vector((0,sign,0))
+                wall=shell_by_tag[tag].ray_cast(start,axis)[0]
+                hit=foot.ray_cast(start+axis*.07,-axis)[0]
+                assert hit and wall and abs(hit.y-wall.y)<1e-6
     steps=96
     for j in range(steps):
         theta=j*tau/N/steps
         for i in range(3):
             gear=tree(i,-theta if i==1 else theta)
+            assert not gear.overlap(film)
+            if i==1: assert not any(gear.overlap(foot) for foot in outer)
             assert not any(gear.overlap(post) for post in posts)
         assert not any(hits(theta)),('mesh clash',j)
         assert all(not tree(i,theta).overlap(cone) for i in (0,2) for cone in cones)
@@ -460,7 +511,7 @@ def sweep(objects):
         assert all(hits(0,offset*S['backlash']*.8/R))
     return dict(pairs=2,steps_per_pitch=steps,surface_clashes=0,rotor_shell_pairs=6,half_pitch_fault_detected=True,
                 measured_after_stack_mm=round(gap*1000-calculate()['stack_mm'],4),
-                flare_seat_rays=192,neighbor_flare_checks=4*steps,
+                flare_seat_rays=576,neighbor_flare_checks=8*steps,gear_film_pairs=3*steps,
                 thrust_rays=len(readings),end_gaps_um=[round(float(f(readings))*1e6,1) for f in (min,max)],
                 overtravel_clashes=2,shifted_poses=steps*2,travel=travel,seal_bands=6,
                 support_pairs=sum(map(len,supports)),legacy_clashes_detected=rejected,

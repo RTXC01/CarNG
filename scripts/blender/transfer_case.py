@@ -4,6 +4,7 @@ import numpy as np
 from mathutils import Vector
 from math import radians
 from transfer import D
+from joints import REINFORCEMENT as R
 
 
 def split_shape(case,side,wall,core,planes):
@@ -79,10 +80,14 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
         assert all(ob.data.materials)
         bm=bmesh.new()
         bm.from_mesh(ob.data)
+        # Machine half the film allowance off each lip. Post lands stay at zero.
+        for v in bm.verts:
+            if abs(v.co.y)<1e-7: v.co.y=side*R['film']/2
+        bm.normal_update()
         # Chamfer only the exposed lip and the outer aperture circles.
         edges=[e for e in bm.edges if e.calc_face_angle(0)>1 and
-               all(abs(v.co.y)<1e-6 or abs(v.co.y)>wall-.00001 for v in e.verts)]
-        bmesh.ops.bevel(bm,geom=edges,offset=.00085,segments=1,affect='EDGES',material=0)
+               all(abs(v.co.y)<R["film"] or abs(v.co.y)>wall-.00001 for v in e.verts)]
+        bmesh.ops.bevel(bm,geom=edges,offset=R["bevel"],segments=1,affect='EDGES',material=0)
         if side<0:
             from transfer_joints import machine
             bm.to_mesh(ob.data)
@@ -149,3 +154,49 @@ def make_shell(shapes,collection,mats,center,axes,rows,wall,core):
         mesh.normals_split_custom_set(normals)
         ob.select_set(False)
         ob.hide_set(True)
+
+    bond(collection,mats,center)
+
+
+def bond(collection,mats,center):
+    """Extrude the actual flat land between bevels. Keep both post datums intact."""
+    h=R['film']/2
+    source=bpy.data.objects['stratos_shell_fore'].data
+    land=[tuple(f.vertices) for f in source.polygons
+          if all(abs(source.vertices[i].co.y+h)<1e-7 for i in f.vertices)]
+    ids=sorted({i for face in land for i in face})
+    n=len(ids)
+    assert n==len(land) and n>=16
+    xz=[(source.vertices[i].co.x,source.vertices[i].co.z) for i in ids]
+    verts=[(x,y,z) for y in (-h,h) for x,z in xz]
+    lower=[tuple(ids.index(i) for i in f) for f in land]
+    faces=[tuple(reversed(f)) for f in lower]+[tuple(i+n for i in f) for f in lower]
+    edges={(a,b) for f in lower for a,b in zip(f,f[1:]+f[:1])}
+    boundary=sorted((a,b) for a,b in edges if (b,a) not in edges)
+    assert len(boundary)==n
+    for a,b in boundary:
+        faces.extend([(a,b,b+n),(a,b+n,a+n)])
+    name='stratos_bond'
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(verts,[],faces)
+    mesh.update()
+    mesh.materials.append(mats[3])
+    uv=mesh.uv_layers.new(name='Transfer')
+    # Reserve the gutter beside the tie strips. Separate the two lands and
+    # each side segment, with no islands shared by the two shells.
+    for f in mesh.polygons:
+        for i in f.loop_indices:
+            j=mesh.loops[i].vertex_index
+            x,y,z=verts[j]
+            if f.index<2*n:
+                u,v=.641+.002*(j//n)+.002*(x+.31),.5+3*z
+            else:
+                k=(f.index-2*n)//2
+                u=.645+.001*(j%n==boundary[k][1])
+                v=(k+.1+.8*(j//n))/n
+            uv.data[i].uv=(u,v)
+    ob=bpy.data.objects.new(name,mesh)
+    collection.objects.link(ob)
+    ob.location=center
+    ob['role']='bond'
+    ob.hide_set(True)
