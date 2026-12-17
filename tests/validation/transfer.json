@@ -399,37 +399,68 @@
       "Dog lug.011": 50.0002
     }
   },
-  "source": "510f80ab2cb695286f8c9df53eb3e197a21cfa5faa5f1a82bfc2d369366d57e9",
-  "product": "d62d72fc69fc402035d9521b4fafd034d53430585e432bb7e34bf7e91449deb6",
+  "source": "6dbe0ebfd7c3c27fe5016c12ae3e96bc87759a026476c6f32c429c8cb8bc79a0",
+  "product": "8b4b2a77565629ef0565a7db3a8aef205780c25b6001fc2c22a0b6fcec28e522",
   "driver_cases": 5,
   "max_normal_component_delta": 0.0,
   "mesh": {
-    "objects": 49,
-    "vertices": 25100,
-    "triangles": 50204,
+    "bond": {
+      "boundary_edges": 48,
+      "area_mm2": 7109.392,
+      "width_mm": 4.3,
+      "film_um": 200.0
+    },
+    "film_kg": 0.001706,
+    "objects": 50,
+    "vertices": 25196,
+    "triangles": 50396,
     "shell_self_crossings": 0,
     "carrier_seat_rays": 288,
     "flare_profiles_mm": {
-      "aft": [
+      "idler_carrier_aft": [
         34.5,
         61.0,
         54.0,
         82.0
       ],
-      "fore": [
+      "idler_carrier_fore": [
         34.5,
         61.0,
         54.0,
         82.0
+      ],
+      "output_carrier_aft": [
+        34.5,
+        56.0,
+        54.0,
+        67.5
+      ],
+      "output_carrier_fore": [
+        34.5,
+        56.0,
+        54.0,
+        67.5
+      ],
+      "return_carrier_aft": [
+        34.5,
+        63.5,
+        54.0,
+        67.5
+      ],
+      "return_carrier_fore": [
+        34.5,
+        63.5,
+        54.0,
+        67.5
       ]
     },
     "uv": {
-      "area": 0.733716,
-      "minimum": 2.937170506811526e-09,
+      "area": 0.734551,
+      "minimum": 2.921869857175352e-09,
       "overlaps": 0
     },
     "rotors_kg": 42.495,
-    "carriers_kg": 1.855,
+    "carriers_kg": 2.176,
     "bearings_kg": 3.222,
     "joints": {
       "sites_mm": [
@@ -518,10 +549,10 @@
     },
     "posts_kg": 0.414,
     "screws_kg": 0.262,
-    "shell_kg": 6.793,
+    "shell_kg": 6.788,
     "thrust_kg": 0.109,
-    "subtotal_kg": 55.15,
-    "remaining_kg": -6.15
+    "subtotal_kg": 55.468,
+    "remaining_kg": -6.468
   },
   "sweep": {
     "pairs": 2,
@@ -530,8 +561,9 @@
     "rotor_shell_pairs": 6,
     "half_pitch_fault_detected": true,
     "measured_after_stack_mm": 0.4173,
-    "flare_seat_rays": 192,
-    "neighbor_flare_checks": 384,
+    "flare_seat_rays": 576,
+    "neighbor_flare_checks": 768,
+    "gear_film_pairs": 288,
     "thrust_rays": 192,
     "end_gaps_um": [
       325.0,
@@ -914,6 +946,6 @@
     "gear_post_pairs": 4608,
     "both_flanks_engage_at_ride": true
   },
-  "geometry_sha256": "fd9f119bb2cdb9ee5f61d735bd966e62a491967a3b9746a32670af682268a967",
+  "geometry_sha256": "387aff3b576e309ea575feb3372be0a00b19eaa8055334648a72dfdedb6f07d0",
   "unit_normal_fault_detected": true
 }

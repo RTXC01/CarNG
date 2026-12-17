@@ -62,11 +62,11 @@
     ]
   },
   "inputs": {
-    "engineering/powertrain/joints.json": "b043e94bdb2e0b48c8e0d19ac727b215ee9268bc5fc9460dc6121ae6509eb1ae",
-    "scripts/automation/housing.py": "696a82beda793ef95852108308176bd10c370b02616da5e977bc1a6dbc579cf1",
-    "scripts/automation/joints.py": "a3f9660044187f721475cb409bfc90d972e00aa626a991fea0b31b99e68edeaa"
+    "engineering/powertrain/joints.json": "51fbb9349231e07e64d0018b369f14a880ee714d5418dae1b57c4bed276d0a8a",
+    "scripts/automation/housing.py": "a6c280b241ad54f23ba51b38057d452536ebf7f6a7b803feb11c7a3f7e98561e",
+    "scripts/automation/joints.py": "9567681c186c0e7a3562e1243abf447fb0c942e64ce38f890bbf65c58d81ada8"
   },
-  "geometry": "fd9f119bb2cdb9ee5f61d735bd966e62a491967a3b9746a32670af682268a967",
+  "geometry": "387aff3b576e309ea575feb3372be0a00b19eaa8055334648a72dfdedb6f07d0",
   "centroid_mm": 33.7485,
   "spring_MN_m": [
     109.56522,
