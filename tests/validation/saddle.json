@@ -36,8 +36,8 @@
     "minimum": 1.0629490621028026e-08,
     "overlaps": 0
   },
-  "source": "974badc3602e1acd01528ff6724e96e9bbf74b12a1a0b3ea9077f54ef951f67e",
-  "product": "fc2b85a0772a54cf39ec543565d97d09c03ac85ef247356943a95106b97aaa9d",
+  "source": "3d662fd361bb24fb4856a1951cc68311838ff4bb2c7fbff3a30e288d4a284386",
+  "product": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6",
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "blender": "5.3.1",
@@ -61,6 +61,35 @@
       "bottom_mm": 5.0
     }
   ],
+  "shoe_faces": {
+    "shell_fore": {
+      "role": "vertical seat",
+      "plane_um": 0.0596,
+      "pairs": 68,
+      "signed_um": [
+        0.0894,
+        0.1192
+      ]
+    },
+    "shell_aft": {
+      "role": "vertical seat",
+      "plane_um": 0.0596,
+      "pairs": 68,
+      "signed_um": [
+        0.2682,
+        0.3874
+      ]
+    },
+    "bond": {
+      "role": "clear",
+      "plane_um": 850.0516,
+      "pairs": 17,
+      "signed_um": [
+        850.0516,
+        850.0516
+      ]
+    }
+  },
   "pad_gap_um": [
     [
       80.109,

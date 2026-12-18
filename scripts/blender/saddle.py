@@ -282,8 +282,33 @@ def inspect(report,log):
     report['anchors']=fasteners
     for name,(a,b) in nearby.items():
         assert not fork.overlap(b),name
-        if name not in ('Cassette bracket','stratos_shell_fore','stratos_shell_aft','stratos_bond'):
+        if name!='Cassette bracket' and not name.startswith('stratos_shell_'):
             assert not shoe.overlap(b),name
+    # All triangles lie on opposite sides of the measured horizontal
+    # separating plane. Independent signed opposing rays locate both seats
+    # and the recessed adhesive within their shared projected footprint.
+    report['shoe_faces']={}
+    zmax=parts['stratos_shoe'][0][:,2].max()
+    up=Vector((0,0,1))
+    for tag in ('shell_fore','shell_aft','bond'):
+        a,b=nearby['stratos_'+tag]
+        dz=a[:,2].min()-zmax
+        adhesive=tag=='bond'
+        expected=.00085 if adhesive else 0
+        assert abs(dz-expected)<1e-6,(tag,dz)
+        samples=[]
+        stations=[0] if adhesive else np.linspace(.002,.008,4)*(-1 if tag=='shell_fore' else 1)
+        for x in np.linspace(X-.032,X+.032,17):
+            for y in stations:
+                p=Vector((x,CENTER[1]+y,zmax))
+                lo,n,_,_=shoe.ray_cast(p+.002*up,-up,.004)
+                hi,m,_,_=b.ray_cast(p-.002*up,up,.004)
+                assert lo and hi and n.z>.9999 and m.z<-.9999
+                assert abs(hi.z-lo.z-expected)<1e-6
+                samples.append(hi.z-lo.z)
+        report['shoe_faces'][tag]=dict(role='clear' if adhesive else 'vertical seat',
+            plane_um=round(float(dz*1e6),4),pairs=len(samples),
+            signed_um=[round(float(t*1e6),4) for t in (min(samples),max(samples))])
     # The tube end must coincide with the inclined block seat. Confirm
     # the whole assembly on opposite sides of its mating plane.
     axis=Vector((.074,0,.009)).normalized()

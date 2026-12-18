@@ -1,19 +1,27 @@
 """Paired plate screen with compliant curved returns and unilateral fork toes."""
 import sys,json
 from bond import (ROOT,E,T,J,S,R,CENTER,DEPTH,TIES,annulus,plate,reactions,joint,np,load,sha)
-from saddle_layout import P,ARMS,Y,Z,BASE,LOW,PAD,WIDTH,CONTACT
+from saddle_layout import P,ARMS,X,Z,BASE,LOW,PAD,WIDTH,CONTACT
 
 WORK=ROOT/'builds/saddle'
 REPORT=ROOT/'tests/validation/saddle_load.json'
 # Fore fraction, cold gap multiplier, mount stiffness multiplier, film shear, membrane length.
 TRIALS={'free':(.55,1,0,True,.1),'fork':(.55,1,1,True,.1),
-        'balanced':(.5,1,1,True,.1),'aft':(.45,1,1,True,.1),
+        'balanced':(.5,1,1,True,.1),'balanced_free':(.5,1,0,True,.1),'aft':(.45,1,1,True,.1),
+        'lifted':(.55,1,1,True,.1),'lifted_free':(.55,1,0,True,.1),
         'soft':(.55,1,.1,True,.1),'tight':(.55,.25,1,True,.1),
         'loose':(.55,3,1,True,.1),'slip':(.55,1,1,False,.1),
         'restrained':(.55,1,1,True,.01),'flexible':(.55,1,1,True,1.)}
+for prefix in ('below','above'):
+    TRIALS[prefix]=TRIALS['fork']
+    TRIALS[prefix+'_free']=TRIALS['free']
+for label,fraction in [('share_low',.5015),('share_high',.5025)]:
+    TRIALS[label]=(fraction,1,1,True,.1)
+    TRIALS[label+'_free']=(fraction,1,0,True,.1)
+TRIALS['soft_seat']=TRIALS['stiff_seat']=TRIALS['fork']
 
 
-def section(corner,shear=True,span=.1,steps=128):
+def section(corner,shear=True,span=.1,steps=128,*,seats=False):
     """Unit-width end flexibility. Frame axes radial, aft and CCW rotation.
     Transfer end resultants to the film mid-plane before adding flexibilities.
     """
@@ -34,8 +42,9 @@ def section(corner,shear=True,span=.1,steps=128):
     a=np.r_[a,np.pi/2,np.pi/2]
     one=np.ones_like(a)
     film=np.diag([h*2*(1+.35)/b,h/b,12*h/b**3])/R['modulus_Pa']
-    flex=film.copy()
+    halves=[]
     for sign in (-1,1):
+        flex=np.zeros((3,3))
         axial=np.array([np.cos(a),-sign*np.sin(a),0*one])
         transverse=np.array([sign*np.sin(a),np.cos(a),0*one])
         bend=np.array([sign*y,r-radial,one])
@@ -43,13 +52,24 @@ def section(corner,shear=True,span=.1,steps=128):
                                  (bend,12/(E*T**3))):
             flex+=compliance*(basis*dl)@basis.T
         flex[0,0]+=span/(E*T)
+        halves.append(flex)
+    flex=film+sum(halves)
     # Aft minus fore, w and radial gradient are positive outwards on each plate.
     B=np.array([[0,-d,0,d],[1,r,1,r],[0,1,0,1]])
     inv=np.linalg.inv(flex)
     if not shear:
         inv[:]=0
         inv[1:,1:]=np.linalg.inv(flex[1:,1:])
-    return B.T@inv@B,inv@B
+    result=B.T@inv@B,inv@B
+    if not seats: return result
+    # Virtual unit radial loads at the measured fore and aft seat centers
+    # transferred to the split. Rigid 5 mm offsets approximate the short lips.
+    C0,C1=halves
+    m0,m1=np.array([[1.,0,.005],[1.,0,-.005]])
+    L=np.column_stack([C0@m0,-C1@m1])
+    G=np.diag([m0@C0@m0,m1@C1@m1])-L.T@inv@L
+    U=np.array([[0,d-.005,0,0],[0,0,0,d-.005]])+L.T@inv@B
+    return *result,U,G,inv@L
 
 
 def support_flex(factor):
@@ -67,10 +87,10 @@ def support_flex(factor):
 
 
 def contact(flex,over):
-    """Complementary pressure and remaining gap at the four average patches."""
-    for bits in range(16):
-        active=(bits & (1<<np.arange(4)))!=0
-        p=np.zeros(4)
+    """Complementary pressure and remaining gap at the selected patches."""
+    for bits in range(1<<len(over)):
+        active=(bits & (1<<np.arange(len(over))))!=0
+        p=np.zeros(len(over))
         p[active]=np.linalg.solve(flex[np.ix_(active,active)],over[active])
         gap=flex@p-over
         if min(p)>=0 and min(gap)>-1e-11 and max(abs(gap*p))<1e-8:
@@ -98,6 +118,7 @@ def discretize(mm,corner):
     n=K.shape[0]
     # At a corner assign half a segment to each touching edge independently.
     strips=[]
+    weights=[]
     for axis in (0,1):
         for end in (min(xy[:,axis]),max(xy[:,axis])):
             ids=np.flatnonzero(xy[:,axis]==end)
@@ -105,20 +126,29 @@ def discretize(mm,corner):
             assert min(step)>0
             wt=(np.r_[step,0]+np.r_[0,step])/2
             strips.extend((edge[i],axis,np.sign(end),w) for i,w in zip(ids,wt))
+            if axis==1 and end<0:
+                # Tributary lengths within the 64 mm gauged land.
+                xx=xy[ids,0]+CENTER[0]-X
+                weights.extend(np.diff(np.clip(np.r_[xx[0],(xx[1:]+xx[:-1])/2,xx[-1]],-.032,.032))/.064)
+            else: weights.extend(np.zeros(len(ids)))
+    assert abs(sum(weights)-1)<1e-10
     idx,axis,sign,length=np.array(strips).T
     dof=np.stack([idx,idx+axis+1,idx+n,idx+n+axis+1],axis=1).astype(int)
     D=coo_matrix((np.tile(np.stack([sign*0+1,sign],axis=1),(1,2)).ravel(),
                   (np.arange(dof.size),dof.ravel())),shape=(dof.size,2*n)).tocsr()
     pair=coo_matrix(pads)
-    return K,block_diag((pair,pair),format='csr'),D,length
+    return K,block_diag((pair,pair),format='csr'),D,length,np.array(weights)
 
 
 def solve(system,corner,centroid,shear,span,trials):
-    from scipy.sparse import bmat,diags,kron
+    from scipy.sparse import bmat,diags,kron,vstack,csr_matrix
     from scipy.sparse.linalg import splu
-    K,pads,D,length=system
+    K,pads,D,length,weight=system
     n=K.shape[0]
-    constants,stress=section(corner,shear,span)
+    constants,stress,U,G,restore=section(corner,shear,span,seats=True)
+    seats=csr_matrix(np.kron(weight,U))@D
+    pads=vstack((pads,seats),format='csr')
+    local=G*sum(weight**2/length)
     k=np.zeros(n)
     k[TIES]=joint(np.zeros(8),J['preload_N'])[1]
     C=diags(k)
@@ -130,6 +160,14 @@ def solve(system,corner,centroid,shear,span,trials):
     assert np.linalg.eigvalsh(patch).min()>0 and abs(patch-patch.T).max()<1e-12
     for name in trials:
         fraction,gap,factor_k,_,_=TRIALS[name]
+        lifted=name.startswith('lifted')
+        active=np.r_[np.full(4,bool(factor_k)),np.full(2,not lifted)]
+        compliance=np.zeros((6,6))
+        stiffness={'soft_seat':1e7,'stiff_seat':1e9}.get(name,1e8)
+        vertical=local+np.ones((2,2))/stiffness
+        compliance[4:,4:]=vertical
+        if factor_k: compliance[:4,:4]=support_flex(factor_k)
+        initial=np.r_[np.full(4,P['cold_gap']*gap),0.,0.]
         for sign in (1,-1):
             B=np.zeros((2,n))
             moment=reactions(sign,centroid)[1]/S['reaction_bias']
@@ -137,21 +175,33 @@ def solve(system,corner,centroid,shear,span,trials):
                 row[:9].reshape(3,3)[:,1:]=scale*moment
             B=B.ravel()
             u=factor.solve(B)
-            force=np.zeros(4)
-            remain=None
-            if factor_k:
-                compliance=support_flex(factor_k)
-                initial=P['cold_gap']*gap
-                force,remain=contact(patch+compliance,pads@u-initial)
-                u-=influence@force
-                assert max(abs(remain-(initial+compliance@force-pads@u)))<1e-10
-            residual=max(abs(A@u+pads.T@force-B))
+            scale=1.
+            if name.startswith(('below','above')):
+                # With only zero-gap vertical seats active, every free pad
+                # displacement scales linearly until first contact.
+                base,_=contact(patch[4:,4:]+vertical,pads[4:]@u)
+                onset=P['cold_gap']/max(pads[:4]@(u-influence[:,4:]@base))
+                assert 0<onset<1
+                scale=onset*(.99 if name.startswith('below') else 1.01)
+                u*=scale
+                B*=scale
+            reaction=np.zeros(6)
+            if any(active):
+                reaction[active],_=contact((patch+compliance)[np.ix_(active,active)],
+                                            (pads@u-initial)[active])
+            u-=influence@reaction
+            gaps=initial+compliance@reaction-pads@u
+            assert np.all(gaps[active]>-1e-10) and np.max(abs(reaction*gaps))<1e-8
+            force=reaction[:4]
+            remain=np.maximum(gaps[:4],0) if factor_k else None
+            residual=max(abs(A@u+pads.T@reaction-B))
             assert residual<1e-4
             q=u.reshape(2,n)
             travel=q[:,TIES].sum(axis=0)
             pull,_,bolt,post=joint(travel,.7*J['preload_N'])
             assert min(bolt)>0 and min(post)>0 and max(abs(pull-k[TIES]*travel))<1e-6
             resultants=(D@u).reshape(-1,4)@stress.T
+            resultants+=np.outer(weight/length,restore@reaction[4:])
             # Axial equilibrium of each plate, positive outwards. The same
             # seam normal and post tension act inward on each half.
             root=q[:,0]*annulus(1)[0]
@@ -159,7 +209,7 @@ def solve(system,corner,centroid,shear,span,trials):
             assert max(abs(balance))<.001
             work=float(B@u)
             stored=float(u@(A@u))
-            if factor_k: stored+=force@compliance@force+initial*sum(force)
+            stored+=reaction@compliance@reaction+initial@reaction
             assert abs(work-stored)<1e-6
             b=T-2*R['bevel']
             normal=resultants[:,1]/b
@@ -167,6 +217,11 @@ def solve(system,corner,centroid,shear,span,trials):
             slope=q[:,:9].reshape(2,3,3)[:,:,1:]
             arm_stress=max(force)*6*(PAD-(BASE+LOW)/2)/(WIDTH*P['toe_depth']**2)
             yield name,sign,dict(pad_N=force.round(4).tolist(),
+                scale=round(float(scale),9),fore_fraction=fraction,
+                seat_MN_m=None if lifted else stiffness/1e6,
+                shoe_N=reaction[4:].round(4).tolist(),
+                shoe_gap_um=None if lifted else (np.maximum(gaps[4:],0)*1e6).round(5).tolist(),
+                approach_um=(pads[:4]@u*1e6).round(5).tolist(),
                 imbalance_N=round(float(max(abs(balance))),9),
                 work_error_J=round(float(abs(work-stored)),10),
                 gap_um=None if remain is None else (remain*1e6).round(5).tolist(),
