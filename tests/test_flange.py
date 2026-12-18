@@ -76,6 +76,33 @@ class Flange(unittest.TestCase):
         self.assertAlmostEqual((clamps(100,1)[2]-p)*(1/km+1/kb),30.8e-6)
         with self.assertRaises(AssertionError): clamps(-100,0.1)
 
+    def test_mesh_contact(self):
+        from flange_load import seat_response
+        rows=load('tests/validation/flange_service.json')['lands']['lower_0_aft']['rows']
+        area=sum(rows)*.025**2
+        pressure,fraction,_=seat_response(rows,6000,0.)
+        self.assertAlmostEqual(pressure,6000/area)
+        self.assertEqual(fraction,1.)
+        self.assertEqual(seat_response(rows,0,.03),(0.,0.,0.))
+        p,f,c=seat_response(rows,200,.01)
+        self.assertLess(f,1.)
+        self.assertGreater(c,0.)
+        self.assertGreater(p,200/area)
+        np.testing.assert_allclose(seat_response(rows[::-1],200,-.01),(p,f,-c))
+
+    def test_replay_roundoff(self):
+        from flange_load import compare_replay
+        sample={'cases':{'trial':{'work_error_J':1e-11,'peak_mm':[1.,2.]}}}
+        changed=deepcopy(sample)
+        trial=changed['cases']['trial']
+        trial['work_error_J']+=6.4e-14
+        compare_replay(sample,changed)
+        trial['work_error_J']+=1e-11
+        with self.assertRaises(AssertionError): compare_replay(sample,changed)
+        trial['work_error_J']=1e-11
+        trial['peak_mm'][0]+=1e-14
+        with self.assertRaises(AssertionError): compare_replay(sample,changed)
+
     def test_reject_fit_faults(self):
         for fault in ('access','bore','seat','film','station'):
             mesh=deepcopy(self.mesh)

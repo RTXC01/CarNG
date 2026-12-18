@@ -7,7 +7,7 @@ root=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(Path(__file__).parent),str(root/'scripts/automation')]
 from flange import master,insert,support,product,material,cut,sha
 from flange_layout import F,X,Y,Z,HALF,STATIONS,DEP,WORK,np,SIDES
-from withdrawal import stroke
+from withdrawal import stroke,cylinder
 from saddle_views import studio
 
 def tool(x,z,sign,relief=True):
@@ -62,6 +62,24 @@ def sweep(moving,obstacles,sign,travel,start=0.):
     return hits
 
 
+def footprint(fastener,rail,x,z,d,s,step):
+    """Common area of the two flat bearing lands, sampled by radial row."""
+    coord=(np.arange(round(.012/step))+.5)*step-.006
+    u,v=np.meshgrid(coord,coord)
+    def mask(tris):
+        land=tris[np.all(abs(tris[:,:,1]-Y-d*DEP)<1e-6,axis=1)]
+        covered=np.zeros_like(u,dtype=bool)
+        for tri in land:
+            p=tri[:,[0,2]]-[x,z]
+            if max(p[:,0])<-.006 or min(p[:,0])>.006: continue
+            p[:,1]*=s
+            e=np.roll(p,-1,axis=0)-p
+            c=np.array([dx*(v-b)-dy*(u-a) for (a,b),(dx,dy) in zip(p,e)])
+            covered|=(c.min(0)>=-1e-14)|(c.max(0)<=1e-14)
+        return covered
+    return (mask(fastener)&mask(rail)).sum(1)
+
+
 def inspect():
     bpy.ops.wm.open_mainfile(filepath=str(master),load_ui=False)
     sc=bpy.context.scene
@@ -91,11 +109,35 @@ def inspect():
         if not dog and not o.name.startswith('stratos_') and int(o.users_collection[0].name[:2])>=80: continue
         a=o.evaluated_get(g)
         coords=np.array([tuple(a.matrix_world@Vector(v)) for v in a.bound_box])
-        if np.any(coords.min(0)>[.30,Y+.16,.81]) or np.any(coords.max(0)<[-.37,Y-.16,.39]): continue
+        if np.any(coords.min(0)>[.30,Y+.16,.89]) or np.any(coords.max(0)<[-.37,Y-.16,.30]): continue
         solids[o.name]=triangles(o,g)
     assert (transfer|rails|saddle|{'primary'})<=solids.keys()
     external={n:v for n,v in solids.items() if n not in transfer|rails|saddle}
     after={n:v for n,v in solids.items() if n!='primary'}
+    detached={n for n in external if n.startswith(('Fixed lug','Dog lug','Fixed dog','Front dog',
+              'Sliding dog','CV '))}|{'primary','gearbox','Cooling run'}
+    remaining={n:v for n,v in external.items() if n not in detached}
+    lands={}
+    handles={}
+    for row,i,d in tools:
+        key=f'{row}_{i}'
+        side='fore' if d<0 else 'aft'
+        s=SIDES[row]
+        x,z=STATIONS[i],Z+s*(HALF+F['rise'])
+        fast=after[('stratos_clamp_' if d<0 else 'stratos_lock_')+key]
+        rail=after[f'stratos_rail_{row}_{side}']
+        counts=[footprint(fast,rail,x,z,d,s,h) for h in (.00005,.000025)]
+        areas=[float(a.sum()*h*h) for a,h in zip(counts,(.05,.025))]
+        assert 25<areas[1]<60 and abs(areas[0]-areas[1])<.5,(key,areas)
+        lands[key+'_'+side]=dict(area_mm2=areas,rows=counts[1].tolist())
+        # A complete revolution and the 42 mm tool insertion, including
+        # the handle thickness. Also test a vertical, outward-only stroke.
+        a,b=sorted(Y+d*np.array([DEP+.044,DEP+.044+.012+.042]))
+        obstacles={n:v for n,v in after.items() if n not in detached}
+        def blocked(rad,center):
+            return sorted(n for n,v in obstacles.items() if cylinder(v,x,center,a,b,rad))
+        handles[key+'_'+side]=dict(full=blocked(.105,z),
+            outward=blocked(.060,z+s*.045))
     paths={}
     fault=sweep(triangles(sharp,g),{'head':after['stratos_clamp_upper_0']},-1,.042)
     assert fault=={'head':0.}
@@ -134,14 +176,17 @@ def inspect():
     for tag,other,d in [('fore','aft',-1),('aft','fore',1)]:
         moving=np.concatenate(list(packs[tag].values()))
         hits=sweep(moving,{n:v for n,v in external.items() if n!='primary'},d,.09,.000002)
+        disconnected=sweep(moving,remaining,d,.09,.000002)
         bench=sweep(moving,packs[other],d,.09,.000002)
         inside={}
         for n,part in packs[tag].items():
             contact=sweep(part,rotors,d,.09,.000002)
             if contact: inside[n]=contact
-        cover[tag]=dict(parts=len(packs[tag]),triangles=len(moving),vehicle=hits,opposite=bench,rotors=inside)
+        cover[tag]=dict(parts=len(packs[tag]),triangles=len(moving),vehicle=hits,opposite=bench,
+                        rotors=inside,disconnected=disconnected)
     result=dict(files={p.name:sha(p) for p in (master,insert,support,product)},access=paths,
-                packs=cover,external=sorted(external),tool_mm=42,cover_mm=90,sharp_bit=fault)
+                packs=cover,external=sorted(external),tool_mm=42,cover_mm=90,sharp_bit=fault,
+                lands=lands,handles=handles,detached=sorted(detached))
     (WORK/'service.json').write_text(json.dumps(result,indent=2)+'\n')
     print(paths,cover,file=log,flush=True)
     for k,path in paths.items():

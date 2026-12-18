@@ -99,9 +99,56 @@ def partition(intervals,void,patch=PITCH):
             if hi-lo>1e-12: yield i,hi-lo,j,missing,middle
 
 
-def study_grid(mm,corner,centroid,void,patch=PITCH):
+def seat_response(rows,tension,angle):
+    """Unilateral elastic foundation over the measured overlap, MPa and mm.
+    Input is one side's tilt relative to a square bolt. No moment feedback.
+    """
+    area=np.asarray(rows)*.025**2
+    z=(np.arange(len(area))+.5-len(area)/2)*.025
+    if tension<=0: return 0.,0.,0.
+    k=E/1e6/(DEP*1000)
+    ramp=z*angle
+    active=area>0
+    while True:
+        shift=(tension/k-area[active]@ramp[active])/sum(area[active])
+        pressure=k*np.maximum(shift+ramp,0.)
+        updated=active&(pressure>0)
+        if np.array_equal(active,updated): break
+        active=updated
+    assert abs(area@pressure-tension)<1e-6
+    return max(pressure[active]),sum(area[active])/sum(area),area@(pressure*z)/tension
+
+
+def bearing_peaks(lands,channels,tilt):
+    peaks={}
+    for tag in ('fore','aft'):
+        values=[]
+        for i,(force,angle) in enumerate(zip(channels[:,0],tilt)):
+            row='lower' if i<len(STATIONS) else 'upper'
+            key=f'{row}_{i%len(STATIONS)}_{tag}'
+            values.append((*seat_response(lands[key]['rows'],force,angle/2),key))
+        peak,coverage,center,key=max(values)
+        peaks[tag]=dict(site=key,peak_MPa=round(float(peak),4),area_fraction=round(float(coverage),6),
+                        offset_mm=round(float(center),5))
+    return peaks
+
+
+def compare_replay(saved,fresh):
+    """Only summation noise in the final work residual is tolerated."""
+    for data in (saved,fresh):
+        assert all(0<=r['work_error_J']<1e-6 for r in data['cases'].values())
+    assert saved.keys()==fresh.keys() and saved['cases'].keys()==fresh['cases'].keys()
+    assert all(v==fresh[k] for k,v in saved.items() if k!='cases')
+    for key,a in saved['cases'].items():
+        b=fresh['cases'][key]
+        assert abs(a['work_error_J']-b['work_error_J'])<=1e-12,key
+        assert a==dict(b,work_error_J=a['work_error_J']),key
+
+
+def study_grid(mm,corner,centroid,void,patch=PITCH,lands=None):
     from scipy.sparse import bmat,diags,kron,vstack,csr_matrix
     from scipy.sparse.linalg import splu
+    if lands is None: lands=load('tests/validation/flange_service.json')['lands']
     intervals=[]
     K,pads,D,length,weight=discretize(mm,corner,intervals=intervals)
     n=K.shape[0]
@@ -208,6 +255,11 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
             lines=channels@LEGS.T/patch
             ext=np.where((site<0)[:,None],0,lines[site])
             film_load=film_load[ix]-ext@wall.T@inv.T
+            # Integrate the relative root rotation over each pitch or
+            # head-width patch, including any traction-free sub-strips.
+            on=site>=0
+            tilt=np.bincount(site[on],weights=weight_f[on]*(film_load[on]@film[2]),
+                             minlength=BOLTS)/patch
             # Independently reconstruct the physical slit at both bare
             # edges from the two plate states and all local point forces.
             bare_error=0.
@@ -218,7 +270,9 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
                     pair=slice(6+2*a,8+2*a)
                     line=lines[j] if j>=0 else np.zeros(3)
                     net=line-edges.T@p[pair]/w
-                    gap=R['film']+edges@(lip[i]-wall@net)
+                    jump=lip[i]-wall@net
+                    if j>=0: tilt[j]+=jump[2]*w/patch
+                    gap=R['film']+edges@jump
                     bare_error=max(bare_error,max(abs(gap+motion[pair])))
                 assert bare_error<1e-10
             normal=film_load[:,1]/WIDTH
@@ -249,6 +303,13 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
                 bare_gap_um=None if not count else sorted([rnd(-f(motion[6:6+count])*1e6) for f in (min,max)]))
             if hardware:
                 tension=channels[:,0]
+                # Integrated curvature of both rail halves up to the
+                # screw line under the three independently signed loads.
+                reach=np.minimum(ARM,LEVER)
+                EI=E*(patch-2*F['bore'])*DEP**3/12
+                tilt-=2*channels@(SENSE*reach*(ARM-reach/2))/EI
+                data['seat_tilt_mrad']=(1000*tilt).round(6).tolist()
+                data['seats']=bearing_peaks(lands,channels,tilt)
                 data.update(preload_N=rnd(preload),tension_N=tension.round(3).tolist(),
                     compression_N=channels[:,1:].sum(1).round(3).tolist(),
                     face_N=channels[:,1:].round(3).tolist(),pull_N=(channels@SENSE).round(3).tolist(),
@@ -262,15 +323,17 @@ def study(stage=False):
     directory=ROOT/('builds/transfer' if stage else 'tests/validation')
     corner=load(directory/('checked.json' if stage else 'transfer.json'))['case']['tangent_inset_mm']/1000
     centroid=load(directory/'support.json')['cases']['fine']['summary']['centroid_mm']/1000
+    service=WORK/'service.json' if stage else ROOT/'tests/validation/flange_service.json'
+    lands=load(service)['lands']
     cases={}
     for mm in (5,3,2):
         for void in (False,True):
             for patch in (PITCH,2*F['head']):
-                for key,data in study_grid(mm,corner,centroid,void,patch):
+                for key,data in study_grid(mm,corner,centroid,void,patch,lands):
                     cases[key]=data
                     print(key,data['local_peel_MPa'],data['peak_peel_MPa'],data['bare_N'],
                           min(data.get('compression_N',[0])),flush=True)
-    return dict(cases=cases,hardware=limits(),bound_N=round(BOUND*F['preload_N'],3),inputs={path:sha(path) for path in PATHS},corner=corner,centroid=centroid)
+    return dict(cases=cases,service_sha256=sha(service),hardware=limits(),bound_N=round(BOUND*F['preload_N'],3),inputs={path:sha(path) for path in PATHS},corner=corner,centroid=centroid)
 
 
 if __name__=='__main__':
@@ -280,4 +343,4 @@ if __name__=='__main__':
     if '--stage' in sys.argv:
         (WORK/'flange_load.json').write_text(json.dumps(data,indent=2)+'\n')
     else:
-        assert data==load('tests/validation/flange_load.json')
+        compare_replay(load('tests/validation/flange_load.json'),data)

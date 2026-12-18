@@ -4,7 +4,7 @@ import sys
 from PIL import Image,ImageChops
 from evidence import sha,load
 from flange_layout import ROOT,WORK,F,STATIONS,SIDES,np
-from flange_load import TRIALS,PATHS,BOLTS,clamps,study,limits,BOUND
+from flange_load import TRIALS,PATHS,BOLTS,clamps,study,limits,BOUND,compare_replay
 from flange_overlay import diagram
 
 VIEWS='detail raking nuts end exploded lower assembly elevation'.split()
@@ -81,6 +81,12 @@ def mechanics(data,baseline):
                         for kind,area in data['hardware']['area_mm2'].items():
                             assert abs(r['demand_MPa'][kind]*area-max(tension))<.001
                         assert abs(min(limits()['limit_N'].values())-max(tension)-r['margin_N'])<.001
+                        assert len(r['seat_tilt_mrad'])==BOLTS
+                        for side,area in [('fore',58),('aft',41)]:
+                            seat=r['seats'][side]
+                            assert seat['site'].endswith('_'+side)
+                            assert 0<seat['area_fraction']<=1 and abs(seat['offset_mm'])<6
+                            assert seat['peak_MPa']>=max(tension)/area
                 if state=='full':
                     for field in ('peak_peel_MPa','peak_mm','tilt_mrad','pad_N','shoe_N','peak_shear_MPa'):
                         assert base[field]==control[field],field
@@ -107,6 +113,24 @@ def service(record,mesh):
         [('MASTER','master'),('SADDLE','saddle'),('TRANSFER','transfer'),('FLANGE','product')]}
     assert record['sharp_bit']=={'head':0.} and record['tool_mm']==42 and record['cover_mm']==90
     assert len(record['access'])==BOLTS
+    expected={'gearbox','primary','Cooling run','CV boot','CV housing','CV register','CV stub',
+              'Sliding dog flange','Sliding dog sleeve','Fixed dog flange','Front dog input'}
+    for group,n in [('Fixed lug',12),('Dog lug',12),('CV socket',6)]:
+        expected.update(group+(f'.{i:03}' if i else '') for i in range(n))
+    assert sorted(expected)==record['detached'] and expected<=set(record['external'])
+    assert len(record['lands'])==len(record['handles'])==2*BOLTS
+    for row in SIDES:
+        for i in range(len(STATIONS)):
+            for side,target in [('fore',57.92),('aft',40.72)]:
+                key=f'{row}_{i}_{side}'
+                land=record['lands'][key]
+                coarse,fine=land['area_mm2']
+                assert abs(coarse-fine)<.1 and abs(fine-target)<.05
+                assert len(land['rows'])==480 and min(land['rows'])>=0
+                assert abs(sum(land['rows'])*.025**2-fine)<1e-8
+                handle=record['handles'][key]
+                assert 'stratos_shell_'+side in handle['full']
+                assert handle['outward']==(['Belly pan','Bulkhead.009'] if row=='lower' and side=='fore' else [])
     for row in SIDES:
         for i in range(len(STATIONS)):
             r=record['access'][f'{row}_{i}']
@@ -117,7 +141,7 @@ def service(record,mesh):
     for k,n in [('fore',13744),('aft',13672)]:
         pack=record['packs'][k]
         assert pack['parts']==21 and pack['triangles']==n
-        assert pack['opposite']==pack['rotors']=={}
+        assert pack['opposite']==pack['rotors']==pack['disconnected']=={}
         assert 'primary' not in pack['vehicle']
     front=record['packs']['fore']['vehicle']
     rear=record['packs']['aft']['vehicle']
@@ -133,6 +157,7 @@ def audit(stage):
     service_path='tests/validation/flange_service.json'
     files[service_path]=WORK/'service.json' if stage else ROOT/service_path
     service(load(files[service_path]),m)
+    assert data['service_sha256']==sha(files[service_path])
     for key,path in ASSETS.items(): assert m[key]==sha(files[path])
     directory=ROOT/('builds/saddle' if stage else 'tests/validation')
     saddle=load(directory/'saddle.json')
@@ -154,7 +179,7 @@ def audit(stage):
         assert (WORK/'service.log').read_text(encoding='utf8').splitlines()[-3:]==['blocked','bench','OK']
         assert (WORK/'run.log').read_text(encoding='utf8').splitlines()[-9:]==VIEWS+['OK']
         sys.path.insert(0,str(ROOT/'builds/solver'))
-        try: assert data==study(True)
+        try: compare_replay(data,study(True))
         finally: sys.path.pop(0)
     return {p:sha(f) for p,f in files.items()}
 
