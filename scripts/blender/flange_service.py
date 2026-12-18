@@ -63,7 +63,7 @@ def sweep(moving,obstacles,sign,travel,start=0.):
     return hits
 
 
-def footprint(fastener,rail,x,z,d,s,step):
+def footprint(fastener,rail,x,z,d,s,step,*,pixels=False):
     """Common area of the two flat bearing lands, sampled by radial row."""
     lim=.008 if collar else .006
     coord=(np.arange(round(2*lim/step))+.5)*step-lim
@@ -79,7 +79,8 @@ def footprint(fastener,rail,x,z,d,s,step):
             c=np.array([dx*(v-b)-dy*(u-a) for (a,b),(dx,dy) in zip(p,e)])
             covered|=(c.min(0)>=-1e-14)|(c.max(0)<=1e-14)
         return covered
-    return (mask(fastener)&mask(rail)).sum(1)
+    common=mask(fastener)&mask(rail)
+    return common if pixels else common.sum(1)
 
 
 def compact(obstacles,x,z,a,b,*,left_only=False):

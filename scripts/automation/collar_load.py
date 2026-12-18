@@ -43,21 +43,53 @@ def arm_flex():
     return pair/(1-2*F['bore']/PITCH)
 
 
-def lands_at(lands,index,bands):
-    # Equal facing lands. Use common radial row width, in 25 um samples.
-    key=('upper_' if index>=5 else 'lower_')+str(index%5)
-    counts=np.minimum(*[lands[key+'_'+side]['rows'] for side in ('fore','aft')])
-    assert len(counts) in (480,640)
-    z=(np.arange(len(counts))+.5-len(counts)/2)*25e-6
-    groups=np.array_split(np.flatnonzero(counts),bands)
-    return np.array([(sum(counts[g])*25e-6**2,np.average(z[g],weights=counts[g]))
-                     for g in groups]).T
+def pixels(land):
+    import base64,zlib
+    raw=zlib.decompress(base64.b64decode(land['pixels']))
+    mask=np.unpackbits(np.frombuffer(raw,dtype=np.uint8)).reshape(640,640)
+    assert mask.sum()==land['both']
+    return mask
+
+
+def lands_at(land,bands,grid,center):
+    """Partition occupied X columns, then occupied radial rows on each half.
+    Average the two beam shape functions and the radial lever at every pixel.
+    """
+    mask=pixels(land)
+    count=int(np.sqrt(bands))
+    assert count**2==bands and count%2==0
+    z,x=np.nonzero(mask)
+    col=np.array_split(np.flatnonzero(mask.any(0)),count)
+    dx=grid[1]-grid[0]
+    areas=[]
+    offsets=[]
+    shape=[]
+    for group in col:
+        use=(x>=group[0])&(x<=group[-1])
+        u,v=x[use],z[use]
+        for half in (v<320,v>=320):
+            for rows in np.array_split(np.unique(v[half]),count//2):
+                active=(v>=rows[0])&(v<=rows[-1])
+                a,b=(np.stack([u[active],v[active]])-319.5)*25e-6
+                left=np.searchsorted(grid,a+center)-1
+                t=(a+center-grid[left])/dx
+                pair=np.zeros((len(grid),2))
+                for j,w in ((left,1-t),(left+1,t)):
+                    pair[:,0]+=np.bincount(j,w,minlength=len(grid))/len(a)
+                    pair[:,1]+=np.bincount(j,w*b,minlength=len(grid))/len(a)
+                assert abs(pair[:,0]@grid-center-a.mean())<1e-12
+                assert abs(pair[:,1].sum()-b.mean())<1e-12
+                areas.append(len(a)*25e-6**2)
+                offsets.append([a.mean(),b.mean()])
+                shape.append(pair.ravel())
+    assert abs(sum(areas)-land['both']*25e-6**2)<1e-14
+    return np.array(areas),np.array(offsets),np.array(shape)
 
 
 def bearing(area,radius,diameter):
     """Each bolt carries the sum and first moment of its seat strip forces."""
     bending=J['steel_Pa']*np.pi*diameter**4/64
-    return 1/KB+GRIP/bending*np.outer(radius,radius)+np.diag(DEP/(E*area))
+    return 1/KB+GRIP/bending*(radius@radius.T)+np.diag(DEP/(E*area))
 
 
 def assemble(mm,corner,void,sub,scale):
@@ -115,7 +147,7 @@ def assemble(mm,corner,void,sub,scale):
     M=np.where(lost[:,None,None],np.eye(3),np.eye(3)-W@inv)
     flex=M@W
     root=np.linalg.inv(arm_flex()+ARM.T@flex@ARM)
-    def blocks(a): return block_diag(list(a),format='csr')
+    def blocks(a): return block_diag([csr_matrix(a[0]),*a[1:]],format='csr')
     delta=blocks(ARM.T@M@B)@ends-interp
     A=(base+delta.T@blocks(width[:,None,None]*root)@delta).tocsc()
     bare=-(blocks(EDGES@M[lost]@B)@ends[np.repeat(lost,4)]-
@@ -141,7 +173,7 @@ def assemble(mm,corner,void,sub,scale):
 
 
 def contacts(a,lands,bands,diameter):
-    """Face springs along the rails and coupled bearing strips under each bolt."""
+    """Face springs along the rails and coupled bearing patches under each bolt."""
     from scipy.linalg import block_diag
     nodes=a['nodes']
     start=len(a['H'])-4*nodes
@@ -159,27 +191,16 @@ def contacts(a,lands,bands,diameter):
     seat=np.zeros((10*bands,4*nodes))
     areas,radii,parts=[],[],[]
     for i in range(10):
-        ar,r=lands_at(lands,i,bands)
+        ar,r,shape=lands_at(lands[i],bands,grid,STATIONS[i%5]-X)
         areas.append(ar)
         radii.append(r)
         parts.append(bearing(ar,r,diameter))
-        # Same longitudinal load width for comparison with the small-seat control.
-        # Integrate linear shape functions exactly over the original head width.
-        center=STATIONS[i%5]-X
-        weights=np.zeros(nodes)
-        for j,(x,y) in enumerate(zip(grid,grid[1:])):
-            lo=max(x,center-F['head'])
-            hi=min(y,center+F['head'])
-            if hi<=lo: continue
-            t=((lo+hi)/2-x)/dx
-            weights[j:j+2]+=np.array([1-t,t])*(hi-lo)/(2*F['head'])
-        assert abs(weights.sum()-1)<1e-12 and abs(weights@grid-center)<1e-12
         block=slice((i//5)*2*nodes,(i//5+1)*2*nodes)
-        seat[i*bands:(i+1)*bands,block]=np.kron(weights,np.column_stack([np.ones(bands),r]))
+        seat[i*bands:(i+1)*bands,block]=shape
     T=block_diag(np.eye(start),np.vstack([face,seat]))
     Cadd=block_diag(np.zeros((start,start)),np.diag(DEP/(E*face_area)),*parts)
     H=T@a['H']@T.T+Cadd
-    assert np.linalg.eigvalsh(H).min()>0
+    np.linalg.cholesky(H)
     return T,Cadd,H,np.array(areas),np.array(radii),area,face_area,start
 
 
@@ -238,7 +259,7 @@ def run(a,contact,centroid,sign,trial):
     pressure=p[start:start+len(face_area)]
     seats=p[start+len(face_area):].reshape(areas.shape)
     tension=seats.sum(1)
-    moment=(seats*radii).sum(1)
+    moment=(seats[:,:,None]*radii).sum(1)
     # Free rail ends require zero net axial force and twist in each row.
     balance=[]
     for i in (0,1):
@@ -246,14 +267,14 @@ def run(a,contact,centroid,sign,trial):
         face=pressure.reshape(2,-1,2)[i]
         which=slice(i*5,i*5+5)
         balance.append([w[mask]@root[mask,0]-sum(tension[which])+face.sum(),
-                        w[mask]@root[mask,1]-sum(moment[which])+face.sum(0)@[-OFF,OFF]])
+                        w[mask]@root[mask,1]-sum(moment[which,1])+face.sum(0)@[-OFF,OFF]])
     assert np.max(abs(np.array(balance)))<1e-4,balance
     seam=weights@stress[:,1]+sum(tension)-sum(pressure)-bare.sum()
     error=max(abs(q[:,0]*annulus(1)[0]+p[:4].reshape(2,2).sum(1)+sum(pull)+seam))
     assert error<1e-3,error
     # Bending demand at the trial thread core, with axial stress on tensile area.
     diameter=C['core_diameter']
-    demand=(tension/F['stress_area']+32*abs(moment)/(np.pi*diameter**3))/1e6
+    demand=(tension/F['stress_area']+32*np.linalg.norm(moment,axis=1)/(np.pi*diameter**3))/1e6
     def vec(x): return np.round(x,5).tolist()
     def rnd(x): return round(float(x),6)
     return dict(steps=steps,residual_N=round(float(residual),7),balance_N=round(float(error),7),
@@ -270,7 +291,7 @@ def run(a,contact,centroid,sign,trial):
         open_faces=int(sum(pressure<=1e-6)),face_N=vec(pressure.reshape(2,-1,2)))
 
 
-GRIDS={5:(4,16),3:(8,32),2:(12,64)}
+GRIDS={5:(4,16),3:(8,36),2:(12,64)}
 SCALES={'net':.65,'weak':.25,'gross':1.}
 INPUTS=['engineering/powertrain/collar.json','engineering/powertrain/flange.json',
         'scripts/automation/collar_load.py','tests/validation/flange_load.json',
@@ -280,8 +301,9 @@ INPUTS=['engineering/powertrain/collar.json','engineering/powertrain/flange.json
 def study(stage=False):
     base=load('tests/validation/flange_load.json')
     service=WORK/'service.json' if stage else ROOT/'tests/validation/collar_service.json'
-    new=load(service)['lands']
-    old=load(INPUTS[-1])['lands']
+    seats=WORK/'seats.json' if stage else ROOT/'tests/validation/collar_seats.json'
+    maps=load(seats)
+    new,old=maps['collar']['seats'],maps['small']['seats']
     cases={}
     for mm,(sub,bands) in GRIDS.items():
         for void in (False,True):
@@ -290,16 +312,17 @@ def study(stage=False):
                 a=assemble(mm,base['corner'],void,sub,scale)
                 for variant,lands,diameter in [('collar',new,C['core_diameter']),
                                                ('small',old,C['core_diameter']),
-                                               ('shank',new,2*F['shank'])]:
-                    if variant=='shank' and (name!='net' or mm!=2): continue
-                    contact=contacts(a,lands,bands,diameter)
+                                               ('shank',new,2*F['shank']),('refine',new,C['core_diameter'])]:
+                    if variant in ('shank','refine') and (name!='net' or mm!=2): continue
+                    contact=contacts(a,lands,100 if variant=='refine' else bands,diameter)
                     for trial in TRIALS:
+                        if variant=='refine' and trial not in ('nominal','proud','recess'): continue
                         for sign in (-1,1):
                             key=f'{mm}_{"void" if void else "full"}_{name}_{variant}_{trial}_{sign:+}'
                             cases[key]=run(a,contact,base['centroid'],sign,trial)
                 print(mm,void,name,len(cases),flush=True)
                 del a
-    return dict(cases=cases,inputs={k:sha(k) for k in INPUTS},service=sha(service))
+    return dict(cases=cases,inputs={k:sha(k) for k in INPUTS},service=sha(service),seats=sha(seats))
 
 
 if __name__=='__main__':

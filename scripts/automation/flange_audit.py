@@ -12,9 +12,9 @@ ASSETS={'source':'blender/master/STRATOS_FLANGE_SOURCE.blend',
         'product':'blender/production/STRATOS_FLANGE.blend'}
 
 
-def geometry(m):
+def geometry(m,*,collar=False):
     assert m['screened']>=1022 and m['intrusion_detected']
-    assert m['uv']['overlaps']==0 and m['uv']['minimum']>0 and .3<m['uv']['area']<1
+    assert m['uv']['overlaps']==0 and m['uv']['minimum']>0 and (.27 if collar else .3)<m['uv']['area']<1
     assert len(m['joints'])==BOLTS and len(m['access'])==2*BOLTS
     parts=set()
     for j,label in enumerate(SIDES):
@@ -36,8 +36,8 @@ def geometry(m):
             assert m['access'][f'{label}_{i}_fore']==(['primary'] if label=='upper' else [])
             assert m['access'][f'{label}_{i}_aft']==[]
     assert set(m['parts'])==parts
-    assert sum(o['triangles'] for o in m['parts'].values())==8216
-    assert abs(sum(o['kg'] for o in m['parts'].values())-.504192)<1e-5
+    assert sum(o['triangles'] for o in m['parts'].values())==(10776 if collar else 8216)
+    assert abs(sum(o['kg'] for o in m['parts'].values())-(.524822 if collar else .504192))<1e-5
 
 
 def mechanics(data,baseline):
@@ -108,9 +108,9 @@ def mechanics(data,baseline):
                 assert row('lower_proud')['margin_N']<0
 
 
-def service(record,mesh):
+def service(record,mesh,*,collar=False):
     assert record['files']=={'STRATOS_'+key+'.blend':mesh[field] for key,field in
-        [('MASTER','master'),('SADDLE','saddle'),('TRANSFER','transfer'),('FLANGE','product')]}
+        [('MASTER','master'),('SADDLE','saddle'),('TRANSFER','transfer'),('COLLAR' if collar else 'FLANGE','product')]}
     assert record['sharp_bit']=={'head':0.} and record['tool_mm']==42 and record['cover_mm']==90
     assert len(record['access'])==BOLTS
     expected={'gearbox','primary','Cooling run','CV boot','CV housing','CV register','CV stub',
@@ -125,8 +125,11 @@ def service(record,mesh):
                 key=f'{row}_{i}_{side}'
                 land=record['lands'][key]
                 coarse,fine=land['area_mm2']
-                assert abs(coarse-fine)<.1 and abs(fine-target)<.05
-                assert len(land['rows'])==480 and min(land['rows'])>=0
+                if collar:
+                    assert abs(coarse-fine)<.25 and abs(fine-129.45)<.03
+                else:
+                    assert abs(coarse-fine)<.1 and abs(fine-target)<.05
+                assert len(land['rows'])==(640 if collar else 480) and min(land['rows'])>=0
                 assert abs(sum(land['rows'])*.025**2-fine)<1e-8
                 handle=record['handles'][key]
                 assert 'stratos_shell_'+side in handle['full']
@@ -134,7 +137,7 @@ def service(record,mesh):
     for row in SIDES:
         for i in range(len(STATIONS)):
             r=record['access'][f'{row}_{i}']
-            assert r['triangles']==[108,120,200,324]
+            assert r['triangles']==([108,120,328,452] if collar else [108,120,200,324])
             for k in ('driver','socket','nut_out','screw_out'): assert r[k]=={}
             if row=='upper': assert 1.99<r['primary']['primary']<3.61
             else: assert not r['primary']
