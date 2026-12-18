@@ -45,3 +45,58 @@ The primary sweep uses 5, 3 and 2 mm maximum plate spacings with 4, 8 and 12 ele
 The collared cases peak at 91.25 MPa seat pressure and 533.29 MPa combined axial and bending stress including the shank sensitivity. The maximum force of 10.434 kN implies about 279 MPa thread shear with the previous 5 mm engagement assumption. The 200, 830 and 300 MPa trial references remain provisional. In the weak recessed intact reversal one upper bolt carries just 27.7 N. The recessed damaged positive main case loses all upper face compression. Even nominal damaged positive torque leaves 28 of 244 face stations open. Sealing and preload retention remain unresolved.
 
 In the nominal damaged reverse case the lower return peaks at 173.89 MPa near plate X = −195.24 mm, about world X = −226.24 mm. The fore idler footprint rotates 10.51 mrad. The positive case reaches 10.44 mrad. Do not equate this rotation with a bearing rating. Resolve the negative-X return and shoe as a unit, then test nonlinear deformation, casting restraint, collar bending and local yielding, full thermal field, slip, fatigue, actual bearing load distribution and leakage before accepting the mass. No simulated vehicle result follows from this component trial.
+
+## Flexible collars and the fit window
+
+The [supplemental calculation](../scripts/automation/collar_window.py) adds bending and transverse shear of the two collars to the same contact matrix. Split each collar into radial cantilevers of constant root width. Clamp at the 5.80 mm head radius and the hex nut apothem of about 5.00 mm. Keep 1.60 mm thickness. Distribute each patch force over its actual 25 micrometre pixels. Bin them by sector and reach. For a strip of width b and thickness t, the bending compliance between two reaches a ≤ c is 2a²(3c − a)/(Ebt³). Add a/(5Gbt/6) for shear. Use steel at 210 GPa with Poisson ratio 0.30. Project forces to the bins and displacements back by the transpose. This allows pressure redistribution within the modeled seat. Adjacent sectors transfer no circumferential load and the real hex support, edge breaks and yielding will change stiffness.
+
+Keep the original reference draw displacements so changes in measured load include the added compliance. Nominal kN here identifies the reference stack, before growth and operating load. The [780 cases](../tests/validation/collar_window.json) use the fine 2 mm plates, 12 beam elements per pitch, 65% rail stiffness, a 4.77 mm bolt core and 55/45 fore/aft split.
+
+* Cross 4.0, 4.5 and 5.0 kN with −20, −5, 0, +5 and +20 micrometres fit, −50, 0 and +100 K, and 85%, 100% and 115% draw independently. Both signs and both film states give 540 cases with 36 patches per bolt, 48 angular sectors and 32 radial bins.
+* Repeat all four extreme temperature and scatter combinations for every fit, draw, sign and film state. These 240 checks use 64 patches, 96 sectors and 64 radial bins. Across matching cases the maximum changes are 6 N in peak bolt force, 0.57 MPa in peak seat pressure and one open face point.
+* The table restricts fit to −5, 0 and +5 micrometres and includes both resolutions. Sum both pressure lines over each 28 mm pitch, splitting shared boundary reactions equally. The smallest pitch sum tests whether a whole fastener region has unloaded. Local opening in any of the 244 face points is a separate, stricter screen. The stress comparisons retain the provisional references of 200 MPa seat, 830 MPa combined and 300 MPa thread shear. Each column gives its own extreme.
+
+| Nominal draw | Minimum pitch compression | Peak bolt | Seat | Axial + bending | Thread shear | Most open points |
+|---|---:|---:|---:|---:|---:|---:|
+| 4.0 kN | 31.8 N | 8.392 kN | 76.2 MPa | 425.6 MPa | 224.0 MPa | 151 |
+| 4.5 kN | 336.0 N | 8.935 kN | 81.1 MPa | 452.5 MPa | 238.5 MPa | 121 |
+| 5.0 kN | 704.3 N | 9.478 kN | 86.0 MPa | 479.4 MPa | 253.0 MPa | 97 |
+
+**Carry 4.5 kN and ±5 micrometres forward as a test point only.** This middle setting retains over ten times the minimum pitch compression of the lower setting and leaves more thread reserve than 5 kN. Establish whether the casting and assembly can maintain that fit. No continuous tolerance interval follows from five sampled gaps. Every case has at least two open points. At ±20 micrometres each draw has a condition with zero compression over an entire pitch. With hot proud fit and 5 kN, thread shear reaches 297.1 MPa with flexible collars. A matched rigid-collar run reaches 306.4 MPa. This change in modeled stiffness reverses the conclusion against the 300 MPa reference. No setting qualifies for full contact, leak tightness or torque release.
+
+### Rigid comparison at increased draw
+
+Rechecked the reviewer's high-draw case using 64 seat patches, the fine plate, damaged film and positive torque. At 5 kN the cold +20 micrometre case opens 112 of 122 upper contact points, and the hot −20 micrometre case reaches 11.480 kN. At 4.5 kN and ±5 micrometres the cold case retains 397 N minimum pitch compression with 53 upper points open, and the hot case reaches 9.214 kN and 245.9 MPa thread shear. These four spot checks are separate from the 780-case table. To repeat them from the project root with one BLAS thread, run this Python snippet.
+
+~~~python
+import sys
+sys.path[:0] = ['scripts/automation', 'builds/solver']
+from collar_window import load, assemble, contacts, C, run, metrics, np
+base = load('tests/validation/flange_load.json')
+pair = assemble(2, base['corner'], True, 12, .65)
+seats = load('tests/validation/collar_seats.json')['collar']['seats']
+rigid = contacts(pair, seats, 64, C['core_diameter'])
+for draw, gap in ((5000, 20), (4500, 5)):
+    for temp, scatter, fit in ((-50, .85, gap), (100, 1.15, -gap)):
+        inputs = temp, draw / C['trial_draw_N'] * scatter, fit * 1e-6, .55
+        v = run(pair, rigid, base['centroid'], 1, None, inputs=inputs)
+        print(draw, fit, metrics(v), np.count_nonzero(np.array(v['face_N'])[1] == 0))
+~~~
+
+## Simultaneous tool motion
+
+The [indexed service check](../scripts/automation/collar_motion.py) and [ten station results](../tests/validation/collar_motion.json) extend the axial insertion study. Keep the primary absent and other hardware installed. Assume a right-handed 1 mm lead, an ideal 60-tooth ratchet and a fixed counterhold. Each 6° forward stroke advances the nut and socket 1/60 mm. Hold output angle on the return. After 480 strokes the nut has moved 8 mm and clears the shank end. Continue straight to 42 mm total withdrawal. The ±4° handle envelope contains both strokes. No measured thread lead, backlash or pawl geometry is available.
+
+Bound all socket and nut angles over the entire axial interval, including intermediate and return positions. Use the 16 mm square envelope on each shaft, the negative-X handle prisms and the 12 mm handle thickness. Test triangle projections along box axes, surface normals and cross products of edge directions. Report a conservative minimum separating projection in whole micrometres, capped at 5 mm. The enclosure deliberately includes rotations the tool never reaches. Check the keyed pairs separately in their fixed relative orientations with triangle projections. Exclude the intended initial nut seat contact from the external sweep. Its separation increases with helix travel.
+
+| Interface | Lower bound |
+|---|---:|
+| Front handle to Bulkhead.009 | 0.470 mm |
+| Aft handle to fixed assembly | 5.000 mm or more |
+| Shaft envelopes and turning nut to unrelated solids | 1.999 mm |
+| Driver to centered recess | 0.052 mm |
+| Centered socket to nut | 0.103 mm |
+| Rotating nut bore to stationary shank | 0.040 mm |
+| Opposing tool bodies | 32.799 mm |
+
+The 40 micrometre figure compares the inscribed 16-sided nut proxy with the shank circumradius for arbitrary relative angles. Real thread flanks would engage. The centered hex reserves disappear on the loaded flanks during torque delivery. These bounds cover ideal motion with the output keyed to the nut and the driver keyed to the head. They cannot establish real thread release, hand access, allowable backlash or torque capacity. The 480 strokes reinforce the bench recommendation.

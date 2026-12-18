@@ -1,3 +1,7 @@
+# Phase 03 · Collar review corrections · 18 December 2026
+
+All 97 tests, the staged replay, ordinary audit and image comparison passed. Additional regressions check a spoke against analytic tip compliance, 780 combinations and a missing grid case, a 480-stroke indexing schedule, a deliberately coarse ratchet, separating projections, penetration and mixed master, transfer, saddle, flange and control-report identities. The [supplemental study](COLLAR.md) uses 540 factorial cases plus 240 refinements. Maximum changes between matched resolutions were 5.995 N bolt load and 0.569 MPa seat pressure. The original 364 load case outputs remain identical. The nominal helical sweep preserves 40 micrometres at the smooth bore proxy and at least 470 micrometres at the handle. No loaded thread or ratchet mechanism has been validated.
+
 # Phase 03 · Integral collars · 18 December 2026
 
 [Reproduction](../README.md) · [Decision and inspected views](COLLAR.md) · [Assembly measurements](../tests/validation/collar.json) · [Contact sweep](../tests/validation/collar_load.json)
