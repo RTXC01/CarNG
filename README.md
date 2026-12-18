@@ -5,6 +5,19 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
+Inspect the [bolted idler flanges](docs/FLANGE.md) and [tool paths](renders/flange/access.png). Open the [editable rails](blender/master/STRATOS_FLANGE_SOURCE.blend) or the [production set](blender/production/STRATOS_FLANGE.blend) at the saved transfer coordinates. The trial remains sensitive to bolt load spread and lost adhesive.
+
+To recheck just this addition against the committed assemblies, run the commands below. Inspect all eight views and the overlay. Use the same Blender, Python, Windows fonts and solver as the saddle.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 5 --python-exit-code 1 -P "$PWD/scripts/blender/flange.py" -- --render
+Get-Content builds/flange/run.log -Tail 9
+python scripts/automation/flange_overlay.py
+python scripts/automation/flange_audit.py --render
+python scripts/automation/flange_load.py
+~~~
+
 Start with the [removable saddle](docs/SADDLE.md), [installed view](renders/saddle/installed.png) and [CV clearance](renders/saddle/clearance.png). Open the [editable fork and shoe](blender/master/STRATOS_SADDLE_SOURCE.blend) or the [production set](blender/production/STRATOS_SADDLE.blend). The output now has a second reaction path in the paired model. High tensile stress at the seam keeps the housing open.
 
 To recheck this assembly alone with the saved vehicle and transfer, use Blender 5.3.1, Windows Arial and the [local solver](docs/IDLER.md). Regeneration writes only to builds. Inspect all nine views and the clearance overlay before promoting a new candidate.
@@ -66,8 +79,14 @@ blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scr
 Get-Content builds/saddle/run.log -Tail 10
 python scripts/automation/saddle_overlay.py
 python scripts/automation/saddle.py --stage
+blender-launcher.exe -b --factory-startup -t 5 --python-exit-code 1 -P "$PWD/scripts/blender/flange.py" -- --stage --render
+Get-Content builds/flange/run.log -Tail 9
+python scripts/automation/flange_overlay.py
+python scripts/automation/flange_load.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
+
+The staged audit also replays the 132 flange cases. After inspection promote both Blender files from builds/flange to the corresponding master and production directories, the eight PNG views and access.png to renders/flange and flange.json and flange_load.json to tests/validation. Preserve hand edits and check the ordinary audit and unit tests after promotion.
 
 The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep, both housing solutions and all 138 fork cases before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest. For an accepted saddle candidate copy the two staged Blender files to the corresponding master and production directories, the ten PNGs to renders/saddle and both saddle JSON reports to tests/validation. Confirm the ordinary audit afterward.
 

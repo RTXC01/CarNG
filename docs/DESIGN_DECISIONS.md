@@ -51,3 +51,7 @@ Retain the primary and gearbox planes. Recess eight ties into the forward cover 
 ## 2026-12-18 · Output support
 
 Keep the output stop removable from below. Straddle the rear joint and use the two existing negative-X service screw stations. A centered stop would intrude into the rotating CV envelope. Preserve both shaft centers and the gearbox planes. Carry forward the [four-pad trial](SADDLE.md) for a coupled restraint study. High elastic peel and footprint rotation preclude freezing the seam or assigning loaded gear clearance.
+
+## 2026-12-18 · Perimeter load spread
+
+Keep the [idler rails](FLANGE.md) as a removable study in separate Blender files. The trial models each rail as integral with one cover. Retain the eight internal ties and four-pad fork. Install before the primary. Do not assume the 28 mm bolt pitch participates uniformly. The narrower footprint nearly erases the intact benefit and raises peak traction alongside a defect. Resolve pressure distribution, motion near the output and the weight penalty before freezing the rails.

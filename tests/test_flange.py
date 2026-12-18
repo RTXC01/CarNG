@@ -80,6 +80,8 @@ class Flange(unittest.TestCase):
             with self.assertRaises(AssertionError): mechanics(data,self.baseline)
 
     def test_recompute_damage(self):
+        try: import scipy.sparse
+        except ImportError: self.skipTest('Install local SciPy for solver replay')
         for key,r in study_grid(5,self.data['corner'],self.data['centroid'],True,2*F['head']):
             saved=self.data['cases'][key]
             for field in ('tilt_mrad','bare_N','bare_gap_um','local_peel_MPa','compression_N'):

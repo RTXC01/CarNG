@@ -1,5 +1,15 @@
 # Checkpoint • 2026-12-18
 
+## Phase 03 · Bolted perimeter at the idler
+
+Resumed clean 63808e6. Checkpoints deb7b9b, aefcf19, 1122508 and 6bf3bcf add the [editable rails](blender/master/STRATOS_FLANGE_SOURCE.blend), [production assembly](blender/production/STRATOS_FLANGE.blend), [installed view](renders/flange/assembly.png), [service overlay](renders/flange/access.png) and [132 joint cases](docs/FLANGE.md). Preserve the vehicle master e1eb1eba, original transfer and saddle, rear-mid V8 and gearbox, styling and hardpoints.
+
+Two Blender builds matched all 24 part digests and nine RGB images. The 8,216 triangles add 0.504 kg. Five front tool paths cross the primary. Fit on the bench. Blender 5.3.1 MCP inspected both libraries. Native BeamNG 0.41 responded twice at the menu with no vehicles. No deployment or simulation claim.
+
+**Keep Phase 03 open.** Full pitch restraint reduces local intact positive peel from 133.93 to 48.27 MPa, but a head-width patch gives 132.12 MPa. With a missing 60 mm strip the narrow case reaches 192.32 MPa. The reverse peak is still near the output and fore idler rotation exceeds 10 mrad. Next, resolve continuous rail load spread, negative-X return and lower shoe geometry together. Check large deformation, root and bearing compliance, preload, full thermal field, leakage and combined service sweep before accepting the weight. See [tests](docs/TEST_RESULTS.md), [known issues](docs/KNOWN_ISSUES.md) and [reproduction](README.md).
+
+## Previous trial · 2026-12-18
+
 ## Phase 03 · Removable output saddle
 
 Resumed clean 1051fc7. Checkpoints 043fd3b, 6f33ced, b57117e and f6e8b1e add an [editable saddle](blender/master/STRATOS_SADDLE_SOURCE.blend), [production assembly](blender/production/STRATOS_SADDLE.blend), [registered fit](renders/saddle/installed.png) and [clearance diagram](renders/saddle/clearance.png). The rear-mid V8, gearbox, styling, hardpoints, vehicle master e1eb1eba and transfer assembly are unchanged.

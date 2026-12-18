@@ -180,3 +180,9 @@ The 32-interval quarter arc missed the 0.1% stiffness check. Using 128 intervals
 ## 2026-12-18 · Output seat review corrections
 
 At 3c25c1f all 72 tests passed, including 64 synthetic contact sets, symmetry of the vertical terms, deliberate mismatched controls, invalid signed gaps and a stale staged diagram. Both rebuilt Blender assets retained their six geometry digests. All nine rendered images and the overlay matched in RGB. The [138 cases](../tests/validation/saddle_load.json) supersede the 60-case study. Maximum residual 8.5e−8 N or Nm, plate imbalance 3.27e−7 N, work discrepancy 2e−10 J and minimum tie compression 4.970 kN. Both full staged replay and ordinary audit passed with the matching regenerated PNGs. See [matched onset results](SADDLE.md).
+
+## 2026-12-18 · Idler flange trial
+
+The [fit report](../tests/validation/flange.json) covers four rail roots, 30 bore sections, 720 opposed fastener face pairs and 20 tool prisms. The deliberate fore wall intrusion was detected. Two builds matched all 24 mesh digests and nine images in RGB. Inspected both lighting setups, the exploded row, service projection, installed set, lower face, nuts and end view.
+
+The [132 cases](../tests/validation/flange_load.json) include six intact controls matching the earlier fork results. Maximum assembled residual was 3.23e−8 N or Nm, plate imbalance 4.81e−8 N, work difference 3.26e−11 J and independent bare gap discrepancy 2.21e−17 m, rounded up. Verified mixed contact with known forces, temperature response, irregular integration widths and rejection of changed fit and load evidence. The full staged replay and ordinary audit passed. All 80 tests passed locally and in a fresh checkout from the index with the local solver. The latter also passed the ordinary audit and independent flange replay. No vehicle physics test was possible at this packaging stage. See the [limitations](FLANGE.md).
