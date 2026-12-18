@@ -19,51 +19,65 @@ PATHS=['engineering/powertrain/'+n+'.json' for n in ('flange','saddle','joints',
     'scripts/automation/'+n+'.py' for n in ('flange_layout','flange_load','saddle','housing','bond')]
 
 
-def clamps(temp,fraction):
-    """Bolt and compression cone in parallel, two cantilevers in series."""
+# Load channels per screw. The two pressure strips straddle the bore.
+CHANNELS=3*BOLTS
+ARM=LEVER+np.array([0,-.00475,.00475])
+SENSE=np.array([1.,-1.,-1.])
+LEGS=np.vstack((np.zeros(3),SENSE,ARM*SENSE))
+
+
+def limits():
+    # Trial references only. Use inscribed lands inside both edge chamfers.
+    areas=dict(axial=F['stress_area'],thread=.5*np.pi*.00477*(F['nut_depth']-.001),
+               head=np.pi*(.0054**2-.00385**2),
+               nut=2*np.sqrt(3)*.00475**2-np.pi*.00385**2)
+    reference=dict(axial=830.,thread=300.,head=200.,nut=200.)
+    loads={k:round(v*reference[k]*1e6,3) for k,v in areas.items()}
+    return dict(area_mm2={k:round(v*1e6,6) for k,v in areas.items()},
+                reference_MPa=reference,limit_N=loads)
+
+
+def clamps(temp,fraction,patch=PITCH):
+    """Signed flexibility for paired Timoshenko arms, bolt and two face springs."""
     area=np.pi*(F['head']**2-F['bore']**2)
     kb=J['steel_Pa']*F['stress_area']/(2*DEP)
     km=E*area/(2*DEP)
     preload=fraction*F['preload_N']+2*DEP*(F['cte_alloy']-F['cte_steel'])*temp/(1/kb+1/km)
     assert preload>0
-    arm=F['rise']
-    width=PITCH-2*F['bore']
-    flex=2*(4*arm**3/(E*width*DEP**3)+2*(1+J['nu'])*arm/(E*width*DEP*5/6))
+    width=patch-2*F['bore']
+    assert width>0
+    a=np.minimum.outer(ARM,ARM)
+    b=np.maximum.outer(ARM,ARM)
+    bend=2*a*a*(3*b-a)/(E*width*DEP**3)
+    shear=2*(1+J['nu'])*a/(E*width*DEP*5/6)
+    flex=2*(bend+shear)*np.outer(SENSE,SENSE)+np.diag([1/kb,2/km,2/km])
     return kb,km,preload,flex
 
 
-def solve_contact(H,free,hardware):
-    """Exact piecewise-affine solve. Last rows are signed clamp pulls."""
-    k=len(free)-(BOLTS if hardware else 0)
+# Conservative hot installation ceiling before applied load, with 15% scatter.
+BOUND=(min(limits()['limit_N'].values())-(clamps(100,1)[2]-F['preload_N']))/(1.15*F['preload_N'])
+assert 0<BOUND<1
+TRIALS.update(bound_hot=(100,1.15*BOUND,0,.55),bound_cold=(-50,.85*BOUND,0,.55),
+              scatter_hot=(100,1.15,0,.55))
+LOWER=2800/F['preload_N']
+assert LOWER<BOUND
+TRIALS.update(lower_hot=(100,1.15*LOWER,0,.55),lower_cold=(-50,.85*LOWER,0,.55),
+              lower_proud=(100,1.15*LOWER,-20e-6,.55),lower_recess=(-50,.85*LOWER,20e-6,.55))
+
+
+def solve_contact(H,free):
+    """Complementary nonnegative forces and clearances in signed coordinates."""
     active=np.ones(len(free),bool)
-    branch=np.zeros(len(free)-k,int)
-    if hardware: kb,km,preload,_=hardware
     for step in range(60):
-        A=H.copy()
-        rhs=free.copy()
-        if hardware:
-            slope=np.where(branch>0,kb,np.where(branch<0,km,kb+km))
-            A[k:,k:]+=np.diag(1/slope)
-            rhs[k:]+=branch*preload/slope
         p=np.zeros_like(free)
-        p[active]=np.linalg.solve(A[np.ix_(active,active)],rhs[active])
+        p[active]=np.linalg.solve(H[np.ix_(active,active)],free[active])
         motion=free-H@p
-        new=active.copy()
-        new[:k]=np.where(active[:k],p[:k]>=-1e-7,motion[:k]>1e-12)
-        state=branch.copy()
-        if hardware:
-            u=motion[k:]
-            state=np.where(u>preload/km,1,np.where(u< -preload/kb,-1,0))
-        if np.array_equal(new,active) and np.array_equal(state,branch):
-            assert min(p[:k])>=-1e-7 and max(motion[:k])<1e-10
-            assert np.max(abs(motion[:k]*p[:k]))<1e-7
-            if hardware:
-                tension=np.maximum(preload+kb*u,0)
-                contact=np.maximum(preload-km*u,0)
-                assert np.max(abs(tension-contact-p[k:]))<1e-5
-                return p,motion,step+1,(tension,contact)
-            return p,motion,step+1,None
-        active,branch=new,state
+        new=np.where(active,p>=-1e-7,motion>1e-12)
+        if np.array_equal(new,active):
+            assert min(p)>=-1e-7 and max(motion)<1e-10
+            assert np.max(abs(motion*p))<1e-7
+            return p,motion,step+1
+        active=new
     raise ArithmeticError('Unresolved rail or bare face contact')
 
 
@@ -102,13 +116,12 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
     count=2*len(bare)
     # Each strip has a 3-vector of generalized resultants per metre.
     # Columns distribute one clamp pull or one bare edge compression.
-    rows=6+count+BOLTS
+    rows=6+count+CHANNELS
     movement=np.zeros((len(length),3,rows))
     local=np.zeros((rows,rows))
     local[:4,:4]=support_flex(1)
     local[4:6,4:6]=G*sum(weight**2/length)+np.ones((2,2))/1e8
-    offset=np.r_[np.full(4,P['cold_gap']),0.,0.,np.full(count,R['film']),np.zeros(BOLTS)]
-    lever=np.array([0,1,LEVER])
+    offset=np.r_[np.full(4,P['cold_gap']),0.,0.,np.full(count,R['film']),np.zeros(CHANNELS)]
     col=6
     patches=np.zeros(BOLTS)
     for i,w,j,lost,_ in strips:
@@ -117,7 +130,8 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
         Q=np.zeros((3,rows))
         if j>=0:
             patches[j]+=w
-            Q[:,rows-BOLTS+j]=lever/patch
+            start=rows-CHANNELS+3*j
+            Q[:,start:start+3]=LEGS/patch
         if lost:
             intact[i]-=w
             Q[:,col:col+2]=np.array([[0,0],[-1,-1],[WIDTH/2,-WIDTH/2]])/w
@@ -127,7 +141,7 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
         M=np.eye(3) if lost else np.eye(3)-wall@inv
         movement[i]+=w*M.T@Q
         local+=w*Q.T@(M@wall)@Q
-    assert np.allclose(patches,patch,rtol=0,atol=1e-12) and col==rows-BOLTS
+    assert np.allclose(patches,patch,rtol=0,atol=1e-12) and col==rows-CHANNELS
     assert abs(sum(length-intact)-(R['defect_length'] if void else 0))<1e-11
     intact[abs(intact)<1e-12]=0
     assert min(intact)>=0
@@ -150,24 +164,27 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
     for sign in (1,-1):
         for name,run in TRIALS.items():
             if patch!=PITCH:
-                if name!='rail': continue
-                name='narrow'
+                if not run: continue
+                name='narrow_'+name
             fraction=run[-1] if run else .55
             rhs=np.zeros((2,n))
             for vec,scale in zip(rhs,[2*fraction,2-2*fraction]):
                 vec[:9].reshape(3,3)[:,1:]=scale*reactions(sign,centroid)[1]/S['reaction_bias']
             rhs=rhs.ravel()
             initial=offset.copy()
-            size=rows if run else rows-BOLTS
+            size=rows if run else rows-CHANNELS
             flex=H[:size,:size].copy()
             hardware=None
             if run:
-                hardware=clamps(*run[:2])
-                flex[-BOLTS:,-BOLTS:]+=np.eye(BOLTS)*hardware[-1]
-                initial[-BOLTS:]=run[2]
+                hardware=clamps(*run[:2],patch)
+                kb,km,preload,arm=hardware
+                flex[-CHANNELS:,-CHANNELS:]+=np.kron(np.eye(BOLTS),arm)
+                # Thread draw and differential expansion at the screw.
+                # Positive clearance at both face strips delays contact.
+                initial[-CHANNELS:]=np.tile([-preload*(1/kb+1/km),run[2],run[2]],BOLTS)
             assert np.linalg.eigvalsh(flex).min()>0
             free=L@factor.solve(rhs)-initial
-            reaction,motion,steps,bolts=solve_contact(flex,free[:size],hardware)
+            reaction,motion,steps=solve_contact(flex,free[:size])
             p=np.zeros(rows)
             p[:size]=reaction
             u=factor.solve(rhs-L.T@p)
@@ -187,8 +204,10 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
             kept=[(i,w,j,x) for i,w,j,lost,x in strips if not lost]
             ix,weight_f,site,station=np.array(kept).T
             ix,site=ix.astype(int),site.astype(int)
-            ext=np.where(site<0,0,p[site-BOLTS])/patch
-            film_load=film_load[ix]-np.outer(ext,inv@wall@lever)
+            channels=p[-CHANNELS:].reshape(-1,3)
+            lines=channels@LEGS.T/patch
+            ext=np.where((site<0)[:,None],0,lines[site])
+            film_load=film_load[ix]-ext@wall.T@inv.T
             # Independently reconstruct the physical slit at both bare
             # edges from the two plate states and all local point forces.
             bare_error=0.
@@ -197,22 +216,20 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
                 edges=np.array([[0,1,-WIDTH/2],[0,1,WIDTH/2]])
                 for a,(i,w,j) in enumerate(bare):
                     pair=slice(6+2*a,8+2*a)
-                    line=lever*p[j-BOLTS]/patch if j>=0 else np.zeros(3)
+                    line=lines[j] if j>=0 else np.zeros(3)
                     net=line-edges.T@p[pair]/w
                     gap=R['film']+edges@(lip[i]-wall@net)
                     bare_error=max(bare_error,max(abs(gap+motion[pair])))
                 assert bare_error<1e-10
             normal=film_load[:,1]/WIDTH
             peel=normal+6*abs(film_load[:,2])/WIDTH**2
-            seam=weight_f@film_load[:,1]+sum(p[-BOLTS:])-sum(p[6:6+count])
+            seam=weight_f@film_load[:,1]+sum(channels@SENSE)-sum(p[6:6+count])
             balance=q[:,0]*annulus(1)[0]+p[:4].reshape(2,2).sum(1)+sum(pull)+seam
             assert max(abs(balance))<1e-3
             # Incremental work including gaps, local deformation and fastener
             # motion on the converged branch, not thermal strain energy.
-            error=abs(rhs@u-u@(A@u)-p@(local@p+initial))
-            if hardware:
-                error=abs(rhs@u-u@(A@u)-p@(local@p+initial)-
-                          p[-BOLTS:]@(motion[-BOLTS:]+hardware[-1]*p[-BOLTS:]))
+            error=abs(rhs@u-u@(A@u)-p@(local@p+initial)-
+                      reaction@((flex-H[:size,:size])@reaction))
             assert error<1e-6
             axis,direction=np.array(intervals)[ix,:2].T
             band=(axis==1)&(abs(station)<.060)
@@ -230,9 +247,14 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
                 peak_shear_MPa=rnd(max(abs(film_load[:,0]))/WIDTH/1e6),
                 tie_min_N=rnd(min(post)),bare_N=rnd(sum(p[6:6+count])),
                 bare_gap_um=None if not count else sorted([rnd(-f(motion[6:6+count])*1e6) for f in (min,max)]))
-            if bolts is not None:
-                data.update(preload_N=rnd(hardware[2]),tension_N=bolts[0].round(3).tolist(),
-                            compression_N=bolts[1].round(3).tolist(),pull_N=p[-BOLTS:].round(3).tolist())
+            if hardware:
+                tension=channels[:,0]
+                data.update(preload_N=rnd(preload),tension_N=tension.round(3).tolist(),
+                    compression_N=channels[:,1:].sum(1).round(3).tolist(),
+                    face_N=channels[:,1:].round(3).tolist(),pull_N=(channels@SENSE).round(3).tolist(),
+                    prying_Nm=((channels[:,1]-channels[:,2])*.00475).round(5).tolist(),
+                    demand_MPa={k:rnd(max(tension)/v) for k,v in limits()['area_mm2'].items()},
+                    margin_N=rnd(min(limits()['limit_N'].values())-max(tension)))
             yield f'{mm}_{"void" if void else "full"}_{name}_{sign:+}',data
 
 
@@ -248,7 +270,7 @@ def study(stage=False):
                     cases[key]=data
                     print(key,data['local_peel_MPa'],data['peak_peel_MPa'],data['bare_N'],
                           min(data.get('compression_N',[0])),flush=True)
-    return dict(cases=cases,inputs={path:sha(path) for path in PATHS},corner=corner,centroid=centroid)
+    return dict(cases=cases,hardware=limits(),bound_N=round(BOUND*F['preload_N'],3),inputs={path:sha(path) for path in PATHS},corner=corner,centroid=centroid)
 
 
 if __name__=='__main__':

@@ -1,0 +1,352 @@
+{
+  "files": {
+    "STRATOS_MASTER.blend": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+    "STRATOS_TRANSFER.blend": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+    "STRATOS_SADDLE.blend": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6",
+    "STRATOS_FLANGE.blend": "705d2a5728875bf896ab752ec170668225836ce8ea9ec8bc5b33964635a54532"
+  },
+  "access": {
+    "upper_0": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {
+        "primary": 3.6052
+      },
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "upper_1": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {
+        "primary": 1.9999
+      },
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "upper_2": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {
+        "primary": 1.9999
+      },
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "upper_3": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {
+        "primary": 1.9999
+      },
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "upper_4": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {
+        "primary": 1.9999
+      },
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "lower_0": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {},
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "lower_1": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {},
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "lower_2": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {},
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "lower_3": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {},
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    },
+    "lower_4": {
+      "driver": {},
+      "socket": {},
+      "nut_out": {},
+      "screw_out": {},
+      "primary": {},
+      "triangles": [
+        108,
+        120,
+        200,
+        324
+      ]
+    }
+  },
+  "packs": {
+    "fore": {
+      "parts": 21,
+      "triangles": 13744,
+      "vehicle": {
+        "Cooling run": 76.311,
+        "Sliding dog sleeve": 66.0002,
+        "Sliding dog flange": 66.0002,
+        "Fixed dog flange": 34.0001,
+        "Fixed lug": 50.0001,
+        "Dog lug": 50.0001,
+        "Fixed lug.001": 50.0001,
+        "Dog lug.001": 50.0001,
+        "Fixed lug.002": 50.0001,
+        "Dog lug.002": 50.0001,
+        "Fixed lug.003": 50.0001,
+        "Dog lug.003": 50.0001,
+        "Fixed lug.004": 50.0001,
+        "Dog lug.004": 50.0001,
+        "Fixed lug.005": 50.0001,
+        "Dog lug.005": 50.0001,
+        "Fixed lug.006": 50.0001,
+        "Dog lug.006": 50.0001,
+        "Fixed lug.007": 50.0001,
+        "Dog lug.007": 50.0001,
+        "Fixed lug.008": 50.0001,
+        "Dog lug.008": 50.0001,
+        "Fixed lug.009": 50.0001,
+        "Dog lug.009": 50.0001,
+        "Fixed lug.010": 50.0001,
+        "Dog lug.010": 50.0001,
+        "Fixed lug.011": 50.0001,
+        "Dog lug.011": 50.0001
+      },
+      "opposite": {},
+      "rotors": {}
+    },
+    "aft": {
+      "parts": 21,
+      "triangles": 13672,
+      "vehicle": {
+        "gearbox": 0.002,
+        "CV register": 0.002,
+        "CV housing": 3.9336,
+        "CV socket": 52.0665,
+        "CV socket.001": 52.0665,
+        "CV socket.002": 52.0665,
+        "CV socket.003": 52.0665,
+        "CV socket.004": 52.0665,
+        "CV socket.005": 52.0665,
+        "CV stub": 81.0726
+      },
+      "opposite": {},
+      "rotors": {}
+    }
+  },
+  "external": [
+    "A pillar seal",
+    "A pillar seal.001",
+    "Aperture seal",
+    "Aperture seal.001",
+    "Axle upper ear",
+    "Axle upper ear.001",
+    "Belly pan",
+    "Blade inset",
+    "Blade inset.001",
+    "Box trailing arm",
+    "Box trailing arm.001",
+    "Bulkhead diagonal",
+    "Bulkhead diagonal.001",
+    "Bulkhead.005",
+    "Bulkhead.006",
+    "Bulkhead.007",
+    "Bulkhead.009",
+    "CV boot",
+    "CV housing",
+    "CV register",
+    "CV socket",
+    "CV socket.001",
+    "CV socket.002",
+    "CV socket.003",
+    "CV socket.004",
+    "CV socket.005",
+    "CV stub",
+    "Cassette bracket",
+    "Cassette bracket.001",
+    "Cooling run",
+    "Cooling run.001",
+    "Cradle upright",
+    "Cradle upright.001",
+    "Cross brace",
+    "Cross brace.001",
+    "Division bar",
+    "Division bar.001",
+    "Division bar.002",
+    "Division bar.003",
+    "Dog lug",
+    "Dog lug.001",
+    "Dog lug.002",
+    "Dog lug.003",
+    "Dog lug.004",
+    "Dog lug.005",
+    "Dog lug.006",
+    "Dog lug.007",
+    "Dog lug.008",
+    "Dog lug.009",
+    "Dog lug.010",
+    "Dog lug.011",
+    "Door shut",
+    "Door shut.001",
+    "Engine bearer",
+    "Engine bearer.001",
+    "Fixed dog flange",
+    "Fixed lug",
+    "Fixed lug.001",
+    "Fixed lug.002",
+    "Fixed lug.003",
+    "Fixed lug.004",
+    "Fixed lug.005",
+    "Fixed lug.006",
+    "Fixed lug.007",
+    "Fixed lug.008",
+    "Fixed lug.009",
+    "Fixed lug.010",
+    "Fixed lug.011",
+    "Front dog input",
+    "Fuel feed",
+    "Harness",
+    "Harness.001",
+    "Harness.002",
+    "Harness.003",
+    "Intake rim",
+    "Intake rim.001",
+    "Intake vane",
+    "Intake vane.001",
+    "Intake vane.002",
+    "Intake vane.003",
+    "Intake vane.004",
+    "Intake vane.005",
+    "Intake vane.006",
+    "Intake vane.007",
+    "Intake vane.008",
+    "Intake vane.009",
+    "Intake vane.010",
+    "Intake vane.011",
+    "Link tower",
+    "Link tower.001",
+    "Lip pinline.001",
+    "Lip pinline.003",
+    "Lower reveal",
+    "Lower reveal.001",
+    "Lower shock saddle.001",
+    "Lower shock saddle.003",
+    "Main longeron",
+    "Main longeron.001",
+    "Occupant cell",
+    "Occupant cell.001",
+    "Progressive spring.001",
+    "Progressive spring.003",
+    "Rear hoop",
+    "Rear hoop.001",
+    "Rear rising brace",
+    "Rear rising brace.001",
+    "Rear stay",
+    "Rear stay.001",
+    "Rear torque stay",
+    "Rear torque stay.001",
+    "Rock slider",
+    "Rock slider.001",
+    "Service bolt.002",
+    "Service bolt.003",
+    "Service shoe.001",
+    "Shock reservoir",
+    "Shock reservoir.001",
+    "Shock tower tie",
+    "Shock tower tie.001",
+    "Sill",
+    "Sill.001",
+    "Slider mount",
+    "Slider mount.001",
+    "Slider mount.002",
+    "Slider mount.003",
+    "Slider mount.004",
+    "Slider mount.005",
+    "Sliding dog flange",
+    "Sliding dog sleeve",
+    "Steering rim",
+    "Steering spoke",
+    "Steering spoke.001",
+    "Steering spoke.002",
+    "Trailing pickup",
+    "Trailing pickup.001",
+    "Upper link",
+    "Upper link.001",
+    "gearbox",
+    "primary"
+  ],
+  "tool_mm": 42,
+  "cover_mm": 90,
+  "sharp_bit": {
+    "head": 0.0
+  }
+}

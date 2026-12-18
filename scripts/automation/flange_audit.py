@@ -4,7 +4,7 @@ import sys
 from PIL import Image,ImageChops
 from evidence import sha,load
 from flange_layout import ROOT,WORK,F,STATIONS,SIDES,np
-from flange_load import TRIALS,PATHS,BOLTS,clamps,study
+from flange_load import TRIALS,PATHS,BOLTS,clamps,study,limits,BOUND
 from flange_overlay import diagram
 
 VIEWS='detail raking nuts end exploded lower assembly elevation'.split()
@@ -45,14 +45,16 @@ def mechanics(data,baseline):
     assert abs(data['corner']*1000-baseline['corner_mm'])<1e-9
     assert abs(data['centroid']*1000-baseline['centroid_mm'])<1e-9
     cases=data['cases']
-    assert len(cases)==12*(len(TRIALS)+1)
+    assert data['hardware']==limits() and data['bound_N']==round(BOUND*F['preload_N'],3)
+    runs=dict(TRIALS,**{'narrow_'+k:v for k,v in TRIALS.items() if v})
+    assert len(cases)==12*len(runs)
     for mm in (5,3,2):
         for sign in (-1,1):
             base=baseline['cases'][f'{mm}_fork_{sign:+}']
             for state in ('full','void'):
                 def row(name): return cases[f'{mm}_{state}_{name}_{sign:+}']
-                control,wide,narrow=map(row,('control','rail','narrow'))
-                for name,args in dict(TRIALS,narrow=TRIALS['rail']).items():
+                control,wide,narrow=map(row,('control','rail','narrow_rail'))
+                for name,args in runs.items():
                     r=row(name)
                     assert 0<r['steps']<60 and 0<=r['residual']<1e-4 and 0<=r['balance']<1e-3
                     assert 0<=r['work_error_J']<1e-6 and 0<=r['recovery_m']<1e-10
@@ -72,26 +74,55 @@ def mechanics(data,baseline):
                         assert tension.shape==pressure.shape==pull.shape==(BOLTS,)
                         assert min(tension)>=0 and min(pressure)>=0
                         assert max(abs(pull-tension+pressure))<.002
-                        motion=np.where(tension>0,(tension-preload)/kb,(preload-pressure)/km)
-                        assert max(abs(np.maximum(preload-km*motion,0)-pressure))<.002
-                        assert max(abs(np.maximum(preload+kb*motion,0)-tension))<.002
+                        face=np.array(r['face_N'])
+                        assert face.shape==(BOLTS,2) and face.min()>=0
+                        assert max(abs(pressure-face.sum(1)))<.002
+                        assert max(abs(np.array(r['prying_Nm'])-.00475*(face[:,0]-face[:,1])))<.000011
+                        for kind,area in data['hardware']['area_mm2'].items():
+                            assert abs(r['demand_MPa'][kind]*area-max(tension))<.001
+                        assert abs(min(limits()['limit_N'].values())-max(tension)-r['margin_N'])<.001
                 if state=='full':
                     for field in ('peak_peel_MPa','peak_mm','tilt_mrad','pad_N','shoe_N','peak_shear_MPa'):
                         assert base[field]==control[field],field
-                    assert wide['local_peel_MPa']<.45*control['local_peel_MPa']
+                    assert wide['local_peel_MPa']<.7*control['local_peel_MPa']
                     assert narrow['local_peel_MPa']>.95*control['local_peel_MPa']
                     assert wide['tilt_mrad'][0][1]>10
                 elif sign>0:
-                    assert narrow['local_peel_MPa']>control['local_peel_MPa']>wide['local_peel_MPa']
-                    assert wide['local_peel_MPa']>.95*control['local_peel_MPa']
+                    assert control['local_peel_MPa']>narrow['local_peel_MPa']>wide['local_peel_MPa']
                 else:
-                    assert wide['bare_N']>1.8*control['bare_N']
+                    assert wide['bare_N']<narrow['bare_N']<control['bare_N']
                 assert wide['peak_mm']==row('aft')['peak_mm'][::-1]
-                assert row('hot')['preload_N']>wide['preload_N']>row('cold')['preload_N']
-                assert min(row('relaxed')['compression_N'])==0 and min(row('relaxed')['tension_N'])==0
-                for other in ('cold','hot','settled'):
-                    assert row(other)['peak_mm']==wide['peak_mm']
-                    assert min(row(other)['compression_N'])>0
+                for prefix in ('','narrow_'):
+                    assert row(prefix+'hot')['preload_N']>wide['preload_N']>row(prefix+'cold')['preload_N']
+                    assert min(map(min,row(prefix+'relaxed')['face_N']))==0
+                    for trial in ('lower_hot','lower_cold'):
+                        assert row(prefix+trial)['margin_N']>0
+                    assert min(row(prefix+'lower_recess')['compression_N'])==0
+                assert row('scatter_hot')['margin_N']<row('hot')['margin_N']<0
+                assert row('lower_proud')['margin_N']<0
+
+
+def service(record,mesh):
+    assert record['files']=={'STRATOS_'+key+'.blend':mesh[field] for key,field in
+        [('MASTER','master'),('SADDLE','saddle'),('TRANSFER','transfer'),('FLANGE','product')]}
+    assert record['sharp_bit']=={'head':0.} and record['tool_mm']==42 and record['cover_mm']==90
+    assert len(record['access'])==BOLTS
+    for row in SIDES:
+        for i in range(len(STATIONS)):
+            r=record['access'][f'{row}_{i}']
+            assert r['triangles']==[108,120,200,324]
+            for k in ('driver','socket','nut_out','screw_out'): assert r[k]=={}
+            if row=='upper': assert 1.99<r['primary']['primary']<3.61
+            else: assert not r['primary']
+    for k,n in [('fore',13744),('aft',13672)]:
+        pack=record['packs'][k]
+        assert pack['parts']==21 and pack['triangles']==n
+        assert pack['opposite']==pack['rotors']=={}
+        assert 'primary' not in pack['vehicle']
+    front=record['packs']['fore']['vehicle']
+    rear=record['packs']['aft']['vehicle']
+    assert abs(front['Fixed dog flange']-34)<.001 and abs(front['Cooling run']-76.311)<.001
+    assert rear['gearbox']==rear['CV register']==.002
 
 
 def audit(stage):
@@ -99,13 +130,16 @@ def audit(stage):
     files={p:WORK/Path(p).name if stage else ROOT/p for p in paths}
     m,data=[load(files[p]) for p in paths[-2:]]
     geometry(m)
+    service_path='tests/validation/flange_service.json'
+    files[service_path]=WORK/'service.json' if stage else ROOT/service_path
+    service(load(files[service_path]),m)
     for key,path in ASSETS.items(): assert m[key]==sha(files[path])
     directory=ROOT/('builds/saddle' if stage else 'tests/validation')
     saddle=load(directory/'saddle.json')
     assert m['master']==saddle['master'] and m['transfer']==saddle['transfer'] and m['saddle']==saddle['product']
     mechanics(data,load(directory/'saddle_load.json'))
     directory=WORK if stage else ROOT/'renders/flange'
-    for name in VIEWS+['access']:
+    for name in VIEWS+['access','blocked','bench']:
         p='renders/flange/'+name+'.png'
         files[p]=directory/Path(p).name
         with Image.open(files[p]) as im:
@@ -117,6 +151,7 @@ def audit(stage):
                 im.verify()
     files['tests/test_flange.py']=ROOT/'tests/test_flange.py'
     if stage:
+        assert (WORK/'service.log').read_text(encoding='utf8').splitlines()[-3:]==['blocked','bench','OK']
         assert (WORK/'run.log').read_text(encoding='utf8').splitlines()[-9:]==VIEWS+['OK']
         sys.path.insert(0,str(ROOT/'builds/solver'))
         try: assert data==study(True)
@@ -132,9 +167,15 @@ if __name__=='__main__':
         assert b.pop(key)==sha(WORK/Path(path).name)
         a.pop(key)
     assert a==b
+    actual=load(WORK/'service.json')
+    expected=load('tests/validation/flange_service.json')
+    assert actual['files'].pop('STRATOS_FLANGE.blend')==sha(WORK/'STRATOS_FLANGE.blend')
+    expected['files'].pop('STRATOS_FLANGE.blend')
+    assert actual==expected
     if '--render' in sys.argv:
+        assert (WORK/'service.log').read_text(encoding='utf8').splitlines()[-3:]==['blocked','bench','OK']
         assert (WORK/'run.log').read_text(encoding='utf8').splitlines()[-9:]==VIEWS+['OK']
-        for view in VIEWS+['access']:
+        for view in VIEWS+['access','blocked','bench']:
             with Image.open(WORK/(view+'.png')) as im, Image.open(ROOT/'renders/flange'/(view+'.png')) as ref:
                 assert im.size==ref.size and ImageChops.difference(im.convert('RGB'),ref.convert('RGB')).getbbox() is None
     print('Flange geometry and fit matched.')

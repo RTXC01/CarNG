@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
-from flange_audit import audit,geometry,mechanics,load,ROOT,np
+from flange_audit import audit,geometry,mechanics,service,load,ROOT,np
 from flange_load import (partition,clamps,solve_contact,BOLTS,STATIONS,X,PITCH,
                          F,R,study_grid,section)
 sys.path.append(str(ROOT/'builds/solver'))
@@ -43,16 +43,32 @@ class Flange(unittest.TestCase):
     def test_both_clamp_limits_and_bare_edges(self):
         # Manufacture an exact mixed solution including a lifted seat,
         # unilateral bare edge, slack bolt and open flange.
-        hardware=clamps(0,1)
-        kb,km,preload,_=hardware
-        gap=np.r_[-.0001,0.,0.,-.00003,np.linspace(-.0001,.0001,BOLTS)]
-        t=np.maximum(preload+kb*gap[4:],0)
-        c=np.maximum(preload-km*gap[4:],0)
-        force=np.r_[0.,210.,756.,0.,t-c]
-        h=1e-8*np.eye(len(force))+np.full((len(force),len(force)),1e-10)
-        p,u,_,(a,b)=solve_contact(h,h@force+gap,hardware)
-        for found,want in [(p,force),(u,gap),(a,t),(b,c)]:
-            np.testing.assert_allclose(found,want,atol=1e-8)
+        _,_,_,arm=clamps(0,1)
+        h=np.kron(np.eye(3),arm)+np.full((9,9),1e-10)
+        force=np.array([0.,210.,756.,0.,0.,297.,1200.,345.,0.])
+        gap=np.where(force>0,0.,-.00003)
+        p,u,_=solve_contact(h,h@force+gap)
+        np.testing.assert_allclose(p,force,atol=1e-8)
+        np.testing.assert_allclose(u,gap,atol=1e-12)
+
+    def test_differential_face_loading(self):
+        from flange_load import LEGS
+        np.testing.assert_allclose(LEGS@[1000,500,500],0,atol=1e-12)
+        np.testing.assert_allclose(LEGS@[1000,1000,0],[0,0,4.75],atol=1e-12)
+        broad=clamps(0,1)[-1]
+        narrow=clamps(0,1,2*F['head'])[-1]
+        for matrix in (broad,narrow,narrow-broad):
+            self.assertGreater(min(np.linalg.eigvalsh(matrix)),0)
+        self.assertNotEqual(broad[1,1],broad[2,2])
+
+    def test_reject_bad_service(self):
+        for fault in ('bit','nut','rotor','primary'):
+            record=load('tests/validation/flange_service.json')
+            if fault=='bit': record['sharp_bit']={}
+            if fault=='nut': record['access']['upper_1']['nut_out']={'rail':.4}
+            if fault=='rotor': record['packs']['aft']['rotors']={'idler':.01}
+            if fault=='primary': record['access']['upper_3']['primary']['primary']=67
+            with self.assertRaises(AssertionError): service(record,self.mesh)
 
     def test_preload(self):
         kb,km,p,_=clamps(0,1)
@@ -72,9 +88,10 @@ class Flange(unittest.TestCase):
 
     def test_reject_stale_loads(self):
         for key,field,value in [
+            ('2_void_narrow_relaxed_-1','margin_N',120),('2_full_rail_+1','prying_Nm',[0]*BOLTS),
             ('2_full_control_-1','peak_mm',[0.,0.]),('2_void_rail_-1','bare_gap_um',[1,5]),
             ('3_full_hot_+1','preload_N',6000),('5_full_rail_+1','pull_N',[0]*BOLTS),
-            ('2_void_narrow_+1','edge_error_m',.01),('2_full_narrow_-1','local_peel_MPa',3)]:
+            ('2_void_narrow_rail_+1','edge_error_m',.01),('2_full_narrow_rail_-1','local_peel_MPa',3)]:
             data=deepcopy(self.data)
             data['cases'][key][field]=value
             with self.assertRaises(AssertionError): mechanics(data,self.baseline)
