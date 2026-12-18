@@ -21,6 +21,63 @@ class Collar(unittest.TestCase):
     def test_artifacts(self):
         audit(False)
 
+    def test_mixed_assembly(self):
+        from collar_audit import baseline
+        evidence=load('tests/validation/evidence.json')
+        files=evidence['files']
+        master=evidence['master_sha256']
+        baseline(master,files,self.mesh,self.maps)
+        with self.assertRaises(AssertionError): baseline('other',files,self.mesh,self.maps)
+        for path in (['blender/production/STRATOS_'+k+'.blend' for k in ('SADDLE','TRANSFER','FLANGE')]+
+                     ['tests/validation/flange'+k+'.json' for k in ('','_load','_service')]):
+            with self.assertRaises(AssertionError):
+                baseline(master,{**files,path:'different'},self.mesh,self.maps)
+
+    def test_spoke_tip(self):
+        from collar_window import spokes
+        root=.005
+        length=C['radius']-root
+        # A single radial bin places its point force halfway along the spoke.
+        xy=(np.array([root+length/2]),np.zeros(1))
+        matrix=spokes([xy,(xy[1],xy[0]),(np.array([.004]),xy[1])],root,48,1)
+        t=C['thickness']
+        a=length/2
+        tip=(4*a**3/t**3+2*1.30*a/(t*5/6))/(J['steel_Pa']*2*np.pi*root/48)
+        np.testing.assert_allclose(matrix,np.diag([tip,tip,0.]),rtol=1e-12)
+
+    def test_independent_fit_window(self):
+        import collar_window as w
+        record=load(w.PATH)
+        w.validate(record,'tests/validation/collar_seats.json')
+        rows=np.array(record['rows'])
+        self.assertEqual(len(rows),780)
+        for fine in (0,1):
+            batch=rows[rows[:,1]==fine]
+            for draw in w.DRAWS:
+                complete=batch[batch[:,2]==draw]
+                self.assertEqual(min(complete[:,9]),0.)
+                narrow=complete[abs(complete[:,3])<=5]
+                self.assertGreater(min(narrow[:,9]),30.)
+                self.assertLess(max(narrow[:,12]),254.)
+                self.assertLess(max(narrow[:,10]),87.)
+                self.assertLess(max(narrow[:,11]),481.)
+                self.assertGreater(max(narrow[:,13]),90)
+        record['rows'].pop()
+        with self.assertRaises(AssertionError): w.validate(record,'tests/validation/collar_seats.json')
+
+    def test_indexing_and_bounds(self):
+        from collar_motion import box_gap,mating_gap,schedule
+        from collar_audit import motion_check
+        report=load('tests/validation/collar_motion.json')
+        self.assertEqual(schedule()['clicks'],480)
+        with self.assertRaises(AssertionError): schedule(teeth=36)
+        tri=np.array([[[0.,0.,0.],[1.,0.,0.],[0.,1.,0.]]])
+        self.assertAlmostEqual(mating_gap(tri,tri+[0,0,.00013]),.00013)
+        self.assertEqual(box_gap({'plate':tri},np.array([0.,0.,.0004005]),np.array([1.,1.,.001]))[0],400)
+        with self.assertRaises(AssertionError): box_gap({'plate':tri},-np.ones(3),np.ones(3))
+        report['sites']['upper_4']['bore_um']=-1
+        with self.assertRaises(AssertionError): motion_check(report,self.record)
+
     def test_free_rail(self):
         for n in (6,21,61):
             k=rail(n,1.)

@@ -198968,7 +198968,7 @@
   "inputs": {
     "engineering/powertrain/collar.json": "0344e86fc5794a538ec91a0c78289123c5672616d191a2c6c82ca6465aec0134",
     "engineering/powertrain/flange.json": "133816cc4c2c64486a4bcd014e0b887a60976bc8090ec138202a39bb68db7d24",
-    "scripts/automation/collar_load.py": "d4e51eb654fe22805959776ee8a0bec5804d9f77a511450263cc5e43c5bbd2bd",
+    "scripts/automation/collar_load.py": "5e72d2784d484462e1d0404271b71701d825a05c469c334b52ae0caa9eeb18dd",
     "tests/validation/flange_load.json": "ec862bf137a822fed196c8b066a9a6f8a975d26d9a863e13c7f4a950784a4a05",
     "tests/validation/flange_service.json": "be7e2baee60015147fbbd09893f5dde6756bad3fe4b0fbb2cb7f2b4800739911"
   },

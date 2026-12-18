@@ -1,0 +1,289 @@
+{
+  "sequence": {
+    "pitch_mm": 1.0,
+    "teeth": 60,
+    "clicks": 480,
+    "drive_deg": 6.0,
+    "release_mm": 8.0,
+    "pull_mm": 42,
+    "handle_deg": 8
+  },
+  "sites": {
+    "upper_0": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        1999,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        5000,
+        "cap"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_upper_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        1999,
+        "stratos_shell_aft"
+      ]
+    },
+    "upper_1": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        1999,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        5000,
+        "cap"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_upper_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        1999,
+        "stratos_shell_aft"
+      ]
+    },
+    "upper_2": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        1999,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        5000,
+        "cap"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_upper_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        1999,
+        "stratos_shell_aft"
+      ]
+    },
+    "upper_3": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        1999,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        5000,
+        "cap"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_upper_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        1999,
+        "stratos_shell_aft"
+      ]
+    },
+    "upper_4": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        1999,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        5000,
+        "cap"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_upper_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        1999,
+        "stratos_shell_aft"
+      ]
+    },
+    "lower_0": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        2000,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        470,
+        "Bulkhead.009"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_lower_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        2000,
+        "stratos_shell_aft"
+      ]
+    },
+    "lower_1": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        2000,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        470,
+        "Bulkhead.009"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_lower_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        2000,
+        "stratos_shell_aft"
+      ]
+    },
+    "lower_2": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        2000,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        470,
+        "Bulkhead.009"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_lower_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        2000,
+        "stratos_shell_aft"
+      ]
+    },
+    "lower_3": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        2000,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        470,
+        "Bulkhead.009"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_lower_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        2000,
+        "stratos_shell_aft"
+      ]
+    },
+    "lower_4": {
+      "driver_um": 52,
+      "socket_um": 103,
+      "opposed_um": 32799,
+      "bore_um": 40,
+      "socket_shank_um": 1597,
+      "fore_shaft": [
+        2000,
+        "stratos_shell_fore"
+      ],
+      "fore_bar": [
+        470,
+        "Bulkhead.009"
+      ],
+      "aft_shaft": [
+        1999,
+        "stratos_rail_lower_aft"
+      ],
+      "aft_bar": [
+        5000,
+        "cap"
+      ],
+      "rotating_nut": [
+        2000,
+        "stratos_shell_aft"
+      ]
+    }
+  },
+  "files": {
+    "STRATOS_MASTER.blend": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+    "STRATOS_TRANSFER.blend": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+    "STRATOS_SADDLE.blend": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6",
+    "STRATOS_COLLAR.blend": "55020453372fd822a8912623300cb98887d1d10b1e128c1457ae9e87c160a864"
+  }
+}

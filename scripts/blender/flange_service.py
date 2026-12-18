@@ -137,6 +137,14 @@ def inspect():
     assert (transfer|rails|saddle|{'primary'})<=solids.keys()
     external={n:v for n,v in solids.items() if n not in transfer|rails|saddle}
     after={n:v for n,v in solids.items() if n!='primary'}
+    if '--motion' in sys.argv:
+        from collar_motion import measure
+        assert collar
+        tool_meshes={k:triangles(o,g) for k,o in tools.items()}
+        report=measure(after,tool_meshes)
+        report['files']={p.name:sha(p) for p in (master,insert,support,product)}
+        (WORK/'motion.json').write_text(json.dumps(report,indent=2)+'\n')
+        return
     detached={n for n in external if n.startswith(('Fixed lug','Dog lug','Fixed dog','Front dog',
               'Sliding dog','CV '))}|{'primary','gearbox','Cooling run'}
     remaining={n:v for n,v in external.items() if n not in detached}
@@ -251,7 +259,7 @@ def inspect():
 
 if __name__=='__main__':
     assert bpy.app.background and __debug__
-    with (WORK/'service.log').open('w',encoding='utf8') as log:
+    with (WORK/('motion.log' if '--motion' in sys.argv else 'service.log')).open('w',encoding='utf8') as log:
         try:
             inspect()
             print('OK',file=log)

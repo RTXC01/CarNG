@@ -5,6 +5,7 @@ from PIL import Image,ImageChops
 from evidence import load,sha
 from flange_audit import geometry,service,VIEWS
 from collar_overlay import diagram
+import collar_window,collar_motion
 from collar_load import (WORK,ROOT,study,pixels,INPUTS,C,F,GRIDS,SCALES,TRIALS,np,
                          PITCH,HEIGHT,SPAN)
 
@@ -95,23 +96,51 @@ def mechanics(data,seats):
 
 def files():
     paths={p:WORK/Path(p).name for p in ASSETS.values()}
-    for stem,name in [('','flange'),('_load','load'),('_service','service'),('_seats','seats')]:
+    for stem,name in [('','flange'),('_load','load'),('_service','service'),('_seats','seats'),
+                      ('_motion','motion'),('_window','window')]:
         paths['tests/validation/collar'+stem+'.json']=WORK/(name+'.json')
     for view in VIEWS: paths['renders/collar/'+view+'.png']=WORK/(view+'.png')
     return paths
 
 
-def audit(stage):
+def baseline(master,files,mesh,maps):
+    """Tie both alternatives to the same parent evidence before publishing."""
+    assert master==mesh['master']
+    for name,target in [('TRANSFER',mesh['transfer']),('SADDLE',mesh['saddle']),
+                        ('FLANGE',maps['small']['product'])]:
+        assert files[f'blender/production/STRATOS_{name}.blend']==target,name
+    for suffix in ('','_load','_service'):
+        path=f'tests/validation/flange{suffix}.json'
+        assert files[path]==sha(path),path
+
+
+def motion_check(report,record):
+    assert report['files']==record['files'] and report['sequence']==collar_motion.schedule()
+    assert report['sites'].keys()==record['access'].keys()
+    for site in report['sites'].values():
+        for field,lower in [('bore',40),('driver',50),('socket',100),('opposed',32799),('socket_shank',1590)]:
+            assert site[field+'_um']>=lower
+        for field in ('fore_shaft','aft_shaft','rotating_nut','aft_bar','fore_bar'):
+            assert site[field][0]>=470
+    assert report['sites']['lower_0']['fore_bar']==[470,'Bulkhead.009']
+
+
+def audit(stage,*,parent_evidence=None):
     paths={p:f if stage else ROOT/p for p,f in files().items()}
     m,record,maps,data=[load(paths['tests/validation/collar'+s+'.json']) for s in ('','_service','_seats','_load')]
     for key,p in ASSETS.items(): assert m[key]==sha(paths[p])
     parent=load('tests/validation/flange.json')
+    if parent_evidence is not None:
+        baseline(parent_evidence['master_sha256'],parent_evidence['files'],m,maps)
     for field in ('master','saddle','transfer','roots','access'): assert m[field]==parent[field]
     for a,b in zip(m['joints'],parent['joints'],strict=True):
         assert a['max_error_um']<.25
         assert max(abs(np.array(a['bore_mm'])-b['bore_mm']))<.00002
         assert a==dict(b,max_error_um=a['max_error_um'],bore_mm=a['bore_mm'])
     fit(m,record,maps,load('tests/validation/flange_service.json'))
+    motion_check(load(paths['tests/validation/collar_motion.json']),record)
+    window=load(paths[collar_window.PATH])
+    collar_window.validate(window,paths['tests/validation/collar_seats.json'])
     for key in ('service','seats'):
         assert data[key]==sha(paths['tests/validation/collar_'+key+'.json'])
     mechanics(data,maps)
@@ -125,10 +154,13 @@ def audit(stage):
                 assert im.size==(1200,900)
                 im.verify()
     if stage:
+        assert (WORK/'motion.log').read_text(encoding='utf8').strip()=='OK'
         assert (WORK/'service.log').read_text(encoding='utf8').splitlines()[-3:]==['blocked','bench','OK']
         assert (WORK/'run.log').read_text(encoding='utf8').splitlines()[-9:]==VIEWS[:8]+['OK']
         sys.path.insert(0,str(ROOT/'builds/solver'))
-        try: assert study(True)==data
+        try:
+            assert study(True)==data
+            assert collar_window.study(True)==window
         finally: sys.path.pop(0)
     paths['tests/test_collar.py']=ROOT/'tests/test_collar.py'
     return {p:sha(f) for p,f in paths.items()}
@@ -146,9 +178,9 @@ if __name__=='__main__':
             assert a.pop(field)==sha(WORK/Path(ASSETS[field]).name)
             b.pop(field)
         assert a==b
-        for name in ('service','seats'):
+        for name in ('service','seats','motion'):
             a,b=load(WORK/(name+'.json')),load('tests/validation/collar_'+name+'.json')
-            if name=='service':
+            if name in ('service','motion'):
                 for r in (a,b): r['files'].pop('STRATOS_COLLAR.blend')
             else:
                 for r in (a,b): r['collar'].pop('product')

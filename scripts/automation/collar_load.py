@@ -51,7 +51,7 @@ def pixels(land):
     return mask
 
 
-def lands_at(land,bands,grid,center):
+def lands_at(land,bands,grid,center,*,patches=None):
     """Partition occupied X columns, then occupied radial rows on each half.
     Average the two beam shape functions and the radial lever at every pixel.
     """
@@ -71,6 +71,7 @@ def lands_at(land,bands,grid,center):
             for rows in np.array_split(np.unique(v[half]),count//2):
                 active=(v>=rows[0])&(v<=rows[-1])
                 a,b=(np.stack([u[active],v[active]])-319.5)*25e-6
+                if patches is not None: patches.append((a,b))
                 left=np.searchsorted(grid,a+center)-1
                 t=(a+center-grid[left])/dx
                 pair=np.zeros((len(grid),2))
@@ -204,9 +205,9 @@ def contacts(a,lands,bands,diameter):
     return T,Cadd,H,np.array(areas),np.array(radii),area,face_area,start
 
 
-def run(a,contact,centroid,sign,trial):
+def run(a,contact,centroid,sign,trial,*,inputs=None):
     T,Cadd,H,areas,radii,area,face_area,start=contact
-    temp,scatter,fit,fraction=TRIALS[trial]
+    temp,scatter,fit,fraction=TRIALS[trial] if inputs is None else inputs
     n=a['n']
     rhs=np.zeros(a['A'].shape[0])
     for i,share in enumerate((fraction,1-fraction)):
