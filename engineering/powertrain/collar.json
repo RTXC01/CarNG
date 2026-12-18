@@ -1,0 +1,12 @@
+{
+  "status": "Phase 03 alternative to flange.json hardware only. SI units. No thread or proof rating.",
+  "radius": 0.0076,
+  "thickness": 0.0016,
+  "bevel": 0.00021,
+  "socket_gap": 0.0004,
+  "bar_half_span": 0.045,
+  "bar_radius": 0.005,
+  "stroke_deg": 8,
+  "trial_draw_N": 4000,
+  "core_diameter": 0.00477
+}
