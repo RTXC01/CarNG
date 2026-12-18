@@ -21,7 +21,7 @@ def build():
     steel=material('Nuts | blue steel',(.105,.142,.19),.8,.29)
     for label,s in SIDES.items():
         z=Z+s*(HALF+F['rise'])
-        def cylinder(x,r,a,b,n=32):
+        def cylinder(x,r,a,b,n=16):
             bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=b-a,
                 location=(x,Y+(a+b)/2,z),rotation=(pi/2,0,0))
             bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)
@@ -45,6 +45,8 @@ def build():
             finish(nut,f'lock_{label}_{i}',steel,.00024)
     for k in ('powertrain/flange.json','hardpoints.json'):
         bpy.data.texts.new(k).write((root/'engineering'/k).read_text())
+    for o in bpy.context.scene.objects:
+        o.modifiers['Machined edges'].segments=1
     select(rail)
     report=bake(source,product,'Flange',lambda name:F['density_alloy' if '_rail_' in name else 'density_steel'])
     report['saddle']=sha(support)
@@ -148,7 +150,7 @@ def inspect(r):
             assert max(map(abs,seats))<1
             r['joints'].append(dict(row=label,x_mm=round(x*1000,4),bore_mm=clear,
                 face_pairs=len(seats),max_error_um=round(float(max(map(abs,seats))),4),
-                protrusion_mm=round(1000*(max(screw[:,1])-max(nut[:,1])),4)))
+                protrusion_mm=round(float(1000*(max(screw[:,1])-max(nut[:,1]))),4)))
             for d,tag in [(-1,'fore'),(1,'aft')]:
                 # 80 mm straight access from the bearing face, including a
                 # complete 42 mm fastener retraction inside the same prism.
