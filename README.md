@@ -7,7 +7,7 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 Inspect the [bolted idler flanges](docs/FLANGE.md) and [tool paths](renders/flange/access.png). Open the [editable rails](blender/master/STRATOS_FLANGE_SOURCE.blend) or the [production set](blender/production/STRATOS_FLANGE.blend) at the saved transfer coordinates. The trial remains sensitive to bolt load spread and lost adhesive.
 
-To recheck just this addition against the committed assemblies, run the commands below. Inspect all ten views and the overlay. Use the same Blender, Python, Windows fonts and solver as the saddle.
+To recheck just this addition against the committed assemblies, run the commands below. Inspect all ten views and the overlay. Use the same Blender, Python, Windows fonts and solver as the saddle. The flange replay permits up to 1e−12 J absolute variation in the work residual across BLAS thread settings. All other fields must match exactly.
 
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS=1

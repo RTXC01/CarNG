@@ -22,6 +22,12 @@ The [projection](../renders/flange/access.png) uses 16 mm square access over 80 
 2. With the primary absent, sweep the relieved driver and socket over 42 mm at each station. Hold the head while the nut and socket leave aft. Withdraw the driver and pull the screw forward. All 40 straight sweeps clear. Fasteners start 2 µm off their seats to exclude intended bearing contact. Reverse this path for assembly. No ratchet handle, torque application, helical thread motion or actual unlocking has been proved.
 3. For cover separation remove the saddle, all ten cross screws, eight internal ties and released adhesive. Each 21-part pack includes both cast rail extensions. With a 2 µm initial separation, each pack clears the opposite pack and three stationary rotors over 90 mm in isolation. Against vehicle geometry the fore pack reaches the fixed dog at 34.000 mm and cooling run at 76.311 mm. The aft pack meets the gearbox and CV register at the initial 0.002 mm. Disconnect these interfaces first. Still verify handling, seal release, disconnection order and removal of the cassette as a unit.
 
+### Disconnected states and tool handles
+
+The [service record](../tests/validation/flange_service.json) enumerates 41 disconnected objects. In addition to the primary, gearbox and interfering cooling run, suppress both sets of twelve dog lugs, both flanges, the sliding sleeve and front dog input. Disconnect the CV boot, housing, register, six sockets and stub. With these groups absent, the updated 90 mm sweeps clear both ways. This tests the resulting state. The motions needed to disconnect those groups are still unverified.
+
+At each station bound a handle by a 105 mm radius disk at the end of the extension, 12 mm thick and swept through the same 42 mm tool travel. All twenty full-turn envelopes reach a cover. A restricted outward stroke uses a 60 mm radius disk centered 45 mm radially out from the screw axis. All rear and upper front envelopes clear with the groups above disconnected. The five lower front envelopes overlap the belly pan and Bulkhead.009. Keep the bench sequence. The envelopes are conservative and do not establish the available ratchet angle or hand clearance.
+
 ## Revised load model
 
 The [calculation](../scripts/automation/flange_load.py) reuses the saddle's bending plates, rigid carrier feet, three applied bearing couples, return springs, curved walls, adhesive, eight ties, four toes and two unilateral shoe seats. A 55/45 fore/aft split is the main hypothesis. Positive and negative denote torque senses. In all six intact controls without the rails, pad and shoe forces, displacements, tilts and peak tractions reproduce the earlier saddle results at report precision.
@@ -43,6 +49,14 @@ These provisional reference stresses are assumptions for sizing. No material gra
 | Aluminum under nut | 4.75 mm hex apothem outside same relief | 200 MPa | 6.32 kN |
 
 The hot maximum across the grids is 8.919 kN. With 15% positive assembly scatter it reaches 9.820 kN, giving 489 MPa axial, 262 MPa thread shear, 218 MPa under the head and 311 MPa under the nut. Subtracting hot differential expansion demand from the 6.319 kN controlling limit and dividing by 1.15 gives a preliminary 3.334 kN installation ceiling before drive load. Its loaded hot peak still reaches 6.753 kN. A 2.800 kN draw trial leaves 180 N at the hot high-scatter corner with nominal fit. Adding proud fit overloads that seat by 1.198 kN. Recessed fit at the cold low-scatter corner loses compression. **No preload specification is approved.** Increase supported bearing area and resolve machining tolerances before setting a torque.
+
+### Local pressure on the baked seats
+
+The 180 N result above covers nominal average area only. At each of the ten bolts, intersect the actual coplanar fore head and aft nut triangles with the corresponding rail face on 50 and 25 µm sample grids. All twenty areas change by less than 0.1 mm² on refinement. The finer overlap is about 57.92 mm² at the head and 40.72 mm² at the nut. Those measured flats differ from the conservative inscribed areas used for the average load limits.
+
+Recover the relative rotation at the root by integrating the film rotation or the free lip rotation over each loaded patch. Include bare edge reactions. Add bending slope at the bolt line from all three signed reaction channels on both cantilevers. Split the relative tilt equally between the seats and hold the fastener square. Use a compression-only foundation of stiffness E divided by 14 mm under each sampled land. Adjust the common indentation until the integrated pressure equals the solved bolt tension. Record the worst peak on each side, its engaged fraction and pressure centroid for each hardware run. This one-way elastic check omits bolt bending, contact moment feedback, local yielding and permanent indentation.
+
+For the fine-grid damaged positive case at 2.8 kN target draw, full pitch and high hot scatter, the lower center nut reaches **219.35 MPa** with nominal fit. Proud fit raises it to 255.89 MPa. In the cold low-scatter case the peak is 262.74 MPa. With recessed fit it rises to 275.52 MPa and only 64% of the land carries pressure. All four exceed the trial 200 MPa reference. Do not select a torque from the nominal area reserve.
 
 ## Decision evidence
 

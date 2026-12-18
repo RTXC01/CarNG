@@ -103,3 +103,7 @@ Located the intact torque peaks on the idler flats and lower output edge. At deb
 GPT-6.2 Sol scored a9e1552 at 8.7/10. At ec1604e separated bolt and face resultants with two flexible roots. Tested both load widths with damage, temperature, scatter, fit and clamp loss. Added nominal proof, thread shear and seat pressure checks. The hot nut seat exceeds its trial limit. The earlier 132 cases are superseded by [396 cases](FLANGE.md). Keep Phase 03 open.
 
 Built original service tooling. The sharp bit met the beveled corners. Relieving it resolved all ten entries. Swept both packs against stationary rotors, the opposite pack and external obstacles. Inspected primary interference and bench removal renders. The native BeamNG connector was no longer listed after the earlier successful checks. No change to deployment or simulation state was requested in review.
+
+## 2026-12-18 · Final review corrections
+
+The second and final GPT-6.2 Sol review scored 562798c at 9.0/10. At 2ae0618 added twenty measured seat footprints, recovered pressure under tilted rail roots, tested handle envelopes with 41 objects disconnected and isolated the BLAS summation tolerance. The 100 µm seating grid changed one area by 0.505 mm². Refined to 50 and 25 µm. Both new service renders matched the previous RGB pixels. No changes to the saved master, production geometry or vehicle state. Do not select a torque from this study. No third review.

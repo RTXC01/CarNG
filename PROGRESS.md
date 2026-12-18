@@ -2,6 +2,8 @@
 
 ## Phase 03 · Bolted perimeter at the idler
 
+The second and final GPT-6.2 Sol review scored 562798c at 9.0/10. Checkpoint 2ae0618 corrects the three remaining findings. The [mesh pressure check](docs/FLANGE.md) exceeds the trial nut-seat limit even at nominal hot fit on the reduced draw. The earlier 180 N reserve applies to nominal average area only. The [disconnected state](tests/validation/flange_service.json) clears both cover sweeps. Lower front handle envelopes still overlap the belly pan and bulkhead. Replay allows 1e−12 J variation only for the work diagnostic. All 84 tests and the default-thread flange replay passed. No third review.
+
 Resumed clean 63808e6. Checkpoints deb7b9b, aefcf19, 1122508 and 6bf3bcf add the [editable rails](blender/master/STRATOS_FLANGE_SOURCE.blend), [production assembly](blender/production/STRATOS_FLANGE.blend), [installed view](renders/flange/assembly.png), [service overlay](renders/flange/access.png) and [396 joint cases](docs/FLANGE.md). Preserve the vehicle master e1eb1eba, original transfer and saddle, rear-mid V8 and gearbox, styling and hardpoints.
 
 Two Blender builds matched all 24 part digests and nine RGB images. Two further service renders matched independently. The 8,216 triangles add 0.504 kg. Five front tool paths cross the primary. Bench assembly is proposed. Blender 5.3.1 MCP inspected both libraries. Native BeamNG 0.41 responded twice at the menu with no vehicles. No deployment or simulation claim.
