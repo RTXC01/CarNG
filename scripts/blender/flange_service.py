@@ -82,14 +82,14 @@ def footprint(fastener,rail,x,z,d,s,step):
     return (mask(fastener)&mask(rail)).sum(1)
 
 
-def compact(obstacles,x,z,a,b):
+def compact(obstacles,x,z,a,b,*,left_only=False):
     """Conservative full axial travel of the bar through a centered swing."""
     from mathutils.bvhtree import BVHTree
     r=collar['bar_radius']
     half=collar['bar_half_span']
     height=max(F['tool_radius'],r+half*np.sin(np.radians(collar['stroke_deg']/2)))
     lo=np.array([x-half-r,a,z-height])
-    hi=np.array([x+half+r,b,z+height])
+    hi=np.array([x+(F['tool_radius'] if left_only else half+r),b,z+height])
     candidates={}
     for k,t in obstacles.items():
         pts=t.reshape(-1,3)
@@ -162,7 +162,8 @@ def inspect():
             outward=blocked(.060,z+s*.045))
         if collar:
             handles[key+'_'+side].update(compact=compact(obstacles,x,z,a,b),
-                                         primary_off=compact(after,x,z,a,b))
+                                         primary_off=compact(after,x,z,a,b),
+                                         toward_negative_x=compact(after,x,z,a,b,left_only=True))
     paths={}
     fault=sweep(triangles(sharp,g),{'head':after['stratos_clamp_upper_0']},-1,.042)
     assert fault=={'head':0.}
