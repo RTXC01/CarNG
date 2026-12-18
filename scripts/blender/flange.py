@@ -8,8 +8,16 @@ root=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(Path(__file__).parent),str(root/'scripts/automation')]
 from saddle import material,select,block,cut,finish,bake,geometry,master,insert,sha
 from flange_layout import F,X,Y,Z,WIDTH,HEIGHT,HALF,STATIONS,DEP,WORK,np,SIDES
-source=WORK/'STRATOS_FLANGE_SOURCE.blend'
-product=WORK/'STRATOS_FLANGE.blend'
+collar=None
+variant='FLANGE'
+if '--collar' in sys.argv:
+    collar=json.loads((root/'engineering/powertrain/collar.json').read_bytes())
+    variant='COLLAR'
+    WORK=root/'builds/collar'
+    assert max(F['head'],F['nut_radius'])<collar['radius']<F['tool_radius']
+    assert 2*collar['bevel']<collar['thickness']<.002
+source=WORK/f'STRATOS_{variant}_SOURCE.blend'
+product=WORK/f'STRATOS_{variant}.blend'
 support=root/('builds/saddle' if '--stage' in sys.argv else 'blender/production')/'STRATOS_SADDLE.blend'
 
 
@@ -36,13 +44,20 @@ def build():
                 cut(rail,cylinder(x,F['bore'],-.025,.025))
             finish(rail,'rail_'+label+'_'+tag,alloy,.00042)
         for i,x in enumerate(STATIONS):
-            screw=cylinder(x,F['head'],-DEP-.006,-DEP)
+            t=collar['thickness'] if collar else 0
+            screw=cylinder(x,F['head'],-DEP-.006,-DEP-t/2)
+            if collar:
+                cut(screw,cylinder(x,collar['radius'],-DEP-t,-DEP),'UNION')
             cut(screw,cylinder(x,F['shank'],-DEP-.001,F['grip']-DEP),'UNION')
             cut(screw,cylinder(x,.00289,-DEP-.007,-DEP-.002,6))
-            finish(screw,f'clamp_{label}_{i}',oxide,.00021)
-            nut=cylinder(x,F['nut_radius'],DEP,DEP+F['nut_depth'],6)
+            finish(screw,f'clamp_{label}_{i}',oxide,collar['bevel'] if collar else .00021)
+            nut=cylinder(x,F['nut_radius'],DEP+t/2,DEP+F['nut_depth'],6)
+            if collar:
+                cut(nut,cylinder(x,collar['radius'],DEP,DEP+t),'UNION')
             cut(nut,cylinder(x,F['thread'],DEP-.001,DEP+F['nut_depth']+.001))
-            finish(nut,f'lock_{label}_{i}',steel,.00024)
+            finish(nut,f'lock_{label}_{i}',steel,collar['bevel'] if collar else .00024)
+    if collar:
+        bpy.data.texts.new('collar.json').write((root/'engineering/powertrain/collar.json').read_text())
     for k in ('powertrain/flange.json','hardpoints.json'):
         bpy.data.texts.new(k).write((root/'engineering'/k).read_text())
     for o in bpy.context.scene.objects:

@@ -5,8 +5,8 @@ from mathutils import Vector
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(Path(__file__).parent),str(root/'scripts/automation')]
-from flange import master,insert,support,product,material,cut,sha
-from flange_layout import F,X,Y,Z,HALF,STATIONS,DEP,WORK,np,SIDES
+from flange import master,insert,support,product,material,cut,sha,WORK,collar,box_hits
+from flange_layout import F,X,Y,Z,HALF,STATIONS,DEP,np,SIDES
 from withdrawal import stroke,cylinder
 from saddle_views import studio
 
@@ -30,7 +30,8 @@ def tool(x,z,sign,relief=True):
             bm.free()
         cut(body,bit,'UNION')
     else:
-        body=pin(.0004,.044,.0079,24)
+        start=collar['thickness']+collar['socket_gap'] if collar and relief else .0004
+        body=pin(start,.044,.0079,24)
         cut(body,pin(-.001,.011,.0102/sqrt(3),6))
     return body
 
@@ -64,20 +65,38 @@ def sweep(moving,obstacles,sign,travel,start=0.):
 
 def footprint(fastener,rail,x,z,d,s,step):
     """Common area of the two flat bearing lands, sampled by radial row."""
-    coord=(np.arange(round(.012/step))+.5)*step-.006
+    lim=.008 if collar else .006
+    coord=(np.arange(round(2*lim/step))+.5)*step-lim
     u,v=np.meshgrid(coord,coord)
     def mask(tris):
         land=tris[np.all(abs(tris[:,:,1]-Y-d*DEP)<1e-6,axis=1)]
         covered=np.zeros_like(u,dtype=bool)
         for tri in land:
             p=tri[:,[0,2]]-[x,z]
-            if max(p[:,0])<-.006 or min(p[:,0])>.006: continue
+            if max(p[:,0])<-lim or min(p[:,0])>lim: continue
             p[:,1]*=s
             e=np.roll(p,-1,axis=0)-p
             c=np.array([dx*(v-b)-dy*(u-a) for (a,b),(dx,dy) in zip(p,e)])
             covered|=(c.min(0)>=-1e-14)|(c.max(0)<=1e-14)
         return covered
     return (mask(fastener)&mask(rail)).sum(1)
+
+
+def compact(obstacles,x,z,a,b):
+    """Conservative full axial travel of the bar through a centered swing."""
+    from mathutils.bvhtree import BVHTree
+    r=collar['bar_radius']
+    half=collar['bar_half_span']
+    height=max(F['tool_radius'],r+half*np.sin(np.radians(collar['stroke_deg']/2)))
+    lo=np.array([x-half-r,a,z-height])
+    hi=np.array([x+half+r,b,z+height])
+    candidates={}
+    for k,t in obstacles.items():
+        pts=t.reshape(-1,3)
+        if np.any(pts.min(0)>hi) or np.any(pts.max(0)<lo): continue
+        tree=BVHTree.FromPolygons(pts,np.arange(len(pts)).reshape(-1,3),all_triangles=True)
+        candidates[k]=(pts,tree)
+    return sorted(box_hits(candidates,lo,hi))
 
 
 def inspect():
@@ -92,6 +111,9 @@ def inspect():
     transfer,saddle,rails=part_sets
     sharp=tool(STATIONS[0],Z+HALF+F['rise'],-1,False)
     sharp.hide_render=True
+    if collar:
+        deep=tool(STATIONS[0],Z+HALF+F['rise'],1,False)
+        deep.hide_render=True
     tools={}
     for row,s in SIDES.items():
         for i,x in enumerate(STATIONS):
@@ -104,7 +126,7 @@ def inspect():
     solids={}
     for o in sc.objects:
         if o.type not in ('MESH','CURVE') or o.name in {'transfer','Service shoe','Service bolt','Service bolt.001'}: continue
-        if o in tools.values() or o==sharp: continue
+        if o in tools.values() or o==sharp or (collar and o==deep): continue
         dog=o.name.startswith(('Fixed lug','Dog lug','Fixed dog','Front dog','Sliding dog'))
         if not dog and not o.name.startswith('stratos_') and int(o.users_collection[0].name[:2])>=80: continue
         a=o.evaluated_get(g)
@@ -128,7 +150,7 @@ def inspect():
         rail=after[f'stratos_rail_{row}_{side}']
         counts=[footprint(fast,rail,x,z,d,s,h) for h in (.00005,.000025)]
         areas=[float(a.sum()*h*h) for a,h in zip(counts,(.05,.025))]
-        assert 25<areas[1]<60 and abs(areas[0]-areas[1])<.5,(key,areas)
+        assert 25<areas[1]<(140 if collar else 60) and abs(areas[0]-areas[1])<.5,(key,areas)
         lands[key+'_'+side]=dict(area_mm2=areas,rows=counts[1].tolist())
         # A complete revolution and the 42 mm tool insertion, including
         # the handle thickness. Also test a vertical, outward-only stroke.
@@ -138,6 +160,9 @@ def inspect():
             return sorted(n for n,v in obstacles.items() if cylinder(v,x,center,a,b,rad))
         handles[key+'_'+side]=dict(full=blocked(.105,z),
             outward=blocked(.060,z+s*.045))
+        if collar:
+            handles[key+'_'+side].update(compact=compact(obstacles,x,z,a,b),
+                                         primary_off=compact(after,x,z,a,b))
     paths={}
     fault=sweep(triangles(sharp,g),{'head':after['stratos_clamp_upper_0']},-1,.042)
     assert fault=={'head':0.}
@@ -187,6 +212,9 @@ def inspect():
     result=dict(files={p.name:sha(p) for p in (master,insert,support,product)},access=paths,
                 packs=cover,external=sorted(external),tool_mm=42,cover_mm=90,sharp_bit=fault,
                 lands=lands,handles=handles,detached=sorted(detached))
+    if collar:
+        result['deep_socket']=sweep(triangles(deep,g),{'nut':after['stratos_lock_upper_0']},1,.042)
+        assert result['deep_socket']=={'nut':0.}
     (WORK/'service.json').write_text(json.dumps(result,indent=2)+'\n')
     print(paths,cover,file=log,flush=True)
     for k,path in paths.items():
