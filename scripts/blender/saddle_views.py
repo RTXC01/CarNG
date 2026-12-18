@@ -12,44 +12,7 @@ def render(work,product,insert,master,log):
         o.hide_render=True
         if o.name.startswith('stratos_') or o.name in ('Cassette bracket','CV housing','CV register'):
             parts[o]=o.location.copy()
-    sc.render.engine='CYCLES'
-    sc.cycles.samples=12
-    sc.cycles.use_denoising=True
-    sc.render.resolution_x=1200
-    sc.render.resolution_y=900
-    sc.render.resolution_percentage=100
-    sc.render.image_settings.file_format='PNG'
-    sc.render.film_transparent=False
-    sc.view_settings.view_transform='AgX'
-    sc.view_settings.look='AgX - Medium High Contrast'
-    sc.world=bpy.data.worlds.new('Saddle studio')
-    sc.world.use_nodes=True
-    nt=sc.world.node_tree
-    bg=nt.nodes.get('Background')
-    mix=nt.nodes.new('ShaderNodeMixRGB')
-    mix.inputs[1].default_value=(.32,.42,.55,1)
-    mix.inputs[2].default_value=(.024,.033,.053,1)
-    nt.links.new(nt.nodes.new('ShaderNodeLightPath').outputs['Is Camera Ray'],mix.inputs[0])
-    nt.links.new(mix.outputs[0],bg.inputs[0])
-    center=Vector((OUT,Y,.45))
-    def add(d,offset):
-        o=bpy.data.objects.new(d.name,d)
-        sc.collection.objects.link(o)
-        o.location=center+Vector(offset)
-        o.rotation_euler=(-Vector(offset)).to_track_quat('-Z','Y').to_euler()
-        return o
-    lights=[]
-    for loc,p,u,v,c in [((.23,-.35,.39),6,.55,.13,(1,.86,.75)),
-                          ((-.34,.26,.18),6,.4,.07,(.78,.9,1)),
-                          ((-.12,-.22,-.33),4,.5,.21,(.89,.94,1)),
-                          ((.34,.31,-.1),3,.25,.06,(1,.62,.34))]:
-        d=bpy.data.lights.new('Strip','AREA')
-        d.shape='RECTANGLE'
-        d.size,d.size_y=u,v
-        d.color=c
-        lights.append((add(d,loc),p))
-    sc.camera=cam=add(bpy.data.cameras.new('Fit'),(0,-1,0))
-    cam.data.type='ORTHO'
+    lights,cam=studio(sc,Vector((OUT,Y,.45)))
     views=dict(fork=((.8,-1,.7),.345,.45),raking=((.8,-1,.7),.345,.45),
                underside=((.6,-.9,-1),.34,.45),side=((1,0,0),.30,.45),
                released=((.5,-1,.32),.425,.394),anchor=((.28,-.45,-1),.38,.447),
@@ -74,3 +37,44 @@ def render(work,product,insert,master,log):
         sc.render.filepath=str(work/(title+'.png'))
         bpy.ops.render.render(write_still=True)
         print(title,file=log,flush=True)
+
+
+def studio(sc,center):
+    sc.render.engine='CYCLES'
+    sc.cycles.samples=12
+    sc.cycles.use_denoising=True
+    sc.render.resolution_x=1200
+    sc.render.resolution_y=900
+    sc.render.resolution_percentage=100
+    sc.render.image_settings.file_format='PNG'
+    sc.render.film_transparent=False
+    sc.view_settings.view_transform='AgX'
+    sc.view_settings.look='AgX - Medium High Contrast'
+    sc.world=bpy.data.worlds.new('Saddle studio')
+    sc.world.use_nodes=True
+    nt=sc.world.node_tree
+    bg=nt.nodes.get('Background')
+    mix=nt.nodes.new('ShaderNodeMixRGB')
+    mix.inputs[1].default_value=(.32,.42,.55,1)
+    mix.inputs[2].default_value=(.024,.033,.053,1)
+    nt.links.new(nt.nodes.new('ShaderNodeLightPath').outputs['Is Camera Ray'],mix.inputs[0])
+    nt.links.new(mix.outputs[0],bg.inputs[0])
+    def add(d,offset):
+        o=bpy.data.objects.new(d.name,d)
+        sc.collection.objects.link(o)
+        o.location=center+Vector(offset)
+        o.rotation_euler=(-Vector(offset)).to_track_quat('-Z','Y').to_euler()
+        return o
+    lights=[]
+    for loc,p,u,v,c in [((.23,-.35,.39),6,.55,.13,(1,.86,.75)),
+                          ((-.34,.26,.18),6,.4,.07,(.78,.9,1)),
+                          ((-.12,-.22,-.33),4,.5,.21,(.89,.94,1)),
+                          ((.34,.31,-.1),3,.25,.06,(1,.62,.34))]:
+        d=bpy.data.lights.new('Strip','AREA')
+        d.shape='RECTANGLE'
+        d.size,d.size_y=u,v
+        d.color=c
+        lights.append((add(d,loc),p))
+    sc.camera=cam=add(bpy.data.cameras.new('Fit'),(0,-1,0))
+    cam.data.type='ORTHO'
+    return lights,cam

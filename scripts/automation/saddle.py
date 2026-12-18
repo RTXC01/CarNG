@@ -21,7 +21,7 @@ for label,fraction in [('share_low',.5015),('share_high',.5025)]:
 TRIALS['soft_seat']=TRIALS['stiff_seat']=TRIALS['fork']
 
 
-def section(corner,shear=True,span=.1,steps=128,*,seats=False):
+def section(corner,shear=True,span=.1,steps=128,*,seats=False,components=False):
     """Unit-width end flexibility. Frame axes radial, aft and CCW rotation.
     Transfer end resultants to the film mid-plane before adding flexibilities.
     """
@@ -56,6 +56,9 @@ def section(corner,shear=True,span=.1,steps=128,*,seats=False):
     flex=film+sum(halves)
     # Aft minus fore, w and radial gradient are positive outwards on each plate.
     B=np.array([[0,-d,0,d],[1,r,1,r],[0,1,0,1]])
+    if components:
+        assert shear and not seats
+        return B,sum(halves),film
     inv=np.linalg.inv(flex)
     if not shear:
         inv[:]=0
@@ -98,7 +101,7 @@ def contact(flex,over):
     raise ArithmeticError('No feasible contact set')
 
 
-def discretize(mm,corner):
+def discretize(mm,corner,*,intervals=None):
     from scipy.sparse import block_diag,coo_matrix
     pads=[]
     def capture(pts,grid,tr):
@@ -126,6 +129,10 @@ def discretize(mm,corner):
             assert min(step)>0
             wt=(np.r_[step,0]+np.r_[0,step])/2
             strips.extend((edge[i],axis,np.sign(end),w) for i,w in zip(ids,wt))
+            if intervals is not None:
+                v=xy[ids,1-axis]
+                limits=np.r_[v[0],(v[1:]+v[:-1])/2,v[-1]]
+                intervals.extend((axis,np.sign(end),a,b) for a,b in zip(limits,limits[1:]))
             if axis==1 and end<0:
                 # Tributary lengths within the 64 mm gauged land.
                 xx=xy[ids,0]+CENTER[0]-X

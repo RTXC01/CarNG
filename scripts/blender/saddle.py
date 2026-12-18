@@ -138,6 +138,12 @@ def build():
     for k in ('saddle.json','hardpoints.json'):
         bpy.data.texts.new(k).write((root/'engineering'/('powertrain' if k=='saddle.json' else '')/k).read_text())
     select(fork)
+    return bake(source,product,'Saddle',lambda name:
+        P['shoe_density' if name.endswith(('fork','shoe')) else 'fastener_density'])
+
+
+def bake(source,product,atlas,density_of):
+    """Compare reopened production data with evaluated editable meshes."""
     save(source)
     g=bpy.context.evaluated_depsgraph_get()
     ref={}
@@ -156,7 +162,7 @@ def build():
     bpy.ops.object.mode_set(mode='OBJECT')
     for o in bpy.context.scene.objects:
         u=o.data.uv_layers.active
-        u.name='Saddle'
+        u.name=atlas
         for l in u.data: l.uv=(.006+.988*l.uv.x,.006+.988*l.uv.y)
     for t in list(bpy.data.texts): bpy.data.texts.remove(t)
     save(product)
@@ -180,7 +186,7 @@ def build():
         vol=bm.calc_volume(signed=True)
         assert vol>0
         bm.free()
-        density=P['shoe_density' if o.name.endswith(('fork','shoe')) else 'fastener_density']
+        density=density_of(o.name)
         record[o.name]=dict(kg=round(vol*density,6),triangles=len(data['tri']),
                             digest=hashlib.sha256(json.dumps(data).encode()).hexdigest())
     return dict(parts=record,uv=check_uv(uv),source=sha(source),product=sha(product),
