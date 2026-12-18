@@ -107,3 +107,11 @@ Built original service tooling. The sharp bit met the beveled corners. Relieving
 ## 2026-12-18 · Final review corrections
 
 The second and final GPT-6.2 Sol review scored 562798c at 9.0/10. At 2ae0618 added twenty measured seat footprints, recovered pressure under tilted rail roots, tested handle envelopes with 41 objects disconnected and isolated the BLAS summation tolerance. The 100 µm seating grid changed one area by 0.505 mm². Refined to 50 and 25 µm. Both new service renders matched the previous RGB pixels. No changes to the saved master, production geometry or vehicle state. Do not select a torque from this study. No third review.
+
+## 2026-12-18 · Continuous rail and integral collars
+
+Resumed clean 49ff28a. Checked project, game and user locations, Git 2.53.0, Python 3.14.3, Blender 5.3.1 and BeamNG 0.41.0.0.332972. About 1 GiB physical memory was free initially, 5.7 GiB virtual and 478.54 GiB disk. Used three Blender threads, one BLAS thread and batched condensation. Blender MCP inspected the untouched three-object startup scene and both new libraries. Native get_status answered twice at the menu with zero vehicles. No deployment.
+
+Checkpoints c1c0606, 8f93eba and 515f52f established the alternate hardware, identified socket and gearbox interference and added arm and beam flexibility. The one-arm envelope clears. At 4c03d1c the two-dimensional contact maps replaced preliminary radial strips. At 8c2f3cc saved the [assets and 364 cases](COLLAR.md). Kept master e1eb1eba, the plain hardware and prior evidence as controls. Reviewed ten views twice by RGB comparison and inspected the registered pressure overlay. The original socket reaches the collar and full cold clamp retention still fails. No design release.
+
+The first cross-variant comparison incorrectly required identical submicrometre seating measurements on changed parts. Replaced that check with explicit 0.25 micrometre seat and 0.02 micrometre bore-change limits. The long replay had hashed the earlier audit source before the change. Added a pre-publication check for changed scripts, engineering inputs and tests. The final staged replay, ordinary audit, image comparison and 93 tests passed.

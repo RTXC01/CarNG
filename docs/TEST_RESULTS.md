@@ -1,3 +1,9 @@
+# Phase 03 · Integral collars · 18 December 2026
+
+[Reproduction](../README.md) · [Decision and inspected views](COLLAR.md) · [Assembly measurements](../tests/validation/collar.json) · [Contact sweep](../tests/validation/collar_load.json)
+
+All 93 unit tests passed with one BLAS thread. The nine new tests cover rigid rail modes, analytic cantilever response, both moment axes, quadrature, direct versus condensed root equilibrium, artifact integrity, invalid tool and solution records and a damaged replay. The staged calculation includes 160 paired runs per hardware set, 32 shank-stiffness variants and 12 patch refinements. All 24 digests and ten RGB images matched on two builds. The one-sided handle clears the five lower-front positions and the aft gearbox restriction after removing the primary. No BeamNG spawn, dynamics or deformation claim. Cold face separation and reverse peel remain open.
+
 # Phase 03 reinforced transfer evidence ? 17 December 2026
 
 [Geometry](../tests/validation/transfer.json) and [two-plate results](../tests/validation/bond.json) passed staged and committed audits. The [study](BOND.md) records method and limits. Checked 576 flare seating rays, 288 gear-to-film pairs, 768 neighboring gear-to-flare pairs and the prior travel, joint, driver, seal and withdrawal checks. No sampled rotor clash. Rigid after-stack tip reserve remains 0.4173 mm. The [annulus check](../tests/inspect_annulus.py) found 1,440 mating face hits within 0.24 ?m. All 58 tests passed, including a face exchange and a closed-form contact case. Reviewed 21 PNGs, including alternate light and overlay. The unfastened view now moves the complete 19-piece assembly. The narrow film UVs require finishing. No BeamNG vehicle test.

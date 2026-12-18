@@ -5,6 +5,25 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
+Start with the [bearing collar trial](docs/COLLAR.md) and [pressure overlay](renders/collar/pressure.png). Use the [collared production set](blender/production/STRATOS_COLLAR.blend) or its [editable source](blender/master/STRATOS_COLLAR_SOURCE.blend) in place of the plain flanges. Retain the plain set for comparison. No torque is specified.
+
+Rebuild in order against the saved master, transfer, saddle and original flange control. Use Blender 5.3.1, Windows Arial, Python 3.14 and the same [local SciPy](docs/IDLER.md) as the previous trials. Wait for each launcher and check both logs for a final OK before proceeding. Inspect all eleven images before promotion. The standalone comparison checks regenerated geometry, service, masks and RGB values against the saved assets. The staged audit repeats the 364 cases. Keep one BLAS thread for exact solver replay.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/flange.py" -- --collar --render
+Get-Content builds/collar/run.log -Tail 9
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/flange_service.py" -- --collar --render
+Get-Content builds/collar/service.log -Tail 3
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/collar_seats.py" -- --collar
+python scripts/automation/collar_load.py --stage
+python scripts/automation/collar_overlay.py
+python scripts/automation/collar_audit.py --stage --compare
+python tests/test_collar.py -v
+~~~
+
+For an intentionally changed candidate omit `--compare` until promotion. Use the [file mapping](scripts/automation/collar_audit.py) in `files()`. The complete staged audit below also requires these collar outputs in builds/collar. The alternative uses the saved control hardware as the reference for the original seat maps.
+
 Inspect the [bolted idler flanges](docs/FLANGE.md) and [tool paths](renders/flange/access.png). Open the [editable rails](blender/master/STRATOS_FLANGE_SOURCE.blend) or the [production set](blender/production/STRATOS_FLANGE.blend) at the saved transfer coordinates. The trial remains sensitive to bolt load spread and lost adhesive.
 
 To recheck just this addition against the committed assemblies, run the commands below. Inspect all ten views and the overlay. Use the same Blender, Python, Windows fonts and solver as the saddle. The flange replay permits up to 1e−12 J absolute variation in the work residual across BLAS thread settings. All other fields must match exactly.

@@ -164,6 +164,10 @@ def main(stage):
     result['files'].update(collar_audit.audit(stage))
     path=tests+'evidence.json'
     if stage:
+        # A long replay must never publish an early digest of a changed input.
+        for file,digest in result['files'].items():
+            if file.startswith(('scripts/','engineering/','tests/test_')):
+                assert sha(file)==digest, 'Changed during replay: '+file
         assert (root/'builds/check.log').read_text().strip()=='OK'
         assert (root/'builds/build.log').read_text().strip()=='OK '+str(load(source)['objects'])
         pending[root/path]=(json.dumps(result,indent=2)+'\n').replace('\n','\r\n').encode()

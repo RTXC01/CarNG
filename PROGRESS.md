@@ -1,4 +1,12 @@
-# Checkpoint • 2026-12-18
+# Checkpoint · 2026-12-18
+
+## Phase 03 · Continuous idler rails and bearing collars
+
+Resumed clean 49ff28a. Checkpoints c1c0606, 8f93eba, 515f52f, 4c03d1c and 8c2f3cc add a [separate editable set](blender/master/STRATOS_COLLAR_SOURCE.blend), [production alternative](blender/production/STRATOS_COLLAR.blend), [installed view](renders/collar/assembly.png), [pressure overlay](renders/collar/pressure.png) and [364 coupled cases](docs/COLLAR.md). Use one flange set at a time. Preserve vehicle master e1eb1eba, rear-mid V8 and gearbox, styling and hardpoints. The original rails remain a control.
+
+All 93 tests, the staged replay and ordinary audit passed. Two Blender builds matched 24 geometry digests and ten RGB views. The 10,776-triangle assembly weighs an estimated 0.525 kg, up 0.021 kg. A single arm pointing toward negative X clears all twenty service positions with the primary absent. Keep the bench sequence. Blender 5.3.1 and native BeamNG MCP responded, game at menu with zero vehicles. No deployment.
+
+**Keep Phase 03 open.** With damaged film, positive torque and hot proud fit, the main fine-grid peak pressure drops from 217.78 to 88.46 MPa. Peak tension rises from 8.70 to 10.36 kN. The cold recessed upper split can lose all compression. Do not select a torque. Nominal damaged reversal still reaches 173.89 MPa near the lower output and 10.51 mrad at the fore idler. Next, integrate the negative-X return and shoe. Check fork and anchor clearance, real roots, collar flex, preload, thermal sealing, bearing contact and mass before freeze. See [issues](docs/KNOWN_ISSUES.md), [tests](docs/TEST_RESULTS.md) and [reproduction](README.md).
 
 ## Phase 03 · Bolted perimeter at the idler
 
