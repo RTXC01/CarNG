@@ -98,7 +98,7 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
     strips=list(partition(intervals,void,patch))
     # Keep split segments of each missing station separate for both
     # unilateral pressure coordinates.
-    bare=[(i,w) for i,w,j,lost,_ in strips if lost]
+    bare=[(i,w,j) for i,w,j,lost,_ in strips if lost]
     count=2*len(bare)
     # Each strip has a 3-vector of generalized resultants per metre.
     # Columns distribute one clamp pull or one bare edge compression.
@@ -189,6 +189,19 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
             ix,site=ix.astype(int),site.astype(int)
             ext=np.where(site<0,0,p[site-BOLTS])/patch
             film_load=film_load[ix]-np.outer(ext,inv@wall@lever)
+            # Independently reconstruct the physical slit at both bare
+            # edges from the two plate states and all local point forces.
+            bare_error=0.
+            if bare:
+                lip=(D@u).reshape(-1,4)@B.T
+                edges=np.array([[0,1,-WIDTH/2],[0,1,WIDTH/2]])
+                for a,(i,w,j) in enumerate(bare):
+                    pair=slice(6+2*a,8+2*a)
+                    line=lever*p[j-BOLTS]/patch if j>=0 else np.zeros(3)
+                    net=line-edges.T@p[pair]/w
+                    gap=R['film']+edges@(lip[i]-wall@net)
+                    bare_error=max(bare_error,max(abs(gap+motion[pair])))
+                assert bare_error<1e-10
             normal=film_load[:,1]/WIDTH
             peel=normal+6*abs(film_load[:,2])/WIDTH**2
             seam=weight_f@film_load[:,1]+sum(p[-BOLTS:])-sum(p[6:6+count])
@@ -206,7 +219,7 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
             worst=peel.argmax()
             def rnd(x): return round(float(x),6)
             data=dict(fraction=fraction,steps=steps,residual=float(residual),balance=float(max(abs(balance))),
-                work_error_J=float(error),recovery_m=float(mismatch),
+                work_error_J=float(error),recovery_m=float(mismatch),edge_error_m=float(bare_error),
                 pad_N=p[:4].round(4).tolist(),shoe_N=p[4:6].round(4).tolist(),
                 peak_mm=(abs(q[:,::3]).max(1)*1000).round(5).tolist(),
                 tilt_mrad=(np.linalg.norm(q[:,:9].reshape(2,3,3)[:,:,1:],axis=2)*1000).round(5).tolist(),
@@ -223,9 +236,10 @@ def study_grid(mm,corner,centroid,void,patch=PITCH):
             yield f'{mm}_{"void" if void else "full"}_{name}_{sign:+}',data
 
 
-def study():
-    corner=load('tests/validation/transfer.json')['case']['tangent_inset_mm']/1000
-    centroid=load('tests/validation/support.json')['cases']['fine']['summary']['centroid_mm']/1000
+def study(stage=False):
+    directory=ROOT/('builds/transfer' if stage else 'tests/validation')
+    corner=load(directory/('checked.json' if stage else 'transfer.json'))['case']['tangent_inset_mm']/1000
+    centroid=load(directory/'support.json')['cases']['fine']['summary']['centroid_mm']/1000
     cases={}
     for mm in (5,3,2):
         for void in (False,True):
@@ -240,7 +254,7 @@ def study():
 if __name__=='__main__':
     assert __debug__
     sys.path.insert(0,str(ROOT/'builds/solver'))
-    data=study()
+    data=study('--stage' in sys.argv)
     if '--stage' in sys.argv:
         (WORK/'flange_load.json').write_text(json.dumps(data,indent=2)+'\n')
     else:

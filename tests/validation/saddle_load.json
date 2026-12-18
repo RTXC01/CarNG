@@ -8867,7 +8867,7 @@
   "centroid_mm": 33.7485,
   "model": "387aff3b576e309ea575feb3372be0a00b19eaa8055334648a72dfdedb6f07d0",
   "inputs": {
-    "scripts/automation/saddle.py": "b537b7864e41ff6af8fefab8bf31149f0fe63cfab54c5383bebd737e6b3424f5",
+    "scripts/automation/saddle.py": "8b8c45dbecb7b4e85c5c4ba1608f71b2fba4cd22656e43a94032305c902951bb",
     "scripts/automation/saddle_layout.py": "8a5f84007e01dadcbe883bfb0fc1a2a7e89e78f64ce3afc0e61c24509fb8690d",
     "scripts/automation/housing.py": "49a5d0f18d9e5d31d6a828f780e1ef8fb18b3403db2888da4a0d9aa453842d4c",
     "engineering/powertrain/saddle.json": "883adac00d84be1797caa8eda3fc123c001deca6af9e45f4a09a593deb2828e2"

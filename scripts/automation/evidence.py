@@ -158,6 +158,8 @@ def main(stage):
     result['files'].update(bond_audit.audit(insert,load(response),stage))
     import saddle_audit
     result['files'].update(saddle_audit.audit(insert,load(response),stage))
+    import flange_audit
+    result['files'].update(flange_audit.audit(stage))
     path=tests+'evidence.json'
     if stage:
         assert (root/'builds/check.log').read_text().strip()=='OK'

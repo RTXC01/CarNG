@@ -1,0 +1,315 @@
+{
+  "parts": {
+    "stratos_clamp_lower_0": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "030273efd076f32db4d60157f893751735b2390c7ee8133c108891c745052749"
+    },
+    "stratos_clamp_lower_1": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "925ce1c135de6d18413367a5638a2a81cca34aeaa4063068bfea3079bd134002"
+    },
+    "stratos_clamp_lower_2": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "e707edac6ac6a01e5f648b2986517cd3a14f0ce7a09d5e246b77c759799af80b"
+    },
+    "stratos_clamp_lower_3": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "37a01a3f374efa996e1ac94eb731147f28a98d4e53fed5cd0b9c257a48e32bd1"
+    },
+    "stratos_clamp_lower_4": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "bce3f39581aea48322159138a87f3b57b9e7ac1e16cc7f30db36082a4b8ce035"
+    },
+    "stratos_clamp_upper_0": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "0c71a4dc1e05433e8eaa266b37a4791a8bf9009f7cd395567e48165ebebe459c"
+    },
+    "stratos_clamp_upper_1": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "d23cb05e43e2238f82a96b2bdcfe299d4b6965f656e441ccc3a1b1317db08ae9"
+    },
+    "stratos_clamp_upper_2": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "16b56508614691a580e839cd86f3174be355d2aa4ec010c93c4368d7b4c2ca58"
+    },
+    "stratos_clamp_upper_3": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "4638ab5c1d208c8cbcdede6d38aef418683ce249ebf13df918ad1282096d303e"
+    },
+    "stratos_clamp_upper_4": {
+      "kg": 0.011947,
+      "triangles": 324,
+      "digest": "d5b2564dc5e3591a6981e1f65c702e485329d675b2e473e9541b0a6b51ac2521"
+    },
+    "stratos_lock_lower_0": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "5ce4cf023549151f8f916aa7b3db320cc1d2f6ce3f72120d438d445ae5c0707d"
+    },
+    "stratos_lock_lower_1": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "6edbd6378776b038cc3683d583d9893c1d37c32c3e9e3a3f08f5796974abd4e7"
+    },
+    "stratos_lock_lower_2": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "3812c3b76aedbb3d0e7c6066ab15c25a9c3dd5a9b54d92a5a78d034230e9efaf"
+    },
+    "stratos_lock_lower_3": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "70ea4dab877926b5a272d4f0dd0eef8947f41eb1ab8cc444e013977d4449259e"
+    },
+    "stratos_lock_lower_4": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "842c222b9fa52246d33a24311a91676e42ae50caa78d3de74f5354af11fa4503"
+    },
+    "stratos_lock_upper_0": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "ab6ca9fb7fb471d6b5074122ec8d60d7d98a096d5e317514a96ff8ab51db9c8e"
+    },
+    "stratos_lock_upper_1": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "80149be3fba0ce195f3c8d4c7f52135643f285a36bb30ce52a47df7952c050aa"
+    },
+    "stratos_lock_upper_2": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "4668fc55755a6c90a93bba4d8d9df578b9253e4f6bec3d751b56e039fc7ce8cb"
+    },
+    "stratos_lock_upper_3": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "c6c9786a8262cd3fede152957b588157dcf47e90d6e98108d0614c5a10c2b9cd"
+    },
+    "stratos_lock_upper_4": {
+      "kg": 0.002657,
+      "triangles": 200,
+      "digest": "fa5eb4d4ce5ceba6794958f8c6906e4be8dbfdadd55872c830ed7a438fef81bd"
+    },
+    "stratos_rail_lower_aft": {
+      "kg": 0.089538,
+      "triangles": 744,
+      "digest": "fb0ac9c9c0ba86962f2e59c690aec18e07aa1baa816f52ddc2dfc0c4491d2c7f"
+    },
+    "stratos_rail_lower_fore": {
+      "kg": 0.089538,
+      "triangles": 744,
+      "digest": "093c38bbe2fda0385dee3134f734f511062d14da42df576776b601798308a78c"
+    },
+    "stratos_rail_upper_aft": {
+      "kg": 0.089538,
+      "triangles": 744,
+      "digest": "ed815a98fddb67653ef84bc1700a0ccf94d54a9cfa048ddc15b3e4866a379027"
+    },
+    "stratos_rail_upper_fore": {
+      "kg": 0.089538,
+      "triangles": 744,
+      "digest": "64c79999854aad1b22cfb17cecb8d42f7d1bba0e041d86e89493f166d8781791"
+    }
+  },
+  "uv": {
+    "area": 0.354194,
+    "minimum": 6.882025616050669e-09,
+    "overlaps": 0
+  },
+  "source": "436741618d9bc03878992a14d8d901f4d9e4f9c104b8ceb323879b19cd06abc3",
+  "product": "705d2a5728875bf896ab752ec170668225836ce8ea9ec8bc5b33964635a54532",
+  "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+  "blender": "5.3.1",
+  "saddle": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6",
+  "screened": 1022,
+  "joints": [
+    {
+      "row": "upper",
+      "x_mm": -87.0,
+      "bore_mm": [
+        0.39231,
+        0.39231,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "upper",
+      "x_mm": -59.0,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "upper",
+      "x_mm": -31.0,
+      "bore_mm": [
+        0.39231,
+        0.39231,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "upper",
+      "x_mm": -3.0,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "upper",
+      "x_mm": 25.0,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "lower",
+      "x_mm": -87.0,
+      "bore_mm": [
+        0.39231,
+        0.39231,
+        0.09807
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "lower",
+      "x_mm": -59.0,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09807
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "lower",
+      "x_mm": -31.0,
+      "bore_mm": [
+        0.39231,
+        0.39231,
+        0.09807
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "lower",
+      "x_mm": -3.0,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09807
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "row": "lower",
+      "x_mm": 25.0,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09807
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.0,
+      "protrusion_mm": 2.0001
+    }
+  ],
+  "roots": {
+    "stratos_rail_upper_fore": [
+      175,
+      0.0596,
+      0.17881
+    ],
+    "stratos_rail_upper_aft": [
+      175,
+      0.0596,
+      0.17881
+    ],
+    "stratos_rail_lower_fore": [
+      175,
+      0.14901,
+      0.26822
+    ],
+    "stratos_rail_lower_aft": [
+      175,
+      0.14901,
+      0.26822
+    ]
+  },
+  "access": {
+    "upper_0_fore": [
+      "primary"
+    ],
+    "upper_0_aft": [],
+    "upper_1_fore": [
+      "primary"
+    ],
+    "upper_1_aft": [],
+    "upper_2_fore": [
+      "primary"
+    ],
+    "upper_2_aft": [],
+    "upper_3_fore": [
+      "primary"
+    ],
+    "upper_3_aft": [],
+    "upper_4_fore": [
+      "primary"
+    ],
+    "upper_4_aft": [],
+    "lower_0_fore": [],
+    "lower_0_aft": [],
+    "lower_1_fore": [],
+    "lower_1_aft": [],
+    "lower_2_fore": [],
+    "lower_2_aft": [],
+    "lower_3_fore": [],
+    "lower_3_aft": [],
+    "lower_4_fore": [],
+    "lower_4_aft": []
+  },
+  "upper_relief_um": 849.9479,
+  "lower_relief_um": 850.0302,
+  "intrusion_detected": true
+}
