@@ -2,11 +2,13 @@
 
 ## Phase 03 · Removable output saddle
 
-Resumed clean 1051fc7. Checkpoints 043fd3b, 6f33ced, b57117e and f6e8b1e add an [editable saddle](blender/master/STRATOS_SADDLE_SOURCE.blend), [production assembly](blender/production/STRATOS_SADDLE.blend), [registered fit](renders/saddle/installed.png), [clearance diagram](renders/saddle/clearance.png) and [60 paired cases](docs/SADDLE.md). The rear-mid V8, gearbox, styling, hardpoints, vehicle master e1eb1eba and transfer assembly are unchanged.
+Resumed clean 1051fc7. Checkpoints 043fd3b, 6f33ced, b57117e and f6e8b1e add an [editable saddle](blender/master/STRATOS_SADDLE_SOURCE.blend), [production assembly](blender/production/STRATOS_SADDLE.blend), [registered fit](renders/saddle/installed.png) and [clearance diagram](renders/saddle/clearance.png). The rear-mid V8, gearbox, styling, hardpoints, vehicle master e1eb1eba and transfer assembly are unchanged.
 
-The fork carries load at the output through the removable shoe. Verified 5,002 triangles, 280 pad rays, 13 sweep volumes, nine images and the overlay. Gross mass 1.834 kg. At 55/45 on the fine grid, the largest retained displacement falls from 2.029 to 0.967 mm for positive torque and from 2.458 to 1.021 mm for negative torque. Both controls use the new curved returns. All 68 tests passed. Blender 5.3.1 and native BeamNG MCP responded. The game was at the menu with zero vehicles. No deployment.
+The first GPT-6.2 Sol review scored 4caf41f at 8.8/10. Checkpoint 3c25c1f verifies both vertical seats and the recessed film, adds matched engagement controls to the [138 paired trials](docs/SADDLE.md) and checks the regenerated diagram. Both Blender files were rebuilt and the six mesh digests and ten RGB images matched. Verified 5,002 triangles, 280 toe rays, 153 underside pairs and 13 sweep volumes. Gross mass 1.834 kg.
 
-Keep Phase 03 open. Elastic peel still reaches 174 MPa and the idler footprint exceeds 10 mrad. Next, test perimeter restraint and damaged adhesive under large displacement, fit and thermal variation, actual mounts, welds and bearing contact. Check [remaining work](docs/KNOWN_ISSUES.md) and [reproduction](README.md). Earlier estimates exclude this saddle.
+At 55/45 on the fine grid, the largest retained displacement falls from 2.072 to 0.997 mm for positive torque and from 2.458 to 1.021 mm for negative torque. Both controls include the shoe. At 50/50 positive torque the fork stays disengaged. The reverse load lifts both modeled vertical seats by about 0.67 mm. Check actual preload and gravity before relying on the assumed contact state. Blender 5.3.1 and native BeamNG MCP responded. The game was at the menu with zero vehicles. No deployment.
+
+All 72 tests, full staged replay, standalone image comparison and ordinary audit passed. Keep Phase 03 open. Elastic peel still reaches 174 MPa and the idler footprint exceeds 10 mrad. Next, test perimeter restraint and damaged adhesive under large displacement, fit and thermal variation, actual mounts, welds and bearing contact. Check [remaining work](docs/KNOWN_ISSUES.md) and [reproduction](README.md). Earlier estimates exclude this saddle.
 
 ## Previous checkpoint • 2026-12-17
 

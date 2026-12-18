@@ -69,7 +69,7 @@ python scripts/automation/saddle.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
-The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep, both housing solutions and all 60 fork cases before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest. For an accepted saddle candidate copy the two staged Blender files to the corresponding master and production directories, the ten PNGs to renders/saddle and both saddle JSON reports to tests/validation. Confirm the ordinary audit afterward.
+The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep, both housing solutions and all 138 fork cases before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest. For an accepted saddle candidate copy the two staged Blender files to the corresponding master and production directories, the ten PNGs to renders/saddle and both saddle JSON reports to tests/validation. Confirm the ordinary audit afterward.
 
 The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and the reports idler.json, support.json, housing.json, bond.json and annulus.json to tests/validation/, then the 21 PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 
