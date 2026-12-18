@@ -47,3 +47,7 @@ The separate 64 mm transfer candidate uses a 36 mm idler bore after [testing the
 ## 2026-12-16 · Cover joints
 
 Retain the primary and gearbox planes. Recess eight ties into the forward cover and tighten on the bench before installing the primary and dog hardware. Disconnect the cooling run before withdrawing the cover. The [plate trial](HOUSING.md) rules out signing off the split rim from bolt clearance alone. Prioritize a perimeter load path and outer seat reinforcement before revisiting the idler bore.
+
+## 2026-12-18 · Output support
+
+Keep the output stop removable from below. Straddle the rear joint and use the two existing negative-X service screw stations. A centered stop would intrude into the rotating CV envelope. Preserve both shaft centers and the gearbox planes. Carry forward the [four-pad trial](SADDLE.md) for a coupled restraint study. High elastic peel and footprint rotation preclude freezing the seam or assigning loaded gear clearance.

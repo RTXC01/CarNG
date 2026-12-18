@@ -81,3 +81,9 @@ Built the [bonded land and outer feet](BOND.md) through d327304. Added unilatera
 ## 2026-12-17 ? Reinforced housing review corrections
 
 GPT-6.2 Sol scored 5eb2375 at 8.8/10. At e9952a3, extended axial travel to the film and outer flares, shared the restraint radius and bound the probe to the asset hashes. Separated physical bare gap and adhesive deformation from plate movement. Rebuilt and reopened both transfer files with the revised joint input. Verified the same geometry digest and identical RGB values across all 21 views. The independent annulus check and 61 tests passed. No vehicle changes or deployment. Keep the hardware design open.
+
+## 2026-12-18 · Mechanical support at the output
+
+Resumed clean 1051fc7. Rechecked game and user paths, 511.69 GB free disk and 1,607,560 KiB available RAM. Used Python 3.14.3, local SciPy 1.18.1 with one BLAS thread, Git 2.53.0.windows.1 and Blender 5.3.1. Baseline audit and 61 tests passed. Native BeamNG 0.41.0.0.332972 MCP reported menu and zero vehicles twice. No deployment. The registered Blender CLI helper could not resolve blender. Live MCP inspected the saved libraries and final production objects. Used the project launcher for isolated Blender builds.
+
+At 043fd3b and 6f33ced established the fork around the CV, aligned the replacement shoe to the bracket and drilled the mounting stack. Corrected an empty material slot, overlapping UVs and a bridge bevel that crossed a coplanar edge. At b57117e proved triangle coverage of the descending boxes and shortened the bridge at both ends for tube clearance. Added inclined return flexibility, film shear and lift-off at the pads. At f6e8b1e promoted the inspected assets, ten images, solver regressions and full results. See [measurements and remaining risks](SADDLE.md). No change to the master or original transfer files.

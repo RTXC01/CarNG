@@ -5,7 +5,20 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [reinforced cover trial](docs/BOND.md) and [bond and carrier view](renders/transfer/lands.png). The new feet reduce rotation but raise bond stress. The housing remains open for redesign. Run `python scripts/automation/bond.py` with one BLAS thread for the 48 paired cases.
+Start with the [removable saddle](docs/SADDLE.md), [installed view](renders/saddle/installed.png) and [CV clearance](renders/saddle/clearance.png). Open the [editable fork and shoe](blender/master/STRATOS_SADDLE_SOURCE.blend) or the [production set](blender/production/STRATOS_SADDLE.blend). The output now has a second reaction path in the paired model. High tensile stress at the seam keeps the housing open.
+
+To recheck this assembly alone with the saved vehicle and transfer, use Blender 5.3.1, Windows Arial and the [local solver](docs/IDLER.md). Regeneration writes only to builds. Inspect all nine views and the clearance overlay before promoting a new candidate.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/saddle.py" -- --render
+Get-Content builds/saddle/run.log -Tail 10
+python scripts/automation/saddle_overlay.py
+python scripts/automation/saddle_audit.py --render
+python scripts/automation/saddle.py
+~~~
+
+The [reinforced cover trial](docs/BOND.md) and [bond and carrier view](renders/transfer/lands.png) describe the baseline. Run `python scripts/automation/bond.py` with one BLAS thread for the 48 paired cases.
 
 See the earlier [fastened cover study](docs/HOUSING.md), [closed cover](renders/transfer/closed.png) and [withdrawal view](renders/transfer/unfastened.png). The ties fit, but the outer seats and perimeter need more restraint. Run `python scripts/automation/housing.py` with one BLAS thread for 40 global plate cases.
 
@@ -49,10 +62,14 @@ $env:OPENBLAS_NUM_THREADS=1
 python scripts/automation/support.py --stage
 python scripts/automation/housing.py --stage
 python scripts/automation/bond.py --stage
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/saddle.py" -- --stage --render
+Get-Content builds/saddle/run.log -Tail 10
+python scripts/automation/saddle_overlay.py
+python scripts/automation/saddle.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
-The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep and both housing solutions before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest.
+The staged evidence audit requires [SciPy](docs/IDLER.md) and independently replays the coupled cases, combined sweep, both housing solutions and all 60 fork cases before updating tracked masks, render-order files and the manifest. The ordinary audit uses the saved manifest. For an accepted saddle candidate copy the two staged Blender files to the corresponding master and production directories, the ten PNGs to renders/saddle and both saddle JSON reports to tests/validation. Confirm the ordinary audit afterward.
 
 The transfer stage reads builds/STRATOS_MASTER.blend and builds/check.json. Inspect builds/transfer before running the staged evidence command. Promote both transfer binaries, checked.json as tests/validation/transfer.json and the reports idler.json, support.json, housing.json, bond.json and annulus.json to tests/validation/, then the 21 PNGs to renders/transfer along with the other reviewed assets. The committed manifest checks all of them. A transfer replay overwrites those staged outputs.
 

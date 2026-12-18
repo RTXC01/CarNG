@@ -1,4 +1,14 @@
-# Checkpoint • 2026-12-17
+# Checkpoint • 2026-12-18
+
+## Phase 03 · Removable output saddle
+
+Resumed clean 1051fc7. Checkpoints 043fd3b, 6f33ced, b57117e and f6e8b1e add an [editable saddle](blender/master/STRATOS_SADDLE_SOURCE.blend), [production assembly](blender/production/STRATOS_SADDLE.blend), [registered fit](renders/saddle/installed.png), [clearance diagram](renders/saddle/clearance.png) and [60 paired cases](docs/SADDLE.md). The rear-mid V8, gearbox, styling, hardpoints, vehicle master e1eb1eba and transfer assembly are unchanged.
+
+The fork carries load at the output through the removable shoe. Verified 5,002 triangles, 280 pad rays, 13 sweep volumes, nine images and the overlay. Gross mass 1.834 kg. At 55/45 on the fine grid, the largest retained displacement falls from 2.029 to 0.967 mm for positive torque and from 2.458 to 1.021 mm for negative torque. Both controls use the new curved returns. All 68 tests passed. Blender 5.3.1 and native BeamNG MCP responded. The game was at the menu with zero vehicles. No deployment.
+
+Keep Phase 03 open. Elastic peel still reaches 174 MPa and the idler footprint exceeds 10 mrad. Next, test perimeter restraint and damaged adhesive under large displacement, fit and thermal variation, actual mounts, welds and bearing contact. Check [remaining work](docs/KNOWN_ISSUES.md) and [reproduction](README.md). Earlier estimates exclude this saddle.
+
+## Previous checkpoint • 2026-12-17
 
 ## Phase 03 ? Reinforced transfer split
 
