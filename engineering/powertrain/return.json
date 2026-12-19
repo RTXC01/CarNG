@@ -1,0 +1,13 @@
+﻿{
+  "status": "Lower split return and stepped shoe. SI. Trial only.",
+  "start_from_shoe": -0.036,
+  "end_from_shoe": 0.114,
+  "run_in": 0.003,
+  "run_out": 0.016,
+  "drop": 0.006,
+  "depth": 0.014,
+  "root_radius": 0.002,
+  "step_from_shoe": -0.038,
+  "edge_break": 0.00055,
+  "fit_amplitude": 0.000002
+}
