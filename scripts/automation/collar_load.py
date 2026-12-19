@@ -93,7 +93,7 @@ def bearing(area,radius,diameter):
     return 1/KB+GRIP/bending*(radius@radius.T)+np.diag(DEP/(E*area))
 
 
-def assemble(mm,corner,void,sub,scale):
+def assemble(mm,corner,void,sub,scale,*,return_sections=None):
     from scipy.sparse import (block_diag,bmat,diags,kron,vstack,csr_matrix,hstack,eye)
     from scipy.sparse.linalg import splu
     intervals=[]
@@ -132,6 +132,15 @@ def assemble(mm,corner,void,sub,scale):
     ties=diags(k)
     single=K+ties+diags(np.r_[annulus(1),np.zeros(n-3)])
     plate=bmat([[single,ties],[ties,single]],format='csr')+D.T@kron(diags(intact),constants,format='csr')@D
+    # Optional variable-width sections outside the two idler rails.
+    varying=None
+    if return_sections:
+        varying=return_sections(corner,intervals)
+        changed,stiffness,_,_,_,_,_=varying
+        assert not np.intersect1d(changed,ids).size
+        rows=D[(4*changed[:,None]+np.arange(4)).ravel()]
+        correction=block_diag(list((stiffness-constants)*length[changed,None,None]),format='csr')
+        plate=plate+rows.T@correction@rows
     beam=rail(nodes,scale)
     base=block_diag((plate,beam,beam),format='csr')
     def pad(m): return hstack((m,csr_matrix((m.shape[0],size))),format='csr')
@@ -156,6 +165,12 @@ def assemble(mm,corner,void,sub,scale):
     bare_flex=EDGES@(flex-flex@ARM@root@ARM.T@flex)@EDGES.T
     seats=pad(csr_matrix(np.kron(weight,U))@D)
     vert=shoe*sum(weight**2/length)+np.ones((2,2))/1e8
+    if varying:
+        _,_,_,seat_map,flexibility,_,_=varying
+        maps=seat_map-U
+        coeff=weight[changed]**2/length[changed]
+        seats+=pad(csr_matrix(np.hstack(list(maps*weight[changed,None,None])))@rows)
+        vert+=np.einsum('i,ijk->jk',coeff,flexibility-shoe)
     # Condense only unique coordinates. Contact bands share beam DOFs.
     Rb=eye(size,format='csr')[np.arange(size)%3!=2]
     L=vstack((pad(pads),seats,bare,hstack((csr_matrix((4*nodes,2*n)),Rb))),format='csr')
@@ -169,7 +184,7 @@ def assemble(mm,corner,void,sub,scale):
     return dict(A=A,L=L,H=H,local=local,lu=lu,n=n,nodes=nodes,sub=sub,ids=ids,sites=sites,
                 lost=lost,width=width,mid=mid,delta=delta,root=root,W=W,inv=inv,B=B,
                 D=D,stress=stress,restore=restore,length=length,weight=weight,intact=intact,
-                intervals=intervals,void=void,scale=scale)
+                intervals=intervals,void=void,scale=scale,varying=varying)
 
 
 
@@ -240,6 +255,12 @@ def run(a,contact,centroid,sign,trial,*,inputs=None):
     gap=(state[ids[lost]]@a['B'].T-line[lost]@a['W'].T)@EDGES.T+R['film']
     assert np.max(abs(gap.ravel()+motion[6:start]),initial=0.)<1e-10
     film=state@a['stress'].T+np.outer(a['weight']/a['length'],a['restore']@p[4:6])
+    widths=np.full(len(film),WIDTH)
+    if a['varying']:
+        changed,_,response,_,_,seat_force,land=a['varying']
+        film[changed]=np.einsum('ijk,ik->ij',response,state[changed])
+        film[changed]+=(seat_force@p[4:6])*(a['weight'][changed]/a['length'][changed])[:,None]
+        widths[changed]=land
     untouched=a['length']-np.bincount(ids,weights=w,minlength=len(film))
     assert min(untouched)>-1e-11
     keep=untouched>1e-12
@@ -254,7 +275,8 @@ def run(a,contact,centroid,sign,trial,*,inputs=None):
     station=np.r_[centers[keep],a['mid'][~lost]]
     axial=np.r_[axis[keep],axis[ids[~lost]]]
     direction=np.r_[side[keep],side[ids[~lost]]]
-    peel=(stress[:,1]/WIDTH+6*abs(stress[:,2])/WIDTH**2)/1e6
+    width=np.r_[widths[keep],widths[ids[~lost]]]
+    peel=(stress[:,1]/width+6*abs(stress[:,2])/width**2)/1e6
     peak=peel.argmax()
     local=(axial==1)&(abs(station)<.060)
     pressure=p[start:start+len(face_area)]
@@ -278,7 +300,13 @@ def run(a,contact,centroid,sign,trial,*,inputs=None):
     demand=(tension/F['stress_area']+32*np.linalg.norm(moment,axis=1)/(np.pi*diameter**3))/1e6
     def vec(x): return np.round(x,5).tolist()
     def rnd(x): return round(float(x),6)
-    return dict(steps=steps,residual_N=round(float(residual),7),balance_N=round(float(error),7),
+    extra={}
+    if a['varying']:
+        lower=(axial==1)&(direction<0)&(station<-.08)
+        k=np.flatnonzero(lower)[peel[lower].argmax()]
+        extra=dict(output_MPa=rnd(peel[k]),output_x_mm=rnd(1000*(station[k]+X)),
+                   seat_lift_mm=vec(-1000*motion[4:6]))
+    return dict(**extra,steps=steps,residual_N=round(float(residual),7),balance_N=round(float(error),7),
         work_nJ=round(float(work)*1e9,2),recovery_pm=round(float(recovery)*1e12,3),
         tilt_mrad=vec(np.linalg.norm(q[:,:9].reshape(2,3,3)[:,:,1:],axis=2)*1000),
         peak_peel_MPa=rnd(peel[peak]),local_MPa=rnd(max(peel[local])),
