@@ -7,7 +7,7 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 Start with the [bearing collar trial](docs/COLLAR.md) and [pressure overlay](renders/collar/pressure.png). Use the [collared production set](blender/production/STRATOS_COLLAR.blend) or its [editable source](blender/master/STRATOS_COLLAR_SOURCE.blend) in place of the plain flanges. Retain the plain set for comparison. No torque is specified.
 
-Rebuild in order against the saved master, transfer, saddle and original flange control. Use Blender 5.3.1, Windows Arial, Python 3.14 and the same [local SciPy](docs/IDLER.md) as the previous trials. Wait for each launcher and check all three logs for a final OK before proceeding. Inspect all eleven images before promotion. The standalone comparison checks regenerated geometry, service, masks and RGB values against the saved assets. The staged audit repeats the 364 joint cases and 780 flexible collar cases. Keep one BLAS thread for exact solver replay.
+Rebuild in order against the saved master, transfer, saddle and original flange control. Use Blender 5.3.1, Windows Arial, Python 3.14 and the same [local SciPy](docs/IDLER.md) as the previous trials. Wait for each launcher and check all three logs for a final OK before proceeding. Inspect all eleven images before promotion. The standalone comparison checks regenerated geometry, service, masks and RGB values against the saved assets. The staged audit repeats the 364 joint cases, 780 uniform fit cases and 840 spatial fit cases. Keep one BLAS thread for exact solver replay.
 
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS=1
@@ -20,10 +20,14 @@ Get-Content builds/collar/motion.log
 blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/collar_seats.py" -- --collar
 python scripts/automation/collar_load.py --stage
 python scripts/automation/collar_window.py --stage
+python scripts/automation/collar_spatial.py --stage
 python scripts/automation/collar_overlay.py
 python scripts/automation/collar_audit.py --stage --compare
 python tests/test_collar.py -v
+python tests/inspect_collar_grid.py
 ~~~
+
+Run the separate 18-case refinement against the committed evidence after promotion. The motion report records the actual tooling settings and the digests of the probe, layout and inputs. Rerun the motion command after changing them. The 4.5 kN spatial calculation compares 48 uniform controls with the fine flexible-collar results.
 
 For an intentionally changed candidate omit `--compare` until promotion. Use the [file mapping](scripts/automation/collar_audit.py) in `files()`. The complete staged audit below also requires these collar outputs in builds/collar. The original seat maps use the saved control hardware. The combined evidence audit requires matching identities for the parent master, transfer, saddle and original flange assembly, plus identical control geometry, service and load reports. When changing a parent, validate that control and align its staged and saved copies before rebuilding both collar libraries and their reports. A scratch rebuild with different Blender file identities can be checked separately with the standalone comparisons.
 

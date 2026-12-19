@@ -41,10 +41,11 @@
     "scripts/automation/bond.py": "ed62acc7a607a37ae930c7396867589cebd17f4573b24bb0ce3952046e13ff73",
     "scripts/automation/bond_audit.py": "6227ea81eb90c4ec60a240298364949d895331e3db60ebe895e24e7ff9af5742",
     "scripts/automation/calibrate.py": "060b348e22a20bc3d0765b25f5141267adbd6bdc4f26cd053fdf40bb6045ef16",
-    "scripts/automation/collar_audit.py": "503d85c6f63fdfbb3216e6b0d98606254aedf4d762574f237defde952514bb17",
+    "scripts/automation/collar_audit.py": "59a3d70d58482fbfea7bc7f57fa110c32d21cc7e8486d482c89a7a026825d900",
     "scripts/automation/collar_load.py": "5e72d2784d484462e1d0404271b71701d825a05c469c334b52ae0caa9eeb18dd",
-    "scripts/automation/collar_motion.py": "92ec0918bbbc1f7a54e8ea471c87076826ad386da037e3f225ce3227998b37e4",
+    "scripts/automation/collar_motion.py": "b55711cd4f8f3695cade0e966bac67d6cec7a359764cd1a74e688ce242edc11d",
     "scripts/automation/collar_overlay.py": "c6c7488b02984bb3221980dbfbf6f6eb72863194917b653efcb2a6dd5eff628b",
+    "scripts/automation/collar_spatial.py": "74e265a1ffe0ba4346f664c0540e38d672017662e22747d60f1f6ec907d8f01e",
     "scripts/automation/collar_window.py": "ad7c58be634f9e569fdc82c7ba657fcf0f7c0346524760dd40e5954e5f6f17fe",
     "scripts/automation/compare.py": "cc080a6d0dbbee6141406e59e563a40fcc157260d219f25c411b30d04b9c2950",
     "scripts/automation/contracts.py": "c1217c064ae04c09c2742862f60de6abd4ed7f4052c695640694d6f5ce87310d",
@@ -190,8 +191,9 @@
     "tests/validation/collar_load.json": "3dd1d41e2ea87eaeeffad5d8a97b3cb90367c02082763275a11f22a59554a505",
     "tests/validation/collar_service.json": "1a57f8b14d422fcf03e306b934f476137fb063c5b0fc99824403e071ec8ea285",
     "tests/validation/collar_seats.json": "111b7b9a93a5a3bd4ced2bcbc37e020033afe3f89de74fc5498002ab2f9a8833",
-    "tests/validation/collar_motion.json": "7b506210d785582ea79d818e8687ac0d43ed4475499fb5c9390a84e85353492e",
+    "tests/validation/collar_motion.json": "407c1752034695336ff88c19519a574774726e0589381e1ea629a76649ac1fb5",
     "tests/validation/collar_window.json": "3b49c491e384e8302e4f3b30f599a7a98ada1995cc710822c0e221662b899283",
+    "tests/validation/collar_spatial.json": "55f83d13213b28b125166c9170262cf94dbe2f0afccd77003debda6b9a86fcdf",
     "renders/collar/detail.png": "82919f97a408be732ef9744988b0e4916d47509a4e37a7ecc322b154e22803be",
     "renders/collar/raking.png": "0ec30c87c137470c8eb231ee48d3a75481dbcfdfa4f075347c156b32e0a7a95a",
     "renders/collar/nuts.png": "db878e8d8cbf67d2f737a3a786b42378d229badc01962357f86a31492c832609",
@@ -203,6 +205,6 @@
     "renders/collar/blocked.png": "83851a8d9c3776b316a1a046a8e5e52976ab1c46b90fda213ef86a5ae6bdb6a0",
     "renders/collar/bench.png": "942ce52613c636f9978e5f411a75ce704203c542ffe25cf6d1515ae63996fdd5",
     "renders/collar/pressure.png": "bd596c566bcb8d651affe8e8d28831dc464460f7f86cc4b25101111fc9ea7121",
-    "tests/test_collar.py": "9689c3b9b6dd7e73f491581fe94ad58e0b4165836893e36c714195b21c37be23"
+    "tests/test_collar.py": "c95cce2807ded6ccb0add8d3d9a9884aae257d17962b5094c745987113279748"
   }
 }

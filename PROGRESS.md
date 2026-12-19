@@ -1,4 +1,12 @@
-# Checkpoint · 2026-12-18
+# Checkpoint · 2026-12-19
+
+## Phase 03 · Final collar review corrections
+
+The second and final GPT-6.2 Sol review scored 5b6e158 at 9.0/10. Checkpoint 6c96f0a addresses spatial fit and stale tool evidence. The [840 spatial cases](tests/validation/collar_spatial.json) retain only 1.36 N at the worst pitch. In the [18 refinement checks](tests/inspect_collar_grid.py), a repeating ±5 micrometre wave unloads the full lower-center pitch at 24 elements even with 1.626 kN bolt tension. **Withdraw the uniform-fit reserve as a design assumption.** Keep 4.5 kN as a comparison only. No torque release. Retest the wave when redesigning the negative-X return and shoe. See [measurements](docs/COLLAR.md) and [remaining work](docs/KNOWN_ISSUES.md).
+
+The motion audit now rejects mismatched tooling inputs and probe code. A 90 mm reach and 12 mm radius failed against the fork in Blender. Both nominal sweeps reproduced the 0.470 mm minimum handle bound. The interactive Blender MCP was unavailable on this correction pass. Used the installed Blender 5.3.1 background launcher. Native BeamNG MCP responded at the menu with no vehicles. All 99 tests, the separate refinement checks, full staged replay, ordinary audit and image comparison passed. No deployment, asset changes or third review.
+
+## Earlier checkpoint · 2026-12-18
 
 ## Phase 03 · Continuous idler rails and bearing collars
 

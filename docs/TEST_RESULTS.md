@@ -1,3 +1,9 @@
+# Phase 03 · Final collar corrections · 19 December 2026
+
+The [840 spatial tests](../tests/validation/collar_spatial.json) cover ten gap fields and seven per-screw draw patterns at three temperatures with intact or damaged film and both torque directions. All 48 common controls agree with the fine uniform run to 0.00011 in the reported units. All 99 unit tests passed. Changing the handle reach, bar radius, socket clearance, probe or input fingerprint causes the motion audit to reject the earlier report. The 90 mm reach and 12 mm radius failed against the fork in Blender. Two nominal runs reproduced the saved bounds.
+
+All [18 resolution checks](../tests/inspect_collar_grid.py) passed. Under the 56 mm wave, the coarse positive reaction declines to zero at both fine seat resolutions. The lower-center screw remains in tension. This is a failing design condition captured by a passing regression test. See the [refinement table](COLLAR.md#spatial-fit-and-individual-screw-loads). No torque or game validation.
+
 # Phase 03 · Collar review corrections · 18 December 2026
 
 All 97 tests, the staged replay, ordinary audit and image comparison passed. Additional regressions check a spoke against analytic tip compliance, 780 combinations and a missing grid case, a 480-stroke indexing schedule, a deliberately coarse ratchet, separating projections, penetration and mixed master, transfer, saddle, flange and control-report identities. The [supplemental study](COLLAR.md) uses 540 factorial cases plus 240 refinements. Maximum changes between matched resolutions were 5.995 N bolt load and 0.569 MPa seat pressure. The original 364 load case outputs remain identical. The nominal helical sweep preserves 40 micrometres at the smooth bore proxy and at least 470 micrometres at the handle. No loaded thread or ratchet mechanism has been validated.

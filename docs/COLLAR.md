@@ -62,7 +62,7 @@ Keep the original reference draw displacements so changes in measured load inclu
 | 4.5 kN | 336.0 N | 8.935 kN | 81.1 MPa | 452.5 MPa | 238.5 MPa | 121 |
 | 5.0 kN | 704.3 N | 9.478 kN | 86.0 MPa | 479.4 MPa | 253.0 MPa | 97 |
 
-**Carry 4.5 kN and ±5 micrometres forward as a test point only.** This middle setting retains over ten times the minimum pitch compression of the lower setting and leaves more thread reserve than 5 kN. Establish whether the casting and assembly can maintain that fit. No continuous tolerance interval follows from five sampled gaps. Every case has at least two open points. At ±20 micrometres each draw has a condition with zero compression over an entire pitch. With hot proud fit and 5 kN, thread shear reaches 297.1 MPa with flexible collars. A matched rigid-collar run reaches 306.4 MPa. This change in modeled stiffness reverses the conclusion against the 300 MPa reference. No setting qualifies for full contact, leak tightness or torque release.
+**Use 4.5 kN and ±5 micrometres only as a control for the spatial tests below.** This middle setting retains over ten times the minimum pitch compression of the lower setting and leaves more thread reserve than 5 kN. Establish whether the casting and assembly can maintain that fit. No continuous tolerance interval follows from five sampled gaps. Every case has at least two open points. At ±20 micrometres each draw has a condition with zero compression over an entire pitch. With hot proud fit and 5 kN, thread shear reaches 297.1 MPa with flexible collars. A matched rigid-collar run reaches 306.4 MPa. This change in modeled stiffness reverses the conclusion against the 300 MPa reference. No setting qualifies for full contact, leak tightness or torque release.
 
 ### Rigid comparison at increased draw
 
@@ -83,7 +83,28 @@ for draw, gap in ((5000, 20), (4500, 5)):
         print(draw, fit, metrics(v), np.count_nonzero(np.array(v['face_N'])[1] == 0))
 ~~~
 
+## Spatial fit and individual screw loads
+
+**Reject the ±5 micrometre band as a basis for specifying 4.5 kN.** A positive pitch sum under uniform fit does not ensure support when neighboring stations are proud. The [spatial sweep](../scripts/automation/collar_spatial.py) uses the fine plate, 12 elements per pitch and 64 seat patches. The [840 results](../tests/validation/collar_spatial.json) cross both signs, intact and damaged film, −50, 0 and +100 K, ten fit fields and seven draw patterns. The reference draw is 4.5 kN per screw with a 55/45 fore/aft split of the bearing reactions. Each array lists the five lower fasteners then the five upper fasteners, ordered by increasing X. The audit compares 48 uniform cases to the preceding window calculation.
+
+* The three uniform gaps are −5, 0 and +5 micrometres. Four localized fields recess the upper or lower center to +5 micrometres. Follow a half cosine to −5 micrometres at 14 or 28 mm either side and hold the remaining lands at −5. The other fields put opposite signs across the inner and outer lines, twist this difference linearly from end to end, or apply a 56 mm wavelength cosine of amplitude 5 micrometres on both rails, centered at the idler. These are imposed fit errors, without evidence of actual production flatness.
+* Three common draws apply 85%, 100% or 115% to all screws. Two patterns alternate high and low draw with exchanged phase. Two further patterns put the lower or upper center at 85% and the other nine at 115%. No inference about correlated assembly scatter or thermal distortion follows from this sample.
+
+At 12 elements per pitch, the minimum retained compression across the 840 cases is 1.36 N. Peak screw load reaches 8.935 kN, with 81.03 MPa seat pressure and 238.50 MPa estimated thread shear as separate maxima. The controlling compression case uses intact film, reverse load, −50 K and uniform 85% draw. The middle screw on the lower row stays in tension. A wave along X moves the pressure to its neighbors.
+
+The [separate refinement test](../tests/inspect_collar_grid.py) repeats the controlling case and two controls with 96 sectors and 64 radial bins per collar. Each cell gives the summed lower-center face reactions in N for 64 and 100 seat patches respectively.
+
+| Elements per pitch | Uniform +5 µm | Local recess, 28 mm half-width | Repeating wave |
+|---|---:|---:|---:|
+| 12 | 336.86 / 337.31 | 21.14 / 21.14 | 1.3618 / 1.3516 |
+| 18 | 337.53 / 337.97 | 13.60 / 13.60 | 0.0357 / 0.0309 |
+| 24 | 336.96 / 337.39 | 13.00 / 12.99 | 0 / 0 |
+
+At 24 elements, both pressure lines report zero across the complete pitch at the stored 0.00001 N resolution. The bolt carries 1.626 kN. Do not book a positive reserve from the coarser sweep. Keep this waveform as a rejection case when revising the root, seal and lower output interface. The location and magnitude of lift remain model dependent. No manufacturing tolerance, joint strength or installed torque follows from this calculation.
+
 ## Simultaneous tool motion
+
+The motion report stores its actual tooling dimensions, assembly coordinates, mesh identities and SHA-256 digests of the input and probe files with normalized line endings. Changing the handle, tool construction or clearance algorithm invalidates the report. A Blender negative control with 90 mm handle reach and 12 mm bar radius overlapped the saddle fork. Restoring 45 mm and 5 mm reproduced the ten nominal stations.
 
 The [indexed service check](../scripts/automation/collar_motion.py) and [ten station results](../tests/validation/collar_motion.json) extend the axial insertion study. Keep the primary absent and other hardware installed. Assume a right-handed 1 mm lead, an ideal 60-tooth ratchet and a fixed counterhold. Each 6° forward stroke advances the nut and socket 1/60 mm. Hold output angle on the return. After 480 strokes the nut has moved 8 mm and clears the shank end. Continue straight to 42 mm total withdrawal. The ±4° handle envelope contains both strokes. No measured thread lead, backlash or pawl geometry is available.
 
