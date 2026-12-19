@@ -23,3 +23,16 @@ assert P['shoe_size'][2]-DROP-P['tap_depth']>.01
 
 def depth(x):
     return np.interp(x,[A,LEFT,RIGHT,B],[0,DROP,DROP,0])
+
+
+def inputs():
+    """Digest the actual builder, dimensional chain and service probes."""
+    from hashlib import sha256
+    paths=['engineering/hardpoints.json','engineering/vehicle_spec.json']
+    paths+=['engineering/powertrain/'+name+'.json' for name in
+            ('transfer','saddle','joints','return','collar','flange')]
+    paths+=['scripts/blender/'+name+'.py' for name in
+            ('saddle','saddle_views','lower_return','flange','flange_service','transfer_check')]
+    paths+=['scripts/automation/'+name+'.py' for name in
+            ('return_layout','saddle_layout','flange_layout','collar_motion','withdrawal','joints','transfer')]
+    return {f:sha256((ROOT/f).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for f in paths}

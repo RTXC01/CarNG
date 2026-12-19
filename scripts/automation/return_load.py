@@ -3,7 +3,7 @@ import sys,json
 from functools import lru_cache,partial
 from return_layout import D,CENTER,ROOT,np,depth,H,BREAK
 from saddle import E,J,T,DEPTH,R
-from collar_spatial import (load,assemble,flexible,run,compression,profiles,patterns,C,sha)
+from collar_spatial import (load,assemble,flexible,run,compression,profiles,patterns,C)
 
 WORK=ROOT/'builds/return'
 
@@ -129,10 +129,39 @@ def sensitivity():
     return cases
 
 
+def paired():
+    """Both center screws at 5 kN reference, all others at 4.5 kN."""
+    ref=load('tests/validation/flange_load.json')
+    lands=load('tests/validation/collar_seats.json')['collar']['seats']
+    cases={}
+    draw=np.full(10,4500.)
+    draw[[2,7]]=5000.
+    for sub in (12,24,36):
+        a=assemble(2,ref['corner'],False,sub,.65,return_sections=sections)
+        for bands in (64,100):
+            pads=flexible(a,lands,bands,96,64)
+            for name in ('low','high','lower_weak','upper_weak'):
+                scatter=draw*(1+.15*patterns()[name])/C['trial_draw_N']
+                for sign in (-1,1):
+                    for mode in ('wave','lower_wide','upper_wide'):
+                        gap=profiles(a['nodes'])[mode]
+                        inputs=(100 if name=='high' else -50,scatter,gap,.55)
+                        v=run(a,pads,ref['centroid'],sign,None,inputs=inputs)
+                        r=record(v)
+                        # Number of stations open along both transverse lines.
+                        face=np.array(v['face_N'])
+                        r['dry_stations']=(face.sum(2)<=1e-6).sum(1).tolist()
+                        cases[f'{sub}/{bands}/{name}/{sign}/{mode}']=r
+            print('paired',sub,bands,len(cases),flush=True)
+        del a
+    return cases
+
+
+STUDIES={'paired':paired,'sensitivity':sensitivity,'cases':study}
 if __name__=='__main__':
     assert __debug__
     sys.path.insert(0,str(ROOT/'builds/solver'))
     WORK.mkdir(exist_ok=True)
-    for name,fn in [('sensitivity',sensitivity),('cases',study)]:
-        if '--sensitivity' in sys.argv and fn is study: continue
+    for name,fn in STUDIES.items():
+        if len(sys.argv)>1 and name not in sys.argv[1:]: continue
         (WORK/(name+'.json')).write_text(json.dumps(fn(),indent=2,allow_nan=False)+'\n')

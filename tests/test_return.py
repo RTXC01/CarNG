@@ -1,0 +1,69 @@
+"""Regression, virtual-work and evidence rejection tests for the lower joint."""
+import unittest,sys
+from pathlib import Path
+from copy import deepcopy
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
+from return_audit import audit,fit,mechanics,load,REPORT,STUDIES,np
+from return_layout import A,B,LEFT,RIGHT,depth,DROP,BREAK,X
+from return_load import strip
+from saddle import section,T
+
+
+class LowerReturn(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mesh=load(REPORT)
+        cls.tables={k:load(f'tests/validation/return_{k}.json') for k in STUDIES}
+        cls.corner=load('tests/validation/flange_load.json')['corner']
+
+    def test_artifacts(self):
+        audit(False)
+
+    def test_taper(self):
+        x=[A-.001,A,(A+LEFT)/2,LEFT,X-.032,X+.032,RIGHT,(B+RIGHT)/2,B,B+.001]
+        np.testing.assert_allclose(depth(x),DROP*np.array([0,0,.5,1,1,1,1,.5,0,0]),atol=1e-14)
+        self.assertAlmostEqual(strip(self.corner,DROP)[-1],T+DROP-2*BREAK)
+
+    def test_zero_drop_matches_original(self):
+        ref=section(self.corner,seats=True)
+        for stiff in (True,False):
+            for a,b in zip(strip(self.corner,0,stiff)[:-1],ref,strict=True):
+                np.testing.assert_allclose(a,b,rtol=1e-10,atol=1e-10)
+
+    def test_work_and_rigid_shift(self):
+        for h in np.linspace(0,DROP,7):
+            k,f,u,g,r,b=strip(self.corner,h)
+            np.testing.assert_allclose(k,k.T,atol=1e-8)
+            np.testing.assert_allclose(k@[1,0,-1,0],0,atol=1e-8)
+            self.assertGreater(np.linalg.eigvalsh(g).min(),0)
+            q=np.array([.0001,.001,-.00015,.002])
+            force=f@q
+            self.assertAlmostEqual((k@q)[0],force[1])
+            self.assertAlmostEqual((k@q)[2],force[1])
+            self.assertGreater(q@k@q,0)
+            np.testing.assert_allclose(u[0],u[1,[2,3,0,1]],atol=1e-12)
+
+    def test_reject_stale_or_interfering_mesh(self):
+        for path,value in [(('inputs','scripts/blender/lower_return.py'),'old'),
+                           (('collar',),'other'),(('film_height','error_um'),[-2,0]),
+                           (('drop','stratos_fork'),{'shoe':.01}),
+                           (('packs','aft','hits'),{'idler':0.}),
+                           (('tools','sites','lower_0','fore_bar'),[0,'fork'])]:
+            m=deepcopy(self.mesh)
+            target=m
+            for key in path[:-1]: target=target[key]
+            target[path[-1]]=value
+            with self.assertRaises(AssertionError): fit(m)
+
+    def test_reject_lost_or_false_reserve(self):
+        for group,key,field,value in [
+            ('cases','step/24/64/0/-1/wave5','pitch_N',[1]*10),
+            ('paired','36/100/low/1/wave','dry_stations',[0,0]),
+            ('paired','24/64/low/-1/wave','pitch_N',[0]*10),
+            ('cases','step/12/64/1/1/nominal','peak_peel_MPa',80)]:
+            tables=deepcopy(self.tables)
+            tables[group][key][field]=value
+            with self.assertRaises(AssertionError): mechanics(**tables)
+
+
+if __name__=='__main__': unittest.main()
