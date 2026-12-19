@@ -1,7 +1,21 @@
 """Bounds for simultaneous counterhold, socket ratcheting and nut withdrawal."""
 from flange_layout import DEP,F,STATIONS,SIDES,Y,Z,HALF,np,ROOT
 import json
+from hashlib import sha256
 C=json.loads((ROOT/'engineering/powertrain/collar.json').read_bytes())
+
+
+def provenance():
+    """Keep actual runtime settings as well as normalized file digests."""
+    inputs=('engineering/powertrain/collar.json','engineering/powertrain/flange.json',
+            'engineering/hardpoints.json','engineering/vehicle_spec.json',
+            'scripts/automation/collar_motion.py','scripts/automation/flange_layout.py',
+            'scripts/blender/flange_service.py','scripts/blender/flange.py',
+            'scripts/blender/saddle.py')
+    return dict(collar=dict(C),flange=dict(F),stations_m=STATIONS.tolist(),
+                center_yz_m=[float(Y),float(Z)],half_m=float(HALF),
+                sources={p:sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+                         for p in inputs})
 
 
 def mating_gap(a,b):
@@ -58,7 +72,7 @@ def schedule(pitch=.001,teeth=60):
 
 
 def measure(after,tools):
-    report=dict(sequence=schedule(),sites={})
+    report=dict(sequence=schedule(),sites={},inputs=provenance())
     for row,s in SIDES.items():
         z=Z+s*(HALF+F['rise'])
         for i,x in enumerate(STATIONS):
@@ -86,7 +100,7 @@ def measure(after,tools):
             # Include every angle and every axial start/stop, including return
             # strokes and the final straight pull. Nut bearing begins in contact.
             for d,tag,body in ((-1,'fore',driver),(1,'aft',socket)):
-                radius=.008
+                radius=F['tool_radius']
                 start=(d*(body[:,:,1]-Y)).min()
                 assert radial(body).max()<radius
                 a,b=sorted(Y+d*np.array([start,DEP+.044+.042]))
@@ -100,7 +114,7 @@ def measure(after,tools):
             rail='stratos_rail_'+row+'_aft'
             assert abs(lock[:,:,1].min()-fixed[rail][:,:,1].max())<.25e-6
             site['rotating_nut']=box_gap({k:v for k,v in fixed.items() if k!=rail},
-                np.array([x-.008,Y+DEP-1e-6,z-.008]),np.array([x+.008,Y+DEP+.048001,z+.008]))
+                np.array([x-radius,Y+DEP-1e-6,z-radius]),np.array([x+radius,Y+DEP+.048001,z+radius]))
             report['sites'][key]=site
     return report
 

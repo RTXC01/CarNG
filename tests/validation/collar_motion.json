@@ -280,6 +280,65 @@
       ]
     }
   },
+  "inputs": {
+    "collar": {
+      "status": "Phase 03 alternative to flange.json hardware only. SI units. No thread or proof rating.",
+      "radius": 0.0076,
+      "thickness": 0.0016,
+      "bevel": 0.00021,
+      "socket_gap": 0.0004,
+      "bar_half_span": 0.045,
+      "bar_radius": 0.005,
+      "stroke_deg": 8,
+      "trial_draw_N": 4000,
+      "core_diameter": 0.00477
+    },
+    "flange": {
+      "status": "Cast split flange trial, SI. Idealized thread envelopes and nominal preloads.",
+      "pitch": 0.028,
+      "count": 5,
+      "depth": 0.014,
+      "height": 0.019,
+      "rise": 0.01,
+      "shank": 0.003,
+      "bore": 0.0034,
+      "thread": 0.0031,
+      "head": 0.0058,
+      "nut_radius": 0.00577,
+      "nut_depth": 0.006,
+      "grip": 0.036,
+      "tool_radius": 0.008,
+      "stress_area": 2.01e-05,
+      "preload_N": 6000,
+      "cte_steel": 1.2e-05,
+      "cte_alloy": 2.3e-05,
+      "density_alloy": 2700,
+      "density_steel": 7850
+    },
+    "stations_m": [
+      -0.087,
+      -0.059,
+      -0.031,
+      -0.002999999999999999,
+      0.025
+    ],
+    "center_yz_m": [
+      2.17,
+      0.5975
+    ],
+    "half_m": 0.1375,
+    "sources": {
+      "engineering/powertrain/collar.json": "840f006d0772e094b215416b5e93922749bfd3c31b9b944284be79eaf57f35bc",
+      "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
+      "engineering/hardpoints.json": "6bad3bd5f21914235719fc1a9f8104da4d116827fb54cab985ffe39d6128a78f",
+      "engineering/vehicle_spec.json": "9155cc46a560d246bf29e72267332cb815ead254ccbafb9376166f132fa16761",
+      "scripts/automation/collar_motion.py": "b55711cd4f8f3695cade0e966bac67d6cec7a359764cd1a74e688ce242edc11d",
+      "scripts/automation/flange_layout.py": "f753a31ea74c8101d3fca496682798493cfcac2c7bd3a1f53f55fe46b61acbc4",
+      "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
+      "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
+      "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104"
+    }
+  },
   "files": {
     "STRATOS_MASTER.blend": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
     "STRATOS_TRANSFER.blend": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",

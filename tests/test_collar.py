@@ -78,6 +78,41 @@ class Collar(unittest.TestCase):
         report['sites']['upper_4']['bore_um']=-1
         with self.assertRaises(AssertionError): motion_check(report,self.record)
 
+    def test_stale_tooling(self):
+        from unittest.mock import patch
+        from collar_audit import motion_check,collar_motion
+        report=load('tests/validation/collar_motion.json')
+        motion_check(report,self.record)
+        for field,value in [('bar_half_span',.090),('bar_radius',.012),('socket_gap',.001)]:
+            with patch.dict(collar_motion.C,{field:value}):
+                with self.assertRaises(AssertionError): motion_check(report,self.record)
+        for path in ('scripts/automation/collar_motion.py','scripts/blender/flange_service.py',
+                     'engineering/powertrain/collar.json'):
+            with patch.dict(report['inputs']['sources'],{path:'stale'}):
+                with self.assertRaises(AssertionError): motion_check(report,self.record)
+
+    def test_local_fit_and_draw(self):
+        import collar_spatial as sp
+        profiles=sp.profiles(61)
+        self.assertEqual(len(profiles),10)
+        for gap in profiles.values():
+            self.assertEqual(gap.shape,(244,))
+            self.assertLessEqual(max(abs(gap)),5e-6)
+        slot=profiles['lower_short'].reshape(2,61,2)
+        np.testing.assert_array_equal(slot[0,30],[5e-6]*2)
+        np.testing.assert_array_equal(slot[1],-5e-6)
+        np.testing.assert_array_equal(sp.patterns()['lower_weak'],[1,1,-1,1,1,1,1,1,1,1])
+        forces=np.zeros((2,61,2))
+        forces[0,12,1]=200
+        forces[1,60,0]=120
+        np.testing.assert_array_equal(sp.compression(forces),[100,100,0,0,0,0,0,0,0,120])
+        data=load(sp.PATH)
+        window=load('tests/validation/collar_window.json')
+        sp.validate(data,'tests/validation/collar_seats.json',window)
+        data['cases']['0/-50/-1/recess/low']['pitch_N']=[1]*10
+        with self.assertRaises(AssertionError):
+            sp.validate(data,'tests/validation/collar_seats.json',window)
+
     def test_free_rail(self):
         for n in (6,21,61):
             k=rail(n,1.)

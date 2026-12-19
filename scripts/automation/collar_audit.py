@@ -5,7 +5,7 @@ from PIL import Image,ImageChops
 from evidence import load,sha
 from flange_audit import geometry,service,VIEWS
 from collar_overlay import diagram
-import collar_window,collar_motion
+import collar_window,collar_motion,collar_spatial
 from collar_load import (WORK,ROOT,study,pixels,INPUTS,C,F,GRIDS,SCALES,TRIALS,np,
                          PITCH,HEIGHT,SPAN)
 
@@ -97,7 +97,7 @@ def mechanics(data,seats):
 def files():
     paths={p:WORK/Path(p).name for p in ASSETS.values()}
     for stem,name in [('','flange'),('_load','load'),('_service','service'),('_seats','seats'),
-                      ('_motion','motion'),('_window','window')]:
+                      ('_motion','motion'),('_window','window'),('_spatial','spatial')]:
         paths['tests/validation/collar'+stem+'.json']=WORK/(name+'.json')
     for view in VIEWS: paths['renders/collar/'+view+'.png']=WORK/(view+'.png')
     return paths
@@ -115,6 +115,8 @@ def baseline(master,files,mesh,maps):
 
 
 def motion_check(report,record):
+    assert report['inputs']==collar_motion.provenance(), 'Tooling or probe changed. Rebuild --motion.'
+    assert report['inputs']['collar']==C and report['inputs']['flange']==F
     assert report['files']==record['files'] and report['sequence']==collar_motion.schedule()
     assert report['sites'].keys()==record['access'].keys()
     for site in report['sites'].values():
@@ -141,6 +143,8 @@ def audit(stage,*,parent_evidence=None):
     motion_check(load(paths['tests/validation/collar_motion.json']),record)
     window=load(paths[collar_window.PATH])
     collar_window.validate(window,paths['tests/validation/collar_seats.json'])
+    spatial=load(paths[collar_spatial.PATH])
+    collar_spatial.validate(spatial,paths['tests/validation/collar_seats.json'],window)
     for key in ('service','seats'):
         assert data[key]==sha(paths['tests/validation/collar_'+key+'.json'])
     mechanics(data,maps)
@@ -161,6 +165,7 @@ def audit(stage,*,parent_evidence=None):
         try:
             assert study(True)==data
             assert collar_window.study(True)==window
+            assert collar_spatial.sweep(True)==spatial
         finally: sys.path.pop(0)
     paths['tests/test_collar.py']=ROOT/'tests/test_collar.py'
     return {p:sha(f) for p,f in paths.items()}
