@@ -68,18 +68,21 @@ class EndClamp(unittest.TestCase):
 
     def test_live_coarse_solver_replays_saved_equilibrium(self):
         sys.path.insert(0, str(ROOT / 'builds/solver'))
-        ref = load('tests/validation/flange_load.json')
-        idler_lands = load('tests/validation/collar_seats.json')['collar']['seats']
-        end_lands = self.seats['end_clamp']['seats']
-        a = assemble_end(5, ref['corner'], 'output', 4, 0.65, include_end_rail=True)
-        pads = flexible_end(a, idler_lands, end_lands, 16, 48, 32)
-        v = run_end(a, pads, ref['centroid'], 1, temp=0, draw_N=4000., fit=0., share=.55)
-        saved = self.tables['cases']['cases']['end16/5/4/16/output/1/nominal']
-        self.assertEqual(v, saved)
-        self.assertLess(v['residual_N'], 1e-4)
-        self.assertLess(v['balance_N'], 1e-3)
-        self.assertLess(v['work_nJ'], 1.0)
-        self.assertLess(v['recovery_pm'], 1.0)
+        try:
+            ref = load('tests/validation/flange_load.json')
+            idler_lands = load('tests/validation/collar_seats.json')['collar']['seats']
+            end_lands = self.seats['end_clamp']['seats']
+            a = assemble_end(5, ref['corner'], 'output', 4, 0.65, include_end_rail=True)
+            pads = flexible_end(a, idler_lands, end_lands, 16, 48, 32)
+            v = run_end(a, pads, ref['centroid'], 1, temp=0, draw_N=4000., fit=0., share=.55)
+            saved = self.tables['cases']['cases']['end16/5/4/16/output/1/nominal']
+            self.assertEqual(v, saved)
+            self.assertLess(v['residual_N'], 1e-4)
+            self.assertLess(v['balance_N'], 1e-3)
+            self.assertLess(v['work_nJ'], 1.0)
+            self.assertLess(v['recovery_pm'], 1.0)
+        finally:
+            sys.path.pop(0)
 
     def test_reject_tampered_overlay(self):
         im = diagram(ROOT / 'renders/end_clamp', self.mesh, self.tables['cases'], self.tables['wave'])

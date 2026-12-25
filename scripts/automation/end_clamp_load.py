@@ -547,7 +547,7 @@ def holddown_negative_control(idler_lands, end_lands, ref):
     face_area = np.concatenate([f_areas(len(gr), hi - lo) for gr, (_, _, lo, hi, _, _, _) in zip(grids, rail_specs)])
     bands = 64
     seat_mat = np.zeros((16 * bands, n_rb))
-    areas, parts = [], []
+    areas, radii, parts = [], [], []
     b_idx = 0
     rb_off = 0
     for r_id, (gr, (_, _, lo, hi, nb, _, tag)) in enumerate(zip(grids, rail_specs)):
@@ -560,11 +560,12 @@ def holddown_negative_control(idler_lands, end_lands, ref):
             for radius in (F['head'], F['nut_radius'] * np.cos(np.pi / 6)):
                 mat = mat + spokes(patches, radius, 96, 64)
             areas.append(ar)
+            radii.append(rr)
             parts.append(mat)
             seat_mat[b_idx * bands:(b_idx + 1) * bands, rb_off:rb_off + 2 * len(gr)] = sh
             b_idx += 1
         rb_off += 2 * len(gr)
-    areas = np.array(areas)
+    areas, radii = np.array(areas), np.array(radii)
     T_mat = dense_bd(np.eye(start), np.vstack([face, seat_mat]))
     Cadd = dense_bd(np.zeros((start, start)), np.diag(DEP / (E * face_area)), *parts)
     H_c = T_mat @ H_mat @ T_mat.T + Cadd
@@ -572,7 +573,6 @@ def holddown_negative_control(idler_lands, end_lands, ref):
     # Calibrate hd_draw on the coupled unloaded system (rhs=0) so the four vertical
     # M6 hold-down bolts achieve the nominal cfg['preload_N'] (2,500 N) average unloaded tension.
     draw_rail_0 = 4000.0 * (1 / KB + DEP / E * (1 / areas.sum(1) + 1 / area))
-    rhs_zero = np.zeros(A.shape[0])
     def _solve_hd(sign_val, hd_draw_m):
         rhs = np.zeros(A.shape[0])
         if sign_val != 0:
@@ -617,6 +617,19 @@ def holddown_negative_control(idler_lands, end_lands, ref):
         pressure = p[start:start + len(face_area)]
         seats_p = p[start + len(face_area):].reshape(areas.shape)
         tension = seats_p.sum(1)
+        moment = (seats_p[:, :, None] * radii).sum(1)
+        f_off, b_off = 0, 0
+        rail_bal = []
+        for r_id, (gr, (_, _, _, _, nb, _, _)) in enumerate(zip(grids, rail_specs)):
+            cnt = 2 * len(gr)
+            f_row = pressure[f_off:f_off + cnt].reshape(len(gr), 2)
+            f_off += cnt
+            mask = rows_id == r_id
+            which = slice(b_off, b_off + nb)
+            b_off += nb
+            rail_bal.append([width[mask] @ rt[mask, 0] - sum(tension[which]) + f_row.sum(),
+                             width[mask] @ rt[mask, 1] - sum(moment[which, 1]) + f_row.sum(0) @ [-OFF, OFF]])
+        assert np.max(abs(np.array(rail_bal))) < 1e-4, rail_bal
         # Check plate axial force balance on both covers!
         seam = wts @ st[:, 1] + sum(tension) - sum(pressure) - bare_p.sum()
         bal = max(abs(q[:, 0] * annulus(1)[0] + p[:4].reshape(2, 2).sum(1) + sum(pull) + seam))
@@ -722,12 +735,14 @@ def wave_field(grids, amp_m, phase):
 def draw_patterns():
     ones = np.ones(16)
     alt = np.tile([1., -1.], 8)
-    return dict(low=-ones, alternating=alt, opposite=-alt)
+    return dict(low=-ones, high=ones, alternating=alt, opposite=-alt)
 
 
 WAVE_CORNERS = {
     'cold_low': (-50, 'low'),
     'cold_alt': (-50, 'alternating'),
+    'cold_opp': (-50, 'opposite'),
+    'hot_high': (100, 'high'),
     'hot_alt': (100, 'alternating'),
     'hot_opp': (100, 'opposite'),
 }
