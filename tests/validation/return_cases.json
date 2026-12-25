@@ -5,11 +5,13 @@
     "engineering/powertrain/joints.json": "f20ddf18a721b68163d60e4cdc90fb89b2f007ad4907abd6311f87eb9396acf9",
     "engineering/powertrain/collar.json": "0344e86fc5794a538ec91a0c78289123c5672616d191a2c6c82ca6465aec0134",
     "engineering/powertrain/flange.json": "133816cc4c2c64486a4bcd014e0b887a60976bc8090ec138202a39bb68db7d24",
+    "engineering/powertrain/transfer.json": "0f3176937c4b286e533fb39c0a24180f9d4fe0ce4735097379f22cb92286fafd",
     "engineering/hardpoints.json": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a",
+    "engineering/vehicle_spec.json": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d",
     "tests/validation/collar_seats.json": "111b7b9a93a5a3bd4ced2bcbc37e020033afe3f89de74fc5498002ab2f9a8833",
     "tests/validation/flange_load.json": "ec862bf137a822fed196c8b066a9a6f8a975d26d9a863e13c7f4a950784a4a05",
     "scripts/automation/return_layout.py": "21d9efc0606ac0f7fac1a23d6eb3cb48d993a7aef5b7efa92b9abbd8f85e5cfc",
-    "scripts/automation/return_load.py": "8b8d5065e75e7aa97e110cfa15a068eb88230328c304a14ca4200d863250a9fa",
+    "scripts/automation/return_load.py": "26d618f69e3b65bcdaefbe9921701b8ce1733feeaccd5913257818927356eaec",
     "scripts/automation/collar_load.py": "fc450af9ed711288768a817faa46429bc100c6fac3e3752a44dd490ebd9bd573",
     "scripts/automation/collar_spatial.py": "74e265a1ffe0ba4346f664c0540e38d672017662e22747d60f1f6ec907d8f01e",
     "scripts/automation/collar_window.py": "ad7c58be634f9e569fdc82c7ba657fcf0f7c0346524760dd40e5954e5f6f17fe",
@@ -21,7 +23,9 @@
     "scripts/automation/bond.py": "ed62acc7a607a37ae930c7396867589cebd17f4573b24bb0ce3952046e13ff73",
     "scripts/automation/housing.py": "49a5d0f18d9e5d31d6a828f780e1ef8fb18b3403db2888da4a0d9aa453842d4c",
     "scripts/automation/support.py": "859ba9e9769077200f7aa4b9d72159f1d661cc4e765698154576720bc11f11f5",
-    "scripts/automation/transfer.py": "b19788f3b7c410767abe0ed36dbeffa24e91140c52abd259b88cae9d288c91fc"
+    "scripts/automation/transfer.py": "b19788f3b7c410767abe0ed36dbeffa24e91140c52abd259b88cae9d288c91fc",
+    "scripts/automation/section.py": "bd6b0fed6cff2d62d89ebc6d2c105e981e3021bcb80859af535ca70776812037",
+    "scripts/automation/linkage.py": "3d1b8c7924b555b4719fb9ae815e3247e503a4330bab23d02c3b1488e0c5cd0d"
   },
   "cases": {
     "stock/4/16/0/-1/nominal": {

@@ -14,10 +14,11 @@ FILES=['tests/inspect_return_grid.py','tests/validation/return.json','tests/vali
        'tests/validation/collar_seats.json','tests/validation/flange_load.json',
        'engineering/powertrain/return.json','engineering/powertrain/saddle.json',
        'engineering/powertrain/joints.json','engineering/powertrain/collar.json',
-       'engineering/powertrain/flange.json','engineering/hardpoints.json']
+       'engineering/powertrain/flange.json','engineering/powertrain/transfer.json',
+       'engineering/hardpoints.json','engineering/vehicle_spec.json']
 FILES+=['scripts/automation/'+k+'.py' for k in ('return_layout','return_load','collar_load',
         'collar_spatial','collar_window','flange_layout','flange_load','saddle','saddle_layout',
-        'joints','bond','housing','support','transfer')]
+        'joints','bond','housing','support','transfer','section','linkage')]
 
 
 STAGED={'tests/validation/return.json':WORK/'return.json',
@@ -100,6 +101,16 @@ def validate(data,stage=False):
     coarse={f'{v}/12/{t}/{s}/{m}/{p}' for v,t,s,m,p in product((0,1),TEMP,(-1,1),gaps(61),patterns())}
     cases=data['cases']
     assert len(coarse)==1428 and coarse=={k for k in cases if k.split('/')[1]=='12'}
+    expected_ref=set()
+    for v in (0,1):
+        prev={k:r for k,r in cases.items() if k.startswith(f'{v}/12/')}
+        keys={min(prev,key=lambda k:prev[k]['pitch_N'][i]) for i in range(10)}
+        for sign in (-1,1):
+            by_sign={k:r for k,r in prev.items() if int(k.split('/')[3])==sign}
+            for m in ['combined_MPa','bolt_N','dry_fraction','seat_MPa']:
+                keys.add(max(by_sign,key=lambda k:by_sign[k][m]))
+        expected_ref|={k.replace('/12/','/36/') for k in keys}
+    assert set(cases)==coarse|expected_ref
     for v in (0,1):
         for sub in (12,36):
             batch={k:r for k,r in cases.items() if k.startswith(f'{v}/{sub}/')}
@@ -109,7 +120,6 @@ def validate(data,stage=False):
             for key,r in batch.items():
                 assert len(r['pitch_N'])==10 and min(r['pitch_N'])>=0
                 assert r['bolt_N']>0 and 0<=r['dry_fraction']<=1
-                if sub==36: assert key.replace('/36/','/12/') in coarse
 
 
 if __name__=='__main__':

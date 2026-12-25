@@ -1,33 +1,33 @@
 {
   "parts": {
     "stratos_return_aft": {
-      "kg": 0.031961,
-      "triangles": 48,
-      "digest": "6f21b35110fbb37267b80e744f910c6dcc46134f94cd8186dbad1acb4da452a1"
+      "kg": 0.031921,
+      "triangles": 76,
+      "digest": "0de6e3e3a3c11cc963f1a352cd781bdb66dd9c467e7288e9a49b0069a9ba3379"
     },
     "stratos_return_film": {
       "kg": 0.000202,
       "triangles": 12,
-      "digest": "cf4151d92f5de86607bf1bb58a14885b973d51667ecbb0f5612ac137b1e1ee9b"
+      "digest": "77d5244424a4caa5b8d1d3322214b7a6794e9a142cf37aae3e528c03b563ddc0"
     },
     "stratos_return_fore": {
-      "kg": 0.031961,
-      "triangles": 48,
-      "digest": "fa0f91fb0e77f7e20cea36c79cb28b4281f2273b49b37fc161579d646c420838"
+      "kg": 0.031921,
+      "triangles": 76,
+      "digest": "931926b0f333b511652eed39b2da4047e9f4cad80f4d39ca4fbfd1433eaa4230"
     },
     "stratos_stepped_shoe": {
       "kg": 0.588167,
       "triangles": 964,
-      "digest": "7adf1ea317d55d850a5976ceb92a3191f46f01a9393fe0ffcbc3c26166f37a6d"
+      "digest": "cb21c881d3943307c079147b1646c4bfe7ef26ffb5382c7cdc5cd2e8d9a4248f"
     }
   },
   "uv": {
-    "area": 0.671333,
-    "minimum": 1.364515433976976e-07,
+    "area": 0.668559,
+    "minimum": 1.3601221482417714e-07,
     "overlaps": 0
   },
-  "source": "ea3bc811f1a75fe8d92089898cfa85e43ab7cf4407ce7facbe3122b2a3682223",
-  "product": "3fcef5fcf9d811a4e7ea7b9b4e612ab56c6ddad3cb06234f6a2f7fe399130b77",
+  "source": "06b6d284fb6686e986ab721981a45ab2e0b366ae5f040b88c7495bebce88042b",
+  "product": "a514ccc0b5819891218256a9f5af1c6effafcf8c913a353d5387955628914d03",
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "blender": "5.3.1",
@@ -44,7 +44,7 @@
     "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
     "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104",
     "scripts/blender/saddle_views.py": "7623b9a53a50d9e85ca449cf95b7dad4b1886bb52f93ddc1bd60fac1d425e89c",
-    "scripts/blender/lower_return.py": "8d59312c3d886ac8195a290d18db8298a0ea6b560fd2f2303bdaade7a47ae5d7",
+    "scripts/blender/lower_return.py": "b9369fb367ec363bfa870937f80b9cd591a73b3b934a8e7a94c78855845dffff",
     "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
     "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
     "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
@@ -86,6 +86,13 @@
           0.0,
           0.0
         ]
+      },
+      "ramp_film": {
+        "pairs": 56,
+        "error_um": [
+          0.0,
+          0.0
+        ]
       }
     },
     "stratos_return_aft": {
@@ -105,6 +112,13 @@
       },
       "film": {
         "pairs": 231,
+        "error_um": [
+          0.0,
+          0.0
+        ]
+      },
+      "ramp_film": {
+        "pairs": 56,
         "error_um": [
           0.0,
           0.0
@@ -138,7 +152,7 @@
     0.0991,
     0.0991
   ],
-  "tube_x_mm": 4.0968,
+  "tube_x_mm": 4.5218,
   "recess_mm": 0.85,
   "packs": {
     "fore": {

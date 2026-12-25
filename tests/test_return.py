@@ -46,6 +46,7 @@ class LowerReturn(unittest.TestCase):
     def test_reject_stale_or_interfering_mesh(self):
         for path,value in [(('inputs','scripts/blender/lower_return.py'),'old'),
                            (('collar',),'other'),(('film_height','error_um'),[-2,0]),
+                           (('gauges','stratos_return_fore','ramp_film','error_um'),[0,2]),
                            (('relief_mm','stratos_return_fore','shell_mm'),0.0),
                            (('relief_mm','stratos_return_aft','outboard_mm'),0.5),
                            (('relief_mm','stratos_return_fore','inboard_mm'),0.2),
@@ -85,6 +86,7 @@ class LowerReturn(unittest.TestCase):
         for edit in [lambda g: g['inputs'].__setitem__('engineering/powertrain/return.json','old'),
                      lambda g: g['cases']['1/36/-50/1/phase4/low'].__setitem__('pitch_N',[220.]*10),
                      lambda g: g['cases']['0/12/-50/-1/phase4/low'].__setitem__('dry_fraction',-0.1),
+                     lambda g: g['cases'].__setitem__('0/36/0/1/wave/low',g['cases']['0/12/0/1/wave/low']),
                      lambda g: g['cases'].pop('0/12/0/1/wave/low')]:
             bad=deepcopy(grid)
             edit(bad)

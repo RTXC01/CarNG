@@ -160,11 +160,13 @@ def paired():
 STUDIES={'paired':paired,'sensitivity':sensitivity,'cases':study}
 LOAD_FILES=['engineering/powertrain/return.json','engineering/powertrain/saddle.json',
             'engineering/powertrain/joints.json','engineering/powertrain/collar.json',
-            'engineering/powertrain/flange.json','engineering/hardpoints.json',
+            'engineering/powertrain/flange.json','engineering/powertrain/transfer.json',
+            'engineering/hardpoints.json','engineering/vehicle_spec.json',
             'tests/validation/collar_seats.json','tests/validation/flange_load.json']
 LOAD_FILES+=['scripts/automation/'+k+'.py' for k in ('return_layout','return_load',
              'collar_load','collar_spatial','collar_window','flange_layout','flange_load',
-             'saddle','saddle_layout','joints','bond','housing','support','transfer')]
+             'saddle','saddle_layout','joints','bond','housing','support','transfer',
+             'section','linkage')]
 
 
 def load_inputs():

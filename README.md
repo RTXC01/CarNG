@@ -140,13 +140,15 @@ python scripts/automation/collar_load.py --stage
 python scripts/automation/collar_window.py --stage
 python scripts/automation/collar_spatial.py --stage
 python scripts/automation/collar_overlay.py
-blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/lower_return.py" -- --collar --render
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/lower_return.py" -- --collar --stage --render
 Get-Content builds/return/run.log -Tail 10
 python scripts/automation/return_load.py
 python tests/inspect_return_grid.py --stage
 python scripts/automation/return_overlay.py
 python scripts/automation/evidence.py --stage
 ~~~
+
+As with the collar assembly, `lower_return.py --stage` binds to the staged parent `.blend` files under `builds/` and requires matching parent identities when refreshing the combined evidence manifest.
 
 The staged audit also replays the 396 flange cases. After inspection promote both Blender files from builds/flange to the corresponding master and production directories, the ten PNG views and access.png to renders/flange and flange.json and flange_load.json to tests/validation. Promote service.json as tests/validation/flange_service.json. Preserve hand edits and check the ordinary audit and unit tests after promotion.
 

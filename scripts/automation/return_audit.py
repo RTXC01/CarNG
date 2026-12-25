@@ -56,14 +56,14 @@ def fit(mesh):
     assert mesh['screened']>=1077 and mesh['intrusion_detected']
     assert mesh['drop']=={'stratos_'+n:{} for n in ('anchor_0','anchor_1','ring_0','ring_1','fork')}
     assert len(mesh['tap_roof_mm'])==2 and min(mesh['tap_roof_mm'])>10.6 and min(mesh['anchor_fit'])>.09
-    assert 4.09<mesh['tube_x_mm']<4.11 and abs(mesh['recess_mm']-.85)<.001
+    assert 4.52<mesh['tube_x_mm']<4.53 and abs(mesh['recess_mm']-.85)<.001
     assert mesh['film_channel_mm']>2.34 and mesh['bracket_end_verts']>=16
     def gauge(v,n):
         assert v['pairs']==n and len(v['error_um'])==2 and max(map(abs,v['error_um']))<1
     gauge(mesh['film_height'],33)
     for tag in ('fore','aft'):
         group=mesh['gauges']['stratos_return_'+tag]
-        for k,n in [('root',510),('seat',68),('film',231)]: gauge(group[k],n)
+        for k,n in [('root',510),('seat',68),('film',231),('ramp_film',56)]: gauge(group[k],n)
         relief=mesh['relief_mm']['stratos_return_'+tag]
         assert relief['aft_mm']>=1.499 and relief['outboard_mm']>=1.499
         assert relief['inboard_mm']>=1.4 and relief['step_wall_mm']>=2.79 and relief['shell_mm']>=.799
@@ -73,11 +73,11 @@ def fit(mesh):
     assert mesh['tools']=={k:tools[k] for k in ('sites','sequence','inputs')}
     parts=mesh['parts']
     assert set(parts)=={'stratos_'+n for n in ('return_fore','return_aft','return_film','stepped_shoe')}
-    assert sum(o['triangles'] for o in parts.values())==1072
+    assert sum(o['triangles'] for o in parts.values())==1128
     mass=sum(o['kg'] for o in parts.values())
     original=load('tests/validation/saddle.json')['parts']['stratos_shoe']['kg']
-    assert .04572<original-mass<.04575
-    assert mesh['uv']['overlaps']==0 and mesh['uv']['minimum']>0 and .67<mesh['uv']['area']<.68
+    assert .04580<original-mass<.04583
+    assert mesh['uv']['overlaps']==0 and mesh['uv']['minimum']>0 and .66<mesh['uv']['area']<.68
 
 
 def mechanics(cases,sensitivity,paired):

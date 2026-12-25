@@ -17,24 +17,73 @@ work=root/'builds/return'
 work.mkdir(exist_ok=True)
 source=work/'STRATOS_RETURN_SOURCE.blend'
 product=work/'STRATOS_RETURN.blend'
-support=root/'blender/production/STRATOS_SADDLE.blend'
-collars=root/'blender/production/STRATOS_COLLAR.blend'
+support=root/('builds/saddle' if '--stage' in sys.argv else 'blender/production')/'STRATOS_SADDLE.blend'
+collars=root/('builds/collar' if '--stage' in sys.argv else 'blender/production')/'STRATOS_COLLAR.blend'
 
 
-def loft(path,name,mat,z0=0.):
-    # Project each end plane linearly from (a, z0) to (b, z0 - DROP).
-    # Aluminum extensions use z0=0 so root and seat planes match [A,LEFT,RIGHT,B]
-    # exactly; the recessed adhesive strip uses z0=BREAK.
+def loft_film(path,name,mat):
     verts=[]
     for a,b in [(A,LEFT),(B,RIGHT)]:
         for y,z in path:
-            x=a+(b-a)*(z0-z)/DROP
+            x=a+(b-a)*(BREAK-z)/DROP
             verts.append((x-X,y,z))
     n=len(path)
     faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))]
     for i in range(n):
         j=(i+1)%n
         faces.append((i,i+n,j+n,j))
+    return _finish_loft(verts,faces,name,mat)
+
+
+def loft_return(s,name,mat):
+    """Four-station manifold return solid across [A, LEFT, RIGHT, B].
+    Top root spans [A, B] at z=0, bottom seat spans [LEFT, RIGHT] at z=-DROP,
+    and the inner film face matches stratos_return_film on both ramps and plateau.
+    """
+    radius=D['root_radius']
+    y=D['depth']
+    e=D['edge_break']
+    fillet=[(y+radius*(1-np.sin(t)),radius*(np.cos(t)-1)) for t in np.linspace(0,np.pi/2,7)]
+    sec=[(H,BREAK),(H+BREAK,0),*fillet,(y,-DROP+e),(y-e,-DROP),(H+BREAK,-DROP),(H,BREAK-DROP)]
+    cap=[(H,BREAK),(H+BREAK,0),*((u,0.) for u,_ in fillet),(y-e,0.)]
+    verts=[]
+    def add(x,pts):
+        base=len(verts)
+        for u,z in pts: verts.append((x-X,s*u,z))
+        return base
+    ia,il,ir,ib=add(A,cap),add(LEFT,sec),add(RIGHT,sec),add(B,cap)
+    faces=[]
+    n=len(sec)
+    # Middle plateau quads between LEFT and RIGHT.
+    for i in range(n):
+        j=(i+1)%n
+        faces.append((il+i,il+j,ir+j,ir+i))
+    # End ramps: exact oriented manifold closure onto the z=0 root line at A and B.
+    def ramp(c,p,flip):
+        f=[
+            (c+0,p+0,p+12),
+            (c+0,c+1,p+1,p+0),
+            (p+1,c+2,p+2),
+            (c+1,c+0,p+12,p+11),
+            (c+1,p+11,p+10,c+9),
+            (c+9,p+10,p+9),
+            (c+9,p+9,c+8),
+            (c+8,p+9,p+8),
+        ]
+        for k in range(2,8):
+            f.extend([(c+k,c+k+1,p+k+1),(c+k,p+k+1,p+k)])
+        chain=[1,9,8,7,6,5,4,3,2]
+        for u,v in zip(chain,chain[1:]):
+            f.append((p+1,c+u,c+v))
+        if flip: f=[tuple(reversed(t)) for t in f]
+        faces.extend(f)
+    ramp(ia,il,False)
+    ramp(ib,ir,True)
+    if s<0: faces=[tuple(reversed(t)) for t in faces]
+    return _finish_loft(verts,faces,name,mat)
+
+
+def _finish_loft(verts,faces,name,mat):
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata(verts,[],faces)
     mesh.update()
@@ -85,16 +134,10 @@ def build():
         cut(shoe,block((X,Y0+s*pad_ym,(pad_z0+FLOOR)/2),(pad_x,pad_w,FLOOR-pad_z0)),'UNION')
     for x in SCREWS: cut(shoe,pin(x,P['tap_radius'],BASE-.003,BASE+P['tap_depth']))
     finish(shoe,'stepped_shoe',dark,e)
-    radius=D['root_radius']
-    y=D['depth']
-    path=[(H,BREAK),(H+BREAK,0)]
-    for t in np.linspace(0,np.pi/2,7):
-        path.append((y+radius*(1-np.sin(t)),radius*(np.cos(t)-1)))
-    path.extend([(y,-DROP+e),(y-e,-DROP),(H+BREAK,-DROP),(H,BREAK-DROP)])
     for tag,s in [('fore',-1),('aft',1)]:
-        loft([(s*u,v) for u,v in path],'return_'+tag,metal,0.)
+        loft_return(s,'return_'+tag,metal)
     # Clip the recessed adhesive strip on its own [BREAK, BREAK-DROP] planes.
-    loft([(-H,BREAK),(H,BREAK),(H,BREAK-DROP),(-H,BREAK-DROP)],'return_film',film,BREAK)
+    loft_film([(-H,BREAK),(H,BREAK),(H,BREAK-DROP),(-H,BREAK-DROP)],'return_film',film)
     for f in ('return','saddle','joints'):
         bpy.data.texts.new(f+'.json').write((root/f'engineering/powertrain/{f}.json').read_text())
     select(shoe)
@@ -170,7 +213,21 @@ def inspect(report):
                 p=(x,Y0+s*H,z)
                 d=Vector((0,s,0))
                 lands.append(probe(n,p,d,.00008).y-probe(adhesive,p,-d,.00008).y)
-        gauges[n]=dict(seat=bounds(seats),root=bounds(roots),film=bounds(lands))
+        # Also verify film-to-metal matching along both inclined end ramps,
+        # and confirm neither metal half protrudes outside [A, B] or below the film.
+        ramp_lands=[]
+        for lo,hi in [(A,LEFT),(RIGHT,B)]:
+            for x in np.linspace(lo,hi,9)[1:-1]:
+                dx_h=depth(x)
+                for z in np.linspace(TOP+BREAK-dx_h+.0001,TOP+BREAK-.0001,4):
+                    p=(x,Y0+s*H,z)
+                    d=Vector((0,s,0))
+                    ramp_lands.append(probe(n,p,d,.00008).y-probe(adhesive,p,-d,.00008).y)
+                # Verify no metal inner face exists below the film ramp edge.
+                below=Vector((x,Y0+s*H,TOP+BREAK-dx_h-.0002))
+                assert not trees[n].ray_cast(below-Vector((0,s*.00008,0)),Vector((0,s,0)),.00016)[0]
+        assert solids[n][:,:,0].min()>=A-1e-6 and solids[n][:,:,0].max()<=B+1e-6
+        gauges[n]=dict(seat=bounds(seats),root=bounds(roots),film=bounds(lands),ramp_film=bounds(ramp_lands))
         # Confirm positive relief outside the two defined pads: aft of the pads
         # toward the shoe +X end, outboard in Y, inboard of the pads, and
         # horizontally from the buttress step wall to the left ramp.
@@ -277,7 +334,8 @@ def inspect(report):
     assert report['tube_x_mm']>4
     report['recess_mm']=round(float((solids[adhesive][:,:,2].min()-FLOOR)*1000),4)
     assert abs(report['recess_mm']-1000*BREAK)<.001
-    # Cover slides on bench after removing the shoe, primary, ties and clamps.
+    # Cover slides on bench with the stepped shoe retained in obstacles, after
+    # removing the primary, ties, clamps and external disconnects.
     external=set(solids)-transfer-saddle-rails-added
     detached={n for n in external if n.startswith(('Fixed lug','Dog lug','Fixed dog','Front dog',
               'Sliding dog','CV '))}|{'primary','gearbox','Cooling run'}
