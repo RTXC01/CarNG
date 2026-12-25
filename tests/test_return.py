@@ -3,7 +3,7 @@ import unittest,sys
 from pathlib import Path
 from copy import deepcopy
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
-from return_audit import audit,fit,mechanics,load,REPORT,STUDIES,np
+from return_audit import audit,fit,mechanics,grid_check,load,REPORT,STUDIES,np
 from return_layout import A,B,LEFT,RIGHT,depth,DROP,BREAK,X
 from return_load import strip
 from saddle import section,T
@@ -68,6 +68,15 @@ class LowerReturn(unittest.TestCase):
             tables=deepcopy(self.tables)
             tables[group][key][field]=value
             with self.assertRaises(AssertionError): mechanics(**tables)
+
+    def test_reject_stale_or_altered_grid(self):
+        grid=load('tests/validation/return_grid.json')
+        grid_check(grid)
+        for edit in [lambda g: g['inputs'].__setitem__('engineering/powertrain/return.json','old'),
+                     lambda g: g['cases']['1/36/-50/1/phase4/low'].__setitem__('pitch_N',[220.]*10)]:
+            bad=deepcopy(grid)
+            edit(bad)
+            with self.assertRaises(AssertionError): grid_check(bad)
 
 
 if __name__=='__main__': unittest.main()

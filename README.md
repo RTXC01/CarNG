@@ -5,7 +5,23 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [bearing collar trial](docs/COLLAR.md) and [pressure overlay](renders/collar/pressure.png). Use the [collared production set](blender/production/STRATOS_COLLAR.blend) or its [editable source](blender/master/STRATOS_COLLAR_SOURCE.blend) in place of the plain flanges. Retain the plain set for comparison. No torque is specified.
+Start with the [stepped shoe and tapered lower return](docs/RETURN.md) and [calibrated elevation overlay](renders/return/fit.png). Substitute the [stepped return production set](blender/production/STRATOS_RETURN.blend) (or [editable source](blender/master/STRATOS_RETURN_SOURCE.blend)) for `stratos_shoe` alongside the [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
+
+Rebuild the lower return candidate against the saved master, transfer, saddle and collared assemblies with one BLAS thread, Blender 5.3.1, Windows Arial, Python 3.14 and the [local SciPy](docs/IDLER.md). Inspect all nine images before promotion.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/lower_return.py" -- --collar --render
+Get-Content builds/return/run.log -Tail 10
+python scripts/automation/return_load.py
+python scripts/automation/return_overlay.py
+python tests/inspect_return_grid.py --stage
+python scripts/automation/return_audit.py --stage --compare
+python tests/test_return.py -v
+python tests/inspect_return_grid.py --check
+~~~
+
+Also review the [bearing collar trial](docs/COLLAR.md) and [pressure overlay](renders/collar/pressure.png). Use the [collared production set](blender/production/STRATOS_COLLAR.blend) or its [editable source](blender/master/STRATOS_COLLAR_SOURCE.blend) in place of the plain flanges. Retain the plain set for comparison. No torque is specified.
 
 Rebuild in order against the saved master, transfer, saddle and original flange control. Use Blender 5.3.1, Windows Arial, Python 3.14 and the same [local SciPy](docs/IDLER.md) as the previous trials. Wait for each launcher and check all three logs for a final OK before proceeding. Inspect all eleven images before promotion. The standalone comparison checks regenerated geometry, service, masks and RGB values against the saved assets. The staged audit repeats the 364 joint cases, 780 uniform fit cases and 840 spatial fit cases. Keep one BLAS thread for exact solver replay.
 

@@ -1,4 +1,16 @@
-# Checkpoint · 2026-12-19
+# Checkpoint · 2026-12-25
+
+## Phase 03 · Stepped shoe and tapered lower return
+
+Resumed from `3f61e68` through `aea7e11`, `c036cf4`, `1a5d9cc` and `7e501f5`. Added the [editable lower return and stepped shoe](blender/master/STRATOS_RETURN_SOURCE.blend), [production assembly](blender/production/STRATOS_RETURN.blend), [installed view](renders/return/installed.png), [calibrated elevation and load summary](renders/return/fit.png), [engineering study](docs/RETURN.md), [500 primary load cases](tests/validation/return_cases.json) and [1,446-case translated-wave grid](tests/validation/return_grid.json). Substitute `stratos_stepped_shoe` for `stratos_shoe` alongside the collared rails and production transfer. Preserve vehicle master `e1eb1eba`, the rear-mid V8 and gearbox behind the seats, styling and all hardpoints.
+
+Relieved the raised negative-X bracket buttress by 0.80 mm below the original covers (`0.800 mm` minimum vertical clearance to `stratos_shell_fore` and `stratos_shell_aft`, while keeping all 54 `Cassette bracket` end-plane vertices flush within 1 µm and `4.5218 mm` horizontal X separation to the return extensions) and recessed the pocket floor by 1.50 mm to leave two defined `64 × 6 mm` machined contact pads centered at `Y₀ ± 5.0 mm` (`1.500 mm` relief aft and outboard, `2.350 mm` clearance beneath `stratos_return_film`). All 1,077 screened scene objects, vertical anchor/ring/fork drops, both 22-piece bench cover sweeps and all ten indexed collared-fastener stations passed. Two independent Blender 5.3.1 builds matched all four mesh digests (1,072 triangles, 66.76% UV coverage, 0 overlaps, `0.651069 kg`, **46.95 g lighter** than the original shoe alone) and all nine RGB images at zero pixel difference.
+
+**Keep Phase 03 open. No torque release or casting freeze.** Dropping the lower split by 6 mm cuts nominal damaged reverse elastic peel from 173.89 to **105.64 MPa**, while positive peel at the opposite edge rises from 125.49 to **128.32 MPa**. Reverse vertical pad lift (`0.458–0.460 mm`) and fore idler footprint tilt (`10.43–10.50 mrad`) persist. The geometry change alone still loses all lower-center pitch compression under the ±5 µm 56 mm wave (`0.00 N` at 24 elements). Raising both center screws to 5.0 kN (4.5 kN elsewhere) retains at least `222.54 N` across the 144 phase-0 cases, **but shifting the 56 mm wave by 180° (`phase4`) drops minimum pitch compression on adjacent 4.5 kN stations to 9.07 N (damaged) and 9.23 N (intact) at 36 elements per pitch**, with up to 25.4% dry face stations and `9.478 kN` peak bolt tension.
+
+Verified Blender 5.3.1 live MCP (read-only inspection of `STRATOS_MASTER.blend` 1,084 objects, `STRATOS_RETURN_SOURCE.blend` and `STRATOS_RETURN.blend`) and native BeamNG 0.41 MCP (`level: ""`, `vehicleCount: 0`). Regenerated `return_cases.json` under `OPENBLAS_NUM_THREADS=1` to eliminate a 0.01 nJ BLAS work-rounding mismatch on four `wave2` cases. All **106 unit tests**, the full staged evidence replay (`evidence.py --stage`), read-only audit (`evidence.py`), standalone image/geometry comparator (`return_audit.py --compare`) and 1,446-case grid check (`inspect_return_grid.py --check`) passed. No game deployment or Stratos simulation. See [study](docs/RETURN.md), [remaining issues](docs/KNOWN_ISSUES.md) and [reproduction](README.md).
+
+## Earlier checkpoint · 2026-12-19
 
 ## Phase 03 · Final collar review corrections
 

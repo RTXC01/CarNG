@@ -19,6 +19,7 @@ def files():
     paths={p:WORK/Path(p).name for p in ASSETS.values()}
     paths[REPORT]=WORK/'return.json'
     for k in STUDIES: paths[f'tests/validation/return_{k}.json']=WORK/(k+'.json')
+    paths['tests/validation/return_grid.json']=WORK/'grid.json'
     for v in VIEWS+['fit']: paths[f'renders/return/{v}.png']=WORK/(v+'.png')
     return paths
 
@@ -83,6 +84,21 @@ def mechanics(cases,sensitivity,paired):
     assert paired['36/100/low/1/wave']['dry_stations']==[0,30]
 
 
+def grid_check(data):
+    import io,contextlib
+    tests_dir=str(ROOT/'tests')
+    added=tests_dir not in sys.path
+    if added: sys.path.append(tests_dir)
+    try:
+        import inspect_return_grid as rg
+        with contextlib.redirect_stdout(io.StringIO()): rg.validate(data)
+    finally:
+        if added: sys.path.remove(tests_dir)
+    assert 9<min(data['cases']['0/36/-50/1/phase4/low']['pitch_N'])<9.5
+    assert 9<min(data['cases']['1/36/-50/1/phase4/low']['pitch_N'])<9.5
+    assert max(r['bolt_N'] for r in data['cases'].values())>9475
+
+
 def audit(stage,*,parent=None,replay=False):
     paths={k:p if stage else ROOT/k for k,p in files().items()}
     mesh=load(paths[REPORT])
@@ -97,6 +113,7 @@ def audit(stage,*,parent=None,replay=False):
     fit(mesh)
     tables={k:load(paths[f'tests/validation/return_{k}.json']) for k in STUDIES}
     mechanics(**tables)
+    grid_check(load(paths['tests/validation/return_grid.json']))
     directory=WORK if stage else ROOT/'renders/return'
     for v in VIEWS:
         with Image.open(directory/(v+'.png')) as im:
@@ -113,6 +130,7 @@ def audit(stage,*,parent=None,replay=False):
             for k,fn in STUDIES.items(): assert fn()==tables[k],k
         finally: sys.path.pop(0)
     paths['tests/test_return.py']=ROOT/'tests/test_return.py'
+    paths['tests/inspect_return_grid.py']=ROOT/'tests/inspect_return_grid.py'
     return {p:sha(f) for p,f in paths.items()}
 
 

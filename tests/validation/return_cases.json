@@ -1706,7 +1706,7 @@
     "open_faces": 29,
     "residual_N": 0.0,
     "balance_N": 0.0,
-    "work_nJ": 0.01,
+    "work_nJ": 0.0,
     "recovery_pm": 0.0,
     "pitch_N": [
       1078.29302,
@@ -3430,7 +3430,7 @@
     ],
     "residual_N": 0.0,
     "balance_N": 0.0,
-    "work_nJ": 0.01,
+    "work_nJ": 0.0,
     "recovery_pm": 0.0,
     "pitch_N": [
       1151.99658,
@@ -3950,7 +3950,7 @@
     ],
     "residual_N": 0.0,
     "balance_N": 0.0,
-    "work_nJ": 0.01,
+    "work_nJ": 0.0,
     "recovery_pm": 0.0,
     "pitch_N": [
       1152.45104,
@@ -9242,7 +9242,7 @@
     "open_faces": 41,
     "residual_N": 0.0,
     "balance_N": 0.0,
-    "work_nJ": 0.01,
+    "work_nJ": 0.0,
     "recovery_pm": 0.0,
     "pitch_N": [
       1143.69376,
