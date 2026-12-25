@@ -129,6 +129,22 @@ blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scr
 Get-Content builds/flange/service.log -Tail 3
 python scripts/automation/flange_overlay.py
 python scripts/automation/flange_load.py --stage
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/flange.py" -- --collar --stage --render
+Get-Content builds/collar/run.log -Tail 9
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/flange_service.py" -- --collar --stage --render
+Get-Content builds/collar/service.log -Tail 3
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/flange_service.py" -- --collar --stage --motion
+Get-Content builds/collar/motion.log
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/collar_seats.py" -- --collar --stage
+python scripts/automation/collar_load.py --stage
+python scripts/automation/collar_window.py --stage
+python scripts/automation/collar_spatial.py --stage
+python scripts/automation/collar_overlay.py
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/lower_return.py" -- --collar --render
+Get-Content builds/return/run.log -Tail 10
+python scripts/automation/return_load.py
+python tests/inspect_return_grid.py --stage
+python scripts/automation/return_overlay.py
 python scripts/automation/evidence.py --stage
 ~~~
 

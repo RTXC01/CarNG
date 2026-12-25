@@ -168,7 +168,7 @@ def main(stage):
     if stage:
         # A long replay must never publish an early digest of a changed input.
         for file,digest in result['files'].items():
-            if file.startswith(('scripts/','engineering/','tests/test_')):
+            if file.startswith(('scripts/','engineering/','tests/test_','tests/inspect_')):
                 assert sha(file)==digest, 'Changed during replay: '+file
         assert (root/'builds/check.log').read_text().strip()=='OK'
         assert (root/'builds/build.log').read_text().strip()=='OK '+str(load(source)['objects'])

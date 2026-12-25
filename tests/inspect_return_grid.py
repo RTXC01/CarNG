@@ -20,8 +20,12 @@ FILES+=['scripts/automation/'+k+'.py' for k in ('return_layout','return_load','c
         'joints','bond','housing','support','transfer')]
 
 
-def inputs():
-    return {f:sha(f) for f in FILES}
+STAGED={'tests/validation/return.json':WORK/'return.json',
+        'tests/validation/return_paired.json':WORK/'paired.json'}
+
+
+def inputs(stage=False):
+    return {f:sha(STAGED[f] if stage and f in STAGED else f) for f in FILES}
 
 
 def gaps(nodes):
@@ -33,12 +37,12 @@ def gaps(nodes):
     return base
 
 
-def evaluate():
-    files=inputs()
+def evaluate(stage=False):
+    files=inputs(stage)
     cases={}
     ref=load('tests/validation/flange_load.json')
     lands=load('tests/validation/collar_seats.json')['collar']['seats']
-    paired=load('tests/validation/return_paired.json')
+    paired=load(WORK/'paired.json' if stage else 'tests/validation/return_paired.json')['cases']
     center=np.full(10,4500.)
     center[[2,7]]=5000.
     for void in (False,True):
@@ -87,12 +91,12 @@ def evaluate():
                 if len(cases)%100==0: print('Cases',len(cases),flush=True)
             print('Film loss',void,'subdivisions',sub,len(cases),flush=True)
             del a
-    assert inputs()==files
+    assert inputs(stage)==files
     return dict(inputs=files,cases=cases)
 
 
-def validate(data):
-    assert data['inputs']==inputs()
+def validate(data,stage=False):
+    assert data['inputs']==inputs(stage)
     coarse={f'{v}/12/{t}/{s}/{m}/{p}' for v,t,s,m,p in product((0,1),TEMP,(-1,1),gaps(61),patterns())}
     cases=data['cases']
     assert len(coarse)==1428 and coarse=={k for k in cases if k.split('/')[1]=='12'}
@@ -110,8 +114,9 @@ def validate(data):
 
 if __name__=='__main__':
     assert __debug__
-    data=load(OUTPUT) if '--check' in sys.argv else evaluate()
-    validate(data)
-    if '--stage' in sys.argv:
+    stage='--stage' in sys.argv
+    data=load(WORK/'grid.json' if stage else OUTPUT) if '--check' in sys.argv else evaluate(stage)
+    validate(data,stage)
+    if stage and '--check' not in sys.argv:
         (WORK/'grid.json').write_text(json.dumps(data,allow_nan=False)+'\n')
-    else: assert data==load(OUTPUT)
+    elif not stage: assert data==load(OUTPUT)

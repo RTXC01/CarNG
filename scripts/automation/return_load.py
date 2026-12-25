@@ -158,10 +158,31 @@ def paired():
 
 
 STUDIES={'paired':paired,'sensitivity':sensitivity,'cases':study}
+LOAD_FILES=['engineering/powertrain/return.json','engineering/powertrain/saddle.json',
+            'engineering/powertrain/joints.json','engineering/powertrain/collar.json',
+            'engineering/powertrain/flange.json','engineering/hardpoints.json',
+            'tests/validation/collar_seats.json','tests/validation/flange_load.json']
+LOAD_FILES+=['scripts/automation/'+k+'.py' for k in ('return_layout','return_load',
+             'collar_load','collar_spatial','collar_window','flange_layout','flange_load',
+             'saddle','saddle_layout','joints','bond','housing','support','transfer')]
+
+
+def load_inputs():
+    from evidence import sha
+    return {f:sha(f) for f in LOAD_FILES}
+
+
+def package(name):
+    before=load_inputs()
+    cases=STUDIES[name]()
+    assert load_inputs()==before
+    return dict(inputs=before,cases=cases)
+
+
 if __name__=='__main__':
     assert __debug__
     sys.path.insert(0,str(ROOT/'builds/solver'))
     WORK.mkdir(exist_ok=True)
-    for name,fn in STUDIES.items():
+    for name in STUDIES:
         if len(sys.argv)>1 and name not in sys.argv[1:]: continue
-        (WORK/(name+'.json')).write_text(json.dumps(fn(),indent=2,allow_nan=False)+'\n')
+        (WORK/(name+'.json')).write_text(json.dumps(package(name),indent=2,allow_nan=False)+'\n')

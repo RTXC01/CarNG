@@ -1,33 +1,33 @@
 {
   "parts": {
     "stratos_return_aft": {
-      "kg": 0.03135,
+      "kg": 0.031961,
       "triangles": 48,
-      "digest": "4dd5fbd8550363a29ea1f738fb278babfdc0697cd86a17a7f53c326cb7bef7db"
+      "digest": "6f21b35110fbb37267b80e744f910c6dcc46134f94cd8186dbad1acb4da452a1"
     },
     "stratos_return_film": {
       "kg": 0.000202,
       "triangles": 12,
-      "digest": "fe6bce02bc526915d66aabc8878313a9bd0f173fbb528bd31c9802e84bb2def6"
+      "digest": "cf4151d92f5de86607bf1bb58a14885b973d51667ecbb0f5612ac137b1e1ee9b"
     },
     "stratos_return_fore": {
-      "kg": 0.03135,
+      "kg": 0.031961,
       "triangles": 48,
-      "digest": "bc33896f98884f83cf49236bc662b1eb52f624161eeabfc4e5be5edbec99254e"
+      "digest": "fa0f91fb0e77f7e20cea36c79cb28b4281f2273b49b37fc161579d646c420838"
     },
     "stratos_stepped_shoe": {
       "kg": 0.588167,
       "triangles": 964,
-      "digest": "a9d2256de88b538a8976cba6d7e4a906b4d12466a7d35d2abc80f41bde712da1"
+      "digest": "7adf1ea317d55d850a5976ceb92a3191f46f01a9393fe0ffcbc3c26166f37a6d"
     }
   },
   "uv": {
-    "area": 0.667639,
-    "minimum": 1.3650859909120072e-07,
+    "area": 0.671333,
+    "minimum": 1.364515433976976e-07,
     "overlaps": 0
   },
-  "source": "bcdfc3de9f21ed6ee9e8ec384eeb89e7860b3b691090c7c8820ec71907b5f6f8",
-  "product": "850bad033de1ac850fa8ea3e2b7dd63839d5ddad1e896e4e5454f041059e9038",
+  "source": "ea3bc811f1a75fe8d92089898cfa85e43ab7cf4407ce7facbe3122b2a3682223",
+  "product": "3fcef5fcf9d811a4e7ea7b9b4e612ab56c6ddad3cb06234f6a2f7fe399130b77",
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "blender": "5.3.1",
@@ -44,7 +44,7 @@
     "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
     "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104",
     "scripts/blender/saddle_views.py": "7623b9a53a50d9e85ca449cf95b7dad4b1886bb52f93ddc1bd60fac1d425e89c",
-    "scripts/blender/lower_return.py": "c3de91332d7a2ca5f945ef0809910c7d8d272289f82587010d5c32c85bdb9ec4",
+    "scripts/blender/lower_return.py": "8d59312c3d886ac8195a290d18db8298a0ea6b560fd2f2303bdaade7a47ae5d7",
     "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
     "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
     "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
@@ -74,7 +74,7 @@
         ]
       },
       "root": {
-        "pairs": 408,
+        "pairs": 510,
         "error_um": [
           -0.149,
           -0.0596
@@ -97,10 +97,10 @@
         ]
       },
       "root": {
-        "pairs": 408,
+        "pairs": 510,
         "error_um": [
           -0.3576,
-          -0.1192
+          -0.0596
         ]
       },
       "film": {
@@ -116,11 +116,15 @@
     "stratos_return_fore": {
       "aft_mm": 1.5,
       "outboard_mm": 1.5,
+      "inboard_mm": 1.4172,
+      "step_wall_mm": 2.8,
       "shell_mm": 0.8
     },
     "stratos_return_aft": {
       "aft_mm": 1.5,
       "outboard_mm": 1.5,
+      "inboard_mm": 1.4172,
+      "step_wall_mm": 2.8,
       "shell_mm": 0.8001
     }
   },
@@ -134,7 +138,7 @@
     0.0991,
     0.0991
   ],
-  "tube_x_mm": 4.5218,
+  "tube_x_mm": 4.0968,
   "recess_mm": 0.85,
   "packs": {
     "fore": {

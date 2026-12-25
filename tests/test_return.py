@@ -48,6 +48,8 @@ class LowerReturn(unittest.TestCase):
                            (('collar',),'other'),(('film_height','error_um'),[-2,0]),
                            (('relief_mm','stratos_return_fore','shell_mm'),0.0),
                            (('relief_mm','stratos_return_aft','outboard_mm'),0.5),
+                           (('relief_mm','stratos_return_fore','inboard_mm'),0.2),
+                           (('relief_mm','stratos_return_aft','step_wall_mm'),1.0),
                            (('film_channel_mm',),0.85),
                            (('bracket_end_verts',),4),
                            (('drop','stratos_fork'),{'shoe':.01}),
@@ -66,14 +68,24 @@ class LowerReturn(unittest.TestCase):
             ('paired','24/64/low/-1/wave','pitch_N',[0]*10),
             ('cases','step/12/64/1/1/nominal','peak_peel_MPa',80)]:
             tables=deepcopy(self.tables)
-            tables[group][key][field]=value
+            tables[group]['cases'][key][field]=value
+            with self.assertRaises(AssertionError): mechanics(**tables)
+        for group in STUDIES:
+            tables=deepcopy(self.tables)
+            tables[group]['inputs']['scripts/automation/return_load.py']='stale'
+            with self.assertRaises(AssertionError): mechanics(**tables)
+            tables=deepcopy(self.tables)
+            first=next(iter(tables[group]['cases']))
+            del tables[group]['cases'][first]
             with self.assertRaises(AssertionError): mechanics(**tables)
 
     def test_reject_stale_or_altered_grid(self):
         grid=load('tests/validation/return_grid.json')
         grid_check(grid)
         for edit in [lambda g: g['inputs'].__setitem__('engineering/powertrain/return.json','old'),
-                     lambda g: g['cases']['1/36/-50/1/phase4/low'].__setitem__('pitch_N',[220.]*10)]:
+                     lambda g: g['cases']['1/36/-50/1/phase4/low'].__setitem__('pitch_N',[220.]*10),
+                     lambda g: g['cases']['0/12/-50/-1/phase4/low'].__setitem__('dry_fraction',-0.1),
+                     lambda g: g['cases'].pop('0/12/0/1/wave/low')]:
             bad=deepcopy(grid)
             edit(bad)
             with self.assertRaises(AssertionError): grid_check(bad)

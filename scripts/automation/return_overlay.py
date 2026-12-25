@@ -4,7 +4,7 @@ from return_layout import A,LEFT,RIGHT,B,TOP,FLOOR,X
 from return_load import WORK,load
 
 
-def diagram(directory,mesh,cases,paired):
+def diagram(directory,mesh,cases,paired,grid):
     bg='#101925'
     white='#eff6fa'
     grey='#b7c7d4'
@@ -34,31 +34,39 @@ def diagram(directory,mesh,cases,paired):
     label(295,774,'50 mm',21,white)
     label(55,892,'Front view   /   Fore shell and fork hidden   /   Cold fit',22)
     pen.line((966,64,966,917),'#394859',2)
-    label(1018,72,'Elastic peak peel',33,white,True)
-    label(1018,124,'60 mm missing film   /   4 kN reference draw')
+    label(1018,64,'Elastic peak peel',33,white,True)
+    label(1018,112,'60 mm missing film   /   4 kN reference draw')
+    c_map=cases['cases'] if 'cases' in cases else cases
+    p_map=paired['cases'] if 'cases' in paired else paired
+    g_map=grid['cases']
     for i,(design,sign,name) in enumerate([('stock',-1,'Original'),('step',-1,'Stepped'),
                                            ('stock',1,'Original'),('step',1,'Stepped')]):
-        v=cases[f'{design}/12/64/1/{sign}/nominal']['peak_peel_MPa']
-        y=190+63*i+32*(i//2)
+        v=c_map[f'{design}/12/64/1/{sign}/nominal']['peak_peel_MPa']
+        y=172+58*i+24*(i//2)
         col=amber if sign<0 else blue
         label(1018,y,('Reverse' if sign<0 else 'Positive')+'   /   '+name,20,white)
         pen.rectangle((1232,y+2,1232+v*1.77,y+22),col)
         label(1680,y+11,'%.2f MPa'%v,21,col,True,'rm')
-    label(1018,515,'Center pitch compression',31,white,True)
-    label(1018,575,'56 mm wave   /   Cold, 85% draw   /   Intact film')
-    label(1018,635,'Elements per pitch',20)
-    label(1410,635,'Lower, reverse',20,amber,True,'ma')
-    label(1610,635,'Upper, positive',20,blue,True,'ma')
+    label(1018,468,'Center pitch compression',31,white,True)
+    label(1018,520,'56 mm wave (phase 0)   /   Cold, 85% draw   /   Intact film')
+    label(1018,572,'Elements per pitch',20)
+    label(1410,572,'Lower, reverse',20,amber,True,'ma')
+    label(1610,572,'Upper, positive',20,blue,True,'ma')
     for i,sub in enumerate((12,24,36)):
-        y=682+i*46
+        y=616+i*42
         label(1018,y,str(sub),22,white)
         for j,sign in enumerate((-1,1)):
-            v=paired[f'{sub}/100/low/{sign}/wave']['pitch_N'][2+5*j]
+            v=p_map[f'{sub}/100/low/{sign}/wave']['pitch_N'][2+5*j]
             label(1410+200*j,y,'%.2f N'%v,22,(amber,blue)[j],True,'ma')
-    label(1018,845,'5 kN center pair   /   4.5 kN elsewhere',22)
+    p4_intact=min(g_map['0/36/-50/1/phase4/low']['pitch_N'])
+    p4_void=min(g_map['1/36/-50/1/phase4/low']['pitch_N'])
+    max_dry=max(r['dry_fraction'] for r in g_map.values())*100
+    label(1018,766,'180° shifted wave (phase 4, 36 el./pitch):',21,white,True)
+    label(1018,804,'%.2f N intact  /  %.2f N damaged  (up to %.1f%% dry)'%(p4_intact,p4_void,max_dry),21,amber,True)
+    label(1018,852,'5 kN center pair   /   4.5 kN elsewhere',21)
     label(1018,892,'Local lift persists. No torque release.',22,amber,True)
     return im
 
 
 if __name__=='__main__':
-    diagram(WORK,*(load(WORK/(f+'.json')) for f in ['return','cases','paired'])).save(WORK/'fit.png')
+    diagram(WORK,*(load(WORK/(f+'.json')) for f in ['return','cases','paired','grid'])).save(WORK/'fit.png')

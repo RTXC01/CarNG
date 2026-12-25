@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageChops
 from evidence import sha,load
 from return_layout import ROOT,inputs,np
-from return_load import WORK,STUDIES
+from return_load import WORK,STUDIES,load_inputs,package
 from return_overlay import diagram
 
 VIEWS='installed profile split raking seat underside exploded section'.split()
@@ -24,22 +24,49 @@ def files():
     return paths
 
 
+def expected_keys():
+    cases=set()
+    for _,sub in [(5,4),(3,8),(2,12),(2,18),(2,24)]:
+        for void in (False,True):
+            for design in ('stock','step','soft'):
+                if design=='soft' and sub!=12: continue
+                if sub>12 and void: continue
+                for bands in ([64,100] if sub>=12 else [16 if sub==4 else 36]):
+                    for sign in (-1,1):
+                        cases.add(f'{design}/{sub}/{bands}/{int(void)}/{sign}/nominal')
+                        if sub==12:
+                            cases.add(f'{design}/{sub}/{bands}/{int(void)}/{sign}/hot')
+                            cases.add(f'{design}/{sub}/{bands}/{int(void)}/{sign}/balanced')
+                    for amp in (5,2):
+                        cases.add(f'{design}/{sub}/{bands}/{int(void)}/-1/wave{amp}')
+    sens={f'{mm}/{sign}' for mm in (2,1.5) for sign in (-1,1)}
+    sens|={f'{phase}/{amp}/{boost}/{name}/{sign}'
+           for phase in range(8) for amp in (5,2) for boost in (0,500)
+           for name in ('low','lower_weak','high') for sign in (-1,1)}
+    paired={f'{sub}/{bands}/{name}/{sign}/{mode}'
+            for sub in (12,24,36) for bands in (64,100)
+            for name in ('low','high','lower_weak','upper_weak')
+            for sign in (-1,1) for mode in ('wave','lower_wide','upper_wide')}
+    return cases,sens,paired
+
+
 def fit(mesh):
     assert mesh['inputs']==inputs()
     for k,p in PARENTS.items(): assert mesh[k]==sha(p),k
     assert mesh['screened']>=1077 and mesh['intrusion_detected']
     assert mesh['drop']=={'stratos_'+n:{} for n in ('anchor_0','anchor_1','ring_0','ring_1','fork')}
     assert len(mesh['tap_roof_mm'])==2 and min(mesh['tap_roof_mm'])>10.6 and min(mesh['anchor_fit'])>.09
-    assert 4.52<mesh['tube_x_mm']<4.53 and abs(mesh['recess_mm']-.85)<.001
+    assert 4.09<mesh['tube_x_mm']<4.11 and abs(mesh['recess_mm']-.85)<.001
     assert mesh['film_channel_mm']>2.34 and mesh['bracket_end_verts']>=16
     def gauge(v,n):
         assert v['pairs']==n and len(v['error_um'])==2 and max(map(abs,v['error_um']))<1
     gauge(mesh['film_height'],33)
     for tag in ('fore','aft'):
         group=mesh['gauges']['stratos_return_'+tag]
-        for k,n in [('root',408),('seat',68),('film',231)]: gauge(group[k],n)
+        for k,n in [('root',510),('seat',68),('film',231)]: gauge(group[k],n)
         relief=mesh['relief_mm']['stratos_return_'+tag]
-        assert relief['aft_mm']>=1.499 and relief['outboard_mm']>=1.499 and relief['shell_mm']>=.799
+        assert relief['aft_mm']>=1.499 and relief['outboard_mm']>=1.499
+        assert relief['inboard_mm']>=1.4 and relief['step_wall_mm']>=2.79 and relief['shell_mm']>=.799
         pack=mesh['packs'][tag]
         assert pack['count']==22 and not pack['hits'] and len(pack['removed'])==41
     tools=load('tests/validation/collar_motion.json')
@@ -49,12 +76,17 @@ def fit(mesh):
     assert sum(o['triangles'] for o in parts.values())==1072
     mass=sum(o['kg'] for o in parts.values())
     original=load('tests/validation/saddle.json')['parts']['stratos_shoe']['kg']
-    assert .04694<original-mass<.04697
-    assert mesh['uv']['overlaps']==0 and mesh['uv']['minimum']>0 and .66<mesh['uv']['area']<.68
+    assert .04572<original-mass<.04575
+    assert mesh['uv']['overlaps']==0 and mesh['uv']['minimum']>0 and .67<mesh['uv']['area']<.68
 
 
 def mechanics(cases,sensitivity,paired):
-    assert (len(cases),len(sensitivity),len(paired))==(160,196,144)
+    ref_inputs=load_inputs()
+    for bundle in (cases,sensitivity,paired):
+        assert bundle['inputs']==ref_inputs
+    cases,sensitivity,paired=cases['cases'],sensitivity['cases'],paired['cases']
+    exp_c,exp_s,exp_p=expected_keys()
+    assert set(cases)==exp_c and set(sensitivity)==exp_s and set(paired)==exp_p
     for table in (cases,sensitivity,paired):
         for v in table.values():
             assert v['balance_N']<.001 and v['residual_N']<.0001
@@ -84,19 +116,22 @@ def mechanics(cases,sensitivity,paired):
     assert paired['36/100/low/1/wave']['dry_stations']==[0,30]
 
 
-def grid_check(data):
-    import io,contextlib
+def _grid_module():
     tests_dir=str(ROOT/'tests')
-    added=tests_dir not in sys.path
-    if added: sys.path.append(tests_dir)
-    try:
-        import inspect_return_grid as rg
-        with contextlib.redirect_stdout(io.StringIO()): rg.validate(data)
-    finally:
-        if added: sys.path.remove(tests_dir)
+    if tests_dir not in sys.path: sys.path.append(tests_dir)
+    import inspect_return_grid as rg
+    return rg
+
+
+def grid_check(data,stage=False):
+    import io,contextlib
+    rg=_grid_module()
+    with contextlib.redirect_stdout(io.StringIO()): rg.validate(data,stage)
     assert 9<min(data['cases']['0/36/-50/1/phase4/low']['pitch_N'])<9.5
     assert 9<min(data['cases']['1/36/-50/1/phase4/low']['pitch_N'])<9.5
     assert max(r['bolt_N'] for r in data['cases'].values())>9475
+    assert max(r['combined_MPa'] for r in data['cases'].values())>479
+    assert max(r['dry_fraction'] for r in data['cases'].values())>.25
 
 
 def audit(stage,*,parent=None,replay=False):
@@ -113,13 +148,14 @@ def audit(stage,*,parent=None,replay=False):
     fit(mesh)
     tables={k:load(paths[f'tests/validation/return_{k}.json']) for k in STUDIES}
     mechanics(**tables)
-    grid_check(load(paths['tests/validation/return_grid.json']))
+    grid=load(paths['tests/validation/return_grid.json'])
+    grid_check(grid,stage)
     directory=WORK if stage else ROOT/'renders/return'
     for v in VIEWS:
         with Image.open(directory/(v+'.png')) as im:
             assert im.size==(1200,900)
             im.verify()
-    overlay=diagram(directory,mesh,tables['cases'],tables['paired'])
+    overlay=diagram(directory,mesh,tables['cases'],tables['paired'],grid)
     with Image.open(directory/'fit.png') as im:
         assert im.size==overlay.size and not ImageChops.difference(im.convert('RGB'),overlay).getbbox()
     if stage:
@@ -127,7 +163,8 @@ def audit(stage,*,parent=None,replay=False):
     if replay:
         sys.path.insert(0,str(ROOT/'builds/solver'))
         try:
-            for k,fn in STUDIES.items(): assert fn()==tables[k],k
+            for k in STUDIES: assert package(k)==tables[k],k
+            assert _grid_module().evaluate(stage)==grid,'grid'
         finally: sys.path.pop(0)
     paths['tests/test_return.py']=ROOT/'tests/test_return.py'
     paths['tests/inspect_return_grid.py']=ROOT/'tests/inspect_return_grid.py'

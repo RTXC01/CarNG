@@ -21,12 +21,14 @@ support=root/'blender/production/STRATOS_SADDLE.blend'
 collars=root/'blender/production/STRATOS_COLLAR.blend'
 
 
-def loft(path,name,mat):
-    # The inclined end planes follow the same run as the adhesive edge.
+def loft(path,name,mat,z0=0.):
+    # Project each end plane linearly from (a, z0) to (b, z0 - DROP).
+    # Aluminum extensions use z0=0 so root and seat planes match [A,LEFT,RIGHT,B]
+    # exactly; the recessed adhesive strip uses z0=BREAK.
     verts=[]
     for a,b in [(A,LEFT),(B,RIGHT)]:
         for y,z in path:
-            x=a+(b-a)*(BREAK-z)/DROP
+            x=a+(b-a)*(z0-z)/DROP
             verts.append((x-X,y,z))
     n=len(path)
     faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))]
@@ -90,9 +92,9 @@ def build():
         path.append((y+radius*(1-np.sin(t)),radius*(np.cos(t)-1)))
     path.extend([(y,-DROP+e),(y-e,-DROP),(H+BREAK,-DROP),(H,BREAK-DROP)])
     for tag,s in [('fore',-1),('aft',1)]:
-        loft([(s*u,v) for u,v in path],'return_'+tag,metal)
-    # Clip each end on the same inclined plane as the split faces.
-    loft([(-H,BREAK),(H,BREAK),(H,BREAK-DROP),(-H,BREAK-DROP)],'return_film',film)
+        loft([(s*u,v) for u,v in path],'return_'+tag,metal,0.)
+    # Clip the recessed adhesive strip on its own [BREAK, BREAK-DROP] planes.
+    loft([(-H,BREAK),(H,BREAK),(H,BREAK-DROP),(-H,BREAK-DROP)],'return_film',film,BREAK)
     for f in ('return','saddle','joints'):
         bpy.data.texts.new(f+'.json').write((root/f'engineering/powertrain/{f}.json').read_text())
     select(shoe)
@@ -127,7 +129,7 @@ def inspect(report):
         if not dog and not n.startswith('stratos_') and int(o.users_collection[0].name[:2])>=80: continue
         count+=1
         bounds=np.array([tuple(o.matrix_world@Vector(v)) for v in o.evaluated_get(g).bound_box])
-        if np.any(bounds.min(0)>[.30,Y0+.16,.89]) or np.any(bounds.max(0)<[-.37,Y0-.16,.30]): continue
+        if np.any(bounds.min(0)>[.30,Y0+.16,.89]) or np.any(bounds.max(0)<[-.37,Y0-.16,-1.]): continue
         solids[n]=triangles(o,g)
         trees[n]=geometry(o,g)[1]
     report['screened']=count
@@ -159,8 +161,8 @@ def inspect(report):
             for y in np.linspace(PAD_Y0+.0001,PAD_Y1-.0001,4):
                 p=(x,Y0+s*y,FLOOR)
                 seats.append(probe(n,p,up).z-probe(shoe,p,-up).z)
-        for x in np.linspace(A+(LEFT-A)*BREAK/DROP+.0001,B-(B-RIGHT)*BREAK/DROP-.0001,51):
-            for y in np.linspace(.0015,.013,8):
+        for x in np.linspace(A+.0001,B-.0001,51):
+            for y in np.linspace(.0015,D['depth']+D['root_radius']-.0002,10):
                 p=(x,Y0+s*y,TOP)
                 roots.append(probe(n,p,-up).z-probe(n.replace('return','shell'),p,up).z)
         for x in np.linspace(LEFT,RIGHT,33):
@@ -170,7 +172,8 @@ def inspect(report):
                 lands.append(probe(n,p,d,.00008).y-probe(adhesive,p,-d,.00008).y)
         gauges[n]=dict(seat=bounds(seats),root=bounds(roots),film=bounds(lands))
         # Confirm positive relief outside the two defined pads: aft of the pads
-        # toward the shoe +X end, and outboard in Y beyond the pad wall.
+        # toward the shoe +X end, outboard in Y, inboard of the pads, and
+        # horizontally from the buttress step wall to the left ramp.
         aft_gaps=[]
         for x in np.linspace(X+PAD_HALF+.0015,X+P['shoe_size'][0]/2-.001,9):
             for y in np.linspace(PAD_Y0,PAD_Y1,4):
@@ -181,6 +184,21 @@ def inspect(report):
             for y in np.linspace(PAD_Y1+.0015,D['depth']-.001,4):
                 p=(x,Y0+s*y,(POCKET+FLOOR)/2)
                 out_gaps.append(probe(n,p,up).z-probe(shoe,p,-up).z)
+        in_gaps=[]
+        for x in np.linspace(X-PAD_HALF,X+PAD_HALF,17):
+            p=(x,Y0+s*.0011,(POCKET+FLOOR)/2)
+            top=trees[n].ray_cast(Vector(p)-.003*up,up,.006)[0]
+            bot=trees[shoe].ray_cast(Vector(p)+.003*up,-up,.006)[0]
+            assert top and bot
+            in_gaps.append(top.z-bot.z)
+        step_gaps=[]
+        right_vec=Vector((1,0,0))
+        for z in np.linspace(FLOOR+.0008,TOP-RELIEF-.0008,5):
+            for y in np.linspace(PAD_Y0,D['depth']-.001,4):
+                p=(STEP,Y0+s*y,z)
+                hit=trees[n].ray_cast(Vector(p),right_vec,.01)[0]
+                assert hit
+                step_gaps.append(hit.x-STEP)
         # Confirm the relieved bracket buttress stays strictly below both shells.
         shell_gaps=[]
         shell_name=n.replace('return','shell')
@@ -189,9 +207,12 @@ def inspect(report):
                 p=(x,Y0+s*y,TOP-RELIEF/2)
                 shell_gaps.append(probe(shell_name,p,up).z-probe(shoe,p,-up).z)
         assert min(aft_gaps)>PAD_RELIEF-1e-6 and min(out_gaps)>PAD_RELIEF-1e-6
+        assert min(in_gaps)>.001 and min(step_gaps)>.002
         assert min(shell_gaps)>RELIEF-1e-6
         outside[n]=dict(aft_mm=round(float(min(aft_gaps)*1000),4),
                         outboard_mm=round(float(min(out_gaps)*1000),4),
+                        inboard_mm=round(float(min(in_gaps)*1000),4),
+                        step_wall_mm=round(float(min(step_gaps)*1000),4),
                         shell_mm=round(float(min(shell_gaps)*1000),4))
     # Measure the actual split height on the two ramps as well as on
     # the plateau. Probe the film from outside the solid in both directions.
@@ -267,7 +288,7 @@ def inspect(report):
         packs[tag]={n:solids[n] for n in sorted(names)}
     report['packs']={}
     for tag,other,d in [('fore','aft',-1),('aft','fore',1)]:
-        obstacles=(external-detached)|set(packs[other])|{n for n in transfer if sc.objects[n]['role']=='rotor'}
+        obstacles=(external-detached)|{shoe}|set(packs[other])|{n for n in transfer if sc.objects[n]['role']=='rotor'}
         hits=sweep(np.concatenate(list(packs[tag].values())),{n:solids[n] for n in obstacles},d,.09,.000002)
         assert not hits,hits
         report['packs'][tag]=dict(count=len(packs[tag]),hits=hits,removed=sorted(detached))
@@ -325,7 +346,7 @@ def render(sc,log):
             if title in ('seat','split','raking','exploded'):
                 if n.endswith('return_fore'): o.location.y-=.018
                 if n.endswith('return_aft'): o.location.y+=.018
-                if n.startswith('stratos_return') and title=='seat': o.location.z+=.016
+                if n.startswith('stratos_return') and title=='seat': o.location.z+=.038
         for i,(o,p) in enumerate(lights):
             o.data.energy=p*([.1,2.4,.15,1][i] if title=='raking' else 1)
         cam.location=Vector((x,Y0,z))+Vector(direction)
