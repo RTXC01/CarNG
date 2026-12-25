@@ -25,10 +25,11 @@ def diagram(directory,mesh,cases,paired):
     for x in [X-.032,X+.032]:
         pen.line([xy(x,FLOOR-.002),xy(x,FLOOR-.014)],blue,2)
     pen.line([xy(X-.032,FLOOR-.012),xy(X+.032,FLOOR-.012)],blue,2)
-    label(*xy(X,FLOOR-.018),'64 mm seat check',21,blue,True,'mm')
+    label(*xy(X,FLOOR-.018),'64 x 6 mm machined pads',21,blue,True,'mm')
     label(55,221,'6 mm added film width',23,amber,True)
     pen.line([(292,264),(312,300),xy(LEFT+.009,TOP)],amber,3)
-    label(55,720,'Bracket retained    /    %.2f mm separation along X'%mesh['tube_x_mm'],22,white)
+    shell=min(r['shell_mm'] for r in mesh['relief_mm'].values())
+    label(55,720,'Bracket retained   /   %.2f mm X gap   /   %.2f mm shell relief'%(mesh['tube_x_mm'],shell),22,white)
     pen.line((55,788,55+.05*960/.224,788),white,4)
     label(295,774,'50 mm',21,white)
     label(55,892,'Front view   /   Fore shell and fork hidden   /   Cold fit',22)

@@ -6,7 +6,8 @@ root=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(Path(__file__).parent),str(root/'scripts/automation')]
 from saddle import (block,cut,material,select,finish,bake,geometry,master,insert,
                     pin,sha,SCREWS,BASE,LOW)
-from return_layout import (X,Y,Z,Y0,A,B,LEFT,RIGHT,STEP,TOP,FLOOR,H,BREAK,D,
+from return_layout import (X,Y,Z,Y0,A,B,LEFT,RIGHT,STEP,TOP,FLOOR,RELIEF,
+                            PAD_RELIEF,POCKET,PAD_HALF,PAD_Y0,PAD_Y1,H,BREAK,D,
                             P,DROP,depth,np,CENTER,inputs)
 from flange_service import triangles,sweep,tool
 from flange_layout import STATIONS,HALF,SIDES,F
@@ -68,15 +69,25 @@ def build():
     for v in shoe.data.vertices:
         if v.co.x<0: v.co.x=-.271-X-v.co.z*.009/.074
     shoe.data.update()
-    cut(shoe,block((STEP+.06,Y,FLOOR+.01),(.12,.09,.02)))
+    e=D['edge_break']
+    # Relieve the raised bracket buttress below the original shell underside,
+    # then recess the pocket floor and raise two defined contact pads matching
+    # the 64 mm modeled seat centered at Y0 +/- 5 mm.
+    cut(shoe,block((X,Y,TOP-RELIEF+.01),(.12,.09,.02)))
+    cut(shoe,block((STEP+.06,Y,POCKET+.01),(.12,.09,.02)))
+    pad_x=D['pad_length']+2*e
+    pad_w=(PAD_Y1-PAD_Y0)+2*e
+    pad_ym=(PAD_Y0+PAD_Y1)/2
+    pad_z0=POCKET-.002
+    for s in (-1,1):
+        cut(shoe,block((X,Y0+s*pad_ym,(pad_z0+FLOOR)/2),(pad_x,pad_w,FLOOR-pad_z0)),'UNION')
     for x in SCREWS: cut(shoe,pin(x,P['tap_radius'],BASE-.003,BASE+P['tap_depth']))
-    finish(shoe,'stepped_shoe',dark,D['edge_break'])
+    finish(shoe,'stepped_shoe',dark,e)
     radius=D['root_radius']
     y=D['depth']
     path=[(H,BREAK),(H+BREAK,0)]
     for t in np.linspace(0,np.pi/2,7):
         path.append((y+radius*(1-np.sin(t)),radius*(np.cos(t)-1)))
-    e=D['edge_break']
     path.extend([(y,-DROP+e),(y-e,-DROP),(H+BREAK,-DROP),(H,BREAK-DROP)])
     for tag,s in [('fore',-1),('aft',1)]:
         loft([(s*u,v) for u,v in path],'return_'+tag,metal)
@@ -125,10 +136,9 @@ def inspect(report):
     adhesive='stratos_return_film'
     halves=['stratos_return_'+t for t in ('fore','aft')]
     for n in added:
-        allowed={shoe,adhesive,*halves}
-        if n==shoe: allowed.update(['Cassette bracket','stratos_fork',*['stratos_shell_'+t for t in ('fore','aft')]])
-        elif n==adhesive: allowed.add('stratos_bond')
-        else: allowed.add(n.replace('return','shell'))
+        if n==shoe: allowed={shoe,'Cassette bracket','stratos_fork',*halves}
+        elif n==adhesive: allowed={adhesive,'stratos_bond',*halves}
+        else: allowed={n,shoe,adhesive,n.replace('return','shell')}
         for other,b in trees.items():
             if other not in allowed: assert not trees[n].overlap(b),(n,other)
     up=Vector((0,0,1))
@@ -140,12 +150,13 @@ def inspect(report):
         assert np.max(np.abs(values))<1e-6
         return dict(pairs=len(values),error_um=[round(float(t*1e6),4) for t in (min(values),max(values))])
     gauges={}
+    outside={}
     for n,s in zip(halves,(-1,1)):
         seats=[]
         roots=[]
         lands=[]
-        for x in np.linspace(X-.032,X+.032,17):
-            for y in np.linspace(.002,.008,4):
+        for x in np.linspace(X-PAD_HALF+.0001,X+PAD_HALF-.0001,17):
+            for y in np.linspace(PAD_Y0+.0001,PAD_Y1-.0001,4):
                 p=(x,Y0+s*y,FLOOR)
                 seats.append(probe(n,p,up).z-probe(shoe,p,-up).z)
         for x in np.linspace(A+(LEFT-A)*BREAK/DROP+.0001,B-(B-RIGHT)*BREAK/DROP-.0001,51):
@@ -158,6 +169,30 @@ def inspect(report):
                 d=Vector((0,s,0))
                 lands.append(probe(n,p,d,.00008).y-probe(adhesive,p,-d,.00008).y)
         gauges[n]=dict(seat=bounds(seats),root=bounds(roots),film=bounds(lands))
+        # Confirm positive relief outside the two defined pads: aft of the pads
+        # toward the shoe +X end, and outboard in Y beyond the pad wall.
+        aft_gaps=[]
+        for x in np.linspace(X+PAD_HALF+.0015,X+P['shoe_size'][0]/2-.001,9):
+            for y in np.linspace(PAD_Y0,PAD_Y1,4):
+                p=(x,Y0+s*y,(POCKET+FLOOR)/2)
+                aft_gaps.append(probe(n,p,up).z-probe(shoe,p,-up).z)
+        out_gaps=[]
+        for x in np.linspace(X-PAD_HALF,X+PAD_HALF,17):
+            for y in np.linspace(PAD_Y1+.0015,D['depth']-.001,4):
+                p=(x,Y0+s*y,(POCKET+FLOOR)/2)
+                out_gaps.append(probe(n,p,up).z-probe(shoe,p,-up).z)
+        # Confirm the relieved bracket buttress stays strictly below both shells.
+        shell_gaps=[]
+        shell_name=n.replace('return','shell')
+        for x in np.linspace(-.2722,STEP-.0008,7):
+            for y in np.linspace(.0015,.013,6):
+                p=(x,Y0+s*y,TOP-RELIEF/2)
+                shell_gaps.append(probe(shell_name,p,up).z-probe(shoe,p,-up).z)
+        assert min(aft_gaps)>PAD_RELIEF-1e-6 and min(out_gaps)>PAD_RELIEF-1e-6
+        assert min(shell_gaps)>RELIEF-1e-6
+        outside[n]=dict(aft_mm=round(float(min(aft_gaps)*1000),4),
+                        outboard_mm=round(float(min(out_gaps)*1000),4),
+                        shell_mm=round(float(min(shell_gaps)*1000),4))
     # Measure the actual split height on the two ramps as well as on
     # the plateau. Probe the film from outside the solid in both directions.
     gauge=[]
@@ -169,12 +204,31 @@ def inspect(report):
             gauge.append(top.z-base.z-depth(x))
     report['film_height']=bounds(gauge)
     report['gauges']=gauges
+    report['relief_mm']=outside
+    # Confirm the channel beneath the adhesive film clears the shoe everywhere.
+    film_gaps=[]
+    for x in np.linspace(LEFT,X+P['shoe_size'][0]/2-.001,25):
+        p=(x,Y0,FLOOR)
+        top=trees[adhesive].ray_cast(Vector(p)-.001*up,up,.005)[0]
+        bot=probe(shoe,p,-up,.004)
+        assert top
+        film_gaps.append(top.z-bot.z)
+    assert min(film_gaps)>BREAK+PAD_RELIEF-1e-6
+    report['film_channel_mm']=round(float(min(film_gaps)*1000),4)
     axis=Vector((.074,0,.009)).normalized()
     end=Vector((-.271,Y,Z))
     assert np.min((solids[shoe]-end)@axis)>-1e-6
     assert np.max((solids['Cassette bracket']-end)@axis)<1e-6
     for n,d in [(shoe,axis),('Cassette bracket',-axis)]:
         assert (probe(n,end,d)-end).length<1e-6
+    # Verify every vertex on the Cassette bracket end plane lands on the flat
+    # inclined shoe face (not on the relieved top bevel).
+    br_pts=solids['Cassette bracket'].reshape(-1,3)
+    br_end=br_pts[np.abs((br_pts-np.array(end))@np.array(axis))<.0005]
+    assert len(br_end)>=16
+    for pt in br_end:
+        assert (probe(shoe,tuple(pt),axis)-Vector(pt)).length<1e-6
+    report['bracket_end_verts']=int(len(br_end))
     report['tap_roof_mm']=[]
     report['anchor_fit']=[]
     for i,x in enumerate(SCREWS):
@@ -187,10 +241,16 @@ def inspect(report):
         assert min(gaps)>.00009
         report['anchor_fit'].append(round(float(min(gaps)*1000),4))
     for x in SCREWS:
-        p=(x,Y,BASE+P['tap_depth'])
-        bottom=probe(shoe,p,up)
-        roof=probe(shoe,(x,Y,FLOOR),-up)
-        report['tap_roof_mm'].append(round((roof.z-bottom.z)*1000,4))
+        # Measure minimum roof above the tapped bore across its center and rim.
+        roofs=[]
+        for r,t in [(0,0),*((P['tap_radius']-.0002,a) for a in np.linspace(0,2*np.pi,16,endpoint=False))]:
+            px,py=x+r*np.cos(t),Y+r*np.sin(t)
+            bottom=trees[shoe].ray_cast(Vector((px,py,BASE+P['tap_depth']-.003)),up,.006)[0]
+            roof=trees[shoe].ray_cast(Vector((px,py,FLOOR+.002)),-up,.01)[0]
+            assert bottom and roof
+            roofs.append(roof.z-bottom.z)
+        assert min(roofs)>.01
+        report['tap_roof_mm'].append(round(float(min(roofs)*1000),4))
     report['tube_x_mm']=round(float((min(solids[n][:,:,0].min() for n in added-{shoe})-
                                      solids['Cassette bracket'][:,:,0].max())*1000),4)
     assert report['tube_x_mm']>4

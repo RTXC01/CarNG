@@ -46,6 +46,10 @@ class LowerReturn(unittest.TestCase):
     def test_reject_stale_or_interfering_mesh(self):
         for path,value in [(('inputs','scripts/blender/lower_return.py'),'old'),
                            (('collar',),'other'),(('film_height','error_um'),[-2,0]),
+                           (('relief_mm','stratos_return_fore','shell_mm'),0.0),
+                           (('relief_mm','stratos_return_aft','outboard_mm'),0.5),
+                           (('film_channel_mm',),0.85),
+                           (('bracket_end_verts',),4),
                            (('drop','stratos_fork'),{'shoe':.01}),
                            (('packs','aft','hits'),{'idler':0.}),
                            (('tools','sites','lower_0','fore_bar'),[0,'fork'])]:

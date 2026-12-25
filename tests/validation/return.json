@@ -3,31 +3,31 @@
     "stratos_return_aft": {
       "kg": 0.03135,
       "triangles": 48,
-      "digest": "36c74db967772c217fe15be5f3f47432b495a5078df01edf382db65018276b83"
+      "digest": "4dd5fbd8550363a29ea1f738fb278babfdc0697cd86a17a7f53c326cb7bef7db"
     },
     "stratos_return_film": {
       "kg": 0.000202,
       "triangles": 12,
-      "digest": "499d0076ba4dc3926bebe0bf09391ea9aa021d92482e94fa63e7721aa834df0b"
+      "digest": "fe6bce02bc526915d66aabc8878313a9bd0f173fbb528bd31c9802e84bb2def6"
     },
     "stratos_return_fore": {
       "kg": 0.03135,
       "triangles": 48,
-      "digest": "57855d453cef9e6da58e9df3b2bb8d4fecba27e115da9074cdb3ce139734ef3b"
+      "digest": "bc33896f98884f83cf49236bc662b1eb52f624161eeabfc4e5be5edbec99254e"
     },
     "stratos_stepped_shoe": {
-      "kg": 0.608622,
-      "triangles": 740,
-      "digest": "bb0ebf12d33b6b2b03549c46d12fb5b36d78544bb48384a5482739a72bb0662a"
+      "kg": 0.588167,
+      "triangles": 964,
+      "digest": "a9d2256de88b538a8976cba6d7e4a906b4d12466a7d35d2abc80f41bde712da1"
     }
   },
   "uv": {
-    "area": 0.684134,
-    "minimum": 2.5543024495533473e-07,
+    "area": 0.667639,
+    "minimum": 1.3650859909120072e-07,
     "overlaps": 0
   },
-  "source": "849e122f8e4cd71eaf6844ab7781527f003a6071cd01df73914925efae83d58c",
-  "product": "19c12dea180372a9c5acd0e5205d3385a39ac6d317eb19ce5fad3ddb95ed1e80",
+  "source": "bcdfc3de9f21ed6ee9e8ec384eeb89e7860b3b691090c7c8820ec71907b5f6f8",
+  "product": "850bad033de1ac850fa8ea3e2b7dd63839d5ddad1e896e4e5454f041059e9038",
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "blender": "5.3.1",
@@ -39,16 +39,16 @@
     "engineering/powertrain/transfer.json": "50dbac7df5429188b328c231c42046c63c0676c50aa898783c323ffa49732e22",
     "engineering/powertrain/saddle.json": "82766986705bc4660f800cf1aae3134695e9860b100f071be3bef090c7e818c6",
     "engineering/powertrain/joints.json": "cc28765946a73ef7f240732cb9e8d9b70657a443cc54b479b7972dedf2c0c76f",
-    "engineering/powertrain/return.json": "7b488b5c620094253d7f5238c3bae006d2b86d119bf0c3f1031c75e8fa91bca1",
+    "engineering/powertrain/return.json": "23ac9bdaf94995b7e91f1c2f2a265c5525e44acf68dc8793cf7cb479f068adc0",
     "engineering/powertrain/collar.json": "840f006d0772e094b215416b5e93922749bfd3c31b9b944284be79eaf57f35bc",
     "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
     "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104",
     "scripts/blender/saddle_views.py": "7623b9a53a50d9e85ca449cf95b7dad4b1886bb52f93ddc1bd60fac1d425e89c",
-    "scripts/blender/lower_return.py": "e43c19cccc0f52f1389ceccde3522e9d9b71ca5b92eae2d573a465e3d85daba2",
+    "scripts/blender/lower_return.py": "c3de91332d7a2ca5f945ef0809910c7d8d272289f82587010d5c32c85bdb9ec4",
     "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
     "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
     "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
-    "scripts/automation/return_layout.py": "e323ea183a2e643842fa19a6150cbc41729df1ee21cdf2cb7094eb0ce7df2bf2",
+    "scripts/automation/return_layout.py": "21d9efc0606ac0f7fac1a23d6eb3cb48d993a7aef5b7efa92b9abbd8f85e5cfc",
     "scripts/automation/saddle_layout.py": "8a5f84007e01dadcbe883bfb0fc1a2a7e89e78f64ce3afc0e61c24509fb8690d",
     "scripts/automation/flange_layout.py": "f753a31ea74c8101d3fca496682798493cfcac2c7bd3a1f53f55fe46b61acbc4",
     "scripts/automation/collar_motion.py": "b55711cd4f8f3695cade0e966bac67d6cec7a359764cd1a74e688ce242edc11d",
@@ -112,9 +112,23 @@
       }
     }
   },
+  "relief_mm": {
+    "stratos_return_fore": {
+      "aft_mm": 1.5,
+      "outboard_mm": 1.5,
+      "shell_mm": 0.8
+    },
+    "stratos_return_aft": {
+      "aft_mm": 1.5,
+      "outboard_mm": 1.5,
+      "shell_mm": 0.8001
+    }
+  },
+  "film_channel_mm": 2.35,
+  "bracket_end_verts": 54,
   "tap_roof_mm": [
-    12.0,
-    12.0
+    10.6456,
+    10.6456
   ],
   "anchor_fit": [
     0.0991,

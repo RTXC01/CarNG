@@ -8,6 +8,10 @@
   "depth": 0.014,
   "root_radius": 0.002,
   "step_from_shoe": -0.038,
+  "bracket_relief": 0.0008,
+  "pad_relief": 0.0015,
+  "pad_length": 0.064,
+  "pad_y": [0.002, 0.008],
   "edge_break": 0.00055,
   "fit_amplitude": 0.000002
 }
