@@ -1,0 +1,17 @@
+{
+  "status": "Phase 03 X- output-end collared rail trial. SI units. No torque release or casting freeze.",
+  "count": 6,
+  "z_offset_from_center": -0.008,
+  "end_chamfer": 0.006,
+  "fit_amplitude": 0.000002,
+  "output_void_z": 0.573,
+  "holddown_control": {
+    "status": "Negative screening control for discrete vertical shoe bolts at +/-5 mm.",
+    "x_stations": [-0.2365, -0.2195],
+    "footprint_width": 0.010,
+    "grip": 0.035,
+    "thread_depth": 0.0055,
+    "thread_area": 0.000030,
+    "preload_N": 2500
+  }
+}

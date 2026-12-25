@@ -1,0 +1,886 @@
+{
+  "parts": {
+    "stratos_end_clamp_0": {
+      "kg": 0.012871,
+      "triangles": 452,
+      "digest": "7970c31739f145650934b324bd4de15b50234c26e75c2b60bba76ac30f7dd322"
+    },
+    "stratos_end_clamp_1": {
+      "kg": 0.012871,
+      "triangles": 452,
+      "digest": "498f3390fcda9fb0b42060d4f8ebcdfc39d50a17c71305b8fea38d34b04ade0c"
+    },
+    "stratos_end_clamp_2": {
+      "kg": 0.012871,
+      "triangles": 452,
+      "digest": "a690912e377dbc1c76345403db9d460b588cd058637b1d5b0e507fa6a08e48d7"
+    },
+    "stratos_end_clamp_3": {
+      "kg": 0.012871,
+      "triangles": 452,
+      "digest": "bc920996a5ad56f1779e08c0372740681620e8a467241ace90e15d7d23abdad6"
+    },
+    "stratos_end_clamp_4": {
+      "kg": 0.012871,
+      "triangles": 452,
+      "digest": "a5cb1a11ee90c68b430cf6135998dd7ea31c049705d6f5b54ebcc5616750af86"
+    },
+    "stratos_end_clamp_5": {
+      "kg": 0.012871,
+      "triangles": 452,
+      "digest": "58fa54cc7dad38336dcf0cd618e4864c736f1de841070bea32edfe84d2e13bed"
+    },
+    "stratos_end_lock_0": {
+      "kg": 0.003796,
+      "triangles": 328,
+      "digest": "2e1d0cb94502cfc009fda48bca7236544be9ed8e5d0d9845f49d87efd872171f"
+    },
+    "stratos_end_lock_1": {
+      "kg": 0.003796,
+      "triangles": 328,
+      "digest": "1bbeadaecd11f31bac14c606b35aa22cb10192829e457de9bf450581740d4870"
+    },
+    "stratos_end_lock_2": {
+      "kg": 0.003796,
+      "triangles": 328,
+      "digest": "61120151dc24c915d4910b73bf788ff3a5196601db42416efa5a70bc268ccf98"
+    },
+    "stratos_end_lock_3": {
+      "kg": 0.003796,
+      "triangles": 328,
+      "digest": "05a16617ad80d578cef35f2b5d532f785b7f951eb764a876e5156a7faa70fbc5"
+    },
+    "stratos_end_lock_4": {
+      "kg": 0.003796,
+      "triangles": 328,
+      "digest": "28193f25f3060c8a6060e1cf6da096278a6e6b146404f90ad0d3c16f93460bee"
+    },
+    "stratos_end_lock_5": {
+      "kg": 0.003796,
+      "triangles": 328,
+      "digest": "fc69dc2aed6cb68f2bc1a1696e2fb53dd8e9c8e1bc8a3a45cb3966246e0d6557"
+    },
+    "stratos_end_rail_aft": {
+      "kg": 0.108308,
+      "triangles": 884,
+      "digest": "810561430229bb325fe1839904cf87520250712e2df12158b5377e4dd3f55458"
+    },
+    "stratos_end_rail_fore": {
+      "kg": 0.108308,
+      "triangles": 884,
+      "digest": "e85ae055d78d325af278e7fb6909a6c834bad4a7baf607799ab3b523ea07c0a3"
+    }
+  },
+  "uv": {
+    "area": 0.411218,
+    "minimum": 1.2607273933151752e-08,
+    "overlaps": 0
+  },
+  "source": "e3335b87c2a32a5dcef1fbc3efea1bd31f72e680ce59fc216d1a9cd906819034",
+  "product": "96025f57c98ae12fe48d36f030e970344030cccf8cdb0aa87861a3d050270a76",
+  "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+  "blender": "5.3.1",
+  "saddle": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6",
+  "collar": "55020453372fd822a8912623300cb98887d1d10b1e128c1457ae9e87c160a864",
+  "lower_return": "a514ccc0b5819891218256a9f5af1c6effafcf8c913a353d5387955628914d03",
+  "inputs": {
+    "engineering/hardpoints.json": "6bad3bd5f21914235719fc1a9f8104da4d116827fb54cab985ffe39d6128a78f",
+    "engineering/vehicle_spec.json": "9155cc46a560d246bf29e72267332cb815ead254ccbafb9376166f132fa16761",
+    "engineering/powertrain/transfer.json": "50dbac7df5429188b328c231c42046c63c0676c50aa898783c323ffa49732e22",
+    "engineering/powertrain/saddle.json": "82766986705bc4660f800cf1aae3134695e9860b100f071be3bef090c7e818c6",
+    "engineering/powertrain/joints.json": "cc28765946a73ef7f240732cb9e8d9b70657a443cc54b479b7972dedf2c0c76f",
+    "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
+    "engineering/powertrain/collar.json": "840f006d0772e094b215416b5e93922749bfd3c31b9b944284be79eaf57f35bc",
+    "engineering/powertrain/return.json": "23ac9bdaf94995b7e91f1c2f2a265c5525e44acf68dc8793cf7cb479f068adc0",
+    "engineering/powertrain/end_clamp.json": "6a572579c14143744774774aba56368559ae4f2792542e786571daf3a5e65564",
+    "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104",
+    "scripts/blender/saddle_views.py": "7623b9a53a50d9e85ca449cf95b7dad4b1886bb52f93ddc1bd60fac1d425e89c",
+    "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
+    "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
+    "scripts/blender/lower_return.py": "b9369fb367ec363bfa870937f80b9cd591a73b3b934a8e7a94c78855845dffff",
+    "scripts/blender/end_clamp.py": "aa386fa8824425b49a268083537451a31f9504deb3e6f46b2c660df7c5690252",
+    "scripts/blender/end_clamp_seats.py": "58e55c6ac63129aa47f0cd6cbc880e8345a13d5eefd65c830fc45d102e98f6a4",
+    "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
+    "scripts/automation/end_clamp_layout.py": "eef17e74d9f2a9c30416e0684818c77ee2cae60f8133a68d8c2b8aca5b2b2859",
+    "scripts/automation/return_layout.py": "21d9efc0606ac0f7fac1a23d6eb3cb48d993a7aef5b7efa92b9abbd8f85e5cfc",
+    "scripts/automation/saddle_layout.py": "8a5f84007e01dadcbe883bfb0fc1a2a7e89e78f64ce3afc0e61c24509fb8690d",
+    "scripts/automation/flange_layout.py": "f753a31ea74c8101d3fca496682798493cfcac2c7bd3a1f53f55fe46b61acbc4",
+    "scripts/automation/collar_motion.py": "b55711cd4f8f3695cade0e966bac67d6cec7a359764cd1a74e688ce242edc11d",
+    "scripts/automation/withdrawal.py": "dc44016247fdf46a55fc41d84997301b1681fe39bbd4a5293f60112043961588",
+    "scripts/automation/joints.py": "9567681c186c0e7a3562e1243abf447fb0c942e64ce38f890bbf65c58d81ada8",
+    "scripts/automation/transfer.py": "b19788f3b7c410767abe0ed36dbeffa24e91140c52abd259b88cae9d288c91fc"
+  },
+  "screened": 1091,
+  "roots": {
+    "stratos_end_rail_fore": [
+      210,
+      0.0298,
+      0.35763
+    ],
+    "stratos_end_rail_aft": [
+      210,
+      0.0,
+      0.35763
+    ]
+  },
+  "end_relief_um": 849.9918,
+  "longeron_clearance_mm": 17.702,
+  "joints": [
+    {
+      "index": 0,
+      "z_mm": 519.5,
+      "bore_mm": [
+        0.39229,
+        0.39229,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.2384,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "index": 1,
+      "z_mm": 547.5,
+      "bore_mm": [
+        0.39229,
+        0.39229,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.2384,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "index": 2,
+      "z_mm": 575.5,
+      "bore_mm": [
+        0.3923,
+        0.3923,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.2384,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "index": 3,
+      "z_mm": 603.5,
+      "bore_mm": [
+        0.39229,
+        0.3923,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.2384,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "index": 4,
+      "z_mm": 631.5,
+      "bore_mm": [
+        0.39229,
+        0.39229,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.2384,
+      "protrusion_mm": 2.0001
+    },
+    {
+      "index": 5,
+      "z_mm": 659.5,
+      "bore_mm": [
+        0.39229,
+        0.39229,
+        0.09806
+      ],
+      "face_pairs": 72,
+      "max_error_um": 0.2384,
+      "protrusion_mm": 2.0001
+    }
+  ],
+  "access": {
+    "end_0_fore": [],
+    "end_0_aft": [],
+    "end_1_fore": [],
+    "end_1_aft": [],
+    "end_2_fore": [],
+    "end_2_aft": [],
+    "end_3_fore": [],
+    "end_3_aft": [],
+    "end_4_fore": [],
+    "end_4_aft": [],
+    "end_5_fore": [],
+    "end_5_aft": []
+  },
+  "tool_controls": {
+    "sharp_blocked_mm": 0.0,
+    "deep_socket_blocked_mm": 0.0
+  },
+  "sat_sweeps": {
+    "end_0": {
+      "driver": {},
+      "socket": {},
+      "nut": {},
+      "bolt": {}
+    },
+    "end_1": {
+      "driver": {},
+      "socket": {},
+      "nut": {},
+      "bolt": {}
+    },
+    "end_2": {
+      "driver": {},
+      "socket": {},
+      "nut": {},
+      "bolt": {}
+    },
+    "end_3": {
+      "driver": {},
+      "socket": {},
+      "nut": {},
+      "bolt": {}
+    },
+    "end_4": {
+      "driver": {},
+      "socket": {},
+      "nut": {},
+      "bolt": {}
+    },
+    "end_5": {
+      "driver": {},
+      "socket": {},
+      "nut": {},
+      "bolt": {}
+    }
+  },
+  "end_motion": {
+    "sequence": {
+      "pitch_mm": 1.0,
+      "teeth": 60,
+      "clicks": 480,
+      "drive_deg": 6.0,
+      "release_mm": 8.0,
+      "pull_mm": 42,
+      "handle_deg": 8
+    },
+    "sites": {
+      "end_0": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_end_rail_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "end_1": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_end_rail_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "end_2": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_end_rail_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "end_3": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_end_rail_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "end_4": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_end_rail_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "end_5": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_end_rail_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      }
+    }
+  },
+  "idler_motion": {
+    "sequence": {
+      "pitch_mm": 1.0,
+      "teeth": 60,
+      "clicks": 480,
+      "drive_deg": 6.0,
+      "release_mm": 8.0,
+      "pull_mm": 42,
+      "handle_deg": 8
+    },
+    "sites": {
+      "upper_0": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_upper_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "upper_1": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_upper_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "upper_2": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_upper_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "upper_3": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_upper_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "upper_4": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          1999,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          5000,
+          "cap"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_upper_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          1999,
+          "stratos_shell_aft"
+        ]
+      },
+      "lower_0": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          2000,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          470,
+          "Bulkhead.009"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_lower_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          2000,
+          "stratos_shell_aft"
+        ]
+      },
+      "lower_1": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          2000,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          470,
+          "Bulkhead.009"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_lower_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          2000,
+          "stratos_shell_aft"
+        ]
+      },
+      "lower_2": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          2000,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          470,
+          "Bulkhead.009"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_lower_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          2000,
+          "stratos_shell_aft"
+        ]
+      },
+      "lower_3": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          2000,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          470,
+          "Bulkhead.009"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_lower_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          2000,
+          "stratos_shell_aft"
+        ]
+      },
+      "lower_4": {
+        "driver_um": 52,
+        "socket_um": 103,
+        "opposed_um": 32799,
+        "bore_um": 40,
+        "socket_shank_um": 1597,
+        "fore_shaft": [
+          2000,
+          "stratos_shell_fore"
+        ],
+        "fore_bar": [
+          470,
+          "Bulkhead.009"
+        ],
+        "aft_shaft": [
+          1999,
+          "stratos_rail_lower_aft"
+        ],
+        "aft_bar": [
+          5000,
+          "cap"
+        ],
+        "rotating_nut": [
+          2000,
+          "stratos_shell_aft"
+        ]
+      }
+    },
+    "inputs": {
+      "collar": {
+        "status": "Phase 03 alternative to flange.json hardware only. SI units. No thread or proof rating.",
+        "radius": 0.0076,
+        "thickness": 0.0016,
+        "bevel": 0.00021,
+        "socket_gap": 0.0004,
+        "bar_half_span": 0.045,
+        "bar_radius": 0.005,
+        "stroke_deg": 8,
+        "trial_draw_N": 4000,
+        "core_diameter": 0.00477
+      },
+      "flange": {
+        "status": "Cast split flange trial, SI. Idealized thread envelopes and nominal preloads.",
+        "pitch": 0.028,
+        "count": 5,
+        "depth": 0.014,
+        "height": 0.019,
+        "rise": 0.01,
+        "shank": 0.003,
+        "bore": 0.0034,
+        "thread": 0.0031,
+        "head": 0.0058,
+        "nut_radius": 0.00577,
+        "nut_depth": 0.006,
+        "grip": 0.036,
+        "tool_radius": 0.008,
+        "stress_area": 2.01e-05,
+        "preload_N": 6000,
+        "cte_steel": 1.2e-05,
+        "cte_alloy": 2.3e-05,
+        "density_alloy": 2700,
+        "density_steel": 7850
+      },
+      "stations_m": [
+        -0.087,
+        -0.059,
+        -0.031,
+        -0.002999999999999999,
+        0.025
+      ],
+      "center_yz_m": [
+        2.17,
+        0.5975
+      ],
+      "half_m": 0.1375,
+      "sources": {
+        "engineering/powertrain/collar.json": "840f006d0772e094b215416b5e93922749bfd3c31b9b944284be79eaf57f35bc",
+        "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
+        "engineering/hardpoints.json": "6bad3bd5f21914235719fc1a9f8104da4d116827fb54cab985ffe39d6128a78f",
+        "engineering/vehicle_spec.json": "9155cc46a560d246bf29e72267332cb815ead254ccbafb9376166f132fa16761",
+        "scripts/automation/collar_motion.py": "b55711cd4f8f3695cade0e966bac67d6cec7a359764cd1a74e688ce242edc11d",
+        "scripts/automation/flange_layout.py": "f753a31ea74c8101d3fca496682798493cfcac2c7bd3a1f53f55fe46b61acbc4",
+        "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
+        "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
+        "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104"
+      }
+    }
+  },
+  "packs": {
+    "fore": {
+      "count": 23,
+      "hits": {},
+      "removed": [
+        "CV boot",
+        "CV boot.001",
+        "CV boot.002",
+        "CV boot.003",
+        "CV housing",
+        "CV register",
+        "CV socket",
+        "CV socket.001",
+        "CV socket.002",
+        "CV socket.003",
+        "CV socket.004",
+        "CV socket.005",
+        "CV stub",
+        "Cooling run",
+        "Dog lug",
+        "Dog lug.001",
+        "Dog lug.002",
+        "Dog lug.003",
+        "Dog lug.004",
+        "Dog lug.005",
+        "Dog lug.006",
+        "Dog lug.007",
+        "Dog lug.008",
+        "Dog lug.009",
+        "Dog lug.010",
+        "Dog lug.011",
+        "Fixed dog flange",
+        "Fixed lug",
+        "Fixed lug.001",
+        "Fixed lug.002",
+        "Fixed lug.003",
+        "Fixed lug.004",
+        "Fixed lug.005",
+        "Fixed lug.006",
+        "Fixed lug.007",
+        "Fixed lug.008",
+        "Fixed lug.009",
+        "Fixed lug.010",
+        "Fixed lug.011",
+        "Front dog input",
+        "Sliding dog flange",
+        "Sliding dog sleeve",
+        "gearbox",
+        "primary"
+      ]
+    },
+    "aft": {
+      "count": 23,
+      "hits": {},
+      "removed": [
+        "CV boot",
+        "CV boot.001",
+        "CV boot.002",
+        "CV boot.003",
+        "CV housing",
+        "CV register",
+        "CV socket",
+        "CV socket.001",
+        "CV socket.002",
+        "CV socket.003",
+        "CV socket.004",
+        "CV socket.005",
+        "CV stub",
+        "Cooling run",
+        "Dog lug",
+        "Dog lug.001",
+        "Dog lug.002",
+        "Dog lug.003",
+        "Dog lug.004",
+        "Dog lug.005",
+        "Dog lug.006",
+        "Dog lug.007",
+        "Dog lug.008",
+        "Dog lug.009",
+        "Dog lug.010",
+        "Dog lug.011",
+        "Fixed dog flange",
+        "Fixed lug",
+        "Fixed lug.001",
+        "Fixed lug.002",
+        "Fixed lug.003",
+        "Fixed lug.004",
+        "Fixed lug.005",
+        "Fixed lug.006",
+        "Fixed lug.007",
+        "Fixed lug.008",
+        "Fixed lug.009",
+        "Fixed lug.010",
+        "Fixed lug.011",
+        "Front dog input",
+        "Sliding dog flange",
+        "Sliding dog sleeve",
+        "gearbox",
+        "primary"
+      ]
+    }
+  },
+  "drop": {
+    "stratos_anchor_0": {},
+    "stratos_ring_0": {},
+    "stratos_anchor_1": {},
+    "stratos_ring_1": {},
+    "stratos_fork": {}
+  },
+  "intrusion_detected": true
+}

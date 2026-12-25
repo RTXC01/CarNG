@@ -5,7 +5,22 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [stepped shoe and tapered lower return](docs/RETURN.md) and [calibrated elevation overlay](renders/return/fit.png). Substitute the [stepped return production set](blender/production/STRATOS_RETURN.blend) (or [editable source](blender/master/STRATOS_RETURN_SOURCE.blend)) for `stratos_shoe` alongside the [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
+Start with the [output-end collared rail (16-bolt perimeter)](docs/END_CLAMP.md) and [calibrated elevation summary](renders/end_clamp/fit.png). Add the [output-end rail production set](blender/production/STRATOS_END_CLAMP.blend) (or [editable source](blender/master/STRATOS_END_CLAMP_SOURCE.blend)) alongside the [stepped return production set](blender/production/STRATOS_RETURN.blend), [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
+
+Rebuild the output-end collared rail against the saved master, transfer, saddle, collar and lower-return assemblies with one BLAS thread, Blender 5.3.1, Windows Arial, Python 3.14 and the [local SciPy](docs/IDLER.md). Inspect all nine images before promotion.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/end_clamp.py" -- --render
+Get-Content builds/end_clamp/run.log -Tail 10
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/end_clamp_seats.py" -- --stage
+python scripts/automation/end_clamp_load.py --stage
+python scripts/automation/end_clamp_overlay.py
+python scripts/automation/end_clamp_audit.py --stage --compare
+python tests/test_end_clamp.py -v
+~~~
+
+Also review the [stepped shoe and tapered lower return](docs/RETURN.md) and [calibrated elevation overlay](renders/return/fit.png). Substitute the [stepped return production set](blender/production/STRATOS_RETURN.blend) (or [editable source](blender/master/STRATOS_RETURN_SOURCE.blend)) for `stratos_shoe` alongside the [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
 
 Rebuild the lower return candidate against the saved master, transfer, saddle and collared assemblies with one BLAS thread, Blender 5.3.1, Windows Arial, Python 3.14 and the [local SciPy](docs/IDLER.md). Inspect all nine images before promotion.
 
@@ -145,10 +160,15 @@ Get-Content builds/return/run.log -Tail 10
 python scripts/automation/return_load.py
 python tests/inspect_return_grid.py --stage
 python scripts/automation/return_overlay.py
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/end_clamp.py" -- --stage --render
+Get-Content builds/end_clamp/run.log -Tail 10
+blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/end_clamp_seats.py" -- --stage
+python scripts/automation/end_clamp_load.py --stage
+python scripts/automation/end_clamp_overlay.py
 python scripts/automation/evidence.py --stage
 ~~~
 
-As with the collar assembly, `lower_return.py --stage` binds to the staged parent `.blend` files under `builds/` and requires matching parent identities when refreshing the combined evidence manifest.
+As with the collar and return assemblies, `end_clamp.py --stage` binds to the staged parent `.blend` files under `builds/` and requires matching parent identities when refreshing the combined evidence manifest.
 
 The staged audit also replays the 396 flange cases. After inspection promote both Blender files from builds/flange to the corresponding master and production directories, the ten PNG views and access.png to renders/flange and flange.json and flange_load.json to tests/validation. Promote service.json as tests/validation/flange_service.json. Preserve hand edits and check the ordinary audit and unit tests after promotion.
 

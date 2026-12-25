@@ -164,6 +164,8 @@ def main(stage):
     result['files'].update(collar_audit.audit(stage,parent_evidence=result))
     import return_audit
     result['files'].update(return_audit.audit(stage,parent=result,replay=stage))
+    import end_clamp_audit
+    result['files'].update(end_clamp_audit.audit(stage,parent=result,replay=stage))
     path=tests+'evidence.json'
     if stage:
         # A long replay must never publish an early digest of a changed input.
