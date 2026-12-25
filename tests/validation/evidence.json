@@ -52,7 +52,7 @@
     "scripts/automation/driveline.py": "baae9d09ea433e6ee997a3be7af063c3146a2d0619a110e19529994291bcc500",
     "scripts/automation/end_clamp_audit.py": "b20416d060eeb32683ee308d2e5e4616d3f1720a056e26ff356706f47fede878",
     "scripts/automation/end_clamp_layout.py": "eef17e74d9f2a9c30416e0684818c77ee2cae60f8133a68d8c2b8aca5b2b2859",
-    "scripts/automation/end_clamp_load.py": "60ee28bb6dd71cab12ac065a6b8914b9d9b7ecaa0ee13fdce513159c47d48080",
+    "scripts/automation/end_clamp_load.py": "acb58e60ffcef04b25539dcc5f0d5d9bc9c6a1f920e5328ef6ec8fa73af5591b",
     "scripts/automation/end_clamp_overlay.py": "d743512bc99e66192d342f3c0c76c374ba920d105489d74eb05b406fa13f8d2c",
     "scripts/automation/evidence.py": "731a8a6c1ccfb238f664ea69e19079b39afae37ca2a101aaa77d72c7e4eb797e",
     "scripts/automation/flange_audit.py": "caccc87bd2720975d509f0cfa141515777070816f5f9848d3ea059a147e12a40",
@@ -241,8 +241,8 @@
     "blender/production/STRATOS_END_CLAMP.blend": "87bc79d82f8cbeedd3bf48af740861ae22730502ce92c50bb0454b371c909ef4",
     "tests/validation/end_clamp.json": "62ba6259e0dcd50da5f4cdf90be6684b8a6ecce3f4c6bde71a42f82d618041dd",
     "tests/validation/end_clamp_seats.json": "4e316e9990e23c40d4f68cfde7e51519cb4b7ccd9e826b0614ee2a13421cc72d",
-    "tests/validation/end_clamp_cases.json": "dbced2a490b96ff723791d7c482eba16c1c7164535308efbd8433ffc8e594f0e",
-    "tests/validation/end_clamp_wave.json": "4c24d7cd3f7b3236cdc2893fde601e42338a95e0c8b980b8dd626995b0729c28",
+    "tests/validation/end_clamp_cases.json": "9f8fe0e061f9879ac018c51a449bd710b8c78b1e052ddfe0c7514d456b137e4d",
+    "tests/validation/end_clamp_wave.json": "0fdabffb88c4e198532260f5c979230eab90f6ce5680112b8dcd42a4356fd94c",
     "renders/end_clamp/installed.png": "18a555977b7f991b5a9c943cd1850450eedb9356d913d39480f4bf81268c84c0",
     "renders/end_clamp/elevation.png": "fbecf740c2b34a336dd0780043211d367e34e2fca2c68c0cb604cb1ffb31f34d",
     "renders/end_clamp/detail.png": "63f938373a74178a2e9d82203126fd577de6bc8e5da7cf1504595cef3411e681",
@@ -252,6 +252,6 @@
     "renders/end_clamp/exploded.png": "a5a851706b5af0c00cfb86b624e990bec5fc02f119a8b4e5800c7fd9cd9ed0ad",
     "renders/end_clamp/access.png": "30f80634f83db3a4c30601eac4f86112bf283244f35619616c9547f975757c1b",
     "renders/end_clamp/fit.png": "e06b0c429881d1bb8b8893425552244961a8b14ef64196b6057985609732d456",
-    "tests/test_end_clamp.py": "f133e96e0c22a1b858e9f8a3eec9e282fbeea6074482f2a83c5f45fa9406060a"
+    "tests/test_end_clamp.py": "952547a87f28b114cfdfa30a6dc8e62d7a013c773b1ae5742dbb9184c974f207"
   }
 }
