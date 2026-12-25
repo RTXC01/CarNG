@@ -2,9 +2,10 @@
 import unittest, sys
 from pathlib import Path
 from copy import deepcopy
+from PIL import Image, ImageChops
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/automation'))
-from end_clamp_audit import audit, fit, mechanics, load, REPORT, SEATS_REPORT, STUDIES, np
+from end_clamp_audit import audit, fit, mechanics, load, diagram, REPORT, SEATS_REPORT, STUDIES, ROOT, np
 from end_clamp_layout import X_END, X_BOLT, X_OUT, Z_LO, Z_HI, ZC, STATIONS_Z, COUNT, PITCH
 from end_clamp_load import rail_beam, wave_field, pitch_compression, assemble_end, flexible_end, run_end
 
@@ -65,6 +66,30 @@ class EndClamp(unittest.TestCase):
         self.assertEqual(len(pitches), 16)
         self.assertAlmostEqual(pitches.sum(), sum(r.sum() for r in face_rows), places=10)
 
+    def test_live_coarse_solver_replays_saved_equilibrium(self):
+        sys.path.insert(0, str(ROOT / 'builds/solver'))
+        ref = load('tests/validation/flange_load.json')
+        idler_lands = load('tests/validation/collar_seats.json')['collar']['seats']
+        end_lands = self.seats['end_clamp']['seats']
+        a = assemble_end(5, ref['corner'], 'output', 4, 0.65, include_end_rail=True)
+        pads = flexible_end(a, idler_lands, end_lands, 16, 48, 32)
+        v = run_end(a, pads, ref['centroid'], 1, temp=0, draw_N=4000., fit=0., share=.55)
+        saved = self.tables['cases']['cases']['end16/5/4/16/output/1/nominal']
+        self.assertEqual(v, saved)
+        self.assertLess(v['residual_N'], 1e-4)
+        self.assertLess(v['balance_N'], 1e-3)
+        self.assertLess(v['work_nJ'], 1.0)
+        self.assertLess(v['recovery_pm'], 1.0)
+
+    def test_reject_tampered_overlay(self):
+        im = diagram(ROOT / 'renders/end_clamp', self.mesh, self.tables['cases'], self.tables['wave'])
+        with Image.open(ROOT / 'renders/end_clamp/fit.png') as saved:
+            self.assertIsNone(ImageChops.difference(im, saved.convert('RGB')).getbbox())
+            bad = saved.convert('RGB').copy()
+            r, g, b = bad.getpixel((10, 10))
+            bad.putpixel((10, 10), ((r + 1) % 256, g, b))
+            self.assertIsNotNone(ImageChops.difference(im, bad).getbbox())
+
     def test_reject_stale_or_interfering_mesh(self):
         for path, value in [
             (('inputs', 'scripts/blender/end_clamp.py'), 'stale'),
@@ -75,6 +100,8 @@ class EndClamp(unittest.TestCase):
             (('joints', 0, 'max_error_um'), 2.5),
             (('access', 'end_0_fore'), ['Main longeron']),
             (('sat_sweeps', 'end_2', 'driver'), {'Main longeron': 10.0}),
+            (('sat_sweeps', 'end_2', 'nut_and_socket'), {'driver': 0.0}),
+            (('fore_cooling_ceiling_mm', 'end_5'), 40.0),
             (('end_motion', 'sites', 'end_5', 'fore_bar'), [200, 'Cooling run']),
             (('packs', 'fore', 'hits'), {'stratos_stepped_shoe': 0.0}),
             (('drop', 'stratos_fork'), {'stratos_end_rail_fore': 0.01}),
@@ -103,20 +130,38 @@ class EndClamp(unittest.TestCase):
             del t[bundle_key]['cases'][first]
             with self.assertRaises(AssertionError):
                 mechanics(t['cases'], t['wave'])
-        # Tamper peel benefit or negative holddown control.
+        # Tamper peel benefit, hot_proud demand, or negative holddown control & its equilibrium.
         t = deepcopy(self.tables)
         t['cases']['cases']['end16/2/12/64/idler/1/nominal']['peak_peel_MPa'] = 120.0
+        with self.assertRaises(AssertionError):
+            mechanics(t['cases'], t['wave'])
+        t = deepcopy(self.tables)
+        t['cases']['cases']['end16/2/12/64/output/1/hot_proud']['seat_MPa'] = 150.0
         with self.assertRaises(AssertionError):
             mechanics(t['cases'], t['wave'])
         t = deepcopy(self.tables)
         t['cases']['holddown_control']['-1']['peak_peel_MPa'] = 40.0
         with self.assertRaises(AssertionError):
             mechanics(t['cases'], t['wave'])
-        # Tamper wave reserve or add bogus 36-element key.
+        t = deepcopy(self.tables)
+        t['cases']['holddown_control']['-1']['balance_N'] = 10.0
+        with self.assertRaises(AssertionError):
+            mechanics(t['cases'], t['wave'])
+        t = deepcopy(self.tables)
+        t['cases']['holddown_control']['0']['mean_hd_bolt_N'] = 280.0
+        with self.assertRaises(AssertionError):
+            mechanics(t['cases'], t['wave'])
+        # Tamper wave reserve or hot-bolt ceiling.
         t = deepcopy(self.tables)
         for k in list(t['wave']['cases']):
             if '/36/5/u4.5/' in k:
                 t['wave']['cases'][k]['pitch_N'] = [500.0] * 16
+        with self.assertRaises(AssertionError):
+            mechanics(t['cases'], t['wave'])
+        t = deepcopy(self.tables)
+        for k in list(t['wave']['cases']):
+            if '/36/2/u4.5/' in k:
+                t['wave']['cases'][k]['force_N'] = [12000.0] * 16
         with self.assertRaises(AssertionError):
             mechanics(t['cases'], t['wave'])
 

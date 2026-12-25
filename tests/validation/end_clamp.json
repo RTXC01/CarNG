@@ -76,8 +76,8 @@
     "minimum": 1.2607273933151752e-08,
     "overlaps": 0
   },
-  "source": "e3335b87c2a32a5dcef1fbc3efea1bd31f72e680ce59fc216d1a9cd906819034",
-  "product": "96025f57c98ae12fe48d36f030e970344030cccf8cdb0aa87861a3d050270a76",
+  "source": "e875bb3a48a112b54efb6bdf2369f7c654bb065bf176723eeeaf294e370aa2fc",
+  "product": "87bc79d82f8cbeedd3bf48af740861ae22730502ce92c50bb0454b371c909ef4",
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "blender": "5.3.1",
@@ -99,7 +99,7 @@
     "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
     "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
     "scripts/blender/lower_return.py": "b9369fb367ec363bfa870937f80b9cd591a73b3b934a8e7a94c78855845dffff",
-    "scripts/blender/end_clamp.py": "aa386fa8824425b49a268083537451a31f9504deb3e6f46b2c660df7c5690252",
+    "scripts/blender/end_clamp.py": "fdcf270d9cde9461945446e0c7638a96d442b04f0960a6a438d1aab5a4c8b412",
     "scripts/blender/end_clamp_seats.py": "58e55c6ac63129aa47f0cd6cbc880e8345a13d5eefd65c830fc45d102e98f6a4",
     "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
     "scripts/automation/end_clamp_layout.py": "eef17e74d9f2a9c30416e0684818c77ee2cae60f8133a68d8c2b8aca5b2b2859",
@@ -222,39 +222,47 @@
     "end_0": {
       "driver": {},
       "socket": {},
-      "nut": {},
+      "nut_and_socket": {},
       "bolt": {}
     },
     "end_1": {
       "driver": {},
       "socket": {},
-      "nut": {},
+      "nut_and_socket": {},
       "bolt": {}
     },
     "end_2": {
       "driver": {},
       "socket": {},
-      "nut": {},
+      "nut_and_socket": {},
       "bolt": {}
     },
     "end_3": {
       "driver": {},
       "socket": {},
-      "nut": {},
+      "nut_and_socket": {},
       "bolt": {}
     },
     "end_4": {
       "driver": {},
       "socket": {},
-      "nut": {},
+      "nut_and_socket": {},
       "bolt": {}
     },
     "end_5": {
       "driver": {},
       "socket": {},
-      "nut": {},
+      "nut_and_socket": {},
       "bolt": {}
     }
+  },
+  "fore_cooling_ceiling_mm": {
+    "end_0": 135.518,
+    "end_1": 121.5985,
+    "end_2": 107.7066,
+    "end_3": 93.8536,
+    "end_4": 80.0007,
+    "end_5": 66.1477
   },
   "end_motion": {
     "sequence": {

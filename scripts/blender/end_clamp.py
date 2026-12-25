@@ -286,17 +286,26 @@ def inspect(report):
 
     end_tool_tris = {k: triangles(o, g) for k, o in end_tools.items()}
     sat_sweeps = {}
+    cooling_ceiling = {}
     for i in range(COUNT):
         bolt, nut = f'stratos_end_clamp_{i}', f'stratos_end_lock_{i}'
+        drv, sck = end_tool_tris[i, -1], end_tool_tris[i, 1]
         obs_fore = {k: v for k, v in solids.items() if k != bolt}
         obs_aft = {k: v for k, v in solids.items() if k != nut}
-        h_drv = sweep(end_tool_tris[i, -1], solids, -1, .042)
-        h_sck = sweep(end_tool_tris[i, 1], solids, 1, .042)
-        h_nut = sweep(solids[nut], obs_aft, 1, .042, .000002)
+        obs_aft_with_drv = {**obs_aft, 'driver': drv}
+        h_drv = sweep(drv, solids, -1, .042)
+        h_sck = sweep(sck, {**solids, 'driver': drv}, 1, .042)
+        # Co-moving nut + keyed socket withdrawal against all obstacles including opposed driver.
+        h_nut = sweep(np.concatenate([solids[nut], sck]), obs_aft_with_drv, 1, .042, .000002)
         h_blt = sweep(solids[bolt], {k: v for k, v in obs_fore.items() if k != nut}, -1, .042, .000002)
         assert not (h_drv or h_sck or h_nut or h_blt), (i, h_drv, h_sck, h_nut, h_blt)
-        sat_sweeps[f'end_{i}'] = dict(driver=h_drv, socket=h_sck, nut=h_nut, bolt=h_blt)
+        sat_sweeps[f'end_{i}'] = dict(driver=h_drv, socket=h_sck, nut_and_socket=h_nut, bolt=h_blt)
+        # Measure finite fore withdrawal ceiling to Cooling run (200 mm travel probe).
+        cool_hit = sweep(drv, {'Cooling run': solids['Cooling run']}, -1, .20)
+        assert 'Cooling run' in cool_hit and cool_hit['Cooling run'] > 60.0, (i, cool_hit)
+        cooling_ceiling[f'end_{i}'] = cool_hit['Cooling run']
     report['sat_sweeps'] = sat_sweeps
+    report['fore_cooling_ceiling_mm'] = cooling_ceiling
 
     # 7. Indexed ratchet motion bounds for all 6 X- bolts (with primary installed!)
     # and re-verification of all 10 idler bolts (with primary removed).
@@ -370,7 +379,7 @@ def render(sc, end_tools, idler_tools, log):
         nuts=((-.95, 1.35, .32), .24, X_BOLT, ZC),
         end=((0, 0, 1), .115, X_END - .006, ZC),
         exploded=((-.72, -1.05, .48), .28, X_BOLT, ZC),
-        access=((-.15, -1.55, .28), .32, -.345, ZC),
+        access=((-.45, -1.48, .32), .33, -.350, ZC),
     )
     for title, (direction, width, cx, cz) in views.items():
         for o, base in parts.items():

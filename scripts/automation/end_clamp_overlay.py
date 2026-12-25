@@ -63,11 +63,11 @@ def diagram(directory, mesh, cases_bundle, wave_bundle):
         pen.rectangle((1288, y + 2, 1288 + val * 2.15, y + 20), col)
         label(1692, y + 10, '%.2f MPa' % val, 20, col, True, 'rm')
 
-    # Negative control note for discrete vertical shoe hold-down bolts.
+    # Negative control note for discrete vertical shoe hold-down bolts (2.5 kN calibrated preload).
     hd = cases_bundle['holddown_control']
-    label(1018, 480, 'Discrete +/-5 mm vertical shoe bolts (rejected control):', 19, white, True)
-    label(1018, 510, 'Rev %.1f MPa  /  Pos %.1f MPa (local split prying)' %
-          (hd['-1']['peak_peel_MPa'], hd['1']['peak_peel_MPa']), 19, amber)
+    label(1018, 480, 'Discrete +/-5 mm vertical shoe bolts (2.5 kN, rejected):', 19, white, True)
+    label(1018, 510, '0-load %.1f  /  Rev %.1f  /  Pos %.1f MPa (split prying)' %
+          (hd['0']['peak_peel_MPa'], hd['-1']['peak_peel_MPa'], hd['1']['peak_peel_MPa']), 19, amber)
 
     # 16-bolt 8-phase 56 mm waviness summary at 36 elements/pitch.
     label(1018, 566, '16-bolt 56 mm wave (all 8 phases, 36 el./pitch)', 26, white, True)

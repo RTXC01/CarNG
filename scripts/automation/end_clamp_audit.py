@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 from evidence import sha, load
 from end_clamp_layout import ROOT, WORK, COUNT, inputs, np
-from end_clamp_load import VOID_MODES, load_inputs, package
+from end_clamp_load import VOID_MODES, WAVE_CORNERS, load_inputs, package
 from end_clamp_overlay import diagram
 
 VIEWS = 'installed elevation detail raking nuts end exploded access'.split()
@@ -16,11 +16,6 @@ PARENTS = {'master': 'blender/master/STRATOS_MASTER.blend',
            'saddle': 'blender/production/STRATOS_SADDLE.blend',
            'collar': 'blender/production/STRATOS_COLLAR.blend',
            'lower_return': 'blender/production/STRATOS_RETURN.blend'}
-STAGED_PARENTS = {'master': 'builds/STRATOS_MASTER.blend',
-                  'transfer': 'builds/transfer/STRATOS_TRANSFER.blend',
-                  'saddle': 'builds/saddle/STRATOS_SADDLE.blend',
-                  'collar': 'builds/collar/STRATOS_COLLAR.blend',
-                  'lower_return': 'builds/return/STRATOS_RETURN.blend'}
 REPORT = 'tests/validation/end_clamp.json'
 SEATS_REPORT = 'tests/validation/end_clamp_seats.json'
 STUDIES = ('cases', 'wave')
@@ -58,7 +53,7 @@ def expected_wave_keys(wave_cases):
     draw_names = ('u4.5', 'c5.0', 'u5.0')
     coarse = {f'{vm}/12/{amp}/{dn}/{ph}/{sg}/{ck}'
               for vm, amp, dn, ph, sg, ck in product(
-                  ('none', 'idler', 'output'), (5, 2), draw_names, range(8), (-1, 1), ('cold_low', 'hot_alt'))}
+                  ('none', 'idler', 'output'), (5, 2), draw_names, range(8), (-1, 1), WAVE_CORNERS)}
     ref_keys = set()
     for vm in ('none', 'idler', 'output'):
         prev = {k: v for k, v in wave_cases.items() if k.startswith(f'{vm}/12/')}
@@ -73,16 +68,23 @@ def expected_wave_keys(wave_cases):
                 min(sub_prev, key=lambda k: min(sub_prev[k]['pitch_N'][10:])),
                 max(sub_prev, key=lambda k: sub_prev[k]['dry_fraction']),
                 max(sub_prev, key=lambda k: max(sub_prev[k]['force_N'])),
+                max(sub_prev, key=lambda k: sub_prev[k]['combined_MPa']),
+                max(sub_prev, key=lambda k: sub_prev[k]['seat_MPa']),
             ):
                 ref_keys.add(pick.replace('/12/', '/36/'))
     return coarse, ref_keys
 
 
-def fit(mesh, seats_data, stage=False):
+def fit(mesh, seats_data, *, parent=None):
     assert mesh['inputs'] == inputs()
-    parents = STAGED_PARENTS if stage else PARENTS
-    for k, p in parents.items():
-        assert mesh[k] == sha(p), k
+    if parent is None:
+        for k, p in PARENTS.items():
+            assert mesh[k] == sha(p), k
+    else:
+        assert mesh['master'] == parent['master_sha256']
+        for k, p in PARENTS.items():
+            if k != 'master':
+                assert mesh[k] == parent['files'][p], k
     assert mesh['screened'] >= 1077 and mesh['intrusion_detected']
     assert mesh['longeron_clearance_mm'] > 12.0
     assert mesh['end_relief_um'] > 849.0
@@ -100,7 +102,10 @@ def fit(mesh, seats_data, stage=False):
         for tag in ('fore', 'aft'):
             assert not mesh['access'][f'end_{i}_{tag}']
         sw = mesh['sat_sweeps'][f'end_{i}']
-        assert not any(sw.values()), (i, sw)
+        assert set(sw) == {'driver', 'socket', 'nut_and_socket', 'bolt'} and not any(sw.values()), (i, sw)
+        assert mesh['fore_cooling_ceiling_mm'][f'end_{i}'] > 65.0
+    assert len(mesh['fore_cooling_ceiling_mm']) == COUNT
+    assert 65.0 < mesh['fore_cooling_ceiling_mm']['end_5'] < 67.0
     assert mesh['tool_controls'] == dict(sharp_blocked_mm=0.0, deep_socket_blocked_mm=0.0)
     # Indexed motion bounds for all 6 X- bolts (with primary installed!).
     em = mesh['end_motion']
@@ -164,15 +169,25 @@ def mechanics(cases_bundle, wave_bundle, stage=False):
     assert 104 < end_rev['peak_peel_MPa'] < 105.5
     assert end_rev['edge_peel_MPa']['X-'] < 62.0 < 82.0 < ctrl_rev['edge_peel_MPa']['X-']
     assert min(end_rev['seat_lift_mm']) > 0.44 and end_rev['tilt_mrad'][0][1] > 10.0
-    # 3. Negative control: discrete vertical shoe hold-down bolts pry the split open (>190 MPa reverse).
+    # 2b. Hot proud thermal bounds across all 16 bolts.
+    hp_out = cases['end16/2/12/64/output/1/hot_proud']
+    assert 10000 < max(hp_out['force_N']) < 10100
+    assert 90.0 < hp_out['seat_MPa'] < 92.0 and 505.0 < hp_out['combined_MPa'] < 509.0
+    # 3. Negative control: discrete vertical M6 shoe hold-down bolts calibrated to 2.5 kN pry the split open.
     hd = cases_bundle['holddown_control']
-    assert set(hd) == {'-1', '1'}
-    assert hd['-1']['peak_peel_MPa'] > 190.0 and hd['1']['peak_peel_MPa'] > 85.0
+    assert set(hd) == {'hd_draw_um', '0', '-1', '1'}
+    assert 200.0 < hd['hd_draw_um'] < 300.0
+    assert abs(hd['0']['mean_hd_bolt_N'] - 2500.0) < 1.0
+    for sk in ('0', '-1', '1'):
+        r = hd[sk]
+        assert r['residual_N'] < 1e-4 and r['balance_N'] < 1e-3
+        assert r['work_nJ'] < 1.0 and r['recovery_pm'] < 1.0
+    assert hd['0']['peak_peel_MPa'] > 150.0 and hd['-1']['peak_peel_MPa'] > 170.0 and hd['1']['peak_peel_MPa'] > 180.0
 
     # Wave study checks: exact coarse + 36-element worst-case key sets.
     wcases = wave_bundle['cases']
     coarse, ref_keys = expected_wave_keys(wcases)
-    assert len(coarse) == 3 * 2 * 3 * 8 * 2 * 2
+    assert len(coarse) == 3 * 2 * 3 * 8 * 2 * len(WAVE_CORNERS)
     assert set(wcases) == coarse | ref_keys
     for k, v in wcases.items():
         assert len(v['pitch_N']) == len(v['force_N']) == 16
@@ -188,10 +203,13 @@ def mechanics(cases_bundle, wave_bundle, stage=False):
     w2_u50 = [min(v['pitch_N']) for k, v in wcases.items() if '/36/2/u5.0/' in k]
     e5_u45 = [min(v['pitch_N'][10:]) for k, v in wcases.items() if '/36/5/u4.5/' in k]
     e2_u45 = [min(v['pitch_N'][10:]) for k, v in wcases.items() if '/36/2/u4.5/' in k]
+    b2_u45 = [max(v['force_N']) for k, v in wcases.items() if '/36/2/u4.5/' in k]
+    d2_u45 = [v['dry_fraction'] for k, v in wcases.items() if '/36/2/u4.5/' in k]
     assert min(w5_u45) < 5.0 and min(w5_c50) < 15.0
     assert min(w5_u50) > 200.0
     assert min(w2_u45) > 600.0 and min(w2_u50) > 1000.0
     assert min(e5_u45) > 350.0 and min(e2_u45) > 1100.0
+    assert 8500.0 < max(b2_u45) < 8700.0 and max(d2_u45) < 0.08
 
 
 def audit(stage, *, parent=None, replay=False):
@@ -208,7 +226,7 @@ def audit(stage, *, parent=None, replay=False):
         for name in ('flange_load', 'collar_motion', 'collar_seats', 'return'):
             p = f'tests/validation/{name}.json'
             assert parent['files'][p] == sha(p), p
-    fit(mesh, seats_data, stage)
+    fit(mesh, seats_data, parent=parent)
     tables = {k: load(paths[f'tests/validation/end_clamp_{k}.json']) for k in STUDIES}
     mechanics(tables['cases'], tables['wave'], stage)
     directory = WORK if stage else ROOT / 'renders/end_clamp'

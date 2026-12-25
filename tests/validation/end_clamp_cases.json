@@ -11,9 +11,9 @@
     "engineering/vehicle_spec.json": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d",
     "tests/validation/collar_seats.json": "111b7b9a93a5a3bd4ced2bcbc37e020033afe3f89de74fc5498002ab2f9a8833",
     "tests/validation/flange_load.json": "ec862bf137a822fed196c8b066a9a6f8a975d26d9a863e13c7f4a950784a4a05",
-    "tests/validation/end_clamp_seats.json": "c57c2d106a4664fe8e9f39a9999735703ce5b4c822b2aa0a24dbcd97d73d48cf",
+    "tests/validation/end_clamp_seats.json": "4e316e9990e23c40d4f68cfde7e51519cb4b7ccd9e826b0614ee2a13421cc72d",
     "scripts/automation/end_clamp_layout.py": "eef17e74d9f2a9c30416e0684818c77ee2cae60f8133a68d8c2b8aca5b2b2859",
-    "scripts/automation/end_clamp_load.py": "d7d901051c0487d8d95c9d40d83f0d313a90c184abb8c623f623f461bf56182e",
+    "scripts/automation/end_clamp_load.py": "60ee28bb6dd71cab12ac065a6b8914b9d9b7ecaa0ee13fdce513159c47d48080",
     "scripts/automation/return_layout.py": "21d9efc0606ac0f7fac1a23d6eb3cb48d993a7aef5b7efa92b9abbd8f85e5cfc",
     "scripts/automation/return_load.py": "26d618f69e3b65bcdaefbe9921701b8ce1733feeaccd5913257818927356eaec",
     "scripts/automation/collar_load.py": "fc450af9ed711288768a817faa46429bc100c6fac3e3752a44dd490ebd9bd573",
@@ -6212,19 +6212,42 @@
     }
   },
   "holddown_control": {
+    "hd_draw_um": 257.3974,
+    "0": {
+      "peak_peel_MPa": 171.741275,
+      "z_minus_peel_MPa": 171.741275,
+      "x_minus_peel_MPa": 0.813651,
+      "max_pad_lift_mm": 0.02409,
+      "mean_hd_bolt_N": 2500.0,
+      "max_hd_bolt_N": 2698.209,
+      "residual_N": 0.0,
+      "balance_N": 0.0,
+      "work_nJ": 0.0,
+      "recovery_pm": 0.0
+    },
     "-1": {
-      "peak_peel_MPa": 203.124681,
-      "z_minus_peel_MPa": 203.124681,
-      "x_minus_peel_MPa": 46.541123,
-      "max_pad_lift_mm": 0.30181,
-      "max_hd_bolt_N": 1188.986
+      "peak_peel_MPa": 185.135029,
+      "z_minus_peel_MPa": 185.135029,
+      "x_minus_peel_MPa": 43.349626,
+      "max_pad_lift_mm": 0.27606,
+      "mean_hd_bolt_N": 2401.98,
+      "max_hd_bolt_N": 2601.629,
+      "residual_N": 0.0,
+      "balance_N": 0.0,
+      "work_nJ": 0.03,
+      "recovery_pm": 0.0
     },
     "1": {
-      "peak_peel_MPa": 90.509133,
-      "z_minus_peel_MPa": 90.509133,
-      "x_minus_peel_MPa": 47.048419,
-      "max_pad_lift_mm": -0.0,
-      "max_hd_bolt_N": 280.6
+      "peak_peel_MPa": 201.782166,
+      "z_minus_peel_MPa": 201.782166,
+      "x_minus_peel_MPa": 47.037881,
+      "max_pad_lift_mm": 0.00063,
+      "mean_hd_bolt_N": 2518.044,
+      "max_hd_bolt_N": 2690.684,
+      "residual_N": 0.0,
+      "balance_N": 0.0,
+      "work_nJ": 0.02,
+      "recovery_pm": 0.0
     }
   }
 }

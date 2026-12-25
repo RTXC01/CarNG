@@ -569,21 +569,28 @@ def holddown_negative_control(idler_lands, end_lands, ref):
     Cadd = dense_bd(np.zeros((start, start)), np.diag(DEP / (E * face_area)), *parts)
     H_c = T_mat @ H_mat @ T_mat.T + Cadd
 
-    out = {}
-    for sign in (-1, 1):
+    # Calibrate hd_draw on the coupled unloaded system (rhs=0) so the four vertical
+    # M6 hold-down bolts achieve the nominal cfg['preload_N'] (2,500 N) average unloaded tension.
+    draw_rail_0 = 4000.0 * (1 / KB + DEP / E * (1 / areas.sum(1) + 1 / area))
+    rhs_zero = np.zeros(A.shape[0])
+    def _solve_hd(sign_val, hd_draw_m):
         rhs = np.zeros(A.shape[0])
-        for i, frac in enumerate((.55, .45)):
-            rhs[i * n:i * n + 9].reshape(3, 3)[:, 1:] = 2 * frac * reactions(sign, centroid)[1] / S['reaction_bias']
-        draw = 4000.0 * (1 / KB + DEP / E * (1 / areas.sum(1) + 1 / area))
-        hd_draw = cfg['preload_N'] * c_bolt
-        offset = np.r_[np.full(4, P['cold_gap']), np.zeros(2 * n_p), np.full(2 * n_b, -hd_draw),
-                       np.full(start - 4 - n_v, R['film']), np.zeros(len(face_area)), -np.repeat(draw, bands)]
+        if sign_val != 0:
+            for i, frac in enumerate((.55, .45)):
+                rhs[i * n:i * n + 9].reshape(3, 3)[:, 1:] = 2 * frac * reactions(sign_val, centroid)[1] / S['reaction_bias']
+        offset = np.r_[np.full(4, P['cold_gap']), np.zeros(2 * n_p), np.full(2 * n_b, -hd_draw_m),
+                       np.full(start - 4 - n_v, R['film']), np.zeros(len(face_area)), -np.repeat(draw_rail_0, bands)]
         free = T_mat @ (L @ lu.solve(rhs)) - offset
-        p, motion, _ = solve_contact(H_c, free)
+        p, motion, steps_c = solve_contact(H_c, free)
         reduced = T_mat.T @ p
         u = lu.solve(rhs - L.T @ reduced)
-        assert max(abs(A @ u + L.T @ reduced - rhs)) < 1e-4
+        residual = max(abs(A @ u + L.T @ reduced - rhs))
+        recovery = max(abs(T_mat @ (L @ u - local @ reduced) - offset - Cadd @ p - motion))
+        work = abs(rhs @ u - u @ (A @ u) - p @ (offset + Cadd @ p) - reduced @ (local @ reduced))
+        assert residual < 1e-4 and recovery < 1e-10 and work < 1e-6
         q = u[:2 * n].reshape(2, n)
+        pull, _, ties_f, post_f = joint(q[:, TIES].sum(0), .7 * J['preload_N'])
+        assert min(ties_f) > 0 and min(post_f) > 0
         bare_p = p[4 + n_v:start].reshape(-1, 2)
         diff = (delta @ u).reshape(-1, 2)
         load_bare = bare_p @ EDGES / width[lost, None]
@@ -596,26 +603,60 @@ def holddown_negative_control(idler_lands, end_lands, ref):
         widths = np.full(len(flm), WIDTH)
         flm[changed] = np.einsum('ijk,ik->ij', resp_r, state[changed])
         widths[changed] = land_r
+        unchanged = np.ones(len(flm), bool)
+        unchanged[changed] = False
         for idx_v, (sv, wv) in enumerate(v_w):
             fv = p[4 + 2 * idx_v:4 + 2 * idx_v + 2]
-            flm += sv * np.outer(wv / length, restore @ fv)
+            if np.any(wv[unchanged]):
+                flm[unchanged] += sv * np.outer(wv[unchanged] / length[unchanged], restore @ fv)
             flm[changed] += sv * ((rest_r @ fv) * (wv[changed] / length[changed])[:, None])
         untouched = length - np.bincount(ids, weights=width, minlength=len(flm))
         keep = untouched > 1e-12
         st = np.vstack([flm[keep], flm[ids[~lost]] - line[~lost] @ W.T @ inv.T])
+        wts = np.r_[untouched[keep], width[~lost]]
+        pressure = p[start:start + len(face_area)]
+        seats_p = p[start + len(face_area):].reshape(areas.shape)
+        tension = seats_p.sum(1)
+        # Check plate axial force balance on both covers!
+        seam = wts @ st[:, 1] + sum(tension) - sum(pressure) - bare_p.sum()
+        bal = max(abs(q[:, 0] * annulus(1)[0] + p[:4].reshape(2, 2).sum(1) + sum(pull) + seam))
+        assert bal < 1e-3, bal
         ax_all = np.r_[axis_a[keep], axis_a[ids[~lost]]]
         sd_all = np.r_[side_a[keep], side_a[ids[~lost]]]
         wd_all = np.r_[widths[keep], widths[ids[~lost]]]
         peel = (st[:, 1] / wd_all + 6 * abs(st[:, 2]) / wd_all**2) / 1e6
         pad_lifts = -motion[4:4 + 2 * n_p].reshape(n_p, 2) * 1000
         hd_forces = p[4 + 2 * n_p:4 + n_v].reshape(n_b, 2)
-        out[str(sign)] = dict(
+        return hd_forces, dict(
             peak_peel_MPa=round(float(peel.max()), 6),
             z_minus_peel_MPa=round(float(peel[(ax_all == 1) & (sd_all == -1)].max()), 6),
             x_minus_peel_MPa=round(float(peel[(ax_all == 0) & (sd_all == -1)].max()), 6),
             max_pad_lift_mm=round(float(pad_lifts.max()), 5),
+            mean_hd_bolt_N=round(float(hd_forces.mean()), 3),
             max_hd_bolt_N=round(float(hd_forces.max()), 3),
+            residual_N=round(float(residual), 7),
+            balance_N=round(float(bal), 7),
+            work_nJ=round(float(work) * 1e9, 2),
+            recovery_pm=round(float(recovery) * 1e12, 3),
         )
+
+    # Secant calibration of hd_draw_m so unloaded (sign=0) mean bolt tension equals cfg['preload_N'].
+    d0, d1 = cfg['preload_N'] * c_bolt, cfg['preload_N'] * (c_bolt + 1.5e-7)
+    f0 = _solve_hd(0, d0)[0].mean()
+    f1 = _solve_hd(0, d1)[0].mean()
+    for _ in range(8):
+        if abs(f1 - cfg['preload_N']) < 0.05:
+            break
+        d2 = d1 + (cfg['preload_N'] - f1) * (d1 - d0) / (f1 - f0)
+        d0, f0, d1 = d1, f1, d2
+        f1 = _solve_hd(0, d1)[0].mean()
+    assert abs(f1 - cfg['preload_N']) < 0.5, f1
+    hd_draw_cal = float(d1)
+
+    out = {'hd_draw_um': round(hd_draw_cal * 1e6, 4)}
+    for sign in (0, -1, 1):
+        _, rec = _solve_hd(sign, hd_draw_cal)
+        out[str(sign)] = rec
     return out
 
 
@@ -681,12 +722,20 @@ def wave_field(grids, amp_m, phase):
 def draw_patterns():
     ones = np.ones(16)
     alt = np.tile([1., -1.], 8)
-    return dict(low=-ones, high=ones, alternating=alt, opposite=-alt)
+    return dict(low=-ones, alternating=alt, opposite=-alt)
+
+
+WAVE_CORNERS = {
+    'cold_low': (-50, 'low'),
+    'cold_alt': (-50, 'alternating'),
+    'hot_alt': (100, 'alternating'),
+    'hot_opp': (100, 'opposite'),
+}
 
 
 def study_wave(stage=False):
     """8-phase 56 mm waviness across all 16 bolts at +/-5 um and +/-2 um flatness,
-    with 36-element refinement of controlling cases.
+    symmetric cold/hot scatter corners (no phase flip), and 36-element worst-case refinements.
     """
     ref = load('tests/validation/flange_load.json')
     idler_lands = load('tests/validation/collar_seats.json')['collar']['seats']
@@ -705,12 +754,10 @@ def study_wave(stage=False):
             a = assemble_end(2, ref['corner'], void_mode, sub, .65, include_end_rail=True)
             pads = flexible_end(a, idler_lands, end_lands, 64, 96, 64)
             if sub == 12:
-                # Full 8-phase sweep for +/-5 um and +/-2 um across all 3 draw schedules & 2 thermal/scatter corners.
-                trials = []
-                for amp_um, dname, phase, sign, corner_k in product((5, 2), draw_sets, range(8), (-1, 1), ('cold_low', 'hot_alt')):
-                    trials.append((amp_um, dname, phase, sign, corner_k))
+                trials = list(product((5, 2), draw_sets, range(8), (-1, 1), WAVE_CORNERS))
             else:
-                # Refine worst-case minimum pitch compression (per amp_um x draw_set) and hottest bolt demand!
+                # Refine worst-case minimum pitch (all 16 and X- end), dry fraction, bolt tension,
+                # combined bolt stress and seat bearing pressure per (amp_um, draw_set).
                 prev = {k: v for k, v in cases.items() if k.startswith(f'{void_mode}/12/')}
                 keys = set()
                 for amp_um, dname in product((5, 2), draw_sets):
@@ -719,17 +766,16 @@ def study_wave(stage=False):
                     keys.add(min(sub_prev, key=lambda k: min(sub_prev[k]['pitch_N'][10:])))
                     keys.add(max(sub_prev, key=lambda k: sub_prev[k]['dry_fraction']))
                     keys.add(max(sub_prev, key=lambda k: max(sub_prev[k]['force_N'])))
+                    keys.add(max(sub_prev, key=lambda k: sub_prev[k]['combined_MPa']))
+                    keys.add(max(sub_prev, key=lambda k: sub_prev[k]['seat_MPa']))
                 trials = []
                 for key in sorted(keys):
                     _, _, amp_s, dname, ph_s, sg_s, ck = key.split('/')
                     trials.append((int(amp_s), dname, int(ph_s), int(sg_s), ck))
             for amp_um, dname, phase, sign, corner_k in trials:
-                temp = -50 if corner_k == 'cold_low' else 100
-                pat = pats['low'] if corner_k == 'cold_low' else pats['alternating']
-                draw_vec = draw_sets[dname] * (1 + .15 * pat)
+                temp, pat_name = WAVE_CORNERS[corner_k]
+                draw_vec = draw_sets[dname] * (1 + .15 * pats[pat_name])
                 fit_vec = wave_field(a['grids'], amp_um * 1e-6, phase)
-                if corner_k == 'hot_alt':
-                    fit_vec = -fit_vec
                 v = run_end(a, pads, ref['centroid'], sign, temp=temp, draw_N=draw_vec, fit=fit_vec, share=.55)
                 key = f'{void_mode}/{sub}/{amp_um}/{dname}/{phase}/{sign}/{corner_k}'
                 cases[key] = dict(
