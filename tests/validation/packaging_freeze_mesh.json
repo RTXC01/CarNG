@@ -1,0 +1,637 @@
+{
+  "master_sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "blender": "5.3.1",
+  "source_blend_sha256": "874bdade2c0eb0151d137222dbea896a8a133a5d7d600ca79bff6e101e74eedc",
+  "production_blend_sha256": "59d67080278878db086bbd87941ce57d0d1ee4156f1e6f989a7cc324b32562f0",
+  "part_count": 32,
+  "total_triangles": 2620,
+  "total_vertices": 1384,
+  "total_mass_kg": 40.9161,
+  "uv_layer": "Packaging freeze",
+  "uv": {
+    "uv_coverage_pct": 32.54,
+    "min_uv_tri_area": 7.184434025475639e-07,
+    "uv_out_of_bounds": 0
+  },
+  "parts": {
+    "stratos_bumpstop_front_L": {
+      "vertices": 80,
+      "triangles": 152,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 380.993,
+      "section_key": "bumpstop_can",
+      "fill_factor": 0.38,
+      "mass_kg": 0.3909,
+      "material_key": "aluminum",
+      "digest": "55d46aea9a3f47fe0c6e339724551a8b675deb5413de3b20e66a3127dad1ee4e"
+    },
+    "stratos_bumpstop_front_R": {
+      "vertices": 80,
+      "triangles": 152,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 380.993,
+      "section_key": "bumpstop_can",
+      "fill_factor": 0.38,
+      "mass_kg": 0.3909,
+      "material_key": "aluminum",
+      "digest": "3a7d400f3133c8198275fe7581983b7960a1e67b9a9e724ad22be4b9871a4f51"
+    },
+    "stratos_bumpstop_mount_front_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 194.208,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 1.5245,
+      "material_key": "steel",
+      "digest": "982ef0835beb79e412d5becb985b9d970e992d9debcac70033d55cc4b17336b5"
+    },
+    "stratos_bumpstop_mount_front_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 194.208,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 1.5245,
+      "material_key": "steel",
+      "digest": "6aed1d37606300922e3bae7ac71195f4cf896537d18acc2a0f5ee8db45eeb265"
+    },
+    "stratos_bumpstop_rear_L": {
+      "vertices": 80,
+      "triangles": 152,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 513.914,
+      "section_key": "bumpstop_can",
+      "fill_factor": 0.38,
+      "mass_kg": 0.5273,
+      "material_key": "aluminum",
+      "digest": "253fc952bce5457f819ed883336c10d1c59011ca93756b7254baf909658c77c5"
+    },
+    "stratos_bumpstop_rear_R": {
+      "vertices": 80,
+      "triangles": 152,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 513.914,
+      "section_key": "bumpstop_can",
+      "fill_factor": 0.38,
+      "mass_kg": 0.5273,
+      "material_key": "aluminum",
+      "digest": "0a9d7b32768d5dbeda98908b2f3991a9035b4635cc8ea3784d10f1e04fd51faa"
+    },
+    "stratos_exhaust_flange_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 725.76,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 5.7335,
+      "material_key": "stainless",
+      "digest": "c09e515f66d5a3ced056dc35f484e3324c7e318d6f2cc14b107f05eafb6e0d32"
+    },
+    "stratos_exhaust_flange_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 725.76,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 5.7335,
+      "material_key": "stainless",
+      "digest": "718f7462a1c6b4a8e9bedf0cc9130be9a12fdcd37dbb44de99a33ee4f35afc82"
+    },
+    "stratos_exhaust_hanger_L": {
+      "vertices": 24,
+      "triangles": 44,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 67.584,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.5305,
+      "material_key": "steel",
+      "digest": "f7862c65c1a47681748bd81df7efb4bfd056f9c06a9ca0efec12fb166a0acb43"
+    },
+    "stratos_exhaust_hanger_R": {
+      "vertices": 24,
+      "triangles": 44,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 67.584,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.5305,
+      "material_key": "steel",
+      "digest": "74705c24253b7f87d0f40a6045c74bf4bf66b68c5e2930473575540e9c5033e9"
+    },
+    "stratos_exhaust_pipe_L": {
+      "vertices": 200,
+      "triangles": 396,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 3349.846,
+      "section_key": "exhaust_tube",
+      "fill_factor": 0.13,
+      "mass_kg": 3.4403,
+      "material_key": "stainless",
+      "digest": "0cf2be361f5fc2c3714592bcd20226884730af827ba5527e6c37219be631219b"
+    },
+    "stratos_exhaust_pipe_R": {
+      "vertices": 200,
+      "triangles": 396,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 3349.846,
+      "section_key": "exhaust_tube",
+      "fill_factor": 0.13,
+      "mass_kg": 3.4403,
+      "material_key": "stainless",
+      "digest": "96f5af324ebce42f6fbaaa150ede34be565afff091689459fa15d87cbb29252f"
+    },
+    "stratos_front_tower_brace_aft": {
+      "vertices": 40,
+      "triangles": 76,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 1752.893,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 2.408,
+      "material_key": "steel",
+      "digest": "3114d0bfac8be30bdadf0ed7d10408552ee81f89804386c069ba88edf4c0a79a"
+    },
+    "stratos_front_tower_brace_fore": {
+      "vertices": 40,
+      "triangles": 76,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 1752.893,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 2.408,
+      "material_key": "steel",
+      "digest": "d0f1202ac68d08ae2a7e7a8397e29053e9e7614f84c8c44175d344ae4539ca9c"
+    },
+    "stratos_rack_boot_L": {
+      "vertices": 36,
+      "triangles": 68,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 245.931,
+      "section_key": "rubber_boot",
+      "fill_factor": 0.25,
+      "mass_kg": 0.0738,
+      "material_key": "rubber",
+      "digest": "ab659a491ac9ae19c17c7b0809e5a119d2de550260dc234a99985fb8e7d96f35"
+    },
+    "stratos_rack_boot_R": {
+      "vertices": 36,
+      "triangles": 68,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 245.931,
+      "section_key": "rubber_boot",
+      "fill_factor": 0.25,
+      "mass_kg": 0.0738,
+      "material_key": "rubber",
+      "digest": "16dd0258f3d02a6b0a57ac4034c45929973947e7c78948b8027b6e2ea7158e51"
+    },
+    "stratos_rack_brace_L": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 168.22,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 0.2311,
+      "material_key": "steel",
+      "digest": "990ca81b1f7543a8f7de71a2dcfccb29fc5024d2a6503fa7d4abe059a5c4bed0"
+    },
+    "stratos_rack_brace_R": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 168.22,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 0.2311,
+      "material_key": "steel",
+      "digest": "7109f264bfbc0f263328360299a7684fc5324ddac06717a824da5292e8bd2935"
+    },
+    "stratos_rack_pedestal_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 176.176,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 1.383,
+      "material_key": "steel",
+      "digest": "462eedce9e1d94c2d58ce73df00e3e1afffc7239060abf8f71bd75544cabab9a"
+    },
+    "stratos_rack_pedestal_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 176.176,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 1.383,
+      "material_key": "steel",
+      "digest": "741e8d9ecdebe917e08dbb4b4157f0f6f39c079f8b4c5cb14f3653efe6ee7cd8"
+    },
+    "stratos_rad_cradle_beam": {
+      "vertices": 40,
+      "triangles": 76,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 829.006,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 1.1388,
+      "material_key": "steel",
+      "digest": "175322cb0ef89197ef4936af7db9d8a224172b6e226b3c2f2b2494acee1dac39"
+    },
+    "stratos_rad_cradle_strut_L": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 143.137,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 0.1966,
+      "material_key": "steel",
+      "digest": "cdd28fd7eed6bde85384932951daf7da645e0fdcd5f05dcdfd696518feff6cb8"
+    },
+    "stratos_rad_cradle_strut_R": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 143.137,
+      "section_key": "frame_tube",
+      "fill_factor": 0.175,
+      "mass_kg": 0.1966,
+      "material_key": "steel",
+      "digest": "9006fcdbc14158e0c40b6c6739df1c0f7b923d63146b157e913d9a62d2ae53fd"
+    },
+    "stratos_rad_mount_side_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 192.78,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 1.5133,
+      "material_key": "steel",
+      "digest": "ca073cfd33bf2d085c703d5f29876dff069f00a289e0dde72be36fb09b41f06a"
+    },
+    "stratos_rad_mount_side_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 192.78,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 1.5133,
+      "material_key": "steel",
+      "digest": "72b19a5ec9da870f8b3d52f95a68acf9eb91f95311bc8c92b8776114fb578bc6"
+    },
+    "stratos_rad_pad_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 56.672,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.068,
+      "material_key": "rubber",
+      "digest": "1dea6dcc34dc110fe8783d4f0d787cc8630b7fe2d0fa6c6cb137dfd49ccc40a5"
+    },
+    "stratos_rad_pad_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 56.672,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.068,
+      "material_key": "rubber",
+      "digest": "f15ab61650489475619905aa69c329699d242ebd8f28d3f4f633da1b76c6d403"
+    },
+    "stratos_steering_arm_L": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 56.987,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.4473,
+      "material_key": "steel",
+      "digest": "321b82caf9b295ed0a7323ddc75dc3f50650f29ba8ef81345e8d3490622e890f"
+    },
+    "stratos_steering_arm_R": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 56.987,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.4473,
+      "material_key": "steel",
+      "digest": "da1cec767e4f5a8d3b988298b954030d831704c1b2310ed9dcb76d2759ca9b7e"
+    },
+    "stratos_steering_rack": {
+      "vertices": 88,
+      "triangles": 168,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 1001.006,
+      "section_key": "rack_housing",
+      "fill_factor": 0.55,
+      "mass_kg": 1.4865,
+      "material_key": "aluminum",
+      "digest": "8ea339a122f57483021c6251b408d2634c9741fc075a1e9dbfca5cb872723d91"
+    },
+    "stratos_tie_rod_L": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 250.86,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.6773,
+      "material_key": "aluminum",
+      "digest": "fad08617e18c3d6fdfa72cc65098b15615476235c43373c48eabc842163b3f8b"
+    },
+    "stratos_tie_rod_R": {
+      "vertices": 32,
+      "triangles": 60,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 250.86,
+      "section_key": "solid",
+      "fill_factor": 1.0,
+      "mass_kg": 0.6773,
+      "material_key": "aluminum",
+      "digest": "cd6d8f1b25106fee0cd2f379e5ea5b73ca61d5c39a554279df7523646c6a56fb"
+    }
+  },
+  "clearances": {
+    "screened_master_objects": 970,
+    "unintended_overlaps": {},
+    "confirmed_mates": {
+      "stratos_steering_rack": [],
+      "stratos_rack_pedestal_L": [
+        "Belly pan"
+      ],
+      "stratos_rack_brace_L": [
+        "Main longeron.001"
+      ],
+      "stratos_rack_boot_L": [],
+      "stratos_tie_rod_L": [],
+      "stratos_steering_arm_L": [
+        "Knuckle.001"
+      ],
+      "stratos_rack_pedestal_R": [
+        "Belly pan"
+      ],
+      "stratos_rack_brace_R": [
+        "Main longeron"
+      ],
+      "stratos_rack_boot_R": [],
+      "stratos_tie_rod_R": [],
+      "stratos_steering_arm_R": [
+        "Knuckle"
+      ],
+      "stratos_front_tower_brace_fore": [
+        "Shock bridge",
+        "Shock bridge.001"
+      ],
+      "stratos_front_tower_brace_aft": [
+        "Shock bridge",
+        "Shock bridge.001"
+      ],
+      "stratos_rad_mount_side_L": [
+        "Main longeron.001",
+        "radiator"
+      ],
+      "stratos_rad_cradle_strut_L": [
+        "Main longeron.001"
+      ],
+      "stratos_rad_pad_L": [
+        "radiator"
+      ],
+      "stratos_rad_mount_side_R": [
+        "Main longeron",
+        "radiator"
+      ],
+      "stratos_rad_cradle_strut_R": [
+        "Main longeron"
+      ],
+      "stratos_rad_pad_R": [
+        "radiator"
+      ],
+      "stratos_rad_cradle_beam": [],
+      "stratos_exhaust_flange_L": [
+        "engine"
+      ],
+      "stratos_exhaust_pipe_L": [],
+      "stratos_exhaust_hanger_L": [
+        "Bulkhead.006"
+      ],
+      "stratos_exhaust_flange_R": [
+        "engine"
+      ],
+      "stratos_exhaust_pipe_R": [],
+      "stratos_exhaust_hanger_R": [
+        "Bulkhead.006"
+      ],
+      "stratos_bumpstop_front_L": [],
+      "stratos_bumpstop_mount_front_L": [
+        "Main longeron.001"
+      ],
+      "stratos_bumpstop_front_R": [],
+      "stratos_bumpstop_mount_front_R": [
+        "Main longeron"
+      ],
+      "stratos_bumpstop_rear_L": [
+        "Main longeron.001"
+      ],
+      "stratos_bumpstop_rear_R": [
+        "Main longeron"
+      ]
+    },
+    "min_non_mate_gaps_mm": {
+      "stratos_steering_rack": {
+        "mm": 37.8,
+        "nearest": "Cooling run.001"
+      },
+      "stratos_rack_pedestal_L": {
+        "mm": 46.0,
+        "nearest": "Pivot sleeve.006"
+      },
+      "stratos_rack_brace_L": {
+        "mm": 34.07,
+        "nearest": "Belly pan"
+      },
+      "stratos_rack_boot_L": {
+        "mm": 43.78,
+        "nearest": "Belly pan"
+      },
+      "stratos_tie_rod_L": {
+        "mm": 26.41,
+        "nearest": "FL  17 \u2022 Barrel"
+      },
+      "stratos_steering_arm_L": {
+        "mm": 11.78,
+        "nearest": "cv_outer.001"
+      },
+      "stratos_rack_pedestal_R": {
+        "mm": 46.0,
+        "nearest": "Pivot sleeve.002"
+      },
+      "stratos_rack_brace_R": {
+        "mm": 34.07,
+        "nearest": "Belly pan"
+      },
+      "stratos_rack_boot_R": {
+        "mm": 43.78,
+        "nearest": "Belly pan"
+      },
+      "stratos_tie_rod_R": {
+        "mm": 26.41,
+        "nearest": "FR  17 \u2022 Barrel"
+      },
+      "stratos_steering_arm_R": {
+        "mm": 11.78,
+        "nearest": "cv_outer"
+      },
+      "stratos_front_tower_brace_fore": {
+        "mm": 23.34,
+        "nearest": "Damper"
+      },
+      "stratos_front_tower_brace_aft": {
+        "mm": 31.32,
+        "nearest": "Damper.001"
+      },
+      "stratos_rad_mount_side_L": {
+        "mm": 22.12,
+        "nearest": "Cooling fan.001"
+      },
+      "stratos_rad_cradle_strut_L": {
+        "mm": 35.62,
+        "nearest": "radiator"
+      },
+      "stratos_rad_pad_L": {
+        "mm": 87.37,
+        "nearest": "Cooling fan.001"
+      },
+      "stratos_rad_mount_side_R": {
+        "mm": 22.12,
+        "nearest": "Cooling fan"
+      },
+      "stratos_rad_cradle_strut_R": {
+        "mm": 35.62,
+        "nearest": "radiator"
+      },
+      "stratos_rad_pad_R": {
+        "mm": 87.37,
+        "nearest": "Cooling fan"
+      },
+      "stratos_rad_cradle_beam": {
+        "mm": 31.76,
+        "nearest": "Bumper mount"
+      },
+      "stratos_exhaust_flange_L": {
+        "mm": 29.67,
+        "nearest": "Rear torque stay.001"
+      },
+      "stratos_exhaust_pipe_L": {
+        "mm": 16.77,
+        "nearest": "engine"
+      },
+      "stratos_exhaust_hanger_L": {
+        "mm": 56.0,
+        "nearest": "engine"
+      },
+      "stratos_exhaust_flange_R": {
+        "mm": 29.67,
+        "nearest": "Rear torque stay"
+      },
+      "stratos_exhaust_pipe_R": {
+        "mm": 16.77,
+        "nearest": "engine"
+      },
+      "stratos_exhaust_hanger_R": {
+        "mm": 56.0,
+        "nearest": "engine"
+      },
+      "stratos_bumpstop_front_L": {
+        "mm": 13.64,
+        "nearest": "Main longeron.001"
+      },
+      "stratos_bumpstop_mount_front_L": {
+        "mm": 62.6,
+        "nearest": "Progressive spring.002"
+      },
+      "stratos_bumpstop_front_R": {
+        "mm": 13.54,
+        "nearest": "Main longeron"
+      },
+      "stratos_bumpstop_mount_front_R": {
+        "mm": 61.92,
+        "nearest": "Progressive spring"
+      },
+      "stratos_bumpstop_rear_L": {
+        "mm": 42.69,
+        "nearest": "ReserveL  42 pitch \u2022 interlocking mud lugs"
+      },
+      "stratos_bumpstop_rear_R": {
+        "mm": 42.72,
+        "nearest": "ReserveR  42 pitch \u2022 interlocking mud lugs"
+      }
+    },
+    "steering_sweep": {
+      "front_poses": 468,
+      "overlaps": [],
+      "ride_inner_lock_rack_shift_mm": 74.62,
+      "max_combined_travel_lock_rack_shift_mm": 100.62,
+      "min_static_clearance": {
+        "mm": 15.03,
+        "obstacle": "Pivot sleeve.006",
+        "case": "side=+1,dz=-180mm,steer=+32deg"
+      },
+      "min_moving_clearance": {
+        "mm": 93.82,
+        "obstacle": "Half shaft",
+        "case": "dz=240mm,steer=+32deg"
+      }
+    },
+    "rear_sweep": {
+      "rear_poses": 392,
+      "exhaust_overlaps": [],
+      "min_axle_to_exhaust": {
+        "mm": 150.15,
+        "pair": "Final drive / stratos_exhaust_pipe_L",
+        "case": "L=300,R=300"
+      },
+      "min_axle_to_bumpstop_canister_mm": {
+        "mm": 42.7,
+        "case": "L=300,R=300"
+      }
+    },
+    "synthetic_intrusion_detected": true,
+    "cutaway_clearances_mm": {
+      "Hood crown / Front tower brace aft": 161.63,
+      "Hood crown / Front tower brace fore": 114.74,
+      "Cell can / Front tower brace aft": 346.17,
+      "Front prop / Steering rack": 104.46,
+      "ReserveL / Exhaust pipe L": 33.33,
+      "ReserveR / Exhaust pipe R": 33.33,
+      "Rear hoop L / Exhaust pipe L": 31.78,
+      "Cooling fan L / Radiator cradle": 170.25,
+      "Progressive spring L / Front bumpstop L": 57.46
+    }
+  },
+  "renders": {
+    "hero_cutaway.png": "f0b8b71aadb7293b523779a5a2ae8c210d3dc9aada0bd5cd84e3d9a5ade530eb",
+    "front_steering.png": "ced5bad964454b54041b01227649e022e8089639aa2537d5a7a9505496060790",
+    "front_raking.png": "c96ed279a51bf13f29b1d6c7b2707bd6578fe29d82984ab365ccc0ae0aa5f8aa",
+    "rear_exhaust.png": "780a50ae7f055ae622e1c1b4c96dc586d27b8c25d179d6c3945a23d9c966cf83",
+    "rear_raking.png": "c2c0c642796550787f5596604d966a8105d6bc596123eda067b69fd1383b8edd",
+    "side_cutaway.png": "24db67f0c9dff5f3f7ff7a4e8cb72d78f57cc954add1d8dd12f76aea0ab60303",
+    "top_chassis.png": "7bcd551c330739ed49106aed720b6aaf62cac2063e5a658631eb707deee721fe",
+    "exploded.png": "c607c4c309d6b78716288561d3de85dda25b1030c72a7a66362083aab2a8c728"
+  }
+}

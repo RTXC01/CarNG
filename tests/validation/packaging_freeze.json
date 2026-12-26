@@ -1,0 +1,893 @@
+{
+  "phase": "03_packaging_freeze",
+  "status": "FROZEN_FOR_PHASE_04_KINEMATICS_AND_PHASE_05_JBEAM",
+  "inputs": {
+    "engineering/chassis/packaging_freeze.json": "036c6d2ac578cfba30b5408778f7d0aeb24a11de7104f3149638aa82210c51f9",
+    "scripts/automation/packaging_freeze_audit.py": "7a579dcabf62d2901abb71d4664b885041e62deb568044d1e1d85328b8ece784",
+    "scripts/blender/packaging_freeze.py": "1762218e8aff75c85f6869d0dd7934060533b40442e16da8a63ad02ebd1964b3",
+    "packaging_freeze_mesh.json": "f879299419f3c5f6518bc71d0f2bef34830bfab84182e837ee83dcf1d3f994c6"
+  },
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "budget": {
+      "path": "engineering/chassis/budget.json",
+      "sha256": "402963672b9e088a5d4cb7cc26b5751308ad6475a06ab4d3389b51ed5513486b"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "cell_blend": {
+      "path": "blender/production/STRATOS_CELL.blend",
+      "sha256": "6f50fb802c94b941b40d30d7e04fa6d2a886e391f9ce84d9ecba8c70473023e9"
+    },
+    "transfer_blend": {
+      "path": "blender/production/STRATOS_TRANSFER.blend",
+      "sha256": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f"
+    },
+    "saddle_blend": {
+      "path": "blender/production/STRATOS_SADDLE.blend",
+      "sha256": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6"
+    },
+    "collar_blend": {
+      "path": "blender/production/STRATOS_COLLAR.blend",
+      "sha256": "55020453372fd822a8912623300cb98887d1d10b1e128c1457ae9e87c160a864"
+    },
+    "return_blend": {
+      "path": "blender/production/STRATOS_RETURN.blend",
+      "sha256": "a514ccc0b5819891218256a9f5af1c6effafcf8c913a353d5387955628914d03"
+    },
+    "end_clamp_blend": {
+      "path": "blender/production/STRATOS_END_CLAMP.blend",
+      "sha256": "87bc79d82f8cbeedd3bf48af740861ae22730502ce92c50bb0454b371c909ef4"
+    },
+    "cover_ribs_blend": {
+      "path": "blender/production/STRATOS_COVER_RIBS.blend",
+      "sha256": "146b9d6890782ea8c1b86b9ac8a0e3b0bcd1cb275e400ca2e9fe7a57fd976e24"
+    }
+  },
+  "hardware_summary": {
+    "part_count": 32,
+    "total_triangles": 2620,
+    "total_vertices": 1384,
+    "total_mass_kg": 40.9161,
+    "uv_layer": "Packaging freeze",
+    "uv_coverage_pct": 32.54,
+    "uv_out_of_bounds": 0
+  },
+  "driveline": {
+    "front_cv": {
+      "max_outer_deg": 43.237,
+      "max_outer_case": {
+        "dz_mm": -260,
+        "steer_deg": -32.0
+      },
+      "outer_limit_deg": 45.0,
+      "outer_margin_deg": 1.763,
+      "max_inner_deg": 31.286,
+      "max_inner_case": {
+        "dz_mm": -260,
+        "steer_deg": -32.0
+      },
+      "inner_limit_deg": 32.0,
+      "max_inner_at_240mm_strap_deg": 29.045,
+      "max_outer_at_240mm_strap_deg": 41.611,
+      "shaft_min_mm": 586.047,
+      "shaft_max_mm": 601.634,
+      "plunge_mm": 15.587,
+      "plunge_limit_mm": 40.0,
+      "curve": [
+        {
+          "dz_mm": -260,
+          "in_straight_deg": 31.205,
+          "out_straight_deg": 32.469,
+          "len_straight_mm": 601.634,
+          "in_lock_deg": 31.286,
+          "out_lock_deg": 43.237
+        },
+        {
+          "dz_mm": -240,
+          "in_straight_deg": 28.968,
+          "out_straight_deg": 29.908,
+          "len_straight_mm": 600.712,
+          "in_lock_deg": 29.045,
+          "out_lock_deg": 41.611
+        },
+        {
+          "dz_mm": -220,
+          "in_straight_deg": 26.785,
+          "out_straight_deg": 27.459,
+          "len_straight_mm": 599.824,
+          "in_lock_deg": 26.857,
+          "out_lock_deg": 40.128
+        },
+        {
+          "dz_mm": -200,
+          "in_straight_deg": 24.647,
+          "out_straight_deg": 25.104,
+          "len_straight_mm": 598.967,
+          "in_lock_deg": 24.716,
+          "out_lock_deg": 38.779
+        },
+        {
+          "dz_mm": -180,
+          "in_straight_deg": 22.549,
+          "out_straight_deg": 22.83,
+          "len_straight_mm": 598.142,
+          "in_lock_deg": 22.614,
+          "out_lock_deg": 37.556
+        },
+        {
+          "dz_mm": -160,
+          "in_straight_deg": 20.484,
+          "out_straight_deg": 20.627,
+          "len_straight_mm": 597.346,
+          "in_lock_deg": 20.545,
+          "out_lock_deg": 36.451
+        },
+        {
+          "dz_mm": -140,
+          "in_straight_deg": 18.448,
+          "out_straight_deg": 18.485,
+          "len_straight_mm": 596.58,
+          "in_lock_deg": 18.505,
+          "out_lock_deg": 35.461
+        },
+        {
+          "dz_mm": -120,
+          "in_straight_deg": 16.437,
+          "out_straight_deg": 16.396,
+          "len_straight_mm": 595.843,
+          "in_lock_deg": 16.491,
+          "out_lock_deg": 34.584
+        },
+        {
+          "dz_mm": -100,
+          "in_straight_deg": 14.448,
+          "out_straight_deg": 14.356,
+          "len_straight_mm": 595.135,
+          "in_lock_deg": 14.498,
+          "out_lock_deg": 33.816
+        },
+        {
+          "dz_mm": -80,
+          "in_straight_deg": 12.476,
+          "out_straight_deg": 12.359,
+          "len_straight_mm": 594.454,
+          "in_lock_deg": 12.523,
+          "out_lock_deg": 33.156
+        },
+        {
+          "dz_mm": -60,
+          "in_straight_deg": 10.52,
+          "out_straight_deg": 10.4,
+          "len_straight_mm": 593.801,
+          "in_lock_deg": 10.565,
+          "out_lock_deg": 32.602
+        },
+        {
+          "dz_mm": -40,
+          "in_straight_deg": 8.576,
+          "out_straight_deg": 8.476,
+          "len_straight_mm": 593.176,
+          "in_lock_deg": 8.619,
+          "out_lock_deg": 32.153
+        },
+        {
+          "dz_mm": -20,
+          "in_straight_deg": 6.643,
+          "out_straight_deg": 6.583,
+          "len_straight_mm": 592.578,
+          "in_lock_deg": 6.686,
+          "out_lock_deg": 31.807
+        },
+        {
+          "dz_mm": 0,
+          "in_straight_deg": 4.719,
+          "out_straight_deg": 4.719,
+          "len_straight_mm": 592.006,
+          "in_lock_deg": 4.763,
+          "out_lock_deg": 31.562
+        },
+        {
+          "dz_mm": 20,
+          "in_straight_deg": 2.8,
+          "out_straight_deg": 2.88,
+          "len_straight_mm": 591.462,
+          "in_lock_deg": 2.854,
+          "out_lock_deg": 31.417
+        },
+        {
+          "dz_mm": 40,
+          "in_straight_deg": 0.885,
+          "out_straight_deg": 1.066,
+          "len_straight_mm": 590.946,
+          "in_lock_deg": 1.005,
+          "out_lock_deg": 31.367
+        },
+        {
+          "dz_mm": 60,
+          "in_straight_deg": 1.027,
+          "out_straight_deg": 0.727,
+          "len_straight_mm": 590.456,
+          "in_lock_deg": 1.109,
+          "out_lock_deg": 31.411
+        },
+        {
+          "dz_mm": 80,
+          "in_straight_deg": 2.939,
+          "out_straight_deg": 2.499,
+          "len_straight_mm": 589.994,
+          "in_lock_deg": 2.965,
+          "out_lock_deg": 31.544
+        },
+        {
+          "dz_mm": 100,
+          "in_straight_deg": 4.853,
+          "out_straight_deg": 4.253,
+          "len_straight_mm": 589.559,
+          "in_lock_deg": 4.869,
+          "out_lock_deg": 31.763
+        },
+        {
+          "dz_mm": 120,
+          "in_straight_deg": 6.769,
+          "out_straight_deg": 5.99,
+          "len_straight_mm": 589.152,
+          "in_lock_deg": 6.784,
+          "out_lock_deg": 32.063
+        },
+        {
+          "dz_mm": 140,
+          "in_straight_deg": 8.691,
+          "out_straight_deg": 7.711,
+          "len_straight_mm": 588.774,
+          "in_lock_deg": 8.706,
+          "out_lock_deg": 32.44
+        },
+        {
+          "dz_mm": 160,
+          "in_straight_deg": 10.619,
+          "out_straight_deg": 9.417,
+          "len_straight_mm": 588.424,
+          "in_lock_deg": 10.636,
+          "out_lock_deg": 32.889
+        },
+        {
+          "dz_mm": 180,
+          "in_straight_deg": 12.556,
+          "out_straight_deg": 11.108,
+          "len_straight_mm": 588.103,
+          "in_lock_deg": 12.576,
+          "out_lock_deg": 33.405
+        },
+        {
+          "dz_mm": 200,
+          "in_straight_deg": 14.503,
+          "out_straight_deg": 12.786,
+          "len_straight_mm": 587.813,
+          "in_lock_deg": 14.525,
+          "out_lock_deg": 33.985
+        },
+        {
+          "dz_mm": 220,
+          "in_straight_deg": 16.463,
+          "out_straight_deg": 14.451,
+          "len_straight_mm": 587.552,
+          "in_lock_deg": 16.488,
+          "out_lock_deg": 34.622
+        },
+        {
+          "dz_mm": 240,
+          "in_straight_deg": 18.436,
+          "out_straight_deg": 16.104,
+          "len_straight_mm": 587.323,
+          "in_lock_deg": 18.464,
+          "out_lock_deg": 35.313
+        }
+      ]
+    },
+    "rear_cv": {
+      "ride_deg": 16.753,
+      "max_pinion_deg": 34.401,
+      "max_transfer_deg": 33.883,
+      "limit_deg": 40.0,
+      "angle_margin_deg": 2.599,
+      "length_min_mm": 740.807,
+      "length_ride_mm": 761.314,
+      "length_max_mm": 792.597,
+      "sampled_slip_mm": 51.79,
+      "compression_reserve_mm": 10.807,
+      "extension_reserve_mm": 27.403
+    },
+    "front_prop": {
+      "length_mm": 2000.69,
+      "static_angle_deg": 2.355,
+      "limit_deg": 5.0
+    }
+  },
+  "steering": {
+    "layout": "rear_steer_rack_and_pinion",
+    "tie_rod_length_mm": 659.03,
+    "rack_half_stroke_mm": 74.62,
+    "rack_lock_to_lock_mm": 149.24,
+    "max_abs_bump_steer_deg": 0.2022,
+    "bump_steer_limit_deg": 0.5,
+    "full_lock_inner_deg": 32,
+    "full_lock_outer_deg": 25.218,
+    "full_lock_ideal_ackermann_outer_deg": 23.88,
+    "full_lock_ackermann_pct": 83.52,
+    "bump_steer_curve": [
+      {
+        "dz_mm": -260,
+        "toe_deg": 0.1578
+      },
+      {
+        "dz_mm": -240,
+        "toe_deg": 0.1155
+      },
+      {
+        "dz_mm": -220,
+        "toe_deg": 0.0816
+      },
+      {
+        "dz_mm": -200,
+        "toe_deg": 0.0544
+      },
+      {
+        "dz_mm": -180,
+        "toe_deg": 0.0329
+      },
+      {
+        "dz_mm": -160,
+        "toe_deg": 0.0162
+      },
+      {
+        "dz_mm": -140,
+        "toe_deg": 0.0037
+      },
+      {
+        "dz_mm": -120,
+        "toe_deg": -0.0051
+      },
+      {
+        "dz_mm": -100,
+        "toe_deg": -0.0107
+      },
+      {
+        "dz_mm": -80,
+        "toe_deg": -0.0134
+      },
+      {
+        "dz_mm": -60,
+        "toe_deg": -0.0135
+      },
+      {
+        "dz_mm": -40,
+        "toe_deg": -0.0111
+      },
+      {
+        "dz_mm": -20,
+        "toe_deg": -0.0066
+      },
+      {
+        "dz_mm": 0,
+        "toe_deg": 0.0
+      },
+      {
+        "dz_mm": 20,
+        "toe_deg": 0.0085
+      },
+      {
+        "dz_mm": 40,
+        "toe_deg": 0.0188
+      },
+      {
+        "dz_mm": 60,
+        "toe_deg": 0.0308
+      },
+      {
+        "dz_mm": 80,
+        "toe_deg": 0.0444
+      },
+      {
+        "dz_mm": 100,
+        "toe_deg": 0.0596
+      },
+      {
+        "dz_mm": 120,
+        "toe_deg": 0.0762
+      },
+      {
+        "dz_mm": 140,
+        "toe_deg": 0.0942
+      },
+      {
+        "dz_mm": 160,
+        "toe_deg": 0.1134
+      },
+      {
+        "dz_mm": 180,
+        "toe_deg": 0.134
+      },
+      {
+        "dz_mm": 200,
+        "toe_deg": 0.1557
+      },
+      {
+        "dz_mm": 220,
+        "toe_deg": 0.1785
+      },
+      {
+        "dz_mm": 240,
+        "toe_deg": 0.2022
+      }
+    ],
+    "ackermann_curve": [
+      {
+        "inner_deg": 4,
+        "outer_deg": 3.892,
+        "ideal_outer_deg": 3.824,
+        "ackermann_pct": 61.77,
+        "rack_shift_mm": 11.04
+      },
+      {
+        "inner_deg": 8,
+        "outer_deg": 7.574,
+        "ideal_outer_deg": 7.33,
+        "ackermann_pct": 63.62,
+        "rack_shift_mm": 21.72
+      },
+      {
+        "inner_deg": 12,
+        "outer_deg": 11.052,
+        "ideal_outer_deg": 10.562,
+        "ackermann_pct": 65.91,
+        "rack_shift_mm": 31.96
+      },
+      {
+        "inner_deg": 16,
+        "outer_deg": 14.326,
+        "ideal_outer_deg": 13.561,
+        "ackermann_pct": 68.62,
+        "rack_shift_mm": 41.72
+      },
+      {
+        "inner_deg": 20,
+        "outer_deg": 17.39,
+        "ideal_outer_deg": 16.362,
+        "ackermann_pct": 71.74,
+        "rack_shift_mm": 50.92
+      },
+      {
+        "inner_deg": 24,
+        "outer_deg": 20.236,
+        "ideal_outer_deg": 18.998,
+        "ackermann_pct": 75.26,
+        "rack_shift_mm": 59.52
+      },
+      {
+        "inner_deg": 28,
+        "outer_deg": 22.85,
+        "ideal_outer_deg": 21.496,
+        "ackermann_pct": 79.18,
+        "rack_shift_mm": 67.43
+      },
+      {
+        "inner_deg": 32,
+        "outer_deg": 25.218,
+        "ideal_outer_deg": 23.88,
+        "ackermann_pct": 83.52,
+        "rack_shift_mm": 74.62
+      }
+    ]
+  },
+  "clearances": {
+    "master_front_poses": 468,
+    "master_rear_poses": 392,
+    "master_surface_overlaps": 0,
+    "front_tire_to_body_mm": {
+      "mm": 7.368,
+      "case": "front -1 240 mm -32 deg"
+    },
+    "front_arms_to_casing_mm": {
+      "mm": 9.701,
+      "case": "front -1 -260 mm -32 deg"
+    },
+    "rear_tire_to_body_mm": {
+      "mm": 22.498,
+      "case": "rear L 300 R -350 mm"
+    },
+    "front_damper_to_rail_mm": {
+      "mm": 41.198,
+      "case": "front +1 -260 mm +0 deg"
+    },
+    "rear_damper_to_rail_mm": {
+      "mm": 22.316,
+      "case": "rear L 300 R -350 mm"
+    },
+    "rear_axle_to_spares_mm": {
+      "mm": 32.882,
+      "case": "rear L 300 R 300 mm"
+    },
+    "rear_shaft_to_sump_mm": {
+      "mm": 31.198,
+      "case": "rear L 300 R 300 mm"
+    },
+    "steering_tie_rod_static_mm": {
+      "mm": 15.03,
+      "obstacle": "Pivot sleeve.006",
+      "case": "side=+1,dz=-180mm,steer=+32deg"
+    },
+    "steering_tie_rod_moving_mm": {
+      "mm": 93.82,
+      "obstacle": "Half shaft",
+      "case": "dz=240mm,steer=+32deg"
+    },
+    "rear_axle_to_exhaust_mm": {
+      "mm": 150.15,
+      "pair": "Final drive / stratos_exhaust_pipe_L",
+      "case": "L=300,R=300"
+    },
+    "rear_axle_to_bumpstop_canister_mm": {
+      "mm": 42.7,
+      "case": "L=300,R=300"
+    },
+    "cutaway_clearances_mm": {
+      "Hood crown / Front tower brace aft": 161.63,
+      "Hood crown / Front tower brace fore": 114.74,
+      "Cell can / Front tower brace aft": 346.17,
+      "Front prop / Steering rack": 104.46,
+      "ReserveL / Exhaust pipe L": 33.33,
+      "ReserveR / Exhaust pipe R": 33.33,
+      "Rear hoop L / Exhaust pipe L": 31.78,
+      "Cooling fan L / Radiator cradle": 170.25,
+      "Progressive spring L / Front bumpstop L": 57.46
+    },
+    "frame_segments": 176,
+    "frame_length_m": 86.111,
+    "required_support_contacts_verified": 28,
+    "fluid_gaps_mm": {
+      "Fuel feed": {
+        "mm": 13.313,
+        "nearest": "primary"
+      },
+      "Cooling run": {
+        "mm": 18.145,
+        "nearest": "Main longeron"
+      },
+      "Cooling run.001": {
+        "mm": 16.923,
+        "nearest": "Fuel feed"
+      }
+    }
+  },
+  "mass_ledger": {
+    "transfer_case_frozen_breakdown_kg": {
+      "base_insert_25deg_and_bearings": 55.468,
+      "saddle_excluding_replaced_shoe": 1.136,
+      "stepped_shoe_and_lower_return": 0.652,
+      "collared_idler_rails": 0.525,
+      "output_end_6bolt_rail": 0.317,
+      "internal_cover_ribs_and_gusset": 1.122,
+      "frozen_total_kg": 59.22,
+      "delta_vs_49kg_placeholder_kg": 10.22
+    },
+    "freeze_cad_hardware_check_kg": {
+      "steering_hardware_kg": 7.1115,
+      "frame_and_rad_mounts_kg": 9.5106,
+      "exhaust_hardware_kg": 19.4086,
+      "bumpstop_hardware_kg": 4.8854
+    },
+    "curb_reconciled": {
+      "total_kg": 2324.36,
+      "over_target_kg": 24.36,
+      "over_target_pct": 1.06,
+      "cg_m": [
+        0.00443,
+        1.83551,
+        0.86251
+      ],
+      "front_kg": 991.11,
+      "rear_kg": 1333.25,
+      "front_pct": 42.64,
+      "rear_pct": 57.36,
+      "left_kg": 1167.07,
+      "right_kg": 1157.29,
+      "left_pct": 50.21,
+      "right_pct": 49.79,
+      "inertia_kg_m2": {
+        "roll_Iyy": 835.2,
+        "pitch_Ixx": 3195.7,
+        "yaw_Izz": 3669.8
+      }
+    },
+    "dry_fuel": {
+      "total_kg": 2289.36,
+      "over_target_kg": -10.64,
+      "over_target_pct": -0.46,
+      "cg_m": [
+        0.0045,
+        1.85639,
+        0.86033
+      ],
+      "front_kg": 961.25,
+      "rear_kg": 1328.11,
+      "front_pct": 41.99,
+      "rear_pct": 58.01,
+      "left_kg": 1149.57,
+      "right_kg": 1139.79,
+      "left_pct": 50.21,
+      "right_pct": 49.79,
+      "inertia_kg_m2": {
+        "roll_Iyy": 834.5,
+        "pitch_Ixx": 3128.8,
+        "yaw_Izz": 3603.5
+      }
+    },
+    "sprung_vs_unsprung": {
+      "sprung_kg": 1818.31,
+      "sprung_pct": 78.23,
+      "unsprung_total_kg": 506.05,
+      "unsprung_pct": 21.77,
+      "unsprung_front_kg": 210.45,
+      "unsprung_rear_kg": 295.6
+    },
+    "official_tt2_comparator": {
+      "tt2_live_node_mass_kg": 2793.19,
+      "stratos_minus_tt2_kg": -468.83,
+      "tt2_nodes": 1093,
+      "tt2_beams": 6003
+    },
+    "jbeam_node_groups": {
+      "stratos_body": {
+        "mass_kg": 126.0,
+        "cg_m": [
+          0.0,
+          1.696,
+          1.255
+        ],
+        "items": [
+          "shell, lights and closures"
+        ]
+      },
+      "stratos_brakes_hubs": {
+        "mass_kg": 74.0,
+        "cg_m": [
+          0.0,
+          1.56,
+          0.515
+        ],
+        "items": [
+          "brakes, lines and hubs"
+        ]
+      },
+      "stratos_bumper_F": {
+        "mass_kg": 44.0,
+        "cg_m": [
+          0.0,
+          -0.75,
+          0.897
+        ],
+        "items": [
+          "nose guard and recovery"
+        ]
+      },
+      "stratos_bumper_R": {
+        "mass_kg": 27.0,
+        "cg_m": [
+          0.0,
+          3.948,
+          0.931
+        ],
+        "items": [
+          "rear protection"
+        ]
+      },
+      "stratos_differential_F": {
+        "mass_kg": 45.0,
+        "cg_m": [
+          -0.137,
+          0.0,
+          0.554
+        ],
+        "items": [
+          "front axle gear"
+        ]
+      },
+      "stratos_doors_glass": {
+        "mass_kg": 88.0,
+        "cg_m": [
+          0.0,
+          1.477,
+          1.318
+        ],
+        "items": [
+          "doors, glazing and trim"
+        ]
+      },
+      "stratos_driveline": {
+        "mass_kg": 54.0,
+        "cg_m": [
+          -0.08,
+          1.28,
+          0.546
+        ],
+        "items": [
+          "props and half shafts"
+        ]
+      },
+      "stratos_engine": {
+        "mass_kg": 274.0,
+        "cg_m": [
+          0.0,
+          2.5976,
+          1.1158
+        ],
+        "items": [
+          "V8 dressed excluding blower",
+          "supercharger",
+          "lubricants and hydraulic fluids"
+        ]
+      },
+      "stratos_exhaust": {
+        "mass_kg": 35.0,
+        "cg_m": [
+          0.0,
+          2.953,
+          0.912
+        ],
+        "items": [
+          "exhaust"
+        ]
+      },
+      "stratos_frame": {
+        "mass_kg": 462.14,
+        "cg_m": [
+          0.0068,
+          1.7098,
+          0.9197
+        ],
+        "items": [
+          "frame fittings, plates and gussets",
+          "floor, bulkheads and skid",
+          "battery and electrics",
+          "fasteners, insulation and residual",
+          "spaceframe tubes (2.0 mm steel)"
+        ]
+      },
+      "stratos_fueltank": {
+        "mass_kg": 56.01,
+        "cg_m": [
+          0.0,
+          0.47,
+          1.005
+        ],
+        "items": [
+          "safety cell with pump and feed",
+          "fuel (full cell)"
+        ]
+      },
+      "stratos_interior": {
+        "mass_kg": 69.0,
+        "cg_m": [
+          0.0,
+          1.318,
+          1.074
+        ],
+        "items": [
+          "seats, belts and controls"
+        ]
+      },
+      "stratos_radiator": {
+        "mass_kg": 63.0,
+        "cg_m": [
+          0.0,
+          0.267,
+          0.8005
+        ],
+        "items": [
+          "coolers and fans",
+          "coolant and plumbing"
+        ]
+      },
+      "stratos_spares": {
+        "mass_kg": 131.0,
+        "cg_m": [
+          0.0,
+          3.705,
+          1.227
+        ],
+        "items": [
+          "spare wheels and restraints"
+        ]
+      },
+      "stratos_steering": {
+        "mass_kg": 29.0,
+        "cg_m": [
+          0.09,
+          0.41,
+          0.8
+        ],
+        "items": [
+          "steering and pumps"
+        ]
+      },
+      "stratos_suspension_F": {
+        "mass_kg": 107.0,
+        "cg_m": [
+          0.0,
+          0.0,
+          0.642
+        ],
+        "items": [
+          "front wishbones, dampers, uprights"
+        ]
+      },
+      "stratos_suspension_R": {
+        "mass_kg": 192.0,
+        "cg_m": [
+          0.0,
+          2.95,
+          0.604
+        ],
+        "items": [
+          "rear links, housing, final and dampers"
+        ]
+      },
+      "stratos_transfercase": {
+        "mass_kg": 93.22,
+        "cg_m": [
+          0.0086,
+          2.1273,
+          0.6825
+        ],
+        "items": [
+          "drop gears and housing",
+          "splitter and housing"
+        ]
+      },
+      "stratos_transmission": {
+        "mass_kg": 111.0,
+        "cg_m": [
+          0.1285,
+          2.4582,
+          0.6934
+        ],
+        "items": [
+          "automatic",
+          "converter"
+        ]
+      },
+      "stratos_wheeldata_F": {
+        "mass_kg": 122.0,
+        "cg_m": [
+          0.0,
+          0.0,
+          0.4953
+        ],
+        "items": [
+          "front wheels"
+        ]
+      },
+      "stratos_wheeldata_R": {
+        "mass_kg": 122.0,
+        "cg_m": [
+          0.0,
+          3.2,
+          0.4953
+        ],
+        "items": [
+          "rear wheels"
+        ]
+      }
+    }
+  }
+}
