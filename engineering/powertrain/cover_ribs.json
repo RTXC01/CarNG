@@ -1,0 +1,20 @@
+{
+  "status": "Phase 03 integral internal cover ribs and lower-left corner gusset trial. SI units. No torque release or casting freeze.",
+  "rib_width": 0.006,
+  "rib_height": 0.016,
+  "rib_bevel": 0.00035,
+  "effective_flange_width": 0.042,
+  "narrow_flange_width": 0.024,
+  "corner_gusset_thick": 0.006,
+  "corner_gusset_depth": 0.014,
+  "corner_gusset_bevel": 0.00045,
+  "corner_x_taper": 0.008,
+  "corner_z_taper": 0.008,
+  "corner_inner_radius": 0.037,
+  "min_gear_axial_clearance": 0.0055,
+  "min_gear_radial_clearance": 0.009,
+  "density_alloy": 2700,
+  "density_film": 1200,
+  "idler_anchor_radius": 0.079,
+  "outer_anchor_radius": 0.0645
+}
