@@ -170,6 +170,8 @@ def main(stage):
     result['files'].update(cover_ribs_audit.audit(stage,parent=result,replay=stage))
     import packaging_freeze_audit
     result['files'].update(packaging_freeze_audit.audit(stage,parent=result))
+    import kinematics_audit
+    result['files'].update(kinematics_audit.audit(stage,parent=result))
     path=tests+'evidence.json'
     if stage:
         # A long replay must never publish an early digest of a changed input.
