@@ -688,7 +688,7 @@ def main() -> None:
         stats["renders"] = render_verification_views(RENDERS_DIR)
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+    REPORT_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     print(f"OK {stats['mesh_count']} meshes, {stats['total_triangles']} tris, {stats['dae_bytes']} bytes -> {dae_path}")
 
 

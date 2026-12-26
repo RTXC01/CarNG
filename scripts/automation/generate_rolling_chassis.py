@@ -1806,7 +1806,8 @@ def validate_jbeam_set(
 def write_and_deploy(files: dict[str, dict], deploy: bool = False) -> None:
     MOD_DIR.mkdir(parents=True, exist_ok=True)
     for fname, obj in files.items():
-        (MOD_DIR / fname).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+        nl = "\r\n" if fname.endswith(".json") else "\n"
+        (MOD_DIR / fname).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8", newline=nl)
     if deploy:
         DEPLOY_DIR.mkdir(parents=True, exist_ok=True)
         for src in MOD_DIR.iterdir():
