@@ -1,0 +1,355 @@
+{
+  "master_sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "packaging_freeze_blend_sha256": "12cd080564ad5ed6ccab58360cec8b3b3cf5a34e576f6c9a6deb29c777934f5a",
+  "blender": "5.3.1",
+  "source_blend_sha256": "88f7b5f9f0e5da65e36ca2819d0a9f9e2f7d8f87a3b15a9a2c7ed692064a969c",
+  "production_blend_sha256": "95cd8f3057a509f3fa917e0cb096750965b562e6664ae7863b63ecac21d5816c",
+  "part_count": 16,
+  "total_triangles": 1216,
+  "total_vertices": 656,
+  "total_mass_kg": 9.6042,
+  "uv_layer": "Kinematics",
+  "uv": {
+    "uv_coverage_pct": 47.9,
+    "min_uv_tri_area": 1.8733865314035647e-06,
+    "uv_out_of_bounds": 0
+  },
+  "parts": {
+    "stratos_bump_striker_front_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 43.008,
+      "mass_kg": 0.3376,
+      "material_key": "steel",
+      "digest": "b0256062983fe0b72eebe235b5dfa7641adfbc601ee5d1181da455b7d2cc4f6e"
+    },
+    "stratos_bump_striker_front_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 43.008,
+      "mass_kg": 0.3376,
+      "material_key": "steel",
+      "digest": "4560cd5a9bca848df40184bbf5a6f53630f89079c58814e3649b5053c20d1de5"
+    },
+    "stratos_bump_striker_rear_L": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 62.208,
+      "mass_kg": 0.4883,
+      "material_key": "steel",
+      "digest": "2e667b36f3bfd90ecf9593d134be09612da731ccad085fa65d80b2a2922a394c"
+    },
+    "stratos_bump_striker_rear_R": {
+      "vertices": 8,
+      "triangles": 12,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 62.208,
+      "mass_kg": 0.4883,
+      "material_key": "steel",
+      "digest": "becf1c47d97217fa21316cefe52b54685ee17b3e2da0c0b4a7373555219f457a"
+    },
+    "stratos_limit_strap_front_L": {
+      "vertices": 76,
+      "triangles": 148,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 217.092,
+      "mass_kg": 0.2497,
+      "material_key": "nylon_webbing",
+      "digest": "f95d50532aaf81d17d0d0ad6ce081aa43472d5d98033eaaa36b78afbd89485ac"
+    },
+    "stratos_limit_strap_front_R": {
+      "vertices": 76,
+      "triangles": 148,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 217.092,
+      "mass_kg": 0.2497,
+      "material_key": "nylon_webbing",
+      "digest": "9650a73c3e08894116ec3bbecc6db8c0cea6e391b0107e21f59646ae66e3fafc"
+    },
+    "stratos_limit_strap_rear_L": {
+      "vertices": 76,
+      "triangles": 148,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 297.682,
+      "mass_kg": 0.3423,
+      "material_key": "nylon_webbing",
+      "digest": "e5c3a14dd557531fef7a543e26e8507441099be16c158fdeaf272a90f70ebcb5"
+    },
+    "stratos_limit_strap_rear_R": {
+      "vertices": 76,
+      "triangles": 148,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 297.682,
+      "mass_kg": 0.3423,
+      "material_key": "nylon_webbing",
+      "digest": "66ec592cb2358e51009c7640b1c71b16082819d7c64d75c7bb8a58255ff0cbc2"
+    },
+    "stratos_strap_clevis_front_lower_L": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 135.722,
+      "mass_kg": 1.0654,
+      "material_key": "steel",
+      "digest": "0081add83fe2d31b512ee33914ac417c85d49912eed804b3dbdea2839f04fa3b"
+    },
+    "stratos_strap_clevis_front_lower_R": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 135.722,
+      "mass_kg": 1.0654,
+      "material_key": "steel",
+      "digest": "e9204f46c579c739699d0324eb2caaac16215586501e1859b6ee01cce5e88d47"
+    },
+    "stratos_strap_clevis_front_upper_L": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 106.275,
+      "mass_kg": 0.8343,
+      "material_key": "steel",
+      "digest": "46aa89db9dcaa27411f65e2edaa154b14d84d221bdfd2892bfcbac1453348dde"
+    },
+    "stratos_strap_clevis_front_upper_R": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 106.275,
+      "mass_kg": 0.8343,
+      "material_key": "steel",
+      "digest": "13031487c4ec7ac2fae010ff7f1474f12e0651e9eebe932ba0a85436ee20a24a"
+    },
+    "stratos_strap_clevis_rear_lower_L": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 111.807,
+      "mass_kg": 0.8777,
+      "material_key": "steel",
+      "digest": "e2d56c7501a8a3de8b61e00f22b15b6ab32bb227f8c058c9d4e3674da1a9ec02"
+    },
+    "stratos_strap_clevis_rear_lower_R": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 111.807,
+      "mass_kg": 0.8777,
+      "material_key": "steel",
+      "digest": "a2acece38fb95445824ae7fec432f71a6985832b33af7497e7980817676ead5c"
+    },
+    "stratos_strap_clevis_rear_upper_L": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 77.304,
+      "mass_kg": 0.6068,
+      "material_key": "steel",
+      "digest": "2b1c8d8919c5b5817768cc5ac2a19f743057e1ed03869f1630bc1ac453965818"
+    },
+    "stratos_strap_clevis_rear_upper_R": {
+      "vertices": 40,
+      "triangles": 72,
+      "non_manifold_edges": 0,
+      "enclosed_volume_cm3": 77.304,
+      "mass_kg": 0.6068,
+      "material_key": "steel",
+      "digest": "4f47575e4a09080c79b64db9520e5407dacd9956cd67a9015af618913833a442"
+    }
+  },
+  "clearances": {
+    "screened_parent_objects": 1002,
+    "unintended_overlaps": {},
+    "confirmed_mates": {
+      "stratos_strap_clevis_front_upper_L": [
+        "Shock bridge.001"
+      ],
+      "stratos_strap_clevis_front_lower_L": [
+        "lower A arm.001"
+      ],
+      "stratos_limit_strap_front_L": [],
+      "stratos_strap_clevis_rear_upper_L": [
+        "Shock tower tie.001"
+      ],
+      "stratos_strap_clevis_rear_lower_L": [
+        "Box trailing arm.001"
+      ],
+      "stratos_limit_strap_rear_L": [],
+      "stratos_bump_striker_front_L": [
+        "upper A arm.001"
+      ],
+      "stratos_bump_striker_rear_L": [
+        "Axle housing"
+      ],
+      "stratos_strap_clevis_front_upper_R": [
+        "Shock bridge"
+      ],
+      "stratos_strap_clevis_front_lower_R": [
+        "lower A arm"
+      ],
+      "stratos_limit_strap_front_R": [],
+      "stratos_strap_clevis_rear_upper_R": [
+        "Shock tower tie"
+      ],
+      "stratos_strap_clevis_rear_lower_R": [
+        "Box trailing arm"
+      ],
+      "stratos_limit_strap_rear_R": [],
+      "stratos_bump_striker_front_R": [
+        "upper A arm"
+      ],
+      "stratos_bump_striker_rear_R": [
+        "Axle housing"
+      ]
+    },
+    "kinematics_internal_mates": {
+      "stratos_limit_strap_front_L / stratos_strap_clevis_front_upper_L": true,
+      "stratos_limit_strap_front_L / stratos_strap_clevis_front_lower_L": true,
+      "stratos_limit_strap_front_R / stratos_strap_clevis_front_upper_R": true,
+      "stratos_limit_strap_front_R / stratos_strap_clevis_front_lower_R": true,
+      "stratos_limit_strap_rear_L / stratos_strap_clevis_rear_upper_L": true,
+      "stratos_limit_strap_rear_L / stratos_strap_clevis_rear_lower_L": true,
+      "stratos_limit_strap_rear_R / stratos_strap_clevis_rear_upper_R": true,
+      "stratos_limit_strap_rear_R / stratos_strap_clevis_rear_lower_R": true
+    },
+    "min_non_mate_gaps_mm": {
+      "stratos_strap_clevis_front_upper_L": {
+        "mm": 82.33,
+        "nearest": "Progressive spring.002"
+      },
+      "stratos_strap_clevis_front_lower_L": {
+        "mm": 24.59,
+        "nearest": "Wishbone web.001"
+      },
+      "stratos_limit_strap_front_L": {
+        "mm": 36.72,
+        "nearest": "Bumper mount.001"
+      },
+      "stratos_strap_clevis_rear_upper_L": {
+        "mm": 106.86,
+        "nearest": "Bed return.001"
+      },
+      "stratos_strap_clevis_rear_lower_L": {
+        "mm": 142.27,
+        "nearest": "Rock slider.001"
+      },
+      "stratos_limit_strap_rear_L": {
+        "mm": 20.85,
+        "nearest": "Box trailing arm.001"
+      },
+      "stratos_bump_striker_front_L": {
+        "mm": 37.39,
+        "nearest": "stratos_bumpstop_front_L"
+      },
+      "stratos_bump_striker_rear_L": {
+        "mm": 129.12,
+        "nearest": "Axle upper ear.001"
+      },
+      "stratos_strap_clevis_front_upper_R": {
+        "mm": 82.17,
+        "nearest": "Progressive spring"
+      },
+      "stratos_strap_clevis_front_lower_R": {
+        "mm": 24.59,
+        "nearest": "Wishbone web"
+      },
+      "stratos_limit_strap_front_R": {
+        "mm": 36.72,
+        "nearest": "Bumper mount"
+      },
+      "stratos_strap_clevis_rear_upper_R": {
+        "mm": 106.86,
+        "nearest": "Bed return"
+      },
+      "stratos_strap_clevis_rear_lower_R": {
+        "mm": 142.27,
+        "nearest": "Rock slider"
+      },
+      "stratos_limit_strap_rear_R": {
+        "mm": 20.85,
+        "nearest": "Box trailing arm"
+      },
+      "stratos_bump_striker_front_R": {
+        "mm": 37.39,
+        "nearest": "stratos_bumpstop_front_R"
+      },
+      "stratos_bump_striker_rear_R": {
+        "mm": 129.12,
+        "nearest": "Axle upper ear"
+      }
+    },
+    "front_sweep": {
+      "front_poses": 468,
+      "strap_overlaps": [],
+      "strap_lengths_mm": {
+        "-260": 731.39,
+        "-240": 722.09,
+        "0": 615.1,
+        "240": 512.15
+      },
+      "min_strap_static_clearance": {
+        "mm": 33.2,
+        "obstacle": "Bumper mount",
+        "case": "side=-1,dz=-260mm"
+      },
+      "min_strap_moving_clearance": {
+        "mm": 19.29,
+        "obstacle": "upper_A arm",
+        "case": "dz=-120mm"
+      },
+      "bowed_strap_full_bump_clearance": {
+        "mm": 28.94,
+        "obstacle": "Bumper mount.001",
+        "bow_amp_mm": 30.0
+      },
+      "striker_canister_min_clear_mm": {
+        "mm": 30.22,
+        "case": "dz=240mm"
+      },
+      "striker_ride_tip_gap_mm": 28.0,
+      "striker_full_bump_engagement_mm": 41.78
+    },
+    "rear_sweep": {
+      "rear_poses": 392,
+      "strap_overlaps": [],
+      "strap_lengths_mm": {
+        "-350": 880.29,
+        "-325": 866.28,
+        "0": 686.59,
+        "300": 523.51,
+        "cross_L_droop": 808.88,
+        "cross_L_bump": 575.06
+      },
+      "min_strap_static_clearance": {
+        "mm": 20.74,
+        "obstacle": "Shock tower tie.001",
+        "case": "side=+1,L=-350,R=300"
+      },
+      "min_strap_moving_clearance": {
+        "mm": 140.67,
+        "obstacle": "Upper link",
+        "case": "side=+1,L=-350,R=300"
+      },
+      "striker_canister_min_clear_mm": {
+        "mm": 25.2,
+        "case": "side=+1,L=300,R=300"
+      },
+      "striker_ride_tip_gap_mm": 245.0,
+      "striker_full_bump_engagement_mm": 54.8
+    },
+    "synthetic_intrusion_detected": true
+  },
+  "renders": {
+    "hero_articulation.png": "7a4427754d95d2cb912f7f8a835890a6d998685482b818e3e27b4f2b1b0d9892",
+    "front_bump_lock.png": "ed26ee3cd4de9384acf46137be8a12b29f8a9a723067c0e34f74c9f0763ef9dd",
+    "front_droop_strap.png": "7bf92d8eee940d0c136531d9ee6f353758c9537dcc249eccd3a1af2efd6d8128",
+    "front_raking.png": "9a1ec97afdf70bf510882c7d402ec33f668e17f76ce056fd5e36f2f28c8526f1",
+    "rear_cross_flex.png": "8f33cd24bae34e9be85b9622e251c6aad0dc864b83d880dbc08f0b3426481f31",
+    "rear_raking.png": "44d954319eea253f17f85de94fbd535da99e533d032b8337c21d9b8ed7d25fcb",
+    "side_articulation.png": "0c150dec403b058ee951854c59cde1d62660da9edbf5ad4ba345574ac39cf8bc",
+    "front_ortho_flex.png": "91714f108bdd0cf63216f39342b8280179bf618872819479fc3634248b6264b7"
+  }
+}

@@ -1,7 +1,23 @@
 # Stratos Prerunner
-Phase 03 complete (BeamNG packaging freeze) • editable rear-mid chassis and mechanical package ready for Phase 04 (Kinematics) and Phase 05 (Rolling chassis).
+Phase 04 complete (Suspension kinematics, articulation & travel limits) • editable rear-mid chassis, mechanical package, and validated kinematic/JBeam suspension handoff ready for Phase 05 (Rolling chassis).
 
-Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [packaging freeze cutaway](renders/packaging_freeze/hero_cutaway.png), [freeze summary](renders/packaging_freeze/summary.png) or [powertrain](renders/comparison/powertrain.png). The mod directory remains empty until the rolling chassis phase.
+Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [articulated kinematics hero](renders/kinematics/hero_articulation.png), [front kinematics chart](renders/kinematics/front_kinematics.png), [rear kinematics chart](renders/kinematics/rear_kinematics.png), [packaging freeze cutaway](renders/packaging_freeze/hero_cutaway.png) or [powertrain](renders/comparison/powertrain.png). The mod directory remains empty until the rolling chassis phase.
+
+## Phase 04 Exit · Kinematics, Articulation & Travel Limits
+
+Start with the [kinematics engineering record](docs/KINEMATICS.md), [kinematics spec](engineering/suspension/kinematics.json), [front kinematics chart](renders/kinematics/front_kinematics.png), and [rear kinematics & clearance chart](renders/kinematics/rear_kinematics.png). Install the [kinematics travel-limit production hardware](blender/production/STRATOS_KINEMATICS.blend) (or [editable source](blender/master/STRATOS_KINEMATICS_SOURCE.blend)) alongside `STRATOS_MASTER.blend` (`e1eb1eba`) and `STRATOS_PACKAGING_FREEZE.blend`.
+
+Rebuild and audit the Phase 04 Kinematics travel-limit hardware, articulated renders, and 6-panel plots on a clean checkout with Blender 5.3.1, Windows Arial, Python 3.14 and `OPENBLAS_NUM_THREADS=1`:
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/kinematics.py" -- --render
+Get-Content builds/kinematics/run.log
+py scripts/automation/kinematics_audit.py --write --stage
+py scripts/automation/kinematics_plots.py --stage
+py scripts/automation/kinematics_audit.py --stage --compare
+py -m unittest tests/test_kinematics.py -v
+~~~
 
 ## Phase 03 Exit · BeamNG Packaging Freeze
 
@@ -203,6 +219,10 @@ blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scr
 Get-Content builds/packaging_freeze/run.log
 python scripts/automation/packaging_freeze_audit.py --write --stage --stage-parents
 python scripts/automation/packaging_freeze_overlay.py --stage
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/kinematics.py" -- --stage-parents --render
+Get-Content builds/kinematics/run.log
+python scripts/automation/kinematics_audit.py --write --stage --stage-parents
+python scripts/automation/kinematics_plots.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 
