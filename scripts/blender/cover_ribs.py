@@ -522,7 +522,7 @@ def inspect(report):
         gname = 'stratos_corner_gusset_' + tag
         sname = 'stratos_shell_' + tag
         gtree, stree = trees[gname], trees[sname]
-        z_wall, x_wall, flm_err = [], [], []
+        z_wall, x_wall, arc_wall, flm_err, x_flm, arc_flm = [], [], [], [], [], []
         # Flat Z- inner wall seating (X in [-285, -265], |dY| in [2, 13] mm)
         for wx in np.linspace(-0.285, -0.265, 11):
             for dy in np.linspace(0.002, 0.013, 4):
@@ -539,7 +539,19 @@ def inspect(report):
                 b, nb, _, _ = gtree.ray_cast(p - 0.001 * right, right, 0.002)
                 assert a and b and na.x > 0.999 and nb.x < -0.999
                 x_wall.append((b.x - a.x) * 1e6)
-        # Inner corner film land seating (|dY| = 0.10 mm, Z- flat + X- flat + corner arc)
+        # All 5 curved corner-arc shell facets (INNER_CORNER_XZ) normal seating (< 1 um)
+        for (x0, z0), (x1, z1) in zip(INNER_CORNER_XZ, INNER_CORNER_XZ[1:]):
+            seg_l = hypot(x1 - x0, z1 - z0)
+            n_in = Vector(((z1 - z0) / seg_l, 0.0, -(x1 - x0) / seg_l))
+            for s_t in (0.30, 0.70):
+                px, pz = x0 + s_t * (x1 - x0), z0 + s_t * (z1 - z0)
+                for dy in np.linspace(0.002, 0.013, 4):
+                    p = Vector((px, Y + d * dy, pz))
+                    a, na, _, _ = stree.ray_cast(p + 0.001 * n_in, -n_in, 0.002)
+                    b, nb, _, _ = gtree.ray_cast(p - 0.001 * n_in, n_in, 0.002)
+                    assert a and b and na.dot(n_in) > 0.999 and nb.dot(-n_in) > 0.999
+                    arc_wall.append((b - a).dot(n_in) * 1e6)
+        # Inner corner film land seating (|dY| = 0.10 mm): Z- flat, X- flat taper, and all 5 corner-arc facets
         for wx in np.linspace(-0.284, -0.265, 10):
             for wz in np.linspace(Z_INNER_WALL - FILM_BREAK + 0.0005, Z_INNER_WALL + GUSSET_T - FILM_BREAK - 0.0005, 5):
                 p = Vector((wx, Y + d * FILM_H, wz))
@@ -547,14 +559,37 @@ def inspect(report):
                 b, nb, _, _ = gtree.ray_cast(p - d * 0.00008 * along_y, d * along_y, 0.00016)
                 assert a and b and na.dot(d * along_y) > 0.999 and nb.dot(-d * along_y) > 0.999
                 flm_err.append((b.y - a.y) * d * 1e6)
-        assert max(map(abs, z_wall)) < 1.0 and max(map(abs, x_wall)) < 1.0 and max(map(abs, flm_err)) < 1.0
+        for wz in np.linspace(0.5055, 0.5110, 6):
+            t_loc = GUSSET_T * (GUSSET_Z_END - wz) / (GUSSET_Z_END - GUSSET_Z_FULL)
+            for wx in np.linspace(X_INNER_WALL - FILM_BREAK + 0.0004, X_INNER_WALL + t_loc - FILM_BREAK - 0.0004, 3):
+                p = Vector((wx, Y + d * FILM_H, wz))
+                a, na, _, _ = ftree.ray_cast(p + d * 0.00008 * along_y, -d * along_y, 0.00016)
+                b, nb, _, _ = gtree.ray_cast(p - d * 0.00008 * along_y, d * along_y, 0.00016)
+                assert a and b and na.dot(d * along_y) > 0.999 and nb.dot(-d * along_y) > 0.999
+                x_flm.append((b.y - a.y) * d * 1e6)
+        for (x0, z0), (x1, z1) in zip(INNER_CORNER_XZ, INNER_CORNER_XZ[1:]):
+            seg_l = hypot(x1 - x0, z1 - z0)
+            nx_i, nz_i = (z1 - z0) / seg_l, -(x1 - x0) / seg_l
+            for s_t in (0.30, 0.70):
+                px, pz = x0 + s_t * (x1 - x0), z0 + s_t * (z1 - z0)
+                for off in np.linspace(-FILM_BREAK + 0.0006, GUSSET_T - FILM_BREAK - 0.0006, 4):
+                    p = Vector((px + off * nx_i, Y + d * FILM_H, pz + off * nz_i))
+                    a, na, _, _ = ftree.ray_cast(p + d * 0.00008 * along_y, -d * along_y, 0.00016)
+                    b, nb, _, _ = gtree.ray_cast(p - d * 0.00008 * along_y, d * along_y, 0.00016)
+                    assert a and b and na.dot(d * along_y) > 0.999 and nb.dot(-d * along_y) > 0.999
+                    arc_flm.append((b.y - a.y) * d * 1e6)
+        for arr in (z_wall, x_wall, arc_wall, flm_err, x_flm, arc_flm):
+            assert max(map(abs, arr)) < 1.0
         report['gusset_gauges'][gname] = dict(
             z_wall=[len(z_wall), round(float(min(z_wall)), 5), round(float(max(z_wall)), 5)],
             x_wall=[len(x_wall), round(float(min(x_wall)), 5), round(float(max(x_wall)), 5)],
+            arc_wall=[len(arc_wall), round(float(min(arc_wall)), 5), round(float(max(arc_wall)), 5)],
             film=[len(flm_err), round(float(min(flm_err)), 5), round(float(max(flm_err)), 5)],
+            x_film=[len(x_flm), round(float(min(x_flm)), 5), round(float(max(x_flm)), 5)],
+            arc_film=[len(arc_flm), round(float(min(arc_flm)), 5), round(float(max(arc_flm)), 5)],
         )
 
-    # 4. 96-phase full-pitch rotating gear clearance check against ALL 5 new parts!
+    # 4. 96-phase full-pitch rotating gear clearance check (BVH overlap + two-sided find_nearest on ALL 96 phases).
     # Rotate each of the 3 rotors through 96 positions over one tooth pitch (2*pi / 22).
     rotors = {n: sc.objects[n] for n in ('stratos_return_rotor', 'stratos_idler_rotor', 'stratos_output_rotor')}
     base_rot = {n: o.rotation_euler.y for n, o in rotors.items()}
@@ -572,20 +607,28 @@ def inspect(report):
             rpts, rtree = geometry(ro, g_rot)
             for an in added:
                 assert not rtree.overlap(trees[an]), (step_k, rn, an)
-            # Axial clearance from rotor gear teeth (|dY| <= 32.1 mm, radial > 55 mm) to both rib grids
-            # and exact 3D nearest distance from output rotor to corner gussets/film.
-            if step_k % 8 == 0:
-                for an in ('stratos_rib_grid_fore', 'stratos_rib_grid_aft'):
+            # Two-sided nearest distance on ALL 96 phases: part vertices -> rotor AND rotor vertices -> part.
+            near_rib_rpts = rpts[np.abs(rpts[:, 1] - Y) > 0.020]
+            for an in ('stratos_rib_grid_fore', 'stratos_rib_grid_aft'):
+                for v in geom[an][0]:
+                    q, _, _, d_m = rtree.find_nearest(Vector(v))
+                    if q is not None and d_m < min_axial_rib:
+                        min_axial_rib = d_m
+                for v in near_rib_rpts:
+                    q, _, _, d_m = trees[an].find_nearest(Vector(v))
+                    if q is not None and d_m < min_axial_rib:
+                        min_axial_rib = d_m
+            if rn == 'stratos_output_rotor':
+                near_corner_rpts = rpts[(rpts[:, 0] < -0.20) & (rpts[:, 2] < 0.56)]
+                for an in ('stratos_corner_gusset_fore', 'stratos_corner_gusset_aft', 'stratos_corner_film'):
                     for v in geom[an][0]:
                         q, _, _, d_m = rtree.find_nearest(Vector(v))
-                        if q is not None and d_m < min_axial_rib:
-                            min_axial_rib = d_m
-                if rn == 'stratos_output_rotor':
-                    for an in ('stratos_corner_gusset_fore', 'stratos_corner_gusset_aft', 'stratos_corner_film'):
-                        for v in geom[an][0]:
-                            q, _, _, d_m = rtree.find_nearest(Vector(v))
-                            if q is not None and d_m < min_radial_gusset:
-                                min_radial_gusset = d_m
+                        if q is not None and d_m < min_radial_gusset:
+                            min_radial_gusset = d_m
+                    for v in near_corner_rpts:
+                        q, _, _, d_m = trees[an].find_nearest(Vector(v))
+                        if q is not None and d_m < min_radial_gusset:
+                            min_radial_gusset = d_m
     # Restore rotor orientations cleanly.
     for rn, ro in rotors.items():
         ro.rotation_euler.y = base_rot[rn]
@@ -648,7 +691,7 @@ def render(sc, log):
         aft_inside=((0, -1, 0), 0.70, X, Z),
         corner_detail=((-0.55, -1.35, 0.35), 0.24, -0.255, 0.500),
         raking=((-0.55, -1.35, 0.35), 0.48, -0.100, Z),
-        section=((1, 0, 0), 0.34, X, Z),
+        section=((1, 0, 0), 0.42, X, Z),
         exploded=((-0.62, -1.35, 0.48), 0.74, X, Z),
     )
 

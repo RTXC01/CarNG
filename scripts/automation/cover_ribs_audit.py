@@ -92,9 +92,9 @@ def fit(mesh, *, parent=None):
         n_r, lo_r, hi_r = mesh['rib_roots']['stratos_rib_grid_' + tag]
         assert n_r >= 120 and max(abs(lo_r), abs(hi_r)) < 1.0
         gg = mesh['gusset_gauges']['stratos_corner_gusset_' + tag]
-        assert gg['z_wall'][0] == 44 and max(abs(gg['z_wall'][1]), abs(gg['z_wall'][2])) < 1.0
-        assert gg['x_wall'][0] == 24 and max(abs(gg['x_wall'][1]), abs(gg['x_wall'][2])) < 1.0
-        assert gg['film'][0] == 50 and max(abs(gg['film'][1]), abs(gg['film'][2])) < 1.0
+        for gk, gcount in (('z_wall', 44), ('x_wall', 24), ('arc_wall', 40),
+                           ('film', 50), ('x_film', 18), ('arc_film', 40)):
+            assert gg[gk][0] == gcount and max(abs(gg[gk][1]), abs(gg[gk][2])) < 1.0, (tag, gk, gg[gk])
         pack = mesh['packs'][tag]
         assert pack['count'] == 25 and not pack['hits'] and len(pack['removed']) == 44
     gc = mesh['gear_clearance']
@@ -116,8 +116,8 @@ def fit(mesh, *, parent=None):
     assert mesh['uv']['overlaps'] == 0 and mesh['uv']['minimum'] > 0 and 0.15 < mesh['uv']['area'] < 0.85
 
 
-def mechanics(cases_bundle, wave_bundle, stage=False):
-    ref_in = load_inputs(stage)
+def mechanics(cases_bundle, wave_bundle, stage_parents=False):
+    ref_in = load_inputs(stage_parents)
     assert cases_bundle['inputs'] == ref_in
     assert wave_bundle['inputs'] == ref_in
     cases = cases_bundle['cases']
@@ -203,8 +203,9 @@ def audit(stage, *, parent=None, replay=False):
             p = f'tests/validation/{name}.json'
             assert parent['files'][p] == sha(p), p
     fit(mesh, parent=parent)
+    stage_parents = bool(stage and parent is not None)
     tables = {k: load(paths[f'tests/validation/cover_ribs_{k}.json']) for k in STUDIES}
-    mechanics(tables['cases'], tables['wave'], stage)
+    mechanics(tables['cases'], tables['wave'], stage_parents)
     directory = WORK if stage else ROOT / 'renders/cover_ribs'
     for v in VIEWS:
         with Image.open(directory / (v + '.png')) as im:
@@ -219,7 +220,7 @@ def audit(stage, *, parent=None, replay=False):
         sys.path.insert(0, str(ROOT / 'builds/solver'))
         try:
             for k in STUDIES:
-                assert package(k, stage) == tables[k], k
+                assert package(k, stage_parents) == tables[k], k
         finally:
             sys.path.pop(0)
     paths['tests/test_cover_ribs.py'] = ROOT / 'tests/test_cover_ribs.py'

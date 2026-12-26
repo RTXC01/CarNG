@@ -181,7 +181,7 @@ python scripts/automation/end_clamp_load.py --stage
 python scripts/automation/end_clamp_overlay.py
 blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/cover_ribs.py" -- --stage --render
 Get-Content builds/cover_ribs/run.log -Tail 10
-python scripts/automation/cover_ribs_load.py --stage
+python scripts/automation/cover_ribs_load.py --stage --stage-parents
 python scripts/automation/cover_ribs_overlay.py
 python scripts/automation/evidence.py --stage
 ~~~

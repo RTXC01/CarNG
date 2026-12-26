@@ -235,6 +235,10 @@ def assemble_ribbed(mm, corner, void_mode, sub, scale, *,
     lost = np.array([b[3] for b in bridge], bool)
     mid = np.array([b[4] for b in bridge], float)
     intact[abs(intact) < 1e-12] = 0
+    expected_span = sum(rhi - rlo for (_, _, rlo, rhi, _, _, _) in rail_specs)
+    expected_lost = R['defect_length'] * ((1 if void_idler else 0) + (1 if void_output else 0))
+    assert abs(width.sum() - expected_span) < 1e-11
+    assert abs(width[lost].sum() - expected_lost) < 1e-11
     untouched = length - np.bincount(ids, weights=width, minlength=len(length))
     untouched[abs(untouched) < 1e-12] = 0
     assert min(intact) >= 0 and min(untouched) >= 0
@@ -466,17 +470,15 @@ def run_ribbed(a, contact, centroid, sign, *, temp=0, draw_N=4000., fit=0., shar
     )
 
 
-def load_inputs(stage=False):
-    end_staged = ROOT / 'builds/end_clamp/seats.json'
-    staged = {'tests/validation/end_clamp_seats.json': end_staged} if (stage and end_staged.exists()) else {}
+def load_inputs(stage_parents=False):
+    staged = {'tests/validation/end_clamp_seats.json': ROOT / 'builds/end_clamp/seats.json'} if stage_parents else {}
     return {f: sha(staged[f] if f in staged else f) for f in LOAD_FILES}
 
 
-def study_cases(stage=False):
+def study_cases(stage_parents=False):
     ref = load('tests/validation/flange_load.json')
     idler_lands = load('tests/validation/collar_seats.json')['collar']['seats']
-    end_staged = ROOT / 'builds/end_clamp/seats.json'
-    end_seats = end_staged if (stage and end_staged.exists()) else (ROOT / 'tests/validation/end_clamp_seats.json')
+    end_seats = (ROOT / 'builds/end_clamp/seats.json') if stage_parents else (ROOT / 'tests/validation/end_clamp_seats.json')
     end_lands = load(end_seats)['end_clamp']['seats']
     cases = {}
 
@@ -528,14 +530,13 @@ def study_cases(stage=False):
     return dict(cases=cases)
 
 
-def study_wave(stage=False):
+def study_wave(stage_parents=False):
     """Verify 16-bolt 8-phase 56 mm waviness across ribbed covers & corner gusset
     at +/-5 um and +/-2 um flatness and all 6 symmetric cold/hot scatter corners.
     """
     ref = load('tests/validation/flange_load.json')
     idler_lands = load('tests/validation/collar_seats.json')['collar']['seats']
-    end_staged = ROOT / 'builds/end_clamp/seats.json'
-    end_seats = end_staged if (stage and end_staged.exists()) else (ROOT / 'tests/validation/end_clamp_seats.json')
+    end_seats = (ROOT / 'builds/end_clamp/seats.json') if stage_parents else (ROOT / 'tests/validation/end_clamp_seats.json')
     end_lands = load(end_seats)['end_clamp']['seats']
     pats = draw_patterns()
     cases = {}
@@ -590,21 +591,21 @@ def study_wave(stage=False):
 STUDIES = {'cases': study_cases, 'wave': study_wave}
 
 
-def package(name, stage=False):
-    before = load_inputs(stage)
-    data = STUDIES[name](stage)
-    assert load_inputs(stage) == before
+def package(name, stage_parents=False):
+    before = load_inputs(stage_parents)
+    data = STUDIES[name](stage_parents)
+    assert load_inputs(stage_parents) == before
     return dict(inputs=before, **data)
 
 
 if __name__ == '__main__':
     assert __debug__
-    sys.path.insert(0, str(ROOT / 'builds/solver'))
     WORK.mkdir(exist_ok=True)
     stage = '--stage' in sys.argv
+    stage_parents = '--stage-parents' in sys.argv
     selected = [k for k in sys.argv[1:] if k in STUDIES] or list(STUDIES)
     for name in selected:
-        out = package(name, stage)
+        out = package(name, stage_parents)
         if stage:
             (WORK / f'{name}.json').write_bytes(
                 (json.dumps(out, indent=2, allow_nan=False) + '\n').replace('\n', '\r\n').encode('utf-8')

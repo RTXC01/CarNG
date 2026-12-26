@@ -41,12 +41,12 @@ def diagram(directory, mesh, cases_bundle, wave_bundle):
     gx1, gy1 = xy(GUSSET_X_FULL, Z_INNER_WALL)
     pen.rectangle((gx0 - 6, gy0 - 6, gx1 + 6, gy1 + 6), outline=amber, width=3)
     label(52, 712, '+6 mm inward lower-left corner gusset', 20, amber, True)
-    label(52, 738, '9.1 mm output-gear clearance  /  10.3 mm bond', 18, grey)
+    label(52, 738, '9.07 mm output-gear clearance  /  10.3 mm bond', 18, grey)
     pen.line([(gx0 + 18, 708), (gx0 + 18, gy1 + 6)], amber, 2)
 
     mass_g = sum(p['kg'] for p in mesh['parts'].values()) * 1000.0
     gc = mesh['gear_clearance']
-    label(52, 776, '96-phase gear gap >= %.1f / %.1f mm   /   25-part packs clear   /   +%.0f g' %
+    label(52, 776, '96-phase gear gap: %.2f / %.2f mm   /   25-part packs clear   /   +%.0f g' %
           (gc['rib_min_3d_mm'], gc['gusset_min_3d_mm'], mass_g), 19, white)
     pen.line((52, 824, 52 + 0.10 * scale, 824), white, 4)
     label(194, 812, '100 mm', 20, white)
@@ -84,7 +84,7 @@ def diagram(directory, mesh, cases_bundle, wave_bundle):
         ctrl_r['tilt_mrad'][0][1], rib_r['tilt_mrad'][0][1],
         100.0 * (1.0 - rib_r['tilt_mrad'][0][1] / ctrl_r['tilt_mrad'][0][1]),
         unc_r['tilt_mrad'][0][1]), 18, blue)
-    label(1018, 522, 'Reverse pad lift: %.3f -> %.3f mm (-%.0f%%)   |   Fore output: %.2f -> %.2f mrad' % (
+    label(1018, 522, 'Reverse pad lift: %.3f -> %.3f mm (-%.0f%%)   |   Fore output (pos): %.2f -> %.2f mrad' % (
         max(ctrl_r['seat_lift_mm']), max(rib_r['seat_lift_mm']),
         100.0 * (1.0 - max(rib_r['seat_lift_mm']) / max(ctrl_r['seat_lift_mm'])),
         ctrl_p['tilt_mrad'][0][2], rib_p['tilt_mrad'][0][2]), 18, amber)

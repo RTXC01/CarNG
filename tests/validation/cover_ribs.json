@@ -31,8 +31,8 @@
     "minimum": 3.980238361123156e-10,
     "overlaps": 0
   },
-  "source": "469aa7121bf75c2ba5c71d95a22d40c4680b2ce3d43c00ffd10590869ffd7dd3",
-  "product": "0664ba04ac87884e1a349618f3326ad3909b6b0d685110532bacbabe2143e0aa",
+  "source": "280e553b5780b9b9a97e37d7daae126f076a535eaea15fd0261c456cf043163a",
+  "product": "146b9d6890782ea8c1b86b9ac8a0e3b0bcd1cb275e400ca2e9fe7a57fd976e24",
   "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
   "blender": "5.3.1",
@@ -57,7 +57,7 @@
     "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
     "scripts/blender/lower_return.py": "b9369fb367ec363bfa870937f80b9cd591a73b3b934a8e7a94c78855845dffff",
     "scripts/blender/end_clamp.py": "fdcf270d9cde9461945446e0c7638a96d442b04f0960a6a438d1aab5a4c8b412",
-    "scripts/blender/cover_ribs.py": "9b8b4bebbbf4f9847848fc940d7c80255177e4eef3e839e703f8c2926ab7f08a",
+    "scripts/blender/cover_ribs.py": "7fbd66c34c8b0fa62dc3ca32ae53e9bac51d17e0cdacb8efae3b7c52069f7aa3",
     "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
     "scripts/automation/cover_ribs_layout.py": "1bba49c1a55aa71f6c07f357730ddc00f1bcbeed35d0feac89e2800297d55035",
     "scripts/automation/end_clamp_layout.py": "eef17e74d9f2a9c30416e0684818c77ee2cae60f8133a68d8c2b8aca5b2b2859",
@@ -94,8 +94,23 @@
         0.0,
         0.0
       ],
+      "arc_wall": [
+        40,
+        -0.08429,
+        0.26651
+      ],
       "film": [
         50,
+        -0.0,
+        -0.0
+      ],
+      "x_film": [
+        18,
+        -0.0,
+        -0.0
+      ],
+      "arc_film": [
+        40,
         -0.0,
         -0.0
       ]
@@ -111,8 +126,23 @@
         0.0,
         0.0
       ],
+      "arc_wall": [
+        40,
+        -0.08429,
+        0.26651
+      ],
       "film": [
         50,
+        0.0,
+        0.0
+      ],
+      "x_film": [
+        18,
+        0.0,
+        0.0
+      ],
+      "arc_film": [
+        40,
         0.0,
         0.0
       ]
@@ -121,7 +151,7 @@
   "gear_clearance": {
     "phases_checked": 96,
     "rib_min_3d_mm": 5.9998,
-    "gusset_min_3d_mm": 9.0707
+    "gusset_min_3d_mm": 9.07
   },
   "packs": {
     "fore": {
