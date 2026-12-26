@@ -1,0 +1,353 @@
+{
+  "stratos_coilover_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 3.0\" Dual-Rate Coilovers",
+      "value": 3800
+    },
+    "slotType": "stratos_coilover_R",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$spring_R",
+        "range",
+        "N/m",
+        "Coilovers",
+        97000,
+        40000,
+        180000,
+        "Primary Spring Rate",
+        "Rear primary spring stiffness",
+        {
+          "stepDis": 1000,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$helperspring_R",
+        "range",
+        "N/m",
+        "Coilovers",
+        88000,
+        40000,
+        180000,
+        "Helper Spring Rate",
+        "Rear helper spring stiffness",
+        {
+          "stepDis": 1000,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$springheight_R",
+        "range",
+        "+m",
+        "Coilovers",
+        0.0697,
+        0.0,
+        0.18,
+        "Spring Preload (per coil)",
+        "Adjusts rear static ride height",
+        {
+          "stepDis": 0.002,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$coil_bump_R",
+        "range",
+        "N/m/s",
+        "Coilovers",
+        1800,
+        500,
+        10000,
+        "Compression Damping",
+        "Rear coilover bump damping",
+        {
+          "stepDis": 100,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$coil_bumpF_R",
+        "range",
+        "N/m/s",
+        "Coilovers",
+        2400,
+        500,
+        10000,
+        "Fast Compression",
+        "Rear coilover fast bump",
+        {
+          "stepDis": 100,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$coil_rebound_R",
+        "range",
+        "N/m/s",
+        "Coilovers",
+        3300,
+        500,
+        10000,
+        "Rebound Damping",
+        "Rear coilover rebound damping",
+        {
+          "stepDis": 100,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$coil_reboundF_R",
+        "range",
+        "N/m/s",
+        "Coilovers",
+        2600,
+        500,
+        10000,
+        "Fast Rebound",
+        "Rear coilover fast rebound",
+        {
+          "stepDis": 100,
+          "subCategory": "Rear"
+        }
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_coilover_RL",
+        [
+          "stratos_frame",
+          "lowerarm_RL"
+        ]
+      ],
+      [
+        "stratos_coilover_RR",
+        [
+          "stratos_frame",
+          "lowerarm_RR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      [
+        "rcml",
+        0.6421,
+        1.248,
+        0.9399,
+        {
+          "nodeWeight": 1.5,
+          "group": "coilover_RL"
+        }
+      ],
+      [
+        "rcmr",
+        -0.6421,
+        1.248,
+        0.9399,
+        {
+          "nodeWeight": 1.5,
+          "group": "coilover_RR"
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "rails": {
+      "coilover_RL": {
+        "links:": [
+          "rs1l",
+          "rta_cl"
+        ],
+        "broken:": [],
+        "looped": false,
+        "capped": true
+      },
+      "coilover_RR": {
+        "links:": [
+          "rs1r",
+          "rta_cr"
+        ],
+        "broken:": [],
+        "looped": false,
+        "capped": true
+      }
+    },
+    "slidenodes": [
+      [
+        "id:",
+        "railName",
+        "attached",
+        "fixToRail",
+        "tolerance",
+        "spring",
+        "strength",
+        "capStrength"
+      ],
+      [
+        "rcml",
+        "coilover_RL",
+        true,
+        true,
+        0.0,
+        1501000,
+        "FLT_MAX",
+        "FLT_MAX"
+      ],
+      [
+        "rcmr",
+        "coilover_RR",
+        true,
+        true,
+        0.0,
+        1501000,
+        "FLT_MAX",
+        "FLT_MAX"
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamDeform": 180000,
+        "beamStrength": "FLT_MAX",
+        "beamDamp": 120
+      },
+      {
+        "beamSpring": "$spring_R",
+        "precompressionRange": "$springheight_R"
+      },
+      [
+        "rta_cl",
+        "rcml"
+      ],
+      [
+        "rta_cr",
+        "rcmr"
+      ],
+      {
+        "beamSpring": "$helperspring_R",
+        "precompressionRange": "$springheight_R"
+      },
+      [
+        "rcml",
+        "rs1l"
+      ],
+      [
+        "rcmr",
+        "rs1r"
+      ],
+      {
+        "precompressionRange": ""
+      },
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 0,
+        "beamLimitSpring": 0,
+        "beamLimitDamp": 0
+      },
+      [
+        "rta_cl",
+        "rs1l",
+        {
+          "name": "coilover_RL",
+          "beamDamp": "$coil_bump_R",
+          "beamDampFast": "$coil_bumpF_R",
+          "beamDampRebound": "$coil_rebound_R",
+          "beamDampReboundFast": "$coil_reboundF_R",
+          "beamDampVelocitySplit": 0.45,
+          "beamDampVelocitySplitRebound": 0.25,
+          "dampCutoffHz": 200
+        }
+      ],
+      [
+        "rta_cr",
+        "rs1r",
+        {
+          "name": "coilover_RR",
+          "beamDamp": "$coil_bump_R",
+          "beamDampFast": "$coil_bumpF_R",
+          "beamDampRebound": "$coil_rebound_R",
+          "beamDampReboundFast": "$coil_reboundF_R",
+          "beamDampVelocitySplit": 0.45,
+          "beamDampVelocitySplitRebound": 0.25,
+          "dampCutoffHz": 200
+        }
+      ],
+      {
+        "beamSpring": 0,
+        "beamDamp": 0,
+        "beamLimitSpring": 451000,
+        "beamLimitDamp": 600
+      },
+      [
+        "rta_cl",
+        "rs1l",
+        {
+          "longBoundRange": 0.31,
+          "shortBoundRange": 0.255,
+          "boundZone": 0.02,
+          "dampCutoffHz": 300
+        }
+      ],
+      [
+        "rta_cr",
+        "rs1r",
+        {
+          "longBoundRange": 0.31,
+          "shortBoundRange": 0.255,
+          "boundZone": 0.02,
+          "dampCutoffHz": 300
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

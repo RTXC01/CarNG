@@ -1,0 +1,180 @@
+{
+  "stratos_wheel_R_17x9": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos 17x9 Forged Beadlock Rear Wheels",
+      "value": 1600
+    },
+    "slotType": "stratos_wheel_R",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_tire_R",
+        [
+          "stratos_tire_R"
+        ],
+        [],
+        "stratos_tire_R_39x135_17",
+        "Rear 39x13.5R17 Desert Tires"
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_wheel_RL",
+        [
+          "wheel_RL",
+          "wheelhub_RL"
+        ]
+      ],
+      [
+        "stratos_wheel_RR",
+        [
+          "wheel_RR",
+          "wheelhub_RR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false,
+        "nodeWeight": 5.7
+      },
+      {
+        "group": "wheelhub_RR"
+      },
+      [
+        "rw1r",
+        -0.93,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      [
+        "rw1rr",
+        -1.1771,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      {
+        "group": "wheelhub_RL"
+      },
+      [
+        "rw1l",
+        0.93,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      [
+        "rw1ll",
+        1.1771,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 2001000,
+        "beamDamp": 35,
+        "beamDeform": 140000,
+        "beamStrength": 1200000
+      },
+      [
+        "rw1r",
+        "rw1rr"
+      ],
+      [
+        "rw1l",
+        "rw1ll"
+      ]
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "disableMeshBreaking": false,
+        "disableHubMeshBreaking": false,
+        "enableHubcaps": false,
+        "hasTire": false
+      },
+      {
+        "hubRadius": 0.2159,
+        "wheelOffset": 0.0,
+        "hubWidth": 0.23,
+        "numRays": 16
+      },
+      {
+        "hubTreadBeamSpring": 951000,
+        "hubTreadBeamDamp": 20
+      },
+      {
+        "hubPeripheryBeamSpring": 1051000,
+        "hubPeripheryBeamDamp": 20
+      },
+      {
+        "hubSideBeamSpring": 1201000,
+        "hubSideBeamDamp": 20
+      },
+      {
+        "hubBeamDeform": 95000,
+        "hubBeamStrength": 160000
+      },
+      {
+        "hubNodeWeight": 0.65,
+        "hubNodeMaterial": "|NM_METAL",
+        "hubFrictionCoef": 0.5
+      }
+    ]
+  }
+}

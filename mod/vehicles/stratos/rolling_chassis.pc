@@ -1,0 +1,35 @@
+{
+  "format": 2,
+  "mainPartName": "stratos",
+  "model": "stratos",
+  "parts": {
+    "stratos_frame": "stratos_frame",
+    "stratos_ballast": "stratos_ballast_curb",
+    "stratos_suspension_F": "stratos_suspension_F",
+    "stratos_coilover_F": "stratos_coilover_F",
+    "stratos_shock_F": "stratos_shock_F",
+    "stratos_airbump_F": "stratos_airbump_F",
+    "stratos_limitstrap_F": "stratos_limitstrap_F",
+    "stratos_swaybar_F": "stratos_swaybar_F",
+    "stratos_steering": "stratos_steering",
+    "stratos_brake_F": "stratos_brake_F",
+    "stratos_wheeldata_F": "stratos_wheeldata_F",
+    "stratos_wheel_F": "stratos_wheel_F_17x9",
+    "stratos_tire_F": "stratos_tire_F_39x135_17",
+    "stratos_suspension_R": "stratos_suspension_R",
+    "stratos_coilover_R": "stratos_coilover_R",
+    "stratos_shock_R": "stratos_shock_R",
+    "stratos_airbump_R": "stratos_airbump_R",
+    "stratos_limitstrap_R": "stratos_limitstrap_R",
+    "stratos_swaybar_R": "stratos_swaybar_R",
+    "stratos_brake_R": "stratos_brake_R",
+    "stratos_wheeldata_R": "stratos_wheeldata_R",
+    "stratos_wheel_R": "stratos_wheel_R_17x9",
+    "stratos_tire_R": "stratos_tire_R_39x135_17",
+    "stratos_mod": ""
+  },
+  "vars": {
+    "$tirepressure_F": 28,
+    "$tirepressure_R": 28
+  }
+}

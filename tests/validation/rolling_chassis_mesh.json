@@ -1,0 +1,164 @@
+{
+  "mesh_count": 37,
+  "total_vertices": 12716,
+  "total_triangles": 22900,
+  "dae_bytes": 3037011,
+  "meshes": {
+    "stratos_frame_mesh": {
+      "vertices": 2792,
+      "triangles": 4880
+    },
+    "stratos_powertrain_proxy_mesh": {
+      "vertices": 498,
+      "triangles": 848
+    },
+    "stratos_spares_proxy_mesh": {
+      "vertices": 1248,
+      "triangles": 2432
+    },
+    "stratos_lowerarm_FL": {
+      "vertices": 74,
+      "triangles": 132
+    },
+    "stratos_upperarm_FL": {
+      "vertices": 64,
+      "triangles": 112
+    },
+    "stratos_hub_FL": {
+      "vertices": 134,
+      "triangles": 244
+    },
+    "stratos_tierod_FL": {
+      "vertices": 18,
+      "triangles": 32
+    },
+    "stratos_coilover_FL": {
+      "vertices": 1056,
+      "triangles": 1816
+    },
+    "stratos_bypass_FL": {
+      "vertices": 66,
+      "triangles": 120
+    },
+    "stratos_limitstrap_FL": {
+      "vertices": 14,
+      "triangles": 24
+    },
+    "stratos_lowerarm_FR": {
+      "vertices": 74,
+      "triangles": 132
+    },
+    "stratos_upperarm_FR": {
+      "vertices": 64,
+      "triangles": 112
+    },
+    "stratos_hub_FR": {
+      "vertices": 134,
+      "triangles": 244
+    },
+    "stratos_tierod_FR": {
+      "vertices": 18,
+      "triangles": 32
+    },
+    "stratos_coilover_FR": {
+      "vertices": 1056,
+      "triangles": 1816
+    },
+    "stratos_bypass_FR": {
+      "vertices": 66,
+      "triangles": 120
+    },
+    "stratos_limitstrap_FR": {
+      "vertices": 14,
+      "triangles": 24
+    },
+    "stratos_rack_body": {
+      "vertices": 34,
+      "triangles": 60
+    },
+    "stratos_axle_R": {
+      "vertices": 212,
+      "triangles": 392
+    },
+    "stratos_trailingarm_RL": {
+      "vertices": 22,
+      "triangles": 40
+    },
+    "stratos_upperlink_RL": {
+      "vertices": 22,
+      "triangles": 40
+    },
+    "stratos_coilover_RL": {
+      "vertices": 1168,
+      "triangles": 2008
+    },
+    "stratos_bypass_RL": {
+      "vertices": 66,
+      "triangles": 120
+    },
+    "stratos_limitstrap_RL": {
+      "vertices": 14,
+      "triangles": 24
+    },
+    "stratos_trailingarm_RR": {
+      "vertices": 22,
+      "triangles": 40
+    },
+    "stratos_upperlink_RR": {
+      "vertices": 22,
+      "triangles": 40
+    },
+    "stratos_coilover_RR": {
+      "vertices": 1168,
+      "triangles": 2008
+    },
+    "stratos_bypass_RR": {
+      "vertices": 66,
+      "triangles": 120
+    },
+    "stratos_limitstrap_RR": {
+      "vertices": 14,
+      "triangles": 24
+    },
+    "stratos_wheel_FL": {
+      "vertices": 288,
+      "triangles": 544
+    },
+    "stratos_tire_FL": {
+      "vertices": 336,
+      "triangles": 672
+    },
+    "stratos_wheel_FR": {
+      "vertices": 288,
+      "triangles": 544
+    },
+    "stratos_tire_FR": {
+      "vertices": 336,
+      "triangles": 672
+    },
+    "stratos_wheel_RL": {
+      "vertices": 288,
+      "triangles": 544
+    },
+    "stratos_tire_RL": {
+      "vertices": 336,
+      "triangles": 672
+    },
+    "stratos_wheel_RR": {
+      "vertices": 288,
+      "triangles": 544
+    },
+    "stratos_tire_RR": {
+      "vertices": 336,
+      "triangles": 672
+    }
+  },
+  "renders": [
+    "hero_3q_front.png",
+    "hero_3q_rear.png",
+    "side_ortho.png",
+    "top_ortho.png",
+    "front_susp_detail.png",
+    "raking_chassis.png"
+  ]
+}

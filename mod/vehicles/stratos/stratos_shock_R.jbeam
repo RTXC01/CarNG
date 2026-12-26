@@ -1,0 +1,202 @@
+{
+  "stratos_shock_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 4.0\" 5-Tube Bypass Shocks",
+      "value": 4600
+    },
+    "slotType": "stratos_shock_R",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$bp_C_R",
+        "range",
+        "N/m/s",
+        "Bypass Shocks",
+        2300,
+        500,
+        12000,
+        "Bypass Compression",
+        "Rear bypass compression rate",
+        {
+          "stepDis": 100,
+          "subCategory": "Rear"
+        }
+      ],
+      [
+        "$bp_R_R",
+        "range",
+        "N/m/s",
+        "Bypass Shocks",
+        4000,
+        500,
+        12000,
+        "Bypass Rebound",
+        "Rear bypass rebound rate",
+        {
+          "stepDis": 100,
+          "subCategory": "Rear"
+        }
+      ]
+    ],
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "bypassDampers",
+        {
+          "name": "rearBypass"
+        }
+      ]
+    ],
+    "rearBypass": {
+      "dampers": [
+        [
+          "name",
+          "beamName"
+        ],
+        [
+          "RL",
+          "bypass_RL"
+        ],
+        [
+          "RR",
+          "bypass_RR"
+        ]
+      ],
+      "zones": [
+        [
+          "zoneDistance",
+          "beamDamp",
+          "beamDampFast",
+          "beamDampRebound",
+          "beamDampReboundFast",
+          "beamDampVelocitySplit",
+          "beamDampVelocitySplitRebound"
+        ],
+        [
+          -0.24,
+          "$=$bp_C_R*0.75",
+          "$=$bp_C_R*1.15",
+          "$=$bp_R_R*0.80",
+          "$=$bp_R_R*1.10",
+          0.35,
+          0.25
+        ],
+        [
+          -0.08,
+          "$bp_C_R",
+          "$=$bp_C_R*1.35",
+          "$bp_R_R",
+          "$=$bp_R_R*1.15",
+          0.3,
+          0.25
+        ],
+        [
+          0.1,
+          "$=$bp_C_R*1.30",
+          "$=$bp_C_R*1.65",
+          "$=$bp_R_R*1.15",
+          "$=$bp_R_R*1.30",
+          0.22,
+          0.2
+        ],
+        [
+          0.22,
+          "$=$bp_C_R*1.85",
+          "$=$bp_C_R*2.25",
+          "$=$bp_R_R*1.25",
+          "$=$bp_R_R*1.40",
+          0.15,
+          0.15
+        ]
+      ],
+      "valveSoundMaxVolume": 0.35
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_bypass_RL",
+        [
+          "stratos_frame",
+          "lowerarm_RL"
+        ]
+      ],
+      [
+        "stratos_bypass_RR",
+        [
+          "stratos_frame",
+          "lowerarm_RR"
+        ]
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 0,
+        "beamLimitSpring": 0,
+        "beamLimitDamp": 0,
+        "beamDeform": 180000,
+        "beamStrength": "FLT_MAX"
+      },
+      [
+        "rta_bl",
+        "rs2l",
+        {
+          "name": "bypass_RL",
+          "beamDamp": "$bp_C_R",
+          "beamDampFast": "$=$bp_C_R*1.3",
+          "beamDampRebound": "$bp_R_R",
+          "beamDampReboundFast": "$=$bp_R_R*1.15",
+          "beamDampVelocitySplit": 0.3,
+          "beamDampVelocitySplitRebound": 0.25,
+          "dampCutoffHz": 200
+        }
+      ],
+      [
+        "rta_br",
+        "rs2r",
+        {
+          "name": "bypass_RR",
+          "beamDamp": "$bp_C_R",
+          "beamDampFast": "$=$bp_C_R*1.3",
+          "beamDampRebound": "$bp_R_R",
+          "beamDampReboundFast": "$=$bp_R_R*1.15",
+          "beamDampVelocitySplit": 0.3,
+          "beamDampVelocitySplitRebound": 0.25,
+          "dampCutoffHz": 200
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

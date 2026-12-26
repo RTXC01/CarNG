@@ -1,0 +1,93 @@
+{
+  "stratos": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "2026 Stratos Prerunner",
+      "value": 95000
+    },
+    "slotType": "main",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_frame",
+        [
+          "stratos_frame"
+        ],
+        [],
+        "stratos_frame",
+        "Tubular Space Frame",
+        {
+          "coreSlot": true
+        }
+      ],
+      [
+        "stratos_mod",
+        [
+          "stratos_mod"
+        ],
+        [],
+        "",
+        "Additional Modification"
+      ]
+    ],
+    "scaledragCoef": 1.0,
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$brakestrength",
+        "range",
+        "",
+        "Brakes",
+        1.0,
+        0.6,
+        1.2,
+        "Brake Force Multiplier",
+        "Scales brake torque",
+        {
+          "minDis": 60,
+          "maxDis": 120
+        }
+      ],
+      [
+        "$ffbstrength",
+        "range",
+        "",
+        "Chassis",
+        1.0,
+        0.5,
+        1.5,
+        "FFB Strength Multiplier",
+        "Scales force feedback",
+        {
+          "minDis": 50,
+          "maxDis": 150
+        }
+      ]
+    ],
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "vehicleController",
+        {}
+      ]
+    ]
+  }
+}
