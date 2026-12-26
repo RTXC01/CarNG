@@ -1,0 +1,106 @@
+{
+  "phase": "05_rolling_chassis",
+  "scope": "BeamNG.drive Phase 05 original rolling chassis JBeam, game-ready Collada flexbody assembly, and live Gridmap V2 stability, mass, steering, suspension, and tire pressure verification",
+  "units": "m, kg, deg, N/m, Ns/m, psi",
+  "coordinate_transform": {
+    "description": "BeamNG axes (+X left, +Y aft, +Z up) match Stratos axes directly; shift Y by -1.60 m so Y=0 sits at mid-wheelbase (front axle Y=-1.60 m, rear axle Y=+1.60 m, ground Z=0.0 m).",
+    "offset_m": [0.0, -1.6, 0.0]
+  },
+  "frozen_parents": {
+    "vehicle_spec": "engineering/vehicle_spec.json",
+    "hardpoints": "engineering/hardpoints.json",
+    "packaging_freeze": "engineering/chassis/packaging_freeze.json",
+    "kinematics": "engineering/suspension/kinematics.json",
+    "master_blend": "blender/master/STRATOS_MASTER.blend",
+    "packaging_freeze_blend": "blender/production/STRATOS_PACKAGING_FREEZE.blend",
+    "kinematics_blend": "blender/production/STRATOS_KINEMATICS.blend"
+  },
+  "alignment_and_steering": {
+    "caster_deg": 5.5,
+    "upper_ball_aft_offset_m": 0.02061,
+    "rack_half_stroke_m": 0.071,
+    "target_inner_lock_deg": 30.5,
+    "steering_wheel_lock_deg": 360,
+    "toe_default": 1.0,
+    "camber_default": 1.0
+  },
+  "suspension_tuning": {
+    "front": {
+      "primary_spring_Nm": 167500,
+      "helper_spring_Nm": 152500,
+      "coilover_bump_Nsm": 3200,
+      "coilover_bump_fast_Nsm": 4200,
+      "coilover_rebound_Nsm": 5800,
+      "coilover_rebound_fast_Nsm": 4600,
+      "bypass_bump_Nsm": 3900,
+      "bypass_rebound_Nsm": 7100,
+      "preload_m": 0.112,
+      "airbump_psi": 200,
+      "airbump_onset_wheel_m": 0.155,
+      "limit_strap_taut_m": 0.7221,
+      "swaybar_spring_Nm": 12000
+    },
+    "rear": {
+      "primary_spring_Nm": 97000,
+      "helper_spring_Nm": 88000,
+      "coilover_bump_Nsm": 1800,
+      "coilover_bump_fast_Nsm": 2400,
+      "coilover_rebound_Nsm": 3300,
+      "coilover_rebound_fast_Nsm": 2600,
+      "bypass_bump_Nsm": 2300,
+      "bypass_rebound_Nsm": 4000,
+      "preload_m": 0.1324,
+      "airbump_psi": 200,
+      "airbump_onset_wheel_m": 0.2451,
+      "limit_strap_taut_m": 0.8663,
+      "swaybar_spring_Nm": 8000
+    }
+  },
+  "wheels_and_tires": {
+    "size_label": "39x13.5R17",
+    "wheel_center_x_m": 1.05355,
+    "wheel_center_z_m": 0.4953,
+    "tire_radius_m": 0.4953,
+    "tire_width_m": 0.3429,
+    "hub_radius_m": 0.2159,
+    "hub_width_m": 0.23,
+    "num_rays": 16,
+    "default_psi_F": 28,
+    "default_psi_R": 28,
+    "min_psi": 8,
+    "max_psi": 45,
+    "target_corner_mass_kg": 61.0
+  },
+  "mass_targets_kg": {
+    "total_curb_target_kg": 2324.36,
+    "front_weight_pct_target": 42.64,
+    "rear_weight_pct_target": 57.36,
+    "left_weight_pct_target": 50.21,
+    "right_weight_pct_target": 49.79,
+    "parts": {
+      "stratos_frame": 462.14,
+      "stratos_suspension_F": 107.0,
+      "stratos_suspension_R": 192.0,
+      "stratos_steering": 29.0,
+      "stratos_brakes_hubs": 74.0,
+      "stratos_wheels_F": 122.0,
+      "stratos_wheels_R": 122.0,
+      "stratos_ballast_curb": 1216.22
+    }
+  },
+  "phase05_gates": {
+    "settle_duration_s": 60.0,
+    "max_instability_events": 0,
+    "max_broken_beams": 0,
+    "curb_mass_tolerance_pct": 2.5,
+    "weight_dist_tolerance_pct": 2.5,
+    "lateral_imbalance_max_pct": 1.5,
+    "ride_height_tolerance_mm": 40.0,
+    "settled_speed_max_ms": 0.05,
+    "steer_inner_lock_bounds_deg": [26.0, 34.0],
+    "steer_ackermann_positive": true,
+    "steer_return_to_center_max_deg": 2.5,
+    "tire_pressure_test_psi": [12, 28, 40],
+    "tire_pressure_min_delta_mm": 3.0
+  }
+}

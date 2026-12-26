@@ -1,0 +1,1447 @@
+{
+  "stratos_suspension_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear Triangulated 4-Link Live Axle",
+      "value": 8500
+    },
+    "slotType": "stratos_suspension_R",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_brake_R",
+        [
+          "stratos_brake_R"
+        ],
+        [],
+        "stratos_brake_R",
+        "Rear Disc Brakes"
+      ],
+      [
+        "stratos_wheel_R",
+        [
+          "stratos_wheel_R"
+        ],
+        [],
+        "stratos_wheel_R_17x9",
+        "Rear 17x9 Beadlock Wheels"
+      ],
+      [
+        "stratos_wheeldata_R",
+        [
+          "stratos_wheeldata_R"
+        ],
+        [],
+        "stratos_wheeldata_R",
+        "Rear Spindles",
+        {
+          "coreSlot": true
+        }
+      ],
+      [
+        "stratos_coilover_R",
+        [
+          "stratos_coilover_R"
+        ],
+        [],
+        "stratos_coilover_R",
+        "Rear Dual-Rate Coilovers"
+      ],
+      [
+        "stratos_shock_R",
+        [
+          "stratos_shock_R"
+        ],
+        [],
+        "stratos_shock_R",
+        "Rear Bypass Shocks"
+      ],
+      [
+        "stratos_airbump_R",
+        [
+          "stratos_airbump_R"
+        ],
+        [],
+        "stratos_airbump_R",
+        "Rear 2.5\" Hydraulic Air-Bumps"
+      ],
+      [
+        "stratos_limitstrap_R",
+        [
+          "stratos_limitstrap_R"
+        ],
+        [],
+        "stratos_limitstrap_R",
+        "Rear Quad-Wrap Limit Straps"
+      ],
+      [
+        "stratos_swaybar_R",
+        [
+          "stratos_swaybar_R"
+        ],
+        [],
+        "stratos_swaybar_R",
+        "Rear Anti-Roll Bar"
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_axle_R",
+        [
+          "axle_R"
+        ]
+      ],
+      [
+        "stratos_trailingarm_RL",
+        [
+          "lowerarm_RL",
+          "axle_R",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_trailingarm_RR",
+        [
+          "lowerarm_RR",
+          "axle_R",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_upperlink_RL",
+        [
+          "axle_R",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_upperlink_RR",
+        [
+          "axle_R",
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "rails": {
+      "lowerlink_RL": {
+        "links:": [
+          "ax_ll",
+          "rx1l"
+        ],
+        "broken:": [],
+        "looped": false,
+        "capped": true
+      },
+      "lowerlink_RR": {
+        "links:": [
+          "ax_lr",
+          "rx1r"
+        ],
+        "broken:": [],
+        "looped": false,
+        "capped": true
+      }
+    },
+    "slidenodes": [
+      [
+        "id:",
+        "railName",
+        "attached",
+        "fixToRail",
+        "tolerance",
+        "spring",
+        "strength",
+        "capStrength"
+      ],
+      [
+        "rta_cl",
+        "lowerlink_RL",
+        true,
+        true,
+        0.0,
+        5001000,
+        500000,
+        500000
+      ],
+      [
+        "rta_cr",
+        "lowerlink_RR",
+        true,
+        true,
+        0.0,
+        5001000,
+        500000,
+        500000
+      ],
+      [
+        "rta_bl",
+        "lowerlink_RL",
+        true,
+        true,
+        0.0,
+        5001000,
+        500000,
+        500000
+      ],
+      [
+        "rta_br",
+        "lowerlink_RR",
+        true,
+        true,
+        0.0,
+        5001000,
+        500000,
+        500000
+      ],
+      [
+        "rta_sl",
+        "lowerlink_RL",
+        true,
+        true,
+        0.0,
+        2601000,
+        400000,
+        400000
+      ],
+      [
+        "rta_sr",
+        "lowerlink_RR",
+        true,
+        true,
+        0.0,
+        2601000,
+        400000,
+        400000
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false
+      },
+      {
+        "group": "axle_R"
+      },
+      [
+        "ax1",
+        0.0,
+        1.6,
+        0.36,
+        {
+          "nodeWeight": 22.0,
+          "selfCollision": true
+        }
+      ],
+      [
+        "ax2",
+        0.0,
+        1.6,
+        0.66,
+        {
+          "nodeWeight": 18.0,
+          "selfCollision": true
+        }
+      ],
+      [
+        "ax3",
+        0.0,
+        1.415,
+        0.5403,
+        {
+          "nodeWeight": 16.0
+        }
+      ],
+      [
+        "ax4",
+        0.0,
+        1.745,
+        0.4953,
+        {
+          "nodeWeight": 16.0
+        }
+      ],
+      [
+        "ax_ll",
+        0.736,
+        1.6,
+        0.427,
+        {
+          "group": "axle_R",
+          "selfCollision": true,
+          "nodeWeight": 11.0
+        }
+      ],
+      [
+        "ax_lr",
+        -0.736,
+        1.6,
+        0.427,
+        {
+          "group": "axle_R",
+          "selfCollision": true,
+          "nodeWeight": 11.0
+        }
+      ],
+      [
+        "ax_ul",
+        0.259,
+        1.6,
+        0.657,
+        {
+          "group": "axle_R",
+          "selfCollision": true,
+          "nodeWeight": 10.0
+        }
+      ],
+      [
+        "ax_ur",
+        -0.259,
+        1.6,
+        0.657,
+        {
+          "group": "axle_R",
+          "selfCollision": true,
+          "nodeWeight": 10.0
+        }
+      ],
+      [
+        "ax_bl",
+        0.467,
+        1.6,
+        0.584,
+        {
+          "group": "axle_R",
+          "nodeWeight": 7.0
+        }
+      ],
+      [
+        "ax_br",
+        -0.467,
+        1.6,
+        0.584,
+        {
+          "group": "axle_R",
+          "nodeWeight": 7.0
+        }
+      ],
+      [
+        "ax_efl",
+        0.85,
+        1.46,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 7.0
+        }
+      ],
+      [
+        "ax_efr",
+        -0.85,
+        1.46,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 7.0
+        }
+      ],
+      [
+        "ax_erl",
+        0.85,
+        1.74,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 7.0
+        }
+      ],
+      [
+        "ax_err",
+        -0.85,
+        1.74,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 7.0
+        }
+      ],
+      [
+        "rta_cl",
+        0.7042,
+        1.315,
+        0.4458,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.0,
+          "group": "lowerarm_RL"
+        }
+      ],
+      [
+        "rta_cr",
+        -0.7042,
+        1.315,
+        0.4458,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.0,
+          "group": "lowerarm_RR"
+        }
+      ],
+      [
+        "rta_bl",
+        0.7226,
+        1.48,
+        0.4349,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.0,
+          "group": "lowerarm_RL"
+        }
+      ],
+      [
+        "rta_br",
+        -0.7226,
+        1.48,
+        0.4349,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.0,
+          "group": "lowerarm_RR"
+        }
+      ],
+      [
+        "rta_sl",
+        0.6676,
+        0.9867,
+        0.4675,
+        {
+          "nodeWeight": 3.0,
+          "group": "lowerarm_RL"
+        }
+      ],
+      [
+        "rta_sr",
+        -0.6676,
+        0.9867,
+        0.4675,
+        {
+          "nodeWeight": 3.0,
+          "group": "lowerarm_RR"
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamDeform": 220000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      {
+        "beamSpring": 4201000,
+        "beamDamp": 120
+      },
+      [
+        "ax1",
+        "ax2"
+      ],
+      [
+        "ax1",
+        "ax3"
+      ],
+      [
+        "ax1",
+        "ax4"
+      ],
+      [
+        "ax2",
+        "ax3"
+      ],
+      [
+        "ax2",
+        "ax4"
+      ],
+      [
+        "ax3",
+        "ax4"
+      ],
+      [
+        "ax1",
+        "ax_ll"
+      ],
+      [
+        "ax1",
+        "ax_ul"
+      ],
+      [
+        "ax1",
+        "ax_bl"
+      ],
+      [
+        "ax1",
+        "ax_efl"
+      ],
+      [
+        "ax1",
+        "ax_erl"
+      ],
+      [
+        "ax2",
+        "ax_ll"
+      ],
+      [
+        "ax2",
+        "ax_ul"
+      ],
+      [
+        "ax2",
+        "ax_bl"
+      ],
+      [
+        "ax2",
+        "ax_efl"
+      ],
+      [
+        "ax2",
+        "ax_erl"
+      ],
+      [
+        "ax3",
+        "ax_ll"
+      ],
+      [
+        "ax3",
+        "ax_ul"
+      ],
+      [
+        "ax3",
+        "ax_bl"
+      ],
+      [
+        "ax3",
+        "ax_efl"
+      ],
+      [
+        "ax3",
+        "ax_erl"
+      ],
+      [
+        "ax4",
+        "ax_ll"
+      ],
+      [
+        "ax4",
+        "ax_ul"
+      ],
+      [
+        "ax4",
+        "ax_bl"
+      ],
+      [
+        "ax4",
+        "ax_efl"
+      ],
+      [
+        "ax4",
+        "ax_erl"
+      ],
+      [
+        "ax_ll",
+        "ax_ul"
+      ],
+      [
+        "ax_ll",
+        "ax_bl"
+      ],
+      [
+        "ax_ll",
+        "ax_efl"
+      ],
+      [
+        "ax_ll",
+        "ax_erl"
+      ],
+      [
+        "ax_ul",
+        "ax_bl"
+      ],
+      [
+        "ax_ul",
+        "ax_efl"
+      ],
+      [
+        "ax_ul",
+        "ax_erl"
+      ],
+      [
+        "ax_bl",
+        "ax_efl"
+      ],
+      [
+        "ax_bl",
+        "ax_erl"
+      ],
+      [
+        "ax_efl",
+        "ax_erl"
+      ],
+      [
+        "ax1",
+        "ax_lr"
+      ],
+      [
+        "ax1",
+        "ax_ur"
+      ],
+      [
+        "ax1",
+        "ax_br"
+      ],
+      [
+        "ax1",
+        "ax_efr"
+      ],
+      [
+        "ax1",
+        "ax_err"
+      ],
+      [
+        "ax2",
+        "ax_lr"
+      ],
+      [
+        "ax2",
+        "ax_ur"
+      ],
+      [
+        "ax2",
+        "ax_br"
+      ],
+      [
+        "ax2",
+        "ax_efr"
+      ],
+      [
+        "ax2",
+        "ax_err"
+      ],
+      [
+        "ax3",
+        "ax_lr"
+      ],
+      [
+        "ax3",
+        "ax_ur"
+      ],
+      [
+        "ax3",
+        "ax_br"
+      ],
+      [
+        "ax3",
+        "ax_efr"
+      ],
+      [
+        "ax3",
+        "ax_err"
+      ],
+      [
+        "ax4",
+        "ax_lr"
+      ],
+      [
+        "ax4",
+        "ax_ur"
+      ],
+      [
+        "ax4",
+        "ax_br"
+      ],
+      [
+        "ax4",
+        "ax_efr"
+      ],
+      [
+        "ax4",
+        "ax_err"
+      ],
+      [
+        "ax_lr",
+        "ax_ur"
+      ],
+      [
+        "ax_lr",
+        "ax_br"
+      ],
+      [
+        "ax_lr",
+        "ax_efr"
+      ],
+      [
+        "ax_lr",
+        "ax_err"
+      ],
+      [
+        "ax_ur",
+        "ax_br"
+      ],
+      [
+        "ax_ur",
+        "ax_efr"
+      ],
+      [
+        "ax_ur",
+        "ax_err"
+      ],
+      [
+        "ax_br",
+        "ax_efr"
+      ],
+      [
+        "ax_br",
+        "ax_err"
+      ],
+      [
+        "ax_efr",
+        "ax_err"
+      ],
+      [
+        "ax_ll",
+        "ax_lr"
+      ],
+      [
+        "ax_ul",
+        "ax_ur"
+      ],
+      [
+        "ax_bl",
+        "ax_br"
+      ],
+      [
+        "ax_efl",
+        "ax_efr"
+      ],
+      [
+        "ax_erl",
+        "ax_err"
+      ],
+      {
+        "beamSpring": 4501000,
+        "beamDamp": 120,
+        "optional": true,
+        "breakGroup": "wheel_RL"
+      },
+      [
+        "ax_ll",
+        "rw1l",
+        {
+          "name": "axle_RL"
+        }
+      ],
+      [
+        "ax_ll",
+        "rw1ll"
+      ],
+      [
+        "ax_efl",
+        "rw1l"
+      ],
+      [
+        "ax_efl",
+        "rw1ll"
+      ],
+      [
+        "ax_erl",
+        "rw1l"
+      ],
+      [
+        "ax_erl",
+        "rw1ll"
+      ],
+      [
+        "ax_bl",
+        "rw1l"
+      ],
+      [
+        "ax_bl",
+        "rw1ll"
+      ],
+      {
+        "optional": false,
+        "breakGroup": ""
+      },
+      {
+        "beamSpring": 4501000,
+        "beamDamp": 120,
+        "optional": true,
+        "breakGroup": "wheel_RR"
+      },
+      [
+        "ax_lr",
+        "rw1r",
+        {
+          "name": "axle_RR"
+        }
+      ],
+      [
+        "ax_lr",
+        "rw1rr"
+      ],
+      [
+        "ax_efr",
+        "rw1r"
+      ],
+      [
+        "ax_efr",
+        "rw1rr"
+      ],
+      [
+        "ax_err",
+        "rw1r"
+      ],
+      [
+        "ax_err",
+        "rw1rr"
+      ],
+      [
+        "ax_br",
+        "rw1r"
+      ],
+      [
+        "ax_br",
+        "rw1rr"
+      ],
+      {
+        "optional": false,
+        "breakGroup": ""
+      },
+      {
+        "beamSpring": 5501000,
+        "beamDamp": 140
+      },
+      [
+        "rx1l",
+        "ax_ll"
+      ],
+      [
+        "rx2l",
+        "ax_ul"
+      ],
+      {
+        "beamSpring": 3501000,
+        "beamDamp": 100
+      },
+      [
+        "rx1l",
+        "rta_cl"
+      ],
+      [
+        "ax_ll",
+        "rta_cl"
+      ],
+      [
+        "rx1l",
+        "rta_bl"
+      ],
+      [
+        "ax_ll",
+        "rta_bl"
+      ],
+      [
+        "rta_cl",
+        "rta_bl"
+      ],
+      {
+        "beamSpring": 2201000,
+        "beamDamp": 80
+      },
+      [
+        "rx1l",
+        "rta_sl"
+      ],
+      [
+        "ax_ll",
+        "rta_sl"
+      ],
+      [
+        "rta_sl",
+        "rta_cl"
+      ],
+      {
+        "beamSpring": 5501000,
+        "beamDamp": 140
+      },
+      [
+        "rx1r",
+        "ax_lr"
+      ],
+      [
+        "rx2r",
+        "ax_ur"
+      ],
+      {
+        "beamSpring": 3501000,
+        "beamDamp": 100
+      },
+      [
+        "rx1r",
+        "rta_cr"
+      ],
+      [
+        "ax_lr",
+        "rta_cr"
+      ],
+      [
+        "rx1r",
+        "rta_br"
+      ],
+      [
+        "ax_lr",
+        "rta_br"
+      ],
+      [
+        "rta_cr",
+        "rta_br"
+      ],
+      {
+        "beamSpring": 2201000,
+        "beamDamp": 80
+      },
+      [
+        "rx1r",
+        "rta_sr"
+      ],
+      [
+        "ax_lr",
+        "rta_sr"
+      ],
+      [
+        "rta_sr",
+        "rta_cr"
+      ],
+      {
+        "beamSpring": 5501000,
+        "beamDamp": 140
+      },
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_brake_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 4-Piston Off-Road Disc Brakes",
+      "value": 1200
+    },
+    "slotType": "stratos_brake_R",
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      [
+        "rbkl",
+        0.95,
+        1.6,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 18.5
+        }
+      ],
+      [
+        "rbkr",
+        -0.95,
+        1.6,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 18.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamSpring": 3501000,
+        "beamDamp": 100,
+        "beamDeform": 200000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "rbkl",
+        "ax_ll"
+      ],
+      [
+        "rbkl",
+        "ax_efl"
+      ],
+      [
+        "rbkl",
+        "ax_erl"
+      ],
+      [
+        "rbkl",
+        "ax_bl"
+      ],
+      [
+        "rbkr",
+        "ax_lr"
+      ],
+      [
+        "rbkr",
+        "ax_efr"
+      ],
+      [
+        "rbkr",
+        "ax_err"
+      ],
+      [
+        "rbkr",
+        "ax_br"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "brakeTorque": "$=$brakestrength*5500*(1-$brakebias)"
+      },
+      {
+        "brakeInputSplit": 1
+      },
+      {
+        "brakeSplitCoef": 1
+      },
+      {
+        "parkingTorque": 3200
+      },
+      {
+        "brakeSpring": 150
+      },
+      {
+        "enableBrakeThermals": false
+      }
+    ]
+  },
+  "stratos_limitstrap_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear Quad-Wrap Limit Straps (-325 mm)",
+      "value": 260
+    },
+    "slotType": "stratos_limitstrap_R",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_limitstrap_RL",
+        [
+          "stratos_frame",
+          "lowerarm_RL"
+        ]
+      ],
+      [
+        "stratos_limitstrap_RR",
+        [
+          "stratos_frame",
+          "lowerarm_RR"
+        ]
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 0,
+        "beamDamp": 15,
+        "beamLimitSpring": 320000,
+        "beamLimitDamp": 650,
+        "beamDeform": 150000,
+        "beamStrength": 450000
+      },
+      [
+        "rls1l",
+        "rta_sl",
+        {
+          "longBoundRange": 0.1769,
+          "shortBoundRange": 0.45,
+          "boundZone": 0.01,
+          "dampCutoffHz": 300
+        }
+      ],
+      [
+        "rls1r",
+        "rta_sr",
+        {
+          "longBoundRange": 0.1769,
+          "shortBoundRange": 0.45,
+          "boundZone": 0.01,
+          "dampCutoffHz": 300
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_swaybar_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear Torsion Anti-Roll Bar",
+      "value": 520
+    },
+    "slotType": "stratos_swaybar_R",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$arb_spring_R",
+        "range",
+        "N/m",
+        "Suspension",
+        8000,
+        0,
+        28000,
+        "Rear Anti-Roll Stiffness",
+        "Roll-only rear torsion bar rate at end-links",
+        {
+          "stepDis": 500,
+          "subCategory": "Rear"
+        }
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      {
+        "group": "stratos_swaybar_R"
+      },
+      [
+        "rsb1l",
+        0.51,
+        1.85,
+        0.88,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "rsb1r",
+        -0.51,
+        1.85,
+        0.88,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "rsb2l",
+        0.736,
+        1.6,
+        0.88,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "rsb2r",
+        -0.736,
+        1.6,
+        0.88,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "torsionbars": [
+      [
+        "id1:",
+        "id2:",
+        "id3:",
+        "id4:"
+      ],
+      {
+        "spring": "$=$arb_spring_R*0.250*0.250",
+        "damp": 5,
+        "deform": 10000,
+        "strength": 250000
+      },
+      [
+        "rsb2r",
+        "rsb1r",
+        "rsb1l",
+        "rsb2l"
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamDeform": 100000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      {
+        "beamSpring": 651000,
+        "beamDamp": 25
+      },
+      [
+        "rsb1l",
+        "f10l"
+      ],
+      [
+        "rsb1l",
+        "f11l"
+      ],
+      [
+        "rsb1l",
+        "f12bl"
+      ],
+      [
+        "rsb1l",
+        "rs2l"
+      ],
+      [
+        "rsb1r",
+        "f10r"
+      ],
+      [
+        "rsb1r",
+        "f11r"
+      ],
+      [
+        "rsb1r",
+        "f12br"
+      ],
+      [
+        "rsb1r",
+        "rs2r"
+      ],
+      [
+        "rsb1l",
+        "rsb1r"
+      ],
+      {
+        "beamSpring": 801000,
+        "beamDamp": 25
+      },
+      [
+        "rsb2l",
+        "rsb1l"
+      ],
+      [
+        "rsb2l",
+        "rsb1r"
+      ],
+      [
+        "rsb2r",
+        "rsb1r"
+      ],
+      [
+        "rsb2r",
+        "rsb1l"
+      ],
+      {
+        "beamSpring": 801000,
+        "beamDamp": 30
+      },
+      [
+        "rsb2l",
+        "ax_ll"
+      ],
+      [
+        "rsb2r",
+        "ax_lr"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_wheeldata_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear Spindles",
+      "value": 0
+    },
+    "slotType": "stratos_wheeldata_R",
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "selfCollision": true,
+        "collision": true,
+        "triangleCollision": true
+      },
+      {
+        "axleBeams": [
+          "axle_RR"
+        ]
+      },
+      [
+        "RR",
+        "wheel_RR",
+        "tire_RR",
+        "rw1rr",
+        "rw1r",
+        9999,
+        "ax_err",
+        1,
+        {
+          "torqueCoupling:": "ax1",
+          "torqueArm:": "ax3"
+        }
+      ],
+      {
+        "axleBeams": [
+          "axle_RL"
+        ]
+      },
+      [
+        "RL",
+        "wheel_RL",
+        "tire_RL",
+        "rw1ll",
+        "rw1l",
+        9999,
+        "ax_erl",
+        -1,
+        {
+          "torqueCoupling:": "ax1",
+          "torqueArm:": "ax3"
+        }
+      ],
+      {
+        "selfCollision": false,
+        "triangleCollision": false,
+        "axleBeams": [],
+        "brakeTorque": 0,
+        "parkingTorque": 0
+      },
+      {
+        "enableTireLbeams": false,
+        "enableTireSideReinfBeams": false,
+        "enableTireReinfBeams": false,
+        "enableTreadReinfBeams": false,
+        "enableTirePeripheryReinfBeams": false
+      },
+      {
+        "loadSensitivitySlope": "",
+        "noLoadCoef": "",
+        "fullLoadCoef": "",
+        "frictionCoef": "",
+        "slidingFrictionCoef": "",
+        "softnessCoef": 0.5,
+        "treadCoef": 1.0
+      }
+    ]
+  }
+}

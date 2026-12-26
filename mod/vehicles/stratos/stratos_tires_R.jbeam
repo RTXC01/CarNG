@@ -1,0 +1,174 @@
+{
+  "stratos_tire_R_39x135_17": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos 39x13.5R17 Desert Prerunner Rear Tires",
+      "value": 1200
+    },
+    "slotType": "stratos_tire_R",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_tire_RL",
+        [
+          "wheel_RL",
+          "tire_RL"
+        ]
+      ],
+      [
+        "stratos_tire_RR",
+        [
+          "wheel_RR",
+          "tire_RR"
+        ]
+      ]
+    ],
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$tirepressure_R",
+        "range",
+        "psi",
+        "Wheels",
+        28,
+        8,
+        45,
+        "Rear Tire Pressure",
+        "Gauge inflation pressure (PSI)",
+        {
+          "subCategory": "Rear"
+        }
+      ]
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "disableMeshBreaking": false,
+        "disableHubMeshBreaking": false,
+        "hasTire": true
+      },
+      {
+        "enableTireReinfBeams": false,
+        "enableTireLbeams": true,
+        "enableTireSideReinfBeams": true,
+        "enableTreadReinfBeams": true,
+        "enableTirePeripheryReinfBeams": true
+      },
+      {
+        "radius": 0.4953,
+        "tireWidth": 0.3429
+      },
+      {
+        "wheelSideBeamSpring": "$=$tirepressure_R*950",
+        "wheelSideBeamDamp": 65
+      },
+      {
+        "wheelSideBeamSpringExpansion": 551000,
+        "wheelSideBeamDampExpansion": 45
+      },
+      {
+        "wheelSideTransitionZone": 0.1,
+        "wheelSideBeamPrecompression": 0.99
+      },
+      {
+        "wheelSideReinfBeamSpring": "$=$tirepressure_R*320",
+        "wheelSideReinfBeamDamp": 80
+      },
+      {
+        "wheelSideReinfBeamSpringExpansion": 201000,
+        "wheelSideReinfBeamDampExpansion": 40
+      },
+      {
+        "wheelSideReinfTransitionZone": 0.09,
+        "wheelSideReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelReinfBeamSpring": 4500,
+        "wheelReinfBeamDamp": 350,
+        "wheelReinfBeamDampCutoffHz": 250,
+        "wheelReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelTreadBeamSpring": 68000,
+        "wheelTreadBeamDamp": 240,
+        "wheelTreadBeamDampCutoffHz": 500,
+        "wheelTreadBeamPrecompression": 0.99
+      },
+      {
+        "wheelTreadReinfBeamSpring": 125000,
+        "wheelTreadReinfBeamDamp": 130,
+        "wheelTreadReinfBeamDampCutoffHz": 500,
+        "wheelTreadReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelPeripheryBeamSpring": 45000,
+        "wheelPeripheryBeamDamp": 230,
+        "wheelPeripheryBeamDampCutoffHz": 500,
+        "wheelPeripheryBeamPrecompression": 0.99
+      },
+      {
+        "wheelPeripheryReinfBeamSpring": 85000,
+        "wheelPeripheryReinfBeamDamp": 120,
+        "wheelPeripheryReinfBeamDampCutoffHz": 500,
+        "wheelPeripheryReinfBeamPrecompression": 0.99
+      },
+      {
+        "nodeWeight": 0.9,
+        "nodeMaterial": "|NM_RUBBER",
+        "pressurePSI": "$tirepressure_R",
+        "dragCoef": 14
+      },
+      {
+        "frictionCoef": 1.0,
+        "slidingFrictionCoef": 1.05,
+        "stribeckExponent": 1.5,
+        "treadCoef": 0.92
+      },
+      {
+        "noLoadCoef": 1.38,
+        "loadSensitivitySlope": 0.0001,
+        "fullLoadCoef": 0.42,
+        "softnessCoef": 0.88
+      },
+      {
+        "wheelSideBeamDeform": 52000,
+        "wheelSideBeamStrength": 62000
+      },
+      {
+        "wheelTreadBeamDeform": 36000,
+        "wheelTreadBeamStrength": 44000
+      },
+      {
+        "wheelPeripheryBeamDeform": 95000,
+        "wheelPeripheryBeamStrength": 95000
+      },
+      {
+        "wheelPeripheryReinfBeamDeform": 95000,
+        "wheelPeripheryReinfBeamStrength": 95000
+      }
+    ]
+  }
+}

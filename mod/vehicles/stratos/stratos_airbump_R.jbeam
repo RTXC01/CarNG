@@ -1,0 +1,104 @@
+{
+  "stratos_airbump_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 2.5\" Hydraulic Air-Bumps (+245 mm onset)",
+      "value": 650
+    },
+    "slotType": "stratos_airbump_R",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$airbump_psi_R",
+        "range",
+        "psi",
+        "Bump Stops",
+        200,
+        50,
+        400,
+        "Rear Air-Bump Pressure",
+        "Nitrogen charge pressure",
+        {
+          "stepDis": 10,
+          "subCategory": "Rear"
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 0,
+        "beamDamp": 0,
+        "beamDeform": 200000,
+        "beamStrength": "FLT_MAX"
+      },
+      [
+        "rbs1l",
+        "ax_bl",
+        {
+          "longBoundRange": 0.45,
+          "shortBoundRange": 0.2451,
+          "boundZone": 0.03,
+          "beamLimitSpring": "$=$airbump_psi_R*1400",
+          "beamLimitDamp": 2600,
+          "beamLimitDampRebound": 800,
+          "dampCutoffHz": 200
+        }
+      ],
+      [
+        "rbs1r",
+        "ax_br",
+        {
+          "longBoundRange": 0.45,
+          "shortBoundRange": 0.2451,
+          "boundZone": 0.03,
+          "beamLimitSpring": "$=$airbump_psi_R*1400",
+          "beamLimitDamp": 2600,
+          "beamLimitDampRebound": 800,
+          "dampCutoffHz": 200
+        }
+      ],
+      {
+        "beamType": "|SUPPORT",
+        "beamPrecompression": 0.389,
+        "beamLongBound": 4.0,
+        "beamSpring": 2001000,
+        "beamDamp": 250
+      },
+      [
+        "rbs1l",
+        "ax_bl"
+      ],
+      [
+        "rbs1r",
+        "ax_br"
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamPrecompression": 1.0,
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

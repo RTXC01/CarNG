@@ -1,7 +1,21 @@
 # Stratos Prerunner
-Phase 04 complete (Suspension kinematics, articulation & travel limits) • editable rear-mid chassis, mechanical package, and validated kinematic/JBeam suspension handoff ready for Phase 05 (Rolling chassis).
+Phase 05 complete (Rolling chassis) • original modular BeamNG.drive 0.41 JBeam chassis (`429` live nodes, `2,696` beams, `2` roll-only `torsionbars`), 37-mesh Collada `.dae`, and live Gridmap V2 verification (`86.7 s` settle, `0` instability, `2,324.37 kg`, steering, drop, and `12/28/40 psi` tire pressure checks) ready for Phase 06 (Driveable prototype).
 
-Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [articulated kinematics hero](renders/kinematics/hero_articulation.png), [front kinematics chart](renders/kinematics/front_kinematics.png), [rear kinematics chart](renders/kinematics/rear_kinematics.png), [packaging freeze cutaway](renders/packaging_freeze/hero_cutaway.png) or [powertrain](renders/comparison/powertrain.png). The mod directory remains empty until the rolling chassis phase.
+Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) or [STRATOS_ROLLING_CHASSIS.blend](blender/production/STRATOS_ROLLING_CHASSIS.blend) in Blender 5.3.1. Start with [rolling chassis live telemetry](renders/rolling_chassis/telemetry_summary.png), [in-game Gridmap V2 settled view](renders/rolling_chassis/ingame_gridmap_settled.png), [rolling chassis 3/4 front render](renders/rolling_chassis/hero_3q_front.png), [articulated kinematics hero](renders/kinematics/hero_articulation.png), [front perspective](renders/progress/hero.png), or [rear perspective](renders/progress/chase.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
+
+## Phase 05 Exit · Rolling Chassis (BeamNG.drive 0.41)
+
+Start with the [rolling chassis record](docs/ROLLING_CHASSIS.md), [rolling chassis spec](engineering/chassis/rolling_chassis.json), [live BeamNG validation report](tests/validation/rolling_chassis.json), and [4-panel telemetry chart](renders/rolling_chassis/telemetry_summary.png).
+
+Regenerate, build the Collada `.dae` + 6 Blender renders, deploy to BeamNG's unpacked mod folder (`mods/unpacked/stratos/vehicles/stratos`), and run the Phase 05 audit & unit tests:
+
+~~~powershell
+py scripts/automation/generate_rolling_chassis.py
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/rolling_chassis_dae.py" -- --render
+py scripts/automation/generate_rolling_chassis.py --deploy
+py scripts/automation/rolling_chassis_audit.py --write
+py -m unittest tests/test_rolling_chassis.py -v
+~~~
 
 ## Phase 04 Exit · Kinematics, Articulation & Travel Limits
 

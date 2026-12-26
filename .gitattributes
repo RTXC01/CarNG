@@ -2,3 +2,6 @@
 *.png binary
 *.jpeg binary
 *.json text eol=crlf
+*.jbeam text eol=lf
+*.pc text eol=lf
+*.dae text eol=lf

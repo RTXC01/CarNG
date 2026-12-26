@@ -1,0 +1,104 @@
+{
+  "stratos_airbump_F": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front 2.5\" Hydraulic Air-Bumps (+155 mm onset)",
+      "value": 650
+    },
+    "slotType": "stratos_airbump_F",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$airbump_psi_F",
+        "range",
+        "psi",
+        "Bump Stops",
+        200,
+        50,
+        400,
+        "Front Air-Bump Pressure",
+        "Nitrogen charge pressure",
+        {
+          "stepDis": 10,
+          "subCategory": "Front"
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 0,
+        "beamDamp": 0,
+        "beamDeform": 200000,
+        "beamStrength": "FLT_MAX"
+      },
+      [
+        "fbs1l",
+        "fbu1l",
+        {
+          "longBoundRange": 0.4,
+          "shortBoundRange": 0.0451,
+          "boundZone": 0.025,
+          "beamLimitSpring": "$=$airbump_psi_F*1600",
+          "beamLimitDamp": 2000,
+          "beamLimitDampRebound": 800,
+          "dampCutoffHz": 200
+        }
+      ],
+      [
+        "fbs1r",
+        "fbu1r",
+        {
+          "longBoundRange": 0.4,
+          "shortBoundRange": 0.0451,
+          "boundZone": 0.025,
+          "beamLimitSpring": "$=$airbump_psi_F*1600",
+          "beamLimitDamp": 2000,
+          "beamLimitDampRebound": 800,
+          "dampCutoffHz": 200
+        }
+      ],
+      {
+        "beamType": "|SUPPORT",
+        "beamPrecompression": 0.7163,
+        "beamLongBound": 4.0,
+        "beamSpring": 2001000,
+        "beamDamp": 250
+      },
+      [
+        "fbs1l",
+        "fbu1l"
+      ],
+      [
+        "fbs1r",
+        "fbu1r"
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamPrecompression": 1.0,
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

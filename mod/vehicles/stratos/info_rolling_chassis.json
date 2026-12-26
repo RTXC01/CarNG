@@ -1,0 +1,9 @@
+{
+  "Configuration": "Phase 05 Rolling Chassis (Curb Ballast)",
+  "Description": "Original triangulated tubular spaceframe, double-wishbone front suspension with rear-steer rack, triangulated 4-link live rear axle, dual-rate coilovers, bypass shocks, 200 psi air-bumps, limit straps, 39x13.5R17 beadlocks, and Phase 03 curb-weight equivalent ballast (2,324 kg, 43/57 F/R).",
+  "Transmission": "None",
+  "Drivetrain": "Rolling Chassis",
+  "Weight": 2324,
+  "Value": 95000,
+  "defaultPaintName1": "Stratos Orange"
+}

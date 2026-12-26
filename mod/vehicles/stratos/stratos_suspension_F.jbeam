@@ -1,0 +1,1414 @@
+{
+  "stratos_suspension_F": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front Long-Travel Double-Wishbone Suspension",
+      "value": 7200
+    },
+    "slotType": "stratos_suspension_F",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_brake_F",
+        [
+          "stratos_brake_F"
+        ],
+        [],
+        "stratos_brake_F",
+        "Front Disc Brakes"
+      ],
+      [
+        "stratos_wheel_F",
+        [
+          "stratos_wheel_F"
+        ],
+        [],
+        "stratos_wheel_F_17x9",
+        "Front 17x9 Beadlock Wheels"
+      ],
+      [
+        "stratos_wheeldata_F",
+        [
+          "stratos_wheeldata_F"
+        ],
+        [],
+        "stratos_wheeldata_F",
+        "Front Spindles",
+        {
+          "coreSlot": true
+        }
+      ],
+      [
+        "stratos_coilover_F",
+        [
+          "stratos_coilover_F"
+        ],
+        [],
+        "stratos_coilover_F",
+        "Front Dual-Rate Coilovers"
+      ],
+      [
+        "stratos_shock_F",
+        [
+          "stratos_shock_F"
+        ],
+        [],
+        "stratos_shock_F",
+        "Front Bypass Shocks"
+      ],
+      [
+        "stratos_airbump_F",
+        [
+          "stratos_airbump_F"
+        ],
+        [],
+        "stratos_airbump_F",
+        "Front 2.5\" Hydraulic Air-Bumps"
+      ],
+      [
+        "stratos_limitstrap_F",
+        [
+          "stratos_limitstrap_F"
+        ],
+        [],
+        "stratos_limitstrap_F",
+        "Front Quad-Wrap Limit Straps"
+      ],
+      [
+        "stratos_swaybar_F",
+        [
+          "stratos_swaybar_F"
+        ],
+        [],
+        "stratos_swaybar_F",
+        "Front Anti-Roll Bar"
+      ],
+      [
+        "stratos_steering",
+        [
+          "stratos_steering"
+        ],
+        [],
+        "stratos_steering",
+        "Rear-Steer Billet Rack & Pinion"
+      ]
+    ],
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$camber_FR",
+        "range",
+        "",
+        "Wheel Alignment",
+        1.0,
+        0.97,
+        1.03,
+        "Front Camber Adjust",
+        "Adjusts static front wheel camber",
+        {
+          "subCategory": "Front"
+        }
+      ],
+      [
+        "$caster_FR",
+        "range",
+        "",
+        "Wheel Alignment",
+        0.0,
+        -0.025,
+        0.015,
+        "Front Caster Trim (+5.5 deg base)",
+        "Fine-tunes caster around +5.5 deg base alignment",
+        {
+          "subCategory": "Front"
+        }
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_lowerarm_FL",
+        [
+          "lowerarm_FL",
+          "hub_FL",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_lowerarm_FR",
+        [
+          "lowerarm_FR",
+          "hub_FR",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_upperarm_FL",
+        [
+          "upperarm_FL",
+          "hub_FL",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_upperarm_FR",
+        [
+          "upperarm_FR",
+          "hub_FR",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_hub_FL",
+        [
+          "hub_FL"
+        ]
+      ],
+      [
+        "stratos_hub_FR",
+        [
+          "hub_FR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false
+      },
+      [
+        "fh1l",
+        0.918,
+        -1.6,
+        0.401,
+        {
+          "selfCollision": true,
+          "nodeWeight": 9.0,
+          "group": "hub_FL"
+        }
+      ],
+      [
+        "fh1r",
+        -0.918,
+        -1.6,
+        0.401,
+        {
+          "selfCollision": true,
+          "nodeWeight": 9.0,
+          "group": "hub_FR"
+        }
+      ],
+      [
+        "fh2l",
+        0.896,
+        -1.5794,
+        0.615,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.5,
+          "group": "hub_FL"
+        }
+      ],
+      [
+        "fh2r",
+        -0.896,
+        -1.5794,
+        0.615,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.5,
+          "group": "hub_FR"
+        }
+      ],
+      [
+        "fh3l",
+        0.9051,
+        -1.435,
+        0.45,
+        {
+          "nodeWeight": 5.5,
+          "group": "hub_FL"
+        }
+      ],
+      [
+        "fh3r",
+        -0.9051,
+        -1.435,
+        0.45,
+        {
+          "nodeWeight": 5.5,
+          "group": "hub_FR"
+        }
+      ],
+      [
+        "fh5l",
+        0.918,
+        -1.78,
+        0.5103,
+        {
+          "nodeWeight": 5.5,
+          "group": "hub_FL"
+        }
+      ],
+      [
+        "fh5r",
+        -0.918,
+        -1.78,
+        0.5103,
+        {
+          "nodeWeight": 5.5,
+          "group": "hub_FR"
+        }
+      ],
+      [
+        "fh6l",
+        0.6,
+        -1.681,
+        0.446,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.5,
+          "group": "lowerarm_FL"
+        }
+      ],
+      [
+        "fh6r",
+        -0.6,
+        -1.681,
+        0.446,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.5,
+          "group": "lowerarm_FR"
+        }
+      ],
+      [
+        "fh7l",
+        0.6,
+        -1.516,
+        0.446,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.5,
+          "group": "lowerarm_FL"
+        }
+      ],
+      [
+        "fh7r",
+        -0.6,
+        -1.516,
+        0.446,
+        {
+          "selfCollision": true,
+          "nodeWeight": 6.5,
+          "group": "lowerarm_FR"
+        }
+      ],
+      [
+        "fh8l",
+        0.555,
+        -1.845,
+        0.425,
+        {
+          "nodeWeight": 3.5,
+          "group": "lowerarm_FL"
+        }
+      ],
+      [
+        "fh8r",
+        -0.555,
+        -1.845,
+        0.425,
+        {
+          "nodeWeight": 3.5,
+          "group": "lowerarm_FR"
+        }
+      ],
+      [
+        "fbu1l",
+        0.5,
+        -1.408,
+        0.662,
+        {
+          "nodeWeight": 3.5,
+          "group": "upperarm_FL"
+        }
+      ],
+      [
+        "fbu1r",
+        -0.5,
+        -1.408,
+        0.662,
+        {
+          "nodeWeight": 3.5,
+          "group": "upperarm_FR"
+        }
+      ],
+      [
+        "fh_topl",
+        0.6,
+        -1.6,
+        0.64,
+        {
+          "collision": false,
+          "selfCollision": false,
+          "nodeWeight": 2.5,
+          "group": "lowerarm_FL"
+        }
+      ],
+      [
+        "fh_topr",
+        -0.6,
+        -1.6,
+        0.64,
+        {
+          "collision": false,
+          "selfCollision": false,
+          "nodeWeight": 2.5,
+          "group": "lowerarm_FR"
+        }
+      ],
+      [
+        "fua_topl",
+        0.58,
+        -1.6,
+        0.78,
+        {
+          "collision": false,
+          "selfCollision": false,
+          "nodeWeight": 1.5,
+          "group": "upperarm_FL"
+        }
+      ],
+      [
+        "fua_topr",
+        -0.58,
+        -1.6,
+        0.78,
+        {
+          "collision": false,
+          "selfCollision": false,
+          "nodeWeight": 1.5,
+          "group": "upperarm_FR"
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamDeform": 180000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      {
+        "beamSpring": 4201000,
+        "beamDamp": 120
+      },
+      [
+        "fh1l",
+        "fh2l"
+      ],
+      [
+        "fh1l",
+        "fh3l"
+      ],
+      [
+        "fh1l",
+        "fh5l"
+      ],
+      [
+        "fh2l",
+        "fh3l"
+      ],
+      [
+        "fh2l",
+        "fh5l"
+      ],
+      [
+        "fh3l",
+        "fh5l"
+      ],
+      {
+        "beamSpring": 4201000,
+        "beamDamp": 120,
+        "optional": true,
+        "breakGroup": "wheel_FL"
+      },
+      [
+        "fh1l",
+        "fw1l",
+        {
+          "name": "axle_FL"
+        }
+      ],
+      [
+        "fh1l",
+        "fw1ll"
+      ],
+      [
+        "fh2l",
+        "fw1l"
+      ],
+      [
+        "fh2l",
+        "fw1ll"
+      ],
+      [
+        "fh3l",
+        "fw1l"
+      ],
+      [
+        "fh3l",
+        "fw1ll"
+      ],
+      [
+        "fh5l",
+        "fw1l"
+      ],
+      [
+        "fh5l",
+        "fw1ll"
+      ],
+      {
+        "optional": false,
+        "breakGroup": ""
+      },
+      {
+        "beamSpring": 4801000,
+        "beamDamp": 120
+      },
+      [
+        "fx1l",
+        "fh1l"
+      ],
+      [
+        "fx2l",
+        "fh1l"
+      ],
+      {
+        "beamSpring": 2801000,
+        "beamDamp": 90
+      },
+      [
+        "fx1l",
+        "fh6l"
+      ],
+      [
+        "fx2l",
+        "fh6l"
+      ],
+      [
+        "fh1l",
+        "fh6l"
+      ],
+      [
+        "fx1l",
+        "fh7l"
+      ],
+      [
+        "fx2l",
+        "fh7l"
+      ],
+      [
+        "fh1l",
+        "fh7l"
+      ],
+      [
+        "fx1l",
+        "fh8l"
+      ],
+      [
+        "fx2l",
+        "fh8l"
+      ],
+      [
+        "fh1l",
+        "fh8l"
+      ],
+      [
+        "fh6l",
+        "fh7l"
+      ],
+      [
+        "fh6l",
+        "fh8l"
+      ],
+      [
+        "fh7l",
+        "fh8l"
+      ],
+      {
+        "beamSpring": 1801000,
+        "beamDamp": 70
+      },
+      [
+        "fh_topl",
+        "fx1l"
+      ],
+      [
+        "fh_topl",
+        "fx2l"
+      ],
+      [
+        "fh_topl",
+        "fh1l"
+      ],
+      [
+        "fh_topl",
+        "fh6l"
+      ],
+      [
+        "fh_topl",
+        "fh7l"
+      ],
+      [
+        "fh_topl",
+        "fh8l"
+      ],
+      {
+        "beamSpring": 4501000,
+        "beamDamp": 120
+      },
+      [
+        "fx3l",
+        "fh2l",
+        {
+          "beamPrecompression": "$=$camber_FR + $caster_FR",
+          "beamPrecompressionTime": 0.25
+        }
+      ],
+      [
+        "fx4l",
+        "fh2l",
+        {
+          "beamPrecompression": "$=$camber_FR - $caster_FR",
+          "beamPrecompressionTime": 0.25
+        }
+      ],
+      {
+        "beamSpring": 2201000,
+        "beamDamp": 80
+      },
+      [
+        "fx3l",
+        "fbu1l"
+      ],
+      [
+        "fx4l",
+        "fbu1l"
+      ],
+      [
+        "fh2l",
+        "fbu1l"
+      ],
+      {
+        "beamSpring": 1201000,
+        "beamDamp": 55
+      },
+      [
+        "fua_topl",
+        "fx3l"
+      ],
+      [
+        "fua_topl",
+        "fx4l"
+      ],
+      [
+        "fua_topl",
+        "fh2l"
+      ],
+      [
+        "fua_topl",
+        "fbu1l"
+      ],
+      {
+        "beamType": "|SUPPORT",
+        "beamLongBound": 3.0,
+        "beamSpring": 1501000,
+        "beamDamp": 150
+      },
+      [
+        "fh1l",
+        "fs1l",
+        {
+          "beamPrecompression": 0.62
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0
+      },
+      {
+        "beamSpring": 4201000,
+        "beamDamp": 120
+      },
+      [
+        "fh1r",
+        "fh2r"
+      ],
+      [
+        "fh1r",
+        "fh3r"
+      ],
+      [
+        "fh1r",
+        "fh5r"
+      ],
+      [
+        "fh2r",
+        "fh3r"
+      ],
+      [
+        "fh2r",
+        "fh5r"
+      ],
+      [
+        "fh3r",
+        "fh5r"
+      ],
+      {
+        "beamSpring": 4201000,
+        "beamDamp": 120,
+        "optional": true,
+        "breakGroup": "wheel_FR"
+      },
+      [
+        "fh1r",
+        "fw1r",
+        {
+          "name": "axle_FR"
+        }
+      ],
+      [
+        "fh1r",
+        "fw1rr"
+      ],
+      [
+        "fh2r",
+        "fw1r"
+      ],
+      [
+        "fh2r",
+        "fw1rr"
+      ],
+      [
+        "fh3r",
+        "fw1r"
+      ],
+      [
+        "fh3r",
+        "fw1rr"
+      ],
+      [
+        "fh5r",
+        "fw1r"
+      ],
+      [
+        "fh5r",
+        "fw1rr"
+      ],
+      {
+        "optional": false,
+        "breakGroup": ""
+      },
+      {
+        "beamSpring": 4801000,
+        "beamDamp": 120
+      },
+      [
+        "fx1r",
+        "fh1r"
+      ],
+      [
+        "fx2r",
+        "fh1r"
+      ],
+      {
+        "beamSpring": 2801000,
+        "beamDamp": 90
+      },
+      [
+        "fx1r",
+        "fh6r"
+      ],
+      [
+        "fx2r",
+        "fh6r"
+      ],
+      [
+        "fh1r",
+        "fh6r"
+      ],
+      [
+        "fx1r",
+        "fh7r"
+      ],
+      [
+        "fx2r",
+        "fh7r"
+      ],
+      [
+        "fh1r",
+        "fh7r"
+      ],
+      [
+        "fx1r",
+        "fh8r"
+      ],
+      [
+        "fx2r",
+        "fh8r"
+      ],
+      [
+        "fh1r",
+        "fh8r"
+      ],
+      [
+        "fh6r",
+        "fh7r"
+      ],
+      [
+        "fh6r",
+        "fh8r"
+      ],
+      [
+        "fh7r",
+        "fh8r"
+      ],
+      {
+        "beamSpring": 1801000,
+        "beamDamp": 70
+      },
+      [
+        "fh_topr",
+        "fx1r"
+      ],
+      [
+        "fh_topr",
+        "fx2r"
+      ],
+      [
+        "fh_topr",
+        "fh1r"
+      ],
+      [
+        "fh_topr",
+        "fh6r"
+      ],
+      [
+        "fh_topr",
+        "fh7r"
+      ],
+      [
+        "fh_topr",
+        "fh8r"
+      ],
+      {
+        "beamSpring": 4501000,
+        "beamDamp": 120
+      },
+      [
+        "fx3r",
+        "fh2r",
+        {
+          "beamPrecompression": "$=$camber_FR + $caster_FR",
+          "beamPrecompressionTime": 0.25
+        }
+      ],
+      [
+        "fx4r",
+        "fh2r",
+        {
+          "beamPrecompression": "$=$camber_FR - $caster_FR",
+          "beamPrecompressionTime": 0.25
+        }
+      ],
+      {
+        "beamSpring": 2201000,
+        "beamDamp": 80
+      },
+      [
+        "fx3r",
+        "fbu1r"
+      ],
+      [
+        "fx4r",
+        "fbu1r"
+      ],
+      [
+        "fh2r",
+        "fbu1r"
+      ],
+      {
+        "beamSpring": 1201000,
+        "beamDamp": 55
+      },
+      [
+        "fua_topr",
+        "fx3r"
+      ],
+      [
+        "fua_topr",
+        "fx4r"
+      ],
+      [
+        "fua_topr",
+        "fh2r"
+      ],
+      [
+        "fua_topr",
+        "fbu1r"
+      ],
+      {
+        "beamType": "|SUPPORT",
+        "beamLongBound": 3.0,
+        "beamSpring": 1501000,
+        "beamDamp": 150
+      },
+      [
+        "fh1r",
+        "fs1r",
+        {
+          "beamPrecompression": 0.62
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0
+      },
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_brake_F": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front 6-Piston Off-Road Disc Brakes",
+      "value": 1400
+    },
+    "slotType": "stratos_brake_F",
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      [
+        "fbkl",
+        0.95,
+        -1.6,
+        0.4953,
+        {
+          "nodeWeight": 18.5,
+          "group": "hub_FL"
+        }
+      ],
+      [
+        "fbkr",
+        -0.95,
+        -1.6,
+        0.4953,
+        {
+          "nodeWeight": 18.5,
+          "group": "hub_FR"
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamSpring": 3501000,
+        "beamDamp": 100,
+        "beamDeform": 200000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "fbkl",
+        "fh1l"
+      ],
+      [
+        "fbkl",
+        "fh2l"
+      ],
+      [
+        "fbkl",
+        "fh3l"
+      ],
+      [
+        "fbkl",
+        "fh5l"
+      ],
+      [
+        "fbkr",
+        "fh1r"
+      ],
+      [
+        "fbkr",
+        "fh2r"
+      ],
+      [
+        "fbkr",
+        "fh3r"
+      ],
+      [
+        "fbkr",
+        "fh5r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "brakeTorque": "$=$brakestrength*5500*$brakebias"
+      },
+      {
+        "brakeInputSplit": 1
+      },
+      {
+        "brakeSplitCoef": 1
+      },
+      {
+        "parkingTorque": 0
+      },
+      {
+        "brakeSpring": 150
+      },
+      {
+        "enableBrakeThermals": false
+      }
+    ]
+  },
+  "stratos_limitstrap_F": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front Quad-Wrap Limit Straps (-240 mm)",
+      "value": 240
+    },
+    "slotType": "stratos_limitstrap_F",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_limitstrap_FL",
+        [
+          "stratos_frame",
+          "lowerarm_FL"
+        ]
+      ],
+      [
+        "stratos_limitstrap_FR",
+        [
+          "stratos_frame",
+          "lowerarm_FR"
+        ]
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 0,
+        "beamDamp": 15,
+        "beamLimitSpring": 320000,
+        "beamLimitDamp": 650,
+        "beamDeform": 150000,
+        "beamStrength": 450000
+      },
+      [
+        "fls1l",
+        "fh8l",
+        {
+          "longBoundRange": 0.107,
+          "shortBoundRange": 0.45,
+          "boundZone": 0.008,
+          "dampCutoffHz": 300
+        }
+      ],
+      [
+        "fls1r",
+        "fh8r",
+        {
+          "longBoundRange": 0.107,
+          "shortBoundRange": 0.45,
+          "boundZone": 0.008,
+          "dampCutoffHz": 300
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_swaybar_F": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front Torsion Anti-Roll Bar",
+      "value": 550
+    },
+    "slotType": "stratos_swaybar_F",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$arb_spring_F",
+        "range",
+        "N/m",
+        "Suspension",
+        12000,
+        0,
+        35000,
+        "Front Anti-Roll Stiffness",
+        "Roll-only torsion bar rate at end-links",
+        {
+          "stepDis": 500,
+          "subCategory": "Front"
+        }
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      {
+        "group": "stratos_swaybar_F"
+      },
+      [
+        "fsb1l",
+        0.5,
+        -1.92,
+        0.72,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "fsb1r",
+        -0.5,
+        -1.92,
+        0.72,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "fsb2l",
+        0.6,
+        -1.681,
+        0.72,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "fsb2r",
+        -0.6,
+        -1.681,
+        0.72,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "torsionbars": [
+      [
+        "id1:",
+        "id2:",
+        "id3:",
+        "id4:"
+      ],
+      {
+        "spring": "$=$arb_spring_F*0.239*0.239",
+        "damp": 5,
+        "deform": 10000,
+        "strength": 250000
+      },
+      [
+        "fsb2r",
+        "fsb1r",
+        "fsb1l",
+        "fsb2l"
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamDeform": 100000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      {
+        "beamSpring": 651000,
+        "beamDamp": 25
+      },
+      [
+        "fsb1l",
+        "f0l"
+      ],
+      [
+        "fsb1l",
+        "f1l"
+      ],
+      [
+        "fsb1l",
+        "fx1l"
+      ],
+      [
+        "fsb1l",
+        "fx3l"
+      ],
+      [
+        "fsb1r",
+        "f0r"
+      ],
+      [
+        "fsb1r",
+        "f1r"
+      ],
+      [
+        "fsb1r",
+        "fx1r"
+      ],
+      [
+        "fsb1r",
+        "fx3r"
+      ],
+      [
+        "fsb1l",
+        "fsb1r"
+      ],
+      {
+        "beamSpring": 801000,
+        "beamDamp": 25
+      },
+      [
+        "fsb2l",
+        "fsb1l"
+      ],
+      [
+        "fsb2l",
+        "fsb1r"
+      ],
+      [
+        "fsb2r",
+        "fsb1r"
+      ],
+      [
+        "fsb2r",
+        "fsb1l"
+      ],
+      {
+        "beamSpring": 801000,
+        "beamDamp": 30
+      },
+      [
+        "fsb2l",
+        "fh6l"
+      ],
+      [
+        "fsb2r",
+        "fh6r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_wheeldata_F": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front Spindles",
+      "value": 0
+    },
+    "slotType": "stratos_wheeldata_F",
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "selfCollision": true,
+        "collision": true,
+        "triangleCollision": true
+      },
+      {
+        "axleBeams": [
+          "axle_FR"
+        ]
+      },
+      [
+        "FR",
+        "wheel_FR",
+        "tire_FR",
+        "fw1rr",
+        "fw1r",
+        9999,
+        "fh5r",
+        1,
+        {
+          "torqueCoupling:": "fx1r",
+          "torqueArm:": "fx2r",
+          "steerAxisUp:": "fh2r",
+          "steerAxisDown:": "fh1r"
+        }
+      ],
+      {
+        "axleBeams": [
+          "axle_FL"
+        ]
+      },
+      [
+        "FL",
+        "wheel_FL",
+        "tire_FL",
+        "fw1ll",
+        "fw1l",
+        9999,
+        "fh5l",
+        -1,
+        {
+          "torqueCoupling:": "fx1l",
+          "torqueArm:": "fx2l",
+          "steerAxisUp:": "fh2l",
+          "steerAxisDown:": "fh1l"
+        }
+      ],
+      {
+        "selfCollision": false,
+        "triangleCollision": false,
+        "axleBeams": [],
+        "brakeTorque": 0,
+        "parkingTorque": 0
+      },
+      {
+        "enableTireLbeams": false,
+        "enableTireSideReinfBeams": false,
+        "enableTireReinfBeams": false,
+        "enableTreadReinfBeams": false,
+        "enableTirePeripheryReinfBeams": false
+      },
+      {
+        "loadSensitivitySlope": "",
+        "noLoadCoef": "",
+        "fullLoadCoef": "",
+        "frictionCoef": "",
+        "slidingFrictionCoef": "",
+        "softnessCoef": 0.5,
+        "treadCoef": 1.0
+      }
+    ]
+  }
+}

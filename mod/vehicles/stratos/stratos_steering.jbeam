@@ -1,0 +1,308 @@
+{
+  "stratos_steering": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear-Steer Billet Rack & Pinion",
+      "value": 2800
+    },
+    "slotType": "stratos_steering",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$toe_FR",
+        "range",
+        "",
+        "Wheel Alignment",
+        1.0,
+        0.985,
+        1.015,
+        "Front Toe Adjust",
+        "Adjusts static front toe",
+        {
+          "subCategory": "Front"
+        }
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_rack_body",
+        [
+          "stratos_steering_rack",
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_tierod_FL",
+        [
+          "tierod_FL",
+          "hub_FL",
+          "stratos_steering_rack"
+        ]
+      ],
+      [
+        "stratos_tierod_FR",
+        [
+          "tierod_FR",
+          "hub_FR",
+          "stratos_steering_rack"
+        ]
+      ]
+    ],
+    "rails": {
+      "steeringrack_main": {
+        "links:": [
+          "st1r",
+          "st1l"
+        ],
+        "broken:": [],
+        "looped": false,
+        "capped": true
+      }
+    },
+    "slidenodes": [
+      [
+        "id:",
+        "railName",
+        "attached",
+        "fixToRail",
+        "tolerance",
+        "spring",
+        "strength",
+        "capStrength"
+      ],
+      [
+        "st2r",
+        "steeringrack_main",
+        true,
+        true,
+        0.0,
+        5501000,
+        220000,
+        220000
+      ],
+      [
+        "st2l",
+        "steeringrack_main",
+        true,
+        true,
+        0.0,
+        5501000,
+        220000,
+        220000
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": true,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      [
+        "st1l",
+        0.42,
+        -1.225,
+        0.485,
+        {
+          "group": "stratos_steering_rack",
+          "nodeWeight": 7.5
+        }
+      ],
+      [
+        "st1r",
+        -0.42,
+        -1.225,
+        0.485,
+        {
+          "group": "stratos_steering_rack",
+          "nodeWeight": 7.5
+        }
+      ],
+      [
+        "st2l",
+        0.2814,
+        -1.225,
+        0.485,
+        {
+          "nodeWeight": 7.0,
+          "group": "tierod_FL"
+        }
+      ],
+      [
+        "st2r",
+        -0.2814,
+        -1.225,
+        0.485,
+        {
+          "nodeWeight": 7.0,
+          "group": "tierod_FR"
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 3801000,
+        "beamDamp": 120,
+        "beamDeform": 160000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "st1l",
+        "st1r"
+      ],
+      [
+        "st1l",
+        "fx2l"
+      ],
+      [
+        "st1l",
+        "fx4l"
+      ],
+      [
+        "st1l",
+        "f2l"
+      ],
+      [
+        "st1l",
+        "f3l"
+      ],
+      [
+        "st1l",
+        "fx2r"
+      ],
+      [
+        "st1r",
+        "fx2r"
+      ],
+      [
+        "st1r",
+        "fx4r"
+      ],
+      [
+        "st1r",
+        "f2r"
+      ],
+      [
+        "st1r",
+        "f3r"
+      ],
+      [
+        "st1r",
+        "fx2l"
+      ],
+      {
+        "beamSpring": 5001000,
+        "beamDamp": 140
+      },
+      [
+        "st2l",
+        "st2r"
+      ],
+      {
+        "beamSpring": 4801000,
+        "beamDamp": 140
+      },
+      [
+        "fh3l",
+        "st2l",
+        {
+          "beamPrecompression": "$toe_FR",
+          "beamPrecompressionTime": 0.25
+        }
+      ],
+      [
+        "fh3r",
+        "st2r",
+        {
+          "beamPrecompression": "$toe_FR",
+          "beamPrecompressionTime": 0.25
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "hydros": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 5001000,
+        "beamDamp": 260,
+        "beamDeform": "FLT_MAX",
+        "beamStrength": 300000
+      },
+      [
+        "st2l",
+        "st1r",
+        {
+          "factor": -0.1012,
+          "steeringWheelLock": 360,
+          "inRate": 1.4,
+          "outRate": 1.4
+        }
+      ],
+      [
+        "st2r",
+        "st1l",
+        {
+          "factor": 0.1012,
+          "steeringWheelLock": 360,
+          "inRate": 1.4,
+          "outRate": 1.4
+        }
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      }
+    ],
+    "input": {
+      "FFBcoef": "$=$ffbstrength*5.5"
+    }
+  }
+}
