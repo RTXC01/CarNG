@@ -2,10 +2,10 @@
   "phase": "03_packaging_freeze",
   "status": "FROZEN_FOR_PHASE_04_KINEMATICS_AND_PHASE_05_JBEAM",
   "inputs": {
-    "engineering/chassis/packaging_freeze.json": "036c6d2ac578cfba30b5408778f7d0aeb24a11de7104f3149638aa82210c51f9",
-    "scripts/automation/packaging_freeze_audit.py": "7a579dcabf62d2901abb71d4664b885041e62deb568044d1e1d85328b8ece784",
-    "scripts/blender/packaging_freeze.py": "1762218e8aff75c85f6869d0dd7934060533b40442e16da8a63ad02ebd1964b3",
-    "packaging_freeze_mesh.json": "f879299419f3c5f6518bc71d0f2bef34830bfab84182e837ee83dcf1d3f994c6"
+    "engineering/chassis/packaging_freeze.json": "82ac2605df31233f43ae7c7cf3b442ef9c799daa42dcd9fd2a9fec3adf75376d",
+    "scripts/automation/packaging_freeze_audit.py": "777a187e2b719ec6b7c04359413f0b7a7c6aadd9f4c5e669d1676f45cd5b86ec",
+    "scripts/blender/packaging_freeze.py": "2416582ed1c6aadcca4013858c85427cef44bca28df03ffb30192841ecc4e8f7",
+    "packaging_freeze_mesh.json": "6007e534f96a84e1ec83a3fce111fe118f61a01599f8e9334bcc4907660e3cc5"
   },
   "frozen_parents": {
     "vehicle_spec": {
@@ -57,9 +57,9 @@
     "part_count": 32,
     "total_triangles": 2620,
     "total_vertices": 1384,
-    "total_mass_kg": 40.9161,
+    "total_mass_kg": 38.5234,
     "uv_layer": "Packaging freeze",
-    "uv_coverage_pct": 32.54,
+    "uv_coverage_pct": 31.96,
     "uv_out_of_bounds": 0
   },
   "driveline": {
@@ -497,9 +497,20 @@
       "mm": 7.368,
       "case": "front -1 240 mm -32 deg"
     },
+    "front_tire_body_breakdown_mm": {
+      "Wheel tub": 7.368,
+      "Basalt wheel eyebrow": 9.938,
+      "Front clamshell": 16.315
+    },
     "front_arms_to_casing_mm": {
       "mm": 9.701,
       "case": "front -1 -260 mm -32 deg"
+    },
+    "front_arm_casing_breakdown_mm": {
+      "lower_A": 42.968,
+      "lower_B": 83.6,
+      "upper_A": 9.701,
+      "upper_B": 33.396
     },
     "rear_tire_to_body_mm": {
       "mm": 22.498,
@@ -531,13 +542,27 @@
       "obstacle": "Half shaft",
       "case": "dz=240mm,steer=+32deg"
     },
+    "bump_stop_sweep": {
+      "front_canister_min_clear_mm": {
+        "mm": 29.36,
+        "case": "dz=240mm"
+      },
+      "front_ride_tip_gap_mm": 34.5,
+      "front_full_bump_striker_engagement_mm": 42.64,
+      "rear_canister_min_clear_mm": {
+        "mm": 32.7,
+        "case": "L=300,R=300"
+      },
+      "rear_ride_tip_gap_mm": 252.7,
+      "rear_full_bump_striker_engagement_mm": 47.3
+    },
     "rear_axle_to_exhaust_mm": {
       "mm": 150.15,
       "pair": "Final drive / stratos_exhaust_pipe_L",
       "case": "L=300,R=300"
     },
     "rear_axle_to_bumpstop_canister_mm": {
-      "mm": 42.7,
+      "mm": 32.7,
       "case": "L=300,R=300"
     },
     "cutaway_clearances_mm": {
@@ -549,8 +574,9 @@
       "ReserveR / Exhaust pipe R": 33.33,
       "Rear hoop L / Exhaust pipe L": 31.78,
       "Cooling fan L / Radiator cradle": 170.25,
-      "Progressive spring L / Front bumpstop L": 57.46
+      "Progressive spring L / Front bumpstop L": 177.42
     },
+    "freeze_internal_mates_verified": 20,
     "frame_segments": 176,
     "frame_length_m": 86.111,
     "required_support_contacts_verified": 28,
@@ -581,10 +607,10 @@
       "delta_vs_49kg_placeholder_kg": 10.22
     },
     "freeze_cad_hardware_check_kg": {
-      "steering_hardware_kg": 7.1115,
+      "steering_hardware_kg": 6.968,
       "frame_and_rad_mounts_kg": 9.5106,
-      "exhaust_hardware_kg": 19.4086,
-      "bumpstop_hardware_kg": 4.8854
+      "exhaust_hardware_kg": 14.0408,
+      "bumpstop_hardware_kg": 8.004
     },
     "curb_reconciled": {
       "total_kg": 2324.36,
@@ -603,7 +629,7 @@
       "right_kg": 1157.29,
       "left_pct": 50.21,
       "right_pct": 49.79,
-      "inertia_kg_m2": {
+      "lumped_paired_x_inertia_estimate_kg_m2": {
         "roll_Iyy": 835.2,
         "pitch_Ixx": 3195.7,
         "yaw_Izz": 3669.8
@@ -626,7 +652,7 @@
       "right_kg": 1139.79,
       "left_pct": 50.21,
       "right_pct": 49.79,
-      "inertia_kg_m2": {
+      "lumped_paired_x_inertia_estimate_kg_m2": {
         "roll_Iyy": 834.5,
         "pitch_Ixx": 3128.8,
         "yaw_Izz": 3603.5

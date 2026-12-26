@@ -2,16 +2,23 @@
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = str(ROOT / "scripts/automation")
-if SCRIPTS not in sys.path:
+_added_path = SCRIPTS not in sys.path
+if _added_path:
     sys.path.insert(0, SCRIPTS)
-
-import packaging_freeze_audit as pfa
+try:
+    import packaging_freeze_audit as pfa
+    import packaging_freeze_overlay as pfo
+finally:
+    if _added_path and SCRIPTS in sys.path:
+        sys.path.remove(SCRIPTS)
 
 
 class PackagingFreezeTests(unittest.TestCase):
@@ -24,11 +31,11 @@ class PackagingFreezeTests(unittest.TestCase):
         cls.report = pfa.load_json("tests/validation/packaging_freeze.json")
 
     def test_live_replay_matches_saved_report(self):
-        recomputed = pfa.build_report(stage=False)
+        recomputed = pfa.build_report(stage=False, stage_parents=False)
         self.assertEqual(recomputed, self.report)
 
     def test_audit_verifies_all_artifacts_and_renders(self):
-        files = pfa.audit(stage=False)
+        files = pfa.audit(stage=False, stage_parents=False)
         self.assertIn("blender/master/STRATOS_PACKAGING_FREEZE_SOURCE.blend", files)
         self.assertIn("blender/production/STRATOS_PACKAGING_FREEZE.blend", files)
         self.assertIn("tests/validation/packaging_freeze.json", files)
@@ -64,26 +71,22 @@ class PackagingFreezeTests(unittest.TestCase):
         ml = self.report["mass_ledger"]
         curb = ml["curb_reconciled"]
         su = ml["sprung_vs_unsprung"]
-        # Exact sum of front+rear, left+right, sprung+unsprung, and JBeam groups
         self.assertAlmostEqual(curb["front_kg"] + curb["rear_kg"], curb["total_kg"], delta=0.02)
         self.assertAlmostEqual(curb["left_kg"] + curb["right_kg"], curb["total_kg"], delta=0.02)
         self.assertAlmostEqual(su["sprung_kg"] + su["unsprung_total_kg"], curb["total_kg"], delta=0.02)
         self.assertAlmostEqual(su["unsprung_front_kg"] + su["unsprung_rear_kg"], su["unsprung_total_kg"], delta=0.02)
         group_sum = sum(g["mass_kg"] for g in ml["jbeam_node_groups"].values())
         self.assertAlmostEqual(group_sum, curb["total_kg"], delta=0.06)
-        # Moment check: rear_kg * wheelbase == total_kg * cg_y
         self.assertAlmostEqual(curb["rear_kg"] * pfa.L, curb["total_kg"] * curb["cg_m"][1], delta=0.06)
-        # Distributed inertia sanity (roll < yaw ~ pitch for long-wheelbase prerunner)
-        inert = curb["inertia_kg_m2"]
+        inert = curb["lumped_paired_x_inertia_estimate_kg_m2"]
         self.assertGreater(inert["roll_Iyy"], 600.0)
         self.assertGreater(inert["pitch_Ixx"], 3000.0)
         self.assertGreater(inert["yaw_Izz"], 3000.0)
-        # No double-counting of stratos_shoe
         tb = ml["transfer_case_frozen_breakdown_kg"]
         self.assertAlmostEqual(tb["frozen_total_kg"], 59.220, delta=0.002)
 
-    def test_mesh_manifold_and_clearances(self):
-        self.assertGreaterEqual(self.mesh["part_count"], 25)
+    def test_mesh_manifold_connectivity_bumpstops_and_clearances(self):
+        self.assertEqual(self.mesh["part_count"], 32)
         self.assertEqual(self.mesh["uv"]["uv_out_of_bounds"], 0)
         self.assertGreater(self.mesh["uv"]["min_uv_tri_area"], 0.0)
         for name, stats in self.mesh["parts"].items():
@@ -96,32 +99,50 @@ class PackagingFreezeTests(unittest.TestCase):
         self.assertTrue(cl["synthetic_intrusion_detected"])
         self.assertEqual(cl["steering_sweep"]["front_poses"], 468)
         self.assertEqual(cl["rear_sweep"]["rear_poses"], 392)
+        # All 20 internal freeze-to-freeze attachments connected (including exhaust hangers!)
+        self.assertEqual(len(cl["freeze_internal_mates"]), 20)
+        self.assertTrue(all(cl["freeze_internal_mates"].values()))
+        # Front & rear hydraulic bump-stops engage at full bump with positive canister clearance
+        bss = cl["bump_stop_sweep"]
+        self.assertGreaterEqual(bss["front_canister_min_clear_mm"]["mm"], 15.0)
+        self.assertGreaterEqual(bss["front_full_bump_striker_engagement_mm"], 25.0)
+        self.assertGreaterEqual(bss["rear_canister_min_clear_mm"]["mm"], 15.0)
+        self.assertGreaterEqual(bss["rear_full_bump_striker_engagement_mm"], 25.0)
+        # Sub-clearances persisted in JSON
+        self.assertIn("Basalt wheel eyebrow", cl["front_tire_body_breakdown_mm"])
+        self.assertIn("Front clamshell", cl["front_tire_body_breakdown_mm"])
+        self.assertIn("upper_A", cl["front_arm_casing_breakdown_mm"])
+        self.assertIn("upper_B", cl["front_arm_casing_breakdown_mm"])
 
     def test_fault_injection_rejects_perturbed_steering_bump_steer(self):
         bad_cfg = copy.deepcopy(self.cfg)
-        bad_cfg["steering"]["rack_inner_L"][2] += 0.08  # +80 mm vertical error -> severe bump steer
+        bad_cfg["steering"]["rack_inner_L"][2] += 0.08
         with self.assertRaises(AssertionError):
             pfa.compute_steering_kinematics(bad_cfg)
 
-    def test_fault_injection_rejects_overlap_or_stale_master(self):
-        bad_mesh = copy.deepcopy(self.mesh)
-        bad_mesh["clearances"]["unintended_overlaps"] = {"stratos_steering_rack": ["Front prop"]}
+    def test_fault_injection_rejects_overlap_disconnect_or_dead_bumpstop(self):
         orig_load = pfa.load_json
 
-        def fake_load(rel):
-            if rel.endswith("packaging_freeze_mesh.json"):
-                return bad_mesh
-            return orig_load(rel)
-
-        with patch.object(pfa, "load_json", side_effect=fake_load):
+        # 1. Static unintended overlap
+        bad_mesh = copy.deepcopy(self.mesh)
+        bad_mesh["clearances"]["unintended_overlaps"] = {"stratos_steering_rack": ["Front prop"]}
+        with patch.object(pfa, "load_json", side_effect=lambda rel: bad_mesh if rel.endswith("packaging_freeze_mesh.json") else orig_load(rel)):
             with self.assertRaises(AssertionError):
-                pfa.build_report(stage=False)
+                pfa.build_report(stage=False, stage_parents=False)
 
+        # 2. Disconnected exhaust hanger (internal freeze mate loss)
         bad_mesh2 = copy.deepcopy(self.mesh)
-        bad_mesh2["master_sha256"] = "0" * 64
+        bad_mesh2["clearances"]["freeze_internal_mates"]["stratos_exhaust_pipe_L / stratos_exhaust_hanger_L"] = False
         with patch.object(pfa, "load_json", side_effect=lambda rel: bad_mesh2 if rel.endswith("packaging_freeze_mesh.json") else orig_load(rel)):
             with self.assertRaises(AssertionError):
-                pfa.build_report(stage=False)
+                pfa.build_report(stage=False, stage_parents=False)
+
+        # 3. Non-engaging bump stop
+        bad_mesh3 = copy.deepcopy(self.mesh)
+        bad_mesh3["clearances"]["bump_stop_sweep"]["rear_full_bump_striker_engagement_mm"] = -4.7
+        with patch.object(pfa, "load_json", side_effect=lambda rel: bad_mesh3 if rel.endswith("packaging_freeze_mesh.json") else orig_load(rel)):
+            with self.assertRaises(AssertionError):
+                pfa.build_report(stage=False, stage_parents=False)
 
     def test_fault_injection_rejects_excessive_cv_limit_and_mass_overrun(self):
         bad_cfg = copy.deepcopy(self.cfg)
@@ -133,6 +154,19 @@ class PackagingFreezeTests(unittest.TestCase):
         bad_cfg2["mass_reconciliation"]["curb_tolerance_pct"] = 0.5
         with self.assertRaises(AssertionError):
             pfa.compute_mass_ledger(bad_cfg2, self.blockout, self.mesh)
+
+    def test_compare_builds_detects_tampered_overlay_pixel(self):
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            (tdir / "packaging_freeze_mesh.json").write_text(json.dumps(self.mesh), encoding="utf-8")
+            for name in pfa.RENDER_NAMES:
+                im = Image.open(ROOT / "renders/packaging_freeze" / name).convert("RGB")
+                if name == "summary.png":
+                    px = im.getpixel((10, 10))
+                    im.putpixel((10, 10), ((px[0] + 1) % 256, px[1], px[2]))
+                im.save(tdir / name)
+            with self.assertRaisesRegex(AssertionError, "Pixel difference"):
+                pfa.compare_builds(tdir, ROOT / "renders/packaging_freeze")
 
 
 if __name__ == "__main__":

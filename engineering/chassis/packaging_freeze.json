@@ -27,8 +27,8 @@
     "tie_rod_radius_m": 0.012,
     "arm_radius_m": 0.012,
     "pinion_x_m": 0.125,
-    "pinion_radius_m": 0.028,
-    "pinion_length_m": 0.095,
+    "pinion_radius_m": 0.024,
+    "pinion_length_m": 0.075,
     "pedestal_x_m": 0.22,
     "pedestal_z_base_m": 0.408,
     "pedestal_size_m": [0.044, 0.052],
@@ -74,9 +74,8 @@
     "layout": "twin_rear_mid_v8_center_channel_exit",
     "pipe_radius_m": 0.024,
     "tip_radius_m": 0.028,
-    "flange_size_m": [0.018, 0.56, 0.072],
-    "flange_center_L": [0.386, 2.66, 1.16],
-    "primary_y_stations": [2.43, 2.58, 2.74, 2.89],
+    "flange_size_m": [0.01, 0.56, 0.068],
+    "flange_center_L": [0.384, 2.66, 1.16],
     "path_L": [
       [0.41, 2.43, 1.16],
       [0.415, 2.66, 1.155],
@@ -87,32 +86,35 @@
       [0.044, 3.92, 1.12],
       [0.044, 4.14, 1.09]
     ],
-    "hanger_y_m": 3.529,
-    "hanger_z_bottom_m": 0.661,
+    "hanger_pipe_L": [0.044, 3.22, 1.14],
+    "hanger_frame_L": [0.044, 3.124, 1.507],
+    "hanger_radius_m": 0.008,
     "min_clearance_mm": 15.0
   },
   "bump_stops": {
     "front": {
-      "x_m": 0.455,
-      "y_m": 0.0,
-      "z_top_m": 0.842,
-      "z_bottom_m": 0.732,
+      "x_m": 0.5,
+      "y_m": 0.192,
+      "z_top_m": 0.908,
+      "z_bottom_m": 0.768,
       "canister_radius_m": 0.032,
       "shaft_radius_m": 0.018,
-      "shaft_length_m": 0.032,
+      "shaft_length_m": 0.072,
       "bracket_rail_x_m": 0.416,
-      "bracket_z_m": 0.865
+      "bracket_z_m": 0.888,
+      "min_canister_clear_mm": 15.0,
+      "min_striker_engagement_mm": 25.0
     },
     "rear": {
       "x_m": 0.467,
       "y_m": 3.2,
       "z_top_m": 1.075,
-      "z_bottom_m": 0.925,
+      "z_bottom_m": 0.915,
       "canister_radius_m": 0.032,
       "shaft_radius_m": 0.018,
-      "shaft_length_m": 0.038,
-      "bracket_rail_x_m": 0.467,
-      "bracket_z_m": 1.0095
+      "shaft_length_m": 0.08,
+      "min_canister_clear_mm": 15.0,
+      "min_striker_engagement_mm": 25.0
     }
   },
   "cv_and_clearance_gates": {

@@ -6,7 +6,7 @@ to STRATOS_MASTER.blend, verifies 3D static + 468 front / 392 rear moving cleara
 plus frame cutaway clearances, and renders inspection views.
 
 Usage:
-  blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P scripts/blender/packaging_freeze.py -- [--stage] [--render] [--out <dir>]
+  blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P scripts/blender/packaging_freeze.py -- [--stage-parents] [--render] [--out <dir>]
 """
 import bpy
 import bmesh
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts/automation"))
 from linkage import front, rear, heights, H, V, W, R, B, L, norm
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-STAGE = "--stage" in ARGS
+STAGE_PARENTS = "--stage-parents" in ARGS
 DO_RENDER = "--render" in ARGS
 OUT_DIR = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else (ROOT / "builds/packaging_freeze")
 if not OUT_DIR.is_absolute():
@@ -33,7 +33,7 @@ if not OUT_DIR.is_absolute():
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CFG = json.loads((ROOT / "engineering/chassis/packaging_freeze.json").read_text(encoding="utf-8"))
-MASTER_PATH = ROOT / ("builds/STRATOS_MASTER.blend" if STAGE else "blender/master/STRATOS_MASTER.blend")
+MASTER_PATH = ROOT / ("builds/STRATOS_MASTER.blend" if STAGE_PARENTS else "blender/master/STRATOS_MASTER.blend")
 
 
 def sha256_file(path: Path) -> str:
@@ -177,12 +177,12 @@ def build_parts(col, mats):
     to = st["tie_rod_outer_L"]
     kr = st["knuckle_arm_root_L"]
 
-    # 1. Steering rack housing + pinion boss (single aluminum body)
+    # 1. Steering rack housing + pinion boss (pinion starts cleanly at rack OD surface)
     bm = bmesh.new()
     add_cylinder_bm(bm, (-ri[0], rc[1], rc[2]), (ri[0], rc[1], rc[2]), st["rack_radius_m"], 24)
-    # Pinion housing angled slightly toward steering column (+Y, +Z)
-    p0 = Vector((st["pinion_x_m"], rc[1], rc[2]))
-    p1 = p0 + Vector((0.025, 0.055, 0.075)).normalized() * st["pinion_length_m"]
+    pin_dir = Vector((0.025, 0.055, 0.075)).normalized()
+    p0 = Vector((st["pinion_x_m"], rc[1], rc[2])) + pin_dir * (st["rack_radius_m"] * 0.85)
+    p1 = p0 + pin_dir * st["pinion_length_m"]
     add_cylinder_bm(bm, p0, p1, st["pinion_radius_m"], 20)
     parts.append(create_part(col, "stratos_steering_rack", bm, mats["billet"], "aluminum", set(), "rack_housing"))
 
@@ -259,7 +259,9 @@ def build_parts(col, mats):
         parts.append(create_part(col, f"stratos_exhaust_pipe_{tag}", bm, mats["exhaust"], "stainless", set(), "exhaust_tube"))
 
         bm = bmesh.new()
-        add_cylinder_bm(bm, (sign * 0.044, 3.124, 1.155), (sign * 0.044, 3.124, 1.507), 0.008, 12)
+        hp = ex["hanger_pipe_L"]
+        hf = ex["hanger_frame_L"]
+        add_cylinder_bm(bm, (sign * hp[0], hp[1], hp[2]), (sign * hf[0], hf[1], hf[2]), ex["hanger_radius_m"], 12)
         parts.append(create_part(col, f"stratos_exhaust_hanger_{tag}", bm, mats["steel"], "steel", {"Bulkhead.006"}, "solid"))
 
     # 6. Front & Rear 2.5" Hydraulic Bump-Stop Canisters + Frame Clamps
@@ -274,7 +276,7 @@ def build_parts(col, mats):
                 bm = bmesh.new()
                 x0, x1 = sign * spec["bracket_rail_x_m"], sign * spec["x_m"]
                 add_box_bm(bm, (0.5 * (x0 + x1), spec["y_m"], spec["bracket_z_m"]), (abs(x1 - x0) + 0.012, 0.056, 0.068))
-                parts.append(create_part(col, f"stratos_bumpstop_mount_{end}_{tag}", bm, mats["steel"], "steel", {"Main longeron", "Main longeron.001"}, "solid"))
+                parts.append(create_part(col, f"stratos_bumpstop_mount_{end}_{tag}", bm, mats["steel"], "steel", {"Main longeron", "Main longeron.001", "Pickup bridge.001", "Pickup bridge.003"}, "solid"))
 
     return parts
 
@@ -423,6 +425,38 @@ def run_clearances(sc, dg, freeze_parts):
             unintended_overlaps[o.name] = sorted(bad)
         min_non_mate_gaps[o.name] = dict(mm=round(best_gap[0] * 1000.0, 2), nearest=best_gap[1])
 
+    # 1b. Verify internal freeze-part-to-freeze-part connectivity (zero floating components!)
+    expected_internal_pairs = [
+        ("stratos_rack_pedestal_L", "stratos_steering_rack"),
+        ("stratos_rack_pedestal_R", "stratos_steering_rack"),
+        ("stratos_rack_brace_L", "stratos_rack_pedestal_L"),
+        ("stratos_rack_brace_R", "stratos_rack_pedestal_R"),
+        ("stratos_rack_boot_L", "stratos_steering_rack"),
+        ("stratos_rack_boot_R", "stratos_steering_rack"),
+        ("stratos_rack_boot_L", "stratos_tie_rod_L"),
+        ("stratos_rack_boot_R", "stratos_tie_rod_R"),
+        ("stratos_tie_rod_L", "stratos_steering_arm_L"),
+        ("stratos_tie_rod_R", "stratos_steering_arm_R"),
+        ("stratos_rad_cradle_strut_L", "stratos_rad_cradle_beam"),
+        ("stratos_rad_cradle_strut_R", "stratos_rad_cradle_beam"),
+        ("stratos_rad_pad_L", "stratos_rad_cradle_beam"),
+        ("stratos_rad_pad_R", "stratos_rad_cradle_beam"),
+        ("stratos_exhaust_pipe_L", "stratos_exhaust_flange_L"),
+        ("stratos_exhaust_pipe_R", "stratos_exhaust_flange_R"),
+        ("stratos_exhaust_pipe_L", "stratos_exhaust_hanger_L"),
+        ("stratos_exhaust_pipe_R", "stratos_exhaust_hanger_R"),
+        ("stratos_bumpstop_front_L", "stratos_bumpstop_mount_front_L"),
+        ("stratos_bumpstop_front_R", "stratos_bumpstop_mount_front_R"),
+    ]
+    internal_mates = {}
+    missing_internal = []
+    for a_name, b_name in expected_internal_pairs:
+        connected = bool(freeze_trees[a_name][1].overlap(freeze_trees[b_name][1]))
+        internal_mates[f"{a_name} / {b_name}"] = connected
+        if not connected:
+            missing_internal.append(f"{a_name} / {b_name}")
+    assert not missing_internal, f"Disconnected freeze hardware pairs: {missing_internal}"
+
     # 2. Moving tie-rod sweep across ALL 468 front poses (26 heights x 9 steer x 2 sides)
     st = CFG["steering"]
     f = H["front"]
@@ -481,13 +515,42 @@ def run_clearances(sc, dg, freeze_parts):
                     if d < min_tr_static[0]:
                         min_tr_static = (d, mname, f"side={sign:+},dz={dz*1000:.0f}mm,steer={steer:+.0f}deg")
 
-    # 3. Moving rear axle / final drive / links / prop sweep across ALL 392 rear poses against twin exhaust & rear bump stops
+    # 3. Moving front & rear bump-stop engagement + rear axle/exhaust sweep across ALL 392 rear poses
     bs = CFG["bump_stops"]
+    # Front bump-stop check against moving upper_B arm across full travel dz in [-260, +240] mm:
+    fb = bs["front"]
+    u_rad = 0.026
+    fb_can_min = (1e9, None)
+    fb_ride_tip_gap = None
+    fb_max_engagement = -1e9
+    for dz in heights("front", 0.02):
+        a = front(dz, 0.0)
+        # Reconstruct upper_B path points at this dz
+        u_path = [np.array(f["upperB"], float)]
+        for ux, uy, uz in f["upperBends"]:
+            u_path.append(np.array(f["upperB"], float) + a["arms"][1] @ (np.array([ux, uy, uz], float) - np.array(f["upperB"], float)))
+        u_path.append(a["hi"])
+        # Sample along segment 0->1 (spans X=0.321..0.525 right under canister at X=0.500, Y=0.192)
+        seg_pts = np.linspace(u_path[0], u_path[1], 81)
+        idx = int(np.argmin(np.abs(seg_pts[:, 0] - fb["x_m"])))
+        arm_pt = seg_pts[idx]
+        arm_top_z = float(arm_pt[2] + u_rad)
+        can_gap_mm = (fb["z_bottom_m"] - arm_top_z) * 1000.0
+        if can_gap_mm < fb_can_min[0]:
+            fb_can_min = (can_gap_mm, f"dz={dz*1000:.0f}mm")
+        tip_z = fb["z_bottom_m"] - fb["shaft_length_m"]
+        if abs(dz) < 1e-6:
+            fb_ride_tip_gap = round((tip_z - arm_top_z) * 1000.0, 2)
+        fb_max_engagement = max(fb_max_engagement, (arm_top_z - tip_z) * 1000.0)
+    assert fb_can_min[0] >= fb["min_canister_clear_mm"], f"Front bump canister too close: {fb_can_min}"
+    assert fb_max_engagement >= fb["min_striker_engagement_mm"], f"Front bump striker engagement too small: {fb_max_engagement}"
+
     exh_trees = [(n, freeze_trees[n][0], freeze_trees[n][1]) for n in ("stratos_exhaust_pipe_L", "stratos_exhaust_pipe_R", "stratos_exhaust_hanger_L", "stratos_exhaust_hanger_R")]
-    rbump_trees = [(n, freeze_trees[n][0], freeze_trees[n][1]) for n in ("stratos_bumpstop_rear_L", "stratos_bumpstop_rear_R")]
     rear_exh_overlaps = []
     min_axle_to_exh = (1e9, None, None)
     min_axle_to_rbump_canister = (1e9, None)
+    rb_max_engagement = -1e9
+    rb_ride_tip_gap = None
     rear_poses = 0
     dzs = heights("rear", 0.05)
     for left_dz in dzs:
@@ -505,15 +568,58 @@ def run_clearances(sc, dg, freeze_parts):
                     d = min(etree.find_nearest(pt)[3] for pt in pts_ax) - rad
                     if d < min_axle_to_exh[0]:
                         min_axle_to_exh = (d, f"{part_label} / {ename}", f"L={left_dz*1000:.0f},R={right_dz*1000:.0f}")
-                # Check canister body Z clearance (above striker tip) at full bump
                 if part_label == "Axle tube":
-                    # Axle tube top at X=±0.467
+                    rb = bs["rear"]
+                    tip_z = rb["z_bottom_m"] - rb["shaft_length_m"]
                     for sign in (-1, 1):
-                        pt_x = c + M @ np.array([sign * bs["rear"]["x_m"], 0, 0])
-                        can_bot = bs["rear"]["z_bottom_m"]
-                        gap_can = (can_bot - (pt_x[2] + rad)) * 1000.0
+                        pt_x = c + M @ np.array([sign * rb["x_m"], 0, 0])
+                        tube_top_z = float(pt_x[2] + rad)
+                        gap_can = (rb["z_bottom_m"] - tube_top_z) * 1000.0
                         if gap_can < min_axle_to_rbump_canister[0]:
                             min_axle_to_rbump_canister = (gap_can, f"L={left_dz*1000:.0f},R={right_dz*1000:.0f}")
+                        rb_max_engagement = max(rb_max_engagement, (tube_top_z - tip_z) * 1000.0)
+                        if abs(left_dz) < 1e-6 and abs(right_dz) < 1e-6 and sign > 0:
+                            rb_ride_tip_gap = round((tip_z - tube_top_z) * 1000.0, 2)
+    assert min_axle_to_rbump_canister[0] >= bs["rear"]["min_canister_clear_mm"], min_axle_to_rbump_canister
+    assert rb_max_engagement >= bs["rear"]["min_striker_engagement_mm"], rb_max_engagement
+
+    # 3b. Persist critical front tire-to-body and arm-to-casing sub-clearances directly in JSON
+    def cyl_dist(points, center, axis, width=B, radius=R):
+        p = points - center
+        d = p @ axis
+        dr = norm(p - d[:, None] * axis, axis=1) - radius
+        dx = np.abs(d) - width
+        return np.hypot(np.maximum(dr, 0.0), np.maximum(dx, 0.0)) + np.minimum(np.maximum(dx, dr), 0.0)
+
+    a_bump_l = front(0.24, -32.0)
+    c_b = a_bump_l["c"] * np.array([-1.0, 1.0, 1.0])
+    ax_b = a_bump_l["M"][:, 0] * np.array([-1.0, 1.0, 1.0])
+    front_body_breakdown = {}
+    for bname in ("Wheel tub", "Basalt wheel eyebrow", "Front clamshell"):
+        if bname in master_trees:
+            pts = master_trees[bname][0]
+            sub = pts[(np.abs(pts[:, 1]) < 0.83) & (pts[:, 0] * (-1.0) > 0.48)]
+            if len(sub):
+                front_body_breakdown[bname] = round(float(np.min(cyl_dist(sub, c_b, ax_b))) * 1000.0, 3)
+
+    a_droop_l = front(-0.26, -32.0)
+    c_d = a_droop_l["c"] * np.array([-1.0, 1.0, 1.0])
+    ax_d = a_droop_l["M"][:, 0] * np.array([-1.0, 1.0, 1.0])
+    front_arm_breakdown = {}
+    s81 = np.linspace(0.0, 1.0, 81)[:, None]
+    for k, ball, arad in (("lower", a_droop_l["lo"], 0.038), ("upper", a_droop_l["hi"], 0.026)):
+        for side_k in ("A", "B"):
+            path = [np.array(f[k + side_k], float)]
+            if k == "upper":
+                for ux, uy, uz in f["upperBends"]:
+                    pt = np.array([ux, -uy if side_k == "A" else uy, uz], float)
+                    path.append(np.array(f[k + side_k], float) + a_droop_l["arms"][1] @ (pt - np.array(f[k + side_k], float)))
+            path.append(ball)
+            pts = np.concatenate([(1.0 - s81) * q + s81 * u for q, u in zip(path, path[1:])]) * np.array([-1.0, 1.0, 1.0])
+            delta = pts - c_d
+            radial = norm(delta - (delta @ ax_d)[:, None] * ax_d, axis=1)
+            gap = np.maximum(cyl_dist(pts, c_d, ax_d), V["wheel"]["bead"] / 2.0 - radial) - arad
+            front_arm_breakdown[f"{k}_{side_k}"] = round(float(np.min(gap)) * 1000.0, 3)
 
     # 4. Synthetic intrusion negative control (shift rack +50 mm into Front prop and assert BVH catches it!)
     p_bad_0 = np.array([-0.2814, 0.375, 0.555])
@@ -546,7 +652,10 @@ def run_clearances(sc, dg, freeze_parts):
         screened_master_objects=len(master_trees),
         unintended_overlaps=unintended_overlaps,
         confirmed_mates=confirmed_mates,
+        freeze_internal_mates=internal_mates,
         min_non_mate_gaps_mm=min_non_mate_gaps,
+        front_tire_body_breakdown_mm=front_body_breakdown,
+        front_arm_casing_breakdown_mm=front_arm_breakdown,
         steering_sweep=dict(
             front_poses=front_poses,
             overlaps=tr_overlaps,
@@ -554,6 +663,14 @@ def run_clearances(sc, dg, freeze_parts):
             max_combined_travel_lock_rack_shift_mm=round(max_rack_stroke * 1000.0, 2),
             min_static_clearance=dict(mm=round(min_tr_static[0] * 1000.0, 2), obstacle=min_tr_static[1], case=min_tr_static[2]),
             min_moving_clearance=dict(mm=round(min_tr_moving[0] * 1000.0, 2), obstacle=min_tr_moving[1], case=min_tr_moving[2]),
+        ),
+        bump_stop_sweep=dict(
+            front_canister_min_clear_mm=dict(mm=round(fb_can_min[0], 2), case=fb_can_min[1]),
+            front_ride_tip_gap_mm=fb_ride_tip_gap,
+            front_full_bump_striker_engagement_mm=round(fb_max_engagement, 2),
+            rear_canister_min_clear_mm=dict(mm=round(min_axle_to_rbump_canister[0], 2), case=min_axle_to_rbump_canister[1]),
+            rear_ride_tip_gap_mm=rb_ride_tip_gap,
+            rear_full_bump_striker_engagement_mm=round(rb_max_engagement, 2),
         ),
         rear_sweep=dict(
             rear_poses=rear_poses,
@@ -588,8 +705,8 @@ def render_views(sc, freeze_parts, out_dir: Path):
     views = [
         # (name, target, offset, lens, w, h, mode, raking)
         ("hero_cutaway", (0.0, 1.55, 0.90), (4.8, -3.4, 2.3), 42, 1200, 800, "cutaway", False),
-        ("front_steering", (0.05, 0.22, 0.56), (1.45, 0.95, 0.72), 38, 1200, 800, "front_bay", False),
-        ("front_raking", (0.05, 0.22, 0.56), (1.45, 0.95, 0.72), 38, 1200, 800, "front_bay", True),
+        ("front_steering", (0.08, 0.30, 0.50), (0.92, 1.28, 0.62), 34, 1200, 800, "front_bay", False),
+        ("front_raking", (0.08, 0.30, 0.50), (0.92, 1.28, 0.62), 34, 1200, 800, "front_bay", True),
         ("rear_exhaust", (0.0, 3.25, 1.05), (1.65, 2.25, 0.95), 42, 1200, 800, "rear_bay", False),
         ("rear_raking", (0.0, 3.25, 1.05), (1.65, 2.25, 0.95), 42, 1200, 800, "rear_bay", True),
         ("side_cutaway", (0.0, 1.65, 0.98), (7.5, 0.0, 0.0), 50, 1280, 640, "ortho_side", False),
@@ -624,17 +741,21 @@ def render_views(sc, freeze_parts, out_dir: Path):
                     hide |= o.name.startswith(("FL  ", "RL  ", "ReserveL"))
                 o.hide_render = hide
             elif mode == "front_bay":
-                hide = grp in (30, 31, 32, 33, 34, 35, 11, 23) or o.name.startswith(("FL  ", "RL  ", "RR  "))
+                # Hide shell, cockpit floor/tunnel, fuel cell, and foreground A-pillar so the entire rear-steer rack, pedestals, braces, boots, tie rods, and Front prop corridor render unobstructed
+                hide = (
+                    grp in (30, 31, 32, 33, 34, 35, 11, 23, 25)
+                    or o.name.startswith(("FL  ", "RL  ", "RR  ", "Cockpit floor", "Driveline tunnel", "Occupant cell", "Front truss", "Rock slider", "Sill"))
+                )
                 o.hide_render = hide
             elif mode == "rear_bay":
                 hide = grp in (30, 31, 32, 33, 34, 35, 23) or o.name.startswith(("FL  ", "FR  ", "RL  "))
                 o.hide_render = hide
 
-        # Lighting control (standard studio vs alternate grazing/raking light)
+        # Lighting control (standard studio vs alternate grazing/raking light with strong directional contrast)
         if "Silk" in bpy.data.objects and "Rim" in bpy.data.objects and "Strip" in bpy.data.objects:
-            bpy.data.objects["Silk"].data.energy = 120 if raking else 595
-            bpy.data.objects["Rim"].data.energy = 1300 if raking else 580
-            bpy.data.objects["Strip"].data.size_y = 0.22 if raking else 1.1
+            bpy.data.objects["Silk"].data.energy = 60 if raking else 595
+            bpy.data.objects["Rim"].data.energy = 2100 if raking else 580
+            bpy.data.objects["Strip"].data.size_y = 0.16 if raking else 1.1
 
         t = Vector(target)
         cam_obj.location = t + Vector(offset)

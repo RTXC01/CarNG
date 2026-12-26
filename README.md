@@ -7,15 +7,15 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 Start with the [packaging freeze study](docs/PACKAGING_FREEZE.md), [freeze spec](engineering/chassis/packaging_freeze.json) and [calibrated summary](renders/packaging_freeze/summary.png). Install the [packaging freeze production hardware](blender/production/STRATOS_PACKAGING_FREEZE.blend) (or [editable source](blender/master/STRATOS_PACKAGING_FREEZE_SOURCE.blend)) alongside `STRATOS_MASTER.blend` (`e1eb1eba`), `STRATOS_CELL.blend`, and the frozen transfer-case assemblies.
 
-Rebuild and audit the Phase 03 Packaging Freeze hardware against the saved master with Blender 5.3.1, Windows Arial, Python 3.14 and `OPENBLAS_NUM_THREADS=1`:
+Rebuild and audit the Phase 03 Packaging Freeze hardware against the saved master on a clean checkout with Blender 5.3.1, Windows Arial, Python 3.14 and `OPENBLAS_NUM_THREADS=1`:
 
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS=1
-blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/packaging_freeze.py" -- --stage --render
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/packaging_freeze.py" -- --render
 Get-Content builds/packaging_freeze/run.log
 py scripts/automation/packaging_freeze_audit.py --write --stage
 py scripts/automation/packaging_freeze_overlay.py --stage
-py scripts/automation/packaging_freeze_audit.py --compare
+py scripts/automation/packaging_freeze_audit.py --stage --compare
 py -m unittest tests/test_packaging_freeze.py -v
 ~~~
 
@@ -199,6 +199,10 @@ blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scr
 Get-Content builds/cover_ribs/run.log -Tail 10
 python scripts/automation/cover_ribs_load.py --stage --stage-parents
 python scripts/automation/cover_ribs_overlay.py
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/packaging_freeze.py" -- --stage-parents --render
+Get-Content builds/packaging_freeze/run.log
+python scripts/automation/packaging_freeze_audit.py --write --stage --stage-parents
+python scripts/automation/packaging_freeze_overlay.py --stage
 python scripts/automation/evidence.py --stage
 ~~~
 

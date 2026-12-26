@@ -1,8 +1,8 @@
 """Phase 03 Packaging Freeze: independent CV, steering, clearance, and JBeam mass-ledger audit.
 
 Usage:
-  py scripts/automation/packaging_freeze_audit.py --write [--stage]
-  py scripts/automation/packaging_freeze_audit.py [--stage] [--compare]
+  py scripts/automation/packaging_freeze_audit.py --write [--stage] [--stage-parents]
+  py scripts/automation/packaging_freeze_audit.py [--stage] [--stage-parents] [--compare]
 """
 from pathlib import Path
 import hashlib
@@ -297,7 +297,7 @@ def compute_mass_ledger(cfg, blockout, freeze_mesh):
             right_kg=round(right_kg, 2),
             left_pct=round(100.0 * left_kg / tot, 2),
             right_pct=round(100.0 * right_kg / tot, 2),
-            inertia_kg_m2=dict(roll_Iyy=round(I_roll, 1), pitch_Ixx=round(I_pitch, 1), yaw_Izz=round(I_yaw, 1)),
+            lumped_paired_x_inertia_estimate_kg_m2=dict(roll_Iyy=round(I_roll, 1), pitch_Ixx=round(I_pitch, 1), yaw_Izz=round(I_yaw, 1)),
         )
 
     curb = summarize(line_items)
@@ -349,7 +349,7 @@ def compute_mass_ledger(cfg, blockout, freeze_mesh):
     group_sum = sum(g["mass_kg"] for g in jbeam_groups.values())
     assert abs(group_sum - curb["total_kg"]) < 0.06, (group_sum, curb["total_kg"])
 
-    # Verify freeze CAD hardware masses stay within their budgeted groups (no double-counting!)
+    # Verify ALL 4 freeze CAD hardware sub-categories stay within their budgeted JBeam groups (no double-counting!)
     cad_by_sub = {
         "steering_hardware_kg": round(sum(v["mass_kg"] for k, v in freeze_mesh["parts"].items() if any(t in k for t in ("rack", "tie_rod", "steering_arm"))), 4),
         "frame_and_rad_mounts_kg": round(sum(v["mass_kg"] for k, v in freeze_mesh["parts"].items() if any(t in k for t in ("tower_brace", "rad_"))), 4),
@@ -358,6 +358,8 @@ def compute_mass_ledger(cfg, blockout, freeze_mesh):
     }
     assert cad_by_sub["steering_hardware_kg"] < jbeam_groups["stratos_steering"]["mass_kg"]
     assert cad_by_sub["exhaust_hardware_kg"] < jbeam_groups["stratos_exhaust"]["mass_kg"]
+    assert cad_by_sub["frame_and_rad_mounts_kg"] < jbeam_groups["stratos_frame"]["mass_kg"]
+    assert cad_by_sub["bumpstop_hardware_kg"] < (jbeam_groups["stratos_suspension_F"]["mass_kg"] + jbeam_groups["stratos_suspension_R"]["mass_kg"])
 
     tt2_kg = round(float(tt2["measurement"]["mass"]), 2)
     return dict(
@@ -392,9 +394,11 @@ def compute_mass_ledger(cfg, blockout, freeze_mesh):
     )
 
 
-def build_report(stage=False):
+def build_report(stage=False, stage_parents=None):
+    if stage_parents is None:
+        stage_parents = stage
     cfg = load_json("engineering/chassis/packaging_freeze.json")
-    blockout = load_json("builds/check.json" if stage else "tests/validation/blockout.json")
+    blockout = load_json("builds/check.json" if stage_parents else "tests/validation/blockout.json")
     rear_shaft = load_json("tests/validation/rear_shaft.json")
     mesh_path = "builds/packaging_freeze/packaging_freeze_mesh.json" if stage else "tests/validation/packaging_freeze_mesh.json"
     freeze_mesh = load_json(mesh_path)
@@ -402,7 +406,7 @@ def build_report(stage=False):
     parent_digests = {}
     for k, rel in cfg["frozen_parents"].items():
         use_rel = rel
-        if stage and rel == "blender/master/STRATOS_MASTER.blend":
+        if stage_parents and rel == "blender/master/STRATOS_MASTER.blend":
             use_rel = "builds/STRATOS_MASTER.blend"
         parent_digests[k] = {"path": rel, "sha256": sha(use_rel)}
 
@@ -411,6 +415,15 @@ def build_report(stage=False):
     assert not freeze_mesh["clearances"]["steering_sweep"]["overlaps"], freeze_mesh["clearances"]["steering_sweep"]["overlaps"]
     assert not freeze_mesh["clearances"]["rear_sweep"]["exhaust_overlaps"], freeze_mesh["clearances"]["rear_sweep"]["exhaust_overlaps"]
     assert freeze_mesh["clearances"]["synthetic_intrusion_detected"] is True
+    # Verify all internal freeze-part-to-freeze-part attachments (zero floating hardware)
+    int_mates = freeze_mesh["clearances"]["freeze_internal_mates"]
+    assert len(int_mates) == 20 and all(int_mates.values()), f"Disconnected freeze hardware: {[k for k, v in int_mates.items() if not v]}"
+    # Verify front & rear bump-stop canister clearances and full-bump striker engagements
+    bss = freeze_mesh["clearances"]["bump_stop_sweep"]
+    assert bss["front_canister_min_clear_mm"]["mm"] >= cfg["bump_stops"]["front"]["min_canister_clear_mm"]
+    assert bss["front_full_bump_striker_engagement_mm"] >= cfg["bump_stops"]["front"]["min_striker_engagement_mm"]
+    assert bss["rear_canister_min_clear_mm"]["mm"] >= cfg["bump_stops"]["rear"]["min_canister_clear_mm"]
+    assert bss["rear_full_bump_striker_engagement_mm"] >= cfg["bump_stops"]["rear"]["min_striker_engagement_mm"]
 
     # Verify clearance gates on master + freeze hardware
     gates = cfg["cv_and_clearance_gates"]
@@ -450,7 +463,9 @@ def build_report(stage=False):
         master_rear_poses=blockout["motion"]["counts"]["rear"],
         master_surface_overlaps=len(blockout["motion"]["surface_overlaps"]),
         front_tire_to_body_mm=sc["front_tire_to_body_vertices"],
+        front_tire_body_breakdown_mm=freeze_mesh["clearances"]["front_tire_body_breakdown_mm"],
         front_arms_to_casing_mm=sc["front_arms_to_casing"],
+        front_arm_casing_breakdown_mm=freeze_mesh["clearances"]["front_arm_casing_breakdown_mm"],
         rear_tire_to_body_mm=sc["rear_tire_to_body_vertices"],
         front_damper_to_rail_mm=sc["front_damper_to_rail"],
         rear_damper_to_rail_mm=sc["rear_damper_to_rail"],
@@ -458,9 +473,11 @@ def build_report(stage=False):
         rear_shaft_to_sump_mm=sc["shaft_to_sump"],
         steering_tie_rod_static_mm=freeze_mesh["clearances"]["steering_sweep"]["min_static_clearance"],
         steering_tie_rod_moving_mm=freeze_mesh["clearances"]["steering_sweep"]["min_moving_clearance"],
+        bump_stop_sweep=freeze_mesh["clearances"]["bump_stop_sweep"],
         rear_axle_to_exhaust_mm=freeze_mesh["clearances"]["rear_sweep"]["min_axle_to_exhaust"],
         rear_axle_to_bumpstop_canister_mm=freeze_mesh["clearances"]["rear_sweep"]["min_axle_to_bumpstop_canister_mm"],
         cutaway_clearances_mm=freeze_mesh["clearances"]["cutaway_clearances_mm"],
+        freeze_internal_mates_verified=len(freeze_mesh["clearances"]["freeze_internal_mates"]),
         frame_segments=blockout["architecture"]["frame_stock"]["segments"],
         frame_length_m=blockout["architecture"]["frame_stock"]["length_m"],
         required_support_contacts_verified=len(blockout["architecture"]["connections"]),
@@ -493,8 +510,10 @@ def build_report(stage=False):
     )
 
 
-def audit(stage=False, parent=None):
+def audit(stage=False, parent=None, stage_parents=None):
     """Verify packaging freeze assets, JSON reports, and renders for evidence.py."""
+    if stage_parents is None:
+        stage_parents = stage
     mesh_rel = "builds/packaging_freeze/packaging_freeze_mesh.json" if stage else "tests/validation/packaging_freeze_mesh.json"
     rep_rel = "builds/packaging_freeze/packaging_freeze.json" if stage else "tests/validation/packaging_freeze.json"
     src_rel = "builds/packaging_freeze/STRATOS_PACKAGING_FREEZE_SOURCE.blend" if stage else "blender/master/STRATOS_PACKAGING_FREEZE_SOURCE.blend"
@@ -503,7 +522,7 @@ def audit(stage=False, parent=None):
 
     mesh = load_json(mesh_rel)
     saved = load_json(rep_rel)
-    recomputed = build_report(stage=stage)
+    recomputed = build_report(stage=stage, stage_parents=stage_parents)
     assert saved == recomputed, "Saved packaging_freeze.json differs from live recomputation"
 
     assert mesh["source_blend_sha256"] == sha(src_rel), "Source blend SHA mismatch"
@@ -547,14 +566,17 @@ def compare_builds(stage_dir: Path, saved_render_dir: Path):
 
 if __name__ == "__main__":
     stage = "--stage" in sys.argv
+    stage_parents = "--stage-parents" in sys.argv
     if "--write" in sys.argv:
-        rep = build_report(stage=stage)
+        rep = build_report(stage=stage, stage_parents=stage_parents)
         dest = ROOT / ("builds/packaging_freeze/packaging_freeze.json" if stage else "tests/validation/packaging_freeze.json")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {dest.relative_to(ROOT)} | curb={rep['mass_ledger']['curb_reconciled']['total_kg']}kg | bump_steer={rep['steering']['max_abs_bump_steer_deg']}deg | ack={rep['steering']['full_lock_ackermann_pct']}%")
     elif "--compare" in sys.argv:
+        if stage:
+            audit(stage=True, stage_parents=stage_parents)
         compare_builds(ROOT / "builds/packaging_freeze", ROOT / "renders/packaging_freeze")
     else:
-        files = audit(stage=stage)
+        files = audit(stage=stage, stage_parents=stage_parents)
         print(f"Verified packaging_freeze ({len(files)} tracked artifacts).")
