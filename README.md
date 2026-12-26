@@ -5,7 +5,21 @@ Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.
 
 ## Phase 03
 
-Start with the [output-end collared rail (16-bolt perimeter)](docs/END_CLAMP.md) and [calibrated elevation summary](renders/end_clamp/fit.png). Add the [output-end rail production set](blender/production/STRATOS_END_CLAMP.blend) (or [editable source](blender/master/STRATOS_END_CLAMP_SOURCE.blend)) alongside the [stepped return production set](blender/production/STRATOS_RETURN.blend), [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
+Start with the [integral internal cover ribs and lower-corner gusset](docs/COVER_RIBS.md) and [calibrated elevation summary](renders/cover_ribs/fit.png). Add the [cover ribs production set](blender/production/STRATOS_COVER_RIBS.blend) (or [editable source](blender/master/STRATOS_COVER_RIBS_SOURCE.blend)) alongside the [output-end rail production set](blender/production/STRATOS_END_CLAMP.blend), [stepped return production set](blender/production/STRATOS_RETURN.blend), [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
+
+Rebuild the cover ribs and lower-corner gusset against the saved master, transfer, saddle, collar, lower-return and output-end rail assemblies with one BLAS thread, Blender 5.3.1, Windows Arial, Python 3.14 and the [local SciPy](docs/IDLER.md). Inspect all nine images before promotion.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/cover_ribs.py" -- --render
+Get-Content builds/cover_ribs/run.log -Tail 10
+python scripts/automation/cover_ribs_load.py --stage
+python scripts/automation/cover_ribs_overlay.py
+python scripts/automation/cover_ribs_audit.py --stage --compare
+python tests/test_cover_ribs.py -v
+~~~
+
+Also review the [output-end collared rail (16-bolt perimeter)](docs/END_CLAMP.md) and [calibrated elevation summary](renders/end_clamp/fit.png). Add the [output-end rail production set](blender/production/STRATOS_END_CLAMP.blend) (or [editable source](blender/master/STRATOS_END_CLAMP_SOURCE.blend)) alongside the [stepped return production set](blender/production/STRATOS_RETURN.blend), [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
 
 Rebuild the output-end collared rail against the saved master, transfer, saddle, collar and lower-return assemblies with one BLAS thread, Blender 5.3.1, Windows Arial, Python 3.14 and the [local SciPy](docs/IDLER.md). Inspect all nine images before promotion.
 
@@ -165,10 +179,14 @@ Get-Content builds/end_clamp/run.log -Tail 10
 blender-launcher.exe -b --factory-startup -t 3 --python-exit-code 1 -P "$PWD/scripts/blender/end_clamp_seats.py" -- --stage
 python scripts/automation/end_clamp_load.py --stage
 python scripts/automation/end_clamp_overlay.py
+blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/cover_ribs.py" -- --stage --render
+Get-Content builds/cover_ribs/run.log -Tail 10
+python scripts/automation/cover_ribs_load.py --stage
+python scripts/automation/cover_ribs_overlay.py
 python scripts/automation/evidence.py --stage
 ~~~
 
-As with the collar and return assemblies, `end_clamp.py --stage` binds to the staged parent `.blend` files under `builds/` and requires matching parent identities when refreshing the combined evidence manifest.
+As with the collar, return and end-clamp assemblies, `cover_ribs.py --stage` binds to the staged parent `.blend` files under `builds/` and requires matching parent identities when refreshing the combined evidence manifest.
 
 The staged audit also replays the 396 flange cases. After inspection promote both Blender files from builds/flange to the corresponding master and production directories, the ten PNG views and access.png to renders/flange and flange.json and flange_load.json to tests/validation. Promote service.json as tests/validation/flange_service.json. Preserve hand edits and check the ordinary audit and unit tests after promotion.
 
