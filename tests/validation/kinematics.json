@@ -2,10 +2,13 @@
   "phase": "04_kinematics",
   "status": "PHASE_04_KINEMATICS_COMPLETE_READY_FOR_PHASE_05_ROLLING_CHASSIS",
   "inputs": {
-    "engineering/suspension/kinematics.json": "787ff689bed56815ef0c0067a9bf36fe8f8ebf757cab3239f3eefc2000651663",
-    "scripts/automation/kinematics_audit.py": "adec92f0db3137fd1a8decb12cc103632aa20153df7b7379195034525e02ab49",
-    "scripts/blender/kinematics.py": "a42bb0c494a0c9f581cf3e3972447d2f3a2eaf01c9252bc518d13a893a20340f",
-    "kinematics_mesh.json": "defc016a76ccd0a937935b06258ca2addd1f50fff18f56e07c2e2f67ca30d7bc"
+    "engineering/suspension/kinematics.json": "d92958e867bf89b34687885f8cc45128e3da6483ed091ccfe44f18bf648de7ca",
+    "scripts/automation/kinematics_audit.py": "aba564f7ff9879f28d323e448e0a72fa8bff594a648d002283a3248857bee919",
+    "scripts/automation/kinematics_plots.py": "5305130680d3edd35ab9b32875172e17081f0f3407cb1817355baad536e53dbe",
+    "scripts/automation/linkage.py": "3d1b8c7924b555b4719fb9ae815e3247e503a4330bab23d02c3b1488e0c5cd0d",
+    "scripts/automation/contracts.py": "c1217c064ae04c09c2742862f60de6abd4ed7f4052c695640694d6f5ce87310d",
+    "scripts/blender/kinematics.py": "78e00ba6feca52e398b47bd96ba20d7db4033d76d443bc38fe201c9809e5ed8a",
+    "kinematics_mesh.json": "d092a198fa24bdaded21b660d7ce8de40f92ca4ab819b83f32c4eda5117349ae"
   },
   "frozen_parents": {
     "vehicle_spec": {
@@ -34,6 +37,8 @@
     "total_triangles": 1216,
     "total_vertices": 656,
     "total_mass_kg": 9.6042,
+    "front_hardware_mass_kg": 4.974,
+    "rear_hardware_mass_kg": 4.6302,
     "uv_layer": "Kinematics",
     "uv_coverage_pct": 47.9,
     "uv_out_of_bounds": 0
@@ -68,8 +73,12 @@
       "shock_stroke_total_mm": 253.96,
       "shock_stroke_to_strap_mm": 242.98,
       "roll_center_z_ride_mm": 88.9,
-      "roll_center_z_min_mm": 48.07,
-      "roll_center_z_max_mm": 154.16,
+      "roll_center_z_bump_mm": -191.93,
+      "roll_center_z_strap_droop_mm": 390.8,
+      "roll_center_z_hard_droop_mm": 414.16,
+      "roll_center_ground_crossing_dz_mm": 72.6,
+      "bump_striker_onset_dz_mm": 92.8,
+      "bump_striker_motion_ratio": 0.2908,
       "limit_strap_ride_mm": 615.1,
       "limit_strap_taut_240_mm": 722.09,
       "limit_strap_hard_260_mm": 731.39,
@@ -99,8 +108,14 @@
       "recommended_mech_trail_mm": 38.61,
       "recommended_outer_wheel_camber_at_full_lock_deg": -1.777,
       "recommended_inner_wheel_camber_at_full_lock_deg": 3.775,
-      "recommended_cv_outer_at_240_strap_deg": 39.216,
-      "recommended_cv_inner_at_240_strap_deg": 28.824,
+      "recommended_straight_bump_steer_max_deg": 0.0423,
+      "recommended_cv_outer_worst_at_240_strap_deg": 43.948,
+      "recommended_cv_outer_worst_at_240_steer_deg": -32.0,
+      "recommended_cv_inner_worst_at_240_strap_deg": 29.283,
+      "recommended_cv_outer_worst_at_260_hard_deg": 45.666,
+      "recommended_cv_outer_worst_at_260_steer_deg": -32.0,
+      "recommended_cv_inner_worst_at_260_hard_deg": 31.54,
+      "hard_droop_lock_mitigation": "At +5.5 deg caster, -32 deg outer CV reaches 43.95 deg (< 45 deg) at -240 mm strap droop and 45.67 deg at -260 mm hard droop; in Phase 05 JBeam trim steering lock by ~1.5 deg (to 30.5 deg) or stiffen limit-strap stretch (< 5 mm) when running +5.5 deg caster.",
       "note": "hardpoints.json stays SHA-256 frozen; apply +5.5 deg caster via Phase 05 JBeam upper-arm alignment variable for steering self-centering and negative outer-wheel camber gain under lock."
     },
     "heave_curve": [
@@ -113,7 +128,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 959.29,
         "motion_ratio": 0.5528,
-        "roll_center_z_mm": 154.16,
+        "roll_center_z_ground_mm": 414.16,
+        "roll_center_z_chassis_mm": 154.16,
         "limit_strap_len_mm": 731.39,
         "limit_strap_slack_mm": -9.3,
         "bump_striker_engagement_mm": -113.95,
@@ -133,7 +149,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 953.78,
         "motion_ratio": 0.5491,
-        "roll_center_z_mm": 152.62,
+        "roll_center_z_ground_mm": 402.62,
+        "roll_center_z_chassis_mm": 152.62,
         "limit_strap_len_mm": 726.73,
         "limit_strap_slack_mm": -4.64,
         "bump_striker_engagement_mm": -110.36,
@@ -153,7 +170,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 948.31,
         "motion_ratio": 0.5458,
-        "roll_center_z_mm": 150.8,
+        "roll_center_z_ground_mm": 390.8,
+        "roll_center_z_chassis_mm": 150.8,
         "limit_strap_len_mm": 722.09,
         "limit_strap_slack_mm": 0.0,
         "bump_striker_engagement_mm": -106.81,
@@ -173,7 +191,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 942.86,
         "motion_ratio": 0.5428,
-        "roll_center_z_mm": 148.76,
+        "roll_center_z_ground_mm": 378.76,
+        "roll_center_z_chassis_mm": 148.76,
         "limit_strap_len_mm": 717.47,
         "limit_strap_slack_mm": 4.61,
         "bump_striker_engagement_mm": -103.28,
@@ -193,7 +212,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 937.45,
         "motion_ratio": 0.5399,
-        "roll_center_z_mm": 146.55,
+        "roll_center_z_ground_mm": 366.55,
+        "roll_center_z_chassis_mm": 146.55,
         "limit_strap_len_mm": 712.88,
         "limit_strap_slack_mm": 9.21,
         "bump_striker_engagement_mm": -99.78,
@@ -213,7 +233,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 932.06,
         "motion_ratio": 0.5373,
-        "roll_center_z_mm": 144.2,
+        "roll_center_z_ground_mm": 354.2,
+        "roll_center_z_chassis_mm": 144.2,
         "limit_strap_len_mm": 708.31,
         "limit_strap_slack_mm": 13.78,
         "bump_striker_engagement_mm": -96.31,
@@ -233,7 +254,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 926.7,
         "motion_ratio": 0.5348,
-        "roll_center_z_mm": 141.74,
+        "roll_center_z_ground_mm": 341.74,
+        "roll_center_z_chassis_mm": 141.74,
         "limit_strap_len_mm": 703.76,
         "limit_strap_slack_mm": 18.33,
         "bump_striker_engagement_mm": -92.87,
@@ -253,7 +275,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 921.37,
         "motion_ratio": 0.5325,
-        "roll_center_z_mm": 139.19,
+        "roll_center_z_ground_mm": 329.19,
+        "roll_center_z_chassis_mm": 139.19,
         "limit_strap_len_mm": 699.22,
         "limit_strap_slack_mm": 22.87,
         "bump_striker_engagement_mm": -89.45,
@@ -273,7 +296,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 916.05,
         "motion_ratio": 0.5304,
-        "roll_center_z_mm": 136.58,
+        "roll_center_z_ground_mm": 316.58,
+        "roll_center_z_chassis_mm": 136.58,
         "limit_strap_len_mm": 694.7,
         "limit_strap_slack_mm": 27.39,
         "bump_striker_engagement_mm": -86.05,
@@ -293,7 +317,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 910.76,
         "motion_ratio": 0.5284,
-        "roll_center_z_mm": 133.91,
+        "roll_center_z_ground_mm": 303.91,
+        "roll_center_z_chassis_mm": 133.91,
         "limit_strap_len_mm": 690.2,
         "limit_strap_slack_mm": 31.89,
         "bump_striker_engagement_mm": -82.67,
@@ -313,7 +338,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 905.48,
         "motion_ratio": 0.5265,
-        "roll_center_z_mm": 131.22,
+        "roll_center_z_ground_mm": 291.22,
+        "roll_center_z_chassis_mm": 131.22,
         "limit_strap_len_mm": 685.7,
         "limit_strap_slack_mm": 36.38,
         "bump_striker_engagement_mm": -79.32,
@@ -333,7 +359,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 900.23,
         "motion_ratio": 0.5247,
-        "roll_center_z_mm": 128.49,
+        "roll_center_z_ground_mm": 278.49,
+        "roll_center_z_chassis_mm": 128.49,
         "limit_strap_len_mm": 681.22,
         "limit_strap_slack_mm": 40.86,
         "bump_striker_engagement_mm": -75.98,
@@ -353,7 +380,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 894.99,
         "motion_ratio": 0.523,
-        "roll_center_z_mm": 125.75,
+        "roll_center_z_ground_mm": 265.75,
+        "roll_center_z_chassis_mm": 125.75,
         "limit_strap_len_mm": 676.76,
         "limit_strap_slack_mm": 45.33,
         "bump_striker_engagement_mm": -72.66,
@@ -373,7 +401,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 889.77,
         "motion_ratio": 0.5214,
-        "roll_center_z_mm": 123.01,
+        "roll_center_z_ground_mm": 253.01,
+        "roll_center_z_chassis_mm": 123.01,
         "limit_strap_len_mm": 672.3,
         "limit_strap_slack_mm": 49.79,
         "bump_striker_engagement_mm": -69.37,
@@ -393,7 +422,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 884.56,
         "motion_ratio": 0.5198,
-        "roll_center_z_mm": 120.26,
+        "roll_center_z_ground_mm": 240.26,
+        "roll_center_z_chassis_mm": 120.26,
         "limit_strap_len_mm": 667.85,
         "limit_strap_slack_mm": 54.23,
         "bump_striker_engagement_mm": -66.09,
@@ -413,7 +443,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 879.37,
         "motion_ratio": 0.5184,
-        "roll_center_z_mm": 117.52,
+        "roll_center_z_ground_mm": 227.52,
+        "roll_center_z_chassis_mm": 117.52,
         "limit_strap_len_mm": 663.42,
         "limit_strap_slack_mm": 58.67,
         "bump_striker_engagement_mm": -62.82,
@@ -433,7 +464,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 874.2,
         "motion_ratio": 0.5169,
-        "roll_center_z_mm": 114.79,
+        "roll_center_z_ground_mm": 214.79,
+        "roll_center_z_chassis_mm": 114.79,
         "limit_strap_len_mm": 658.99,
         "limit_strap_slack_mm": 63.1,
         "bump_striker_engagement_mm": -59.58,
@@ -453,7 +485,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 869.03,
         "motion_ratio": 0.5156,
-        "roll_center_z_mm": 112.08,
+        "roll_center_z_ground_mm": 202.08,
+        "roll_center_z_chassis_mm": 112.08,
         "limit_strap_len_mm": 654.57,
         "limit_strap_slack_mm": 67.52,
         "bump_striker_engagement_mm": -56.35,
@@ -473,7 +506,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 863.88,
         "motion_ratio": 0.5143,
-        "roll_center_z_mm": 109.39,
+        "roll_center_z_ground_mm": 189.39,
+        "roll_center_z_chassis_mm": 109.39,
         "limit_strap_len_mm": 650.16,
         "limit_strap_slack_mm": 71.93,
         "bump_striker_engagement_mm": -53.14,
@@ -493,7 +527,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 858.75,
         "motion_ratio": 0.513,
-        "roll_center_z_mm": 106.72,
+        "roll_center_z_ground_mm": 176.72,
+        "roll_center_z_chassis_mm": 106.72,
         "limit_strap_len_mm": 645.75,
         "limit_strap_slack_mm": 76.33,
         "bump_striker_engagement_mm": -49.94,
@@ -513,7 +548,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 853.62,
         "motion_ratio": 0.5118,
-        "roll_center_z_mm": 104.07,
+        "roll_center_z_ground_mm": 164.07,
+        "roll_center_z_chassis_mm": 104.07,
         "limit_strap_len_mm": 641.36,
         "limit_strap_slack_mm": 80.73,
         "bump_striker_engagement_mm": -46.76,
@@ -533,7 +569,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 848.51,
         "motion_ratio": 0.5106,
-        "roll_center_z_mm": 101.46,
+        "roll_center_z_ground_mm": 151.46,
+        "roll_center_z_chassis_mm": 101.46,
         "limit_strap_len_mm": 636.96,
         "limit_strap_slack_mm": 85.12,
         "bump_striker_engagement_mm": -43.6,
@@ -553,7 +590,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 843.41,
         "motion_ratio": 0.5095,
-        "roll_center_z_mm": 98.87,
+        "roll_center_z_ground_mm": 138.87,
+        "roll_center_z_chassis_mm": 98.87,
         "limit_strap_len_mm": 632.58,
         "limit_strap_slack_mm": 89.51,
         "bump_striker_engagement_mm": -40.45,
@@ -573,7 +611,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 838.32,
         "motion_ratio": 0.5084,
-        "roll_center_z_mm": 96.32,
+        "roll_center_z_ground_mm": 126.32,
+        "roll_center_z_chassis_mm": 96.32,
         "limit_strap_len_mm": 628.2,
         "limit_strap_slack_mm": 93.89,
         "bump_striker_engagement_mm": -37.31,
@@ -593,7 +632,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 833.24,
         "motion_ratio": 0.5073,
-        "roll_center_z_mm": 93.81,
+        "roll_center_z_ground_mm": 113.81,
+        "roll_center_z_chassis_mm": 93.81,
         "limit_strap_len_mm": 623.83,
         "limit_strap_slack_mm": 98.26,
         "bump_striker_engagement_mm": -34.19,
@@ -613,7 +653,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 828.18,
         "motion_ratio": 0.5062,
-        "roll_center_z_mm": 91.34,
+        "roll_center_z_ground_mm": 101.34,
+        "roll_center_z_chassis_mm": 91.34,
         "limit_strap_len_mm": 619.46,
         "limit_strap_slack_mm": 102.62,
         "bump_striker_engagement_mm": -31.09,
@@ -633,7 +674,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 823.12,
         "motion_ratio": 0.5051,
-        "roll_center_z_mm": 88.9,
+        "roll_center_z_ground_mm": 88.9,
+        "roll_center_z_chassis_mm": 88.9,
         "limit_strap_len_mm": 615.1,
         "limit_strap_slack_mm": 106.99,
         "bump_striker_engagement_mm": -28.0,
@@ -653,7 +695,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 818.07,
         "motion_ratio": 0.504,
-        "roll_center_z_mm": 86.51,
+        "roll_center_z_ground_mm": 76.51,
+        "roll_center_z_chassis_mm": 86.51,
         "limit_strap_len_mm": 610.75,
         "limit_strap_slack_mm": 111.34,
         "bump_striker_engagement_mm": -24.92,
@@ -673,7 +716,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 813.04,
         "motion_ratio": 0.503,
-        "roll_center_z_mm": 84.16,
+        "roll_center_z_ground_mm": 64.16,
+        "roll_center_z_chassis_mm": 84.16,
         "limit_strap_len_mm": 606.39,
         "limit_strap_slack_mm": 115.69,
         "bump_striker_engagement_mm": -21.86,
@@ -693,7 +737,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 808.01,
         "motion_ratio": 0.5019,
-        "roll_center_z_mm": 81.86,
+        "roll_center_z_ground_mm": 51.86,
+        "roll_center_z_chassis_mm": 81.86,
         "limit_strap_len_mm": 602.05,
         "limit_strap_slack_mm": 120.04,
         "bump_striker_engagement_mm": -18.82,
@@ -713,7 +758,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 803.0,
         "motion_ratio": 0.5008,
-        "roll_center_z_mm": 79.6,
+        "roll_center_z_ground_mm": 39.6,
+        "roll_center_z_chassis_mm": 79.6,
         "limit_strap_len_mm": 597.71,
         "limit_strap_slack_mm": 124.38,
         "bump_striker_engagement_mm": -15.78,
@@ -733,7 +779,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 798.0,
         "motion_ratio": 0.4998,
-        "roll_center_z_mm": 77.4,
+        "roll_center_z_ground_mm": 27.4,
+        "roll_center_z_chassis_mm": 77.4,
         "limit_strap_len_mm": 593.37,
         "limit_strap_slack_mm": 128.72,
         "bump_striker_engagement_mm": -12.77,
@@ -753,7 +800,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 793.01,
         "motion_ratio": 0.4987,
-        "roll_center_z_mm": 75.25,
+        "roll_center_z_ground_mm": 15.25,
+        "roll_center_z_chassis_mm": 75.25,
         "limit_strap_len_mm": 589.04,
         "limit_strap_slack_mm": 133.05,
         "bump_striker_engagement_mm": -9.76,
@@ -773,7 +821,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 788.02,
         "motion_ratio": 0.4976,
-        "roll_center_z_mm": 73.15,
+        "roll_center_z_ground_mm": 3.15,
+        "roll_center_z_chassis_mm": 73.15,
         "limit_strap_len_mm": 584.71,
         "limit_strap_slack_mm": 137.37,
         "bump_striker_engagement_mm": -6.77,
@@ -793,7 +842,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 783.05,
         "motion_ratio": 0.4965,
-        "roll_center_z_mm": 71.1,
+        "roll_center_z_ground_mm": -8.9,
+        "roll_center_z_chassis_mm": 71.1,
         "limit_strap_len_mm": 580.39,
         "limit_strap_slack_mm": 141.7,
         "bump_striker_engagement_mm": -3.8,
@@ -813,7 +863,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 778.09,
         "motion_ratio": 0.4953,
-        "roll_center_z_mm": 69.11,
+        "roll_center_z_ground_mm": -20.89,
+        "roll_center_z_chassis_mm": 69.11,
         "limit_strap_len_mm": 576.08,
         "limit_strap_slack_mm": 146.01,
         "bump_striker_engagement_mm": -0.83,
@@ -833,7 +884,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 773.15,
         "motion_ratio": 0.4942,
-        "roll_center_z_mm": 67.19,
+        "roll_center_z_ground_mm": -32.81,
+        "roll_center_z_chassis_mm": 67.19,
         "limit_strap_len_mm": 571.77,
         "limit_strap_slack_mm": 150.32,
         "bump_striker_engagement_mm": 2.11,
@@ -853,7 +905,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 768.21,
         "motion_ratio": 0.493,
-        "roll_center_z_mm": 65.32,
+        "roll_center_z_ground_mm": -44.68,
+        "roll_center_z_chassis_mm": 65.32,
         "limit_strap_len_mm": 567.46,
         "limit_strap_slack_mm": 154.63,
         "bump_striker_engagement_mm": 5.05,
@@ -873,7 +926,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 763.29,
         "motion_ratio": 0.4917,
-        "roll_center_z_mm": 63.52,
+        "roll_center_z_ground_mm": -56.48,
+        "roll_center_z_chassis_mm": 63.52,
         "limit_strap_len_mm": 563.16,
         "limit_strap_slack_mm": 158.93,
         "bump_striker_engagement_mm": 7.96,
@@ -893,7 +947,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 758.38,
         "motion_ratio": 0.4905,
-        "roll_center_z_mm": 61.79,
+        "roll_center_z_ground_mm": -68.21,
+        "roll_center_z_chassis_mm": 61.79,
         "limit_strap_len_mm": 558.87,
         "limit_strap_slack_mm": 163.22,
         "bump_striker_engagement_mm": 10.87,
@@ -913,7 +968,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 753.48,
         "motion_ratio": 0.4892,
-        "roll_center_z_mm": 60.13,
+        "roll_center_z_ground_mm": -79.87,
+        "roll_center_z_chassis_mm": 60.13,
         "limit_strap_len_mm": 554.58,
         "limit_strap_slack_mm": 167.51,
         "bump_striker_engagement_mm": 13.75,
@@ -933,7 +989,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 748.59,
         "motion_ratio": 0.4878,
-        "roll_center_z_mm": 58.53,
+        "roll_center_z_ground_mm": -91.47,
+        "roll_center_z_chassis_mm": 58.53,
         "limit_strap_len_mm": 550.3,
         "limit_strap_slack_mm": 171.79,
         "bump_striker_engagement_mm": 16.63,
@@ -953,7 +1010,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 743.72,
         "motion_ratio": 0.4864,
-        "roll_center_z_mm": 57.02,
+        "roll_center_z_ground_mm": -102.98,
+        "roll_center_z_chassis_mm": 57.02,
         "limit_strap_len_mm": 546.03,
         "limit_strap_slack_mm": 176.06,
         "bump_striker_engagement_mm": 19.49,
@@ -973,7 +1031,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 738.87,
         "motion_ratio": 0.4849,
-        "roll_center_z_mm": 55.58,
+        "roll_center_z_ground_mm": -114.42,
+        "roll_center_z_chassis_mm": 55.58,
         "limit_strap_len_mm": 541.76,
         "limit_strap_slack_mm": 180.33,
         "bump_striker_engagement_mm": 22.33,
@@ -993,7 +1052,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 734.02,
         "motion_ratio": 0.4834,
-        "roll_center_z_mm": 54.23,
+        "roll_center_z_ground_mm": -125.77,
+        "roll_center_z_chassis_mm": 54.23,
         "limit_strap_len_mm": 537.5,
         "limit_strap_slack_mm": 184.59,
         "bump_striker_engagement_mm": 25.16,
@@ -1013,7 +1073,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 729.2,
         "motion_ratio": 0.4818,
-        "roll_center_z_mm": 52.96,
+        "roll_center_z_ground_mm": -137.04,
+        "roll_center_z_chassis_mm": 52.96,
         "limit_strap_len_mm": 533.25,
         "limit_strap_slack_mm": 188.84,
         "bump_striker_engagement_mm": 27.97,
@@ -1033,7 +1094,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 724.39,
         "motion_ratio": 0.4801,
-        "roll_center_z_mm": 51.79,
+        "roll_center_z_ground_mm": -148.21,
+        "roll_center_z_chassis_mm": 51.79,
         "limit_strap_len_mm": 529.01,
         "limit_strap_slack_mm": 193.08,
         "bump_striker_engagement_mm": 30.76,
@@ -1053,7 +1115,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 719.6,
         "motion_ratio": 0.4783,
-        "roll_center_z_mm": 50.71,
+        "roll_center_z_ground_mm": -159.29,
+        "roll_center_z_chassis_mm": 50.71,
         "limit_strap_len_mm": 524.78,
         "limit_strap_slack_mm": 197.31,
         "bump_striker_engagement_mm": 33.54,
@@ -1073,7 +1136,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 714.82,
         "motion_ratio": 0.4765,
-        "roll_center_z_mm": 49.72,
+        "roll_center_z_ground_mm": -170.28,
+        "roll_center_z_chassis_mm": 49.72,
         "limit_strap_len_mm": 520.56,
         "limit_strap_slack_mm": 201.53,
         "bump_striker_engagement_mm": 36.31,
@@ -1093,7 +1157,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 710.07,
         "motion_ratio": 0.4745,
-        "roll_center_z_mm": 48.84,
+        "roll_center_z_ground_mm": -181.16,
+        "roll_center_z_chassis_mm": 48.84,
         "limit_strap_len_mm": 516.35,
         "limit_strap_slack_mm": 205.74,
         "bump_striker_engagement_mm": 39.05,
@@ -1113,7 +1178,8 @@
         "wheelbase_delta_mm": 0.0,
         "shock_length_mm": 705.33,
         "motion_ratio": 0.4725,
-        "roll_center_z_mm": 48.07,
+        "roll_center_z_ground_mm": -191.93,
+        "roll_center_z_chassis_mm": 48.07,
         "limit_strap_len_mm": 512.15,
         "limit_strap_slack_mm": 209.94,
         "bump_striker_engagement_mm": 41.78,
@@ -1293,107 +1359,107 @@
         "curve": [
           {
             "dz_mm": -260,
-            "delta_steer_deg": -1.4561
+            "delta_toe_in_deg": 1.4561
           },
           {
             "dz_mm": -240,
-            "delta_steer_deg": -1.2617
+            "delta_toe_in_deg": 1.2617
           },
           {
             "dz_mm": -220,
-            "delta_steer_deg": -1.099
+            "delta_toe_in_deg": 1.099
           },
           {
             "dz_mm": -200,
-            "delta_steer_deg": -0.9595
+            "delta_toe_in_deg": 0.9595
           },
           {
             "dz_mm": -180,
-            "delta_steer_deg": -0.8373
+            "delta_toe_in_deg": 0.8373
           },
           {
             "dz_mm": -160,
-            "delta_steer_deg": -0.7277
+            "delta_toe_in_deg": 0.7277
           },
           {
             "dz_mm": -140,
-            "delta_steer_deg": -0.6273
+            "delta_toe_in_deg": 0.6273
           },
           {
             "dz_mm": -120,
-            "delta_steer_deg": -0.5333
+            "delta_toe_in_deg": 0.5333
           },
           {
             "dz_mm": -100,
-            "delta_steer_deg": -0.4434
+            "delta_toe_in_deg": 0.4434
           },
           {
             "dz_mm": -80,
-            "delta_steer_deg": -0.3559
+            "delta_toe_in_deg": 0.3559
           },
           {
             "dz_mm": -60,
-            "delta_steer_deg": -0.2691
+            "delta_toe_in_deg": 0.2691
           },
           {
             "dz_mm": -40,
-            "delta_steer_deg": -0.1816
+            "delta_toe_in_deg": 0.1816
           },
           {
             "dz_mm": -20,
-            "delta_steer_deg": -0.0923
+            "delta_toe_in_deg": 0.0923
           },
           {
             "dz_mm": 0,
-            "delta_steer_deg": 0.0
+            "delta_toe_in_deg": -0.0
           },
           {
             "dz_mm": 20,
-            "delta_steer_deg": 0.0963
+            "delta_toe_in_deg": -0.0963
           },
           {
             "dz_mm": 40,
-            "delta_steer_deg": 0.1976
+            "delta_toe_in_deg": -0.1976
           },
           {
             "dz_mm": 60,
-            "delta_steer_deg": 0.3049
+            "delta_toe_in_deg": -0.3049
           },
           {
             "dz_mm": 80,
-            "delta_steer_deg": 0.4191
+            "delta_toe_in_deg": -0.4191
           },
           {
             "dz_mm": 100,
-            "delta_steer_deg": 0.5414
+            "delta_toe_in_deg": -0.5414
           },
           {
             "dz_mm": 120,
-            "delta_steer_deg": 0.6726
+            "delta_toe_in_deg": -0.6726
           },
           {
             "dz_mm": 140,
-            "delta_steer_deg": 0.8139
+            "delta_toe_in_deg": -0.8139
           },
           {
             "dz_mm": 160,
-            "delta_steer_deg": 0.9664
+            "delta_toe_in_deg": -0.9664
           },
           {
             "dz_mm": 180,
-            "delta_steer_deg": 1.1314
+            "delta_toe_in_deg": -1.1314
           },
           {
             "dz_mm": 200,
-            "delta_steer_deg": 1.3102
+            "delta_toe_in_deg": -1.3102
           },
           {
             "dz_mm": 220,
-            "delta_steer_deg": 1.5043
+            "delta_toe_in_deg": -1.5043
           },
           {
             "dz_mm": 240,
-            "delta_steer_deg": 1.7153
+            "delta_toe_in_deg": -1.7153
           }
         ]
       },
@@ -1402,107 +1468,107 @@
         "curve": [
           {
             "dz_mm": -260,
-            "delta_steer_deg": -0.8111
+            "delta_toe_in_deg": 0.8111
           },
           {
             "dz_mm": -240,
-            "delta_steer_deg": -0.7056
+            "delta_toe_in_deg": 0.7056
           },
           {
             "dz_mm": -220,
-            "delta_steer_deg": -0.6169
+            "delta_toe_in_deg": 0.6169
           },
           {
             "dz_mm": -200,
-            "delta_steer_deg": -0.5404
+            "delta_toe_in_deg": 0.5404
           },
           {
             "dz_mm": -180,
-            "delta_steer_deg": -0.4728
+            "delta_toe_in_deg": 0.4728
           },
           {
             "dz_mm": -160,
-            "delta_steer_deg": -0.4119
+            "delta_toe_in_deg": 0.4119
           },
           {
             "dz_mm": -140,
-            "delta_steer_deg": -0.3556
+            "delta_toe_in_deg": 0.3556
           },
           {
             "dz_mm": -120,
-            "delta_steer_deg": -0.3026
+            "delta_toe_in_deg": 0.3026
           },
           {
             "dz_mm": -100,
-            "delta_steer_deg": -0.2517
+            "delta_toe_in_deg": 0.2517
           },
           {
             "dz_mm": -80,
-            "delta_steer_deg": -0.202
+            "delta_toe_in_deg": 0.202
           },
           {
             "dz_mm": -60,
-            "delta_steer_deg": -0.1526
+            "delta_toe_in_deg": 0.1526
           },
           {
             "dz_mm": -40,
-            "delta_steer_deg": -0.1029
+            "delta_toe_in_deg": 0.1029
           },
           {
             "dz_mm": -20,
-            "delta_steer_deg": -0.0522
+            "delta_toe_in_deg": 0.0522
           },
           {
             "dz_mm": 0,
-            "delta_steer_deg": -0.0
+            "delta_toe_in_deg": 0.0
           },
           {
             "dz_mm": 20,
-            "delta_steer_deg": 0.0542
+            "delta_toe_in_deg": -0.0542
           },
           {
             "dz_mm": 40,
-            "delta_steer_deg": 0.1109
+            "delta_toe_in_deg": -0.1109
           },
           {
             "dz_mm": 60,
-            "delta_steer_deg": 0.1707
+            "delta_toe_in_deg": -0.1707
           },
           {
             "dz_mm": 80,
-            "delta_steer_deg": 0.2339
+            "delta_toe_in_deg": -0.2339
           },
           {
             "dz_mm": 100,
-            "delta_steer_deg": 0.3011
+            "delta_toe_in_deg": -0.3011
           },
           {
             "dz_mm": 120,
-            "delta_steer_deg": 0.3728
+            "delta_toe_in_deg": -0.3728
           },
           {
             "dz_mm": 140,
-            "delta_steer_deg": 0.4494
+            "delta_toe_in_deg": -0.4494
           },
           {
             "dz_mm": 160,
-            "delta_steer_deg": 0.5316
+            "delta_toe_in_deg": -0.5316
           },
           {
             "dz_mm": 180,
-            "delta_steer_deg": 0.62
+            "delta_toe_in_deg": -0.62
           },
           {
             "dz_mm": 200,
-            "delta_steer_deg": 0.7151
+            "delta_toe_in_deg": -0.7151
           },
           {
             "dz_mm": 220,
-            "delta_steer_deg": 0.8177
+            "delta_toe_in_deg": -0.8177
           },
           {
             "dz_mm": 240,
-            "delta_steer_deg": 0.9286
+            "delta_toe_in_deg": -0.9286
           }
         ]
       },
@@ -1511,107 +1577,107 @@
         "curve": [
           {
             "dz_mm": -260,
-            "delta_steer_deg": 0.1578
+            "delta_toe_in_deg": -0.1578
           },
           {
             "dz_mm": -240,
-            "delta_steer_deg": 0.1155
+            "delta_toe_in_deg": -0.1155
           },
           {
             "dz_mm": -220,
-            "delta_steer_deg": 0.0816
+            "delta_toe_in_deg": -0.0816
           },
           {
             "dz_mm": -200,
-            "delta_steer_deg": 0.0544
+            "delta_toe_in_deg": -0.0544
           },
           {
             "dz_mm": -180,
-            "delta_steer_deg": 0.0329
+            "delta_toe_in_deg": -0.0329
           },
           {
             "dz_mm": -160,
-            "delta_steer_deg": 0.0162
+            "delta_toe_in_deg": -0.0162
           },
           {
             "dz_mm": -140,
-            "delta_steer_deg": 0.0037
+            "delta_toe_in_deg": -0.0037
           },
           {
             "dz_mm": -120,
-            "delta_steer_deg": -0.0051
+            "delta_toe_in_deg": 0.0051
           },
           {
             "dz_mm": -100,
-            "delta_steer_deg": -0.0107
+            "delta_toe_in_deg": 0.0107
           },
           {
             "dz_mm": -80,
-            "delta_steer_deg": -0.0134
+            "delta_toe_in_deg": 0.0134
           },
           {
             "dz_mm": -60,
-            "delta_steer_deg": -0.0135
+            "delta_toe_in_deg": 0.0135
           },
           {
             "dz_mm": -40,
-            "delta_steer_deg": -0.0111
+            "delta_toe_in_deg": 0.0111
           },
           {
             "dz_mm": -20,
-            "delta_steer_deg": -0.0066
+            "delta_toe_in_deg": 0.0066
           },
           {
             "dz_mm": 0,
-            "delta_steer_deg": 0.0
+            "delta_toe_in_deg": -0.0
           },
           {
             "dz_mm": 20,
-            "delta_steer_deg": 0.0085
+            "delta_toe_in_deg": -0.0085
           },
           {
             "dz_mm": 40,
-            "delta_steer_deg": 0.0188
+            "delta_toe_in_deg": -0.0188
           },
           {
             "dz_mm": 60,
-            "delta_steer_deg": 0.0308
+            "delta_toe_in_deg": -0.0308
           },
           {
             "dz_mm": 80,
-            "delta_steer_deg": 0.0444
+            "delta_toe_in_deg": -0.0444
           },
           {
             "dz_mm": 100,
-            "delta_steer_deg": 0.0596
+            "delta_toe_in_deg": -0.0596
           },
           {
             "dz_mm": 120,
-            "delta_steer_deg": 0.0762
+            "delta_toe_in_deg": -0.0762
           },
           {
             "dz_mm": 140,
-            "delta_steer_deg": 0.0942
+            "delta_toe_in_deg": -0.0942
           },
           {
             "dz_mm": 160,
-            "delta_steer_deg": 0.1134
+            "delta_toe_in_deg": -0.1134
           },
           {
             "dz_mm": 180,
-            "delta_steer_deg": 0.134
+            "delta_toe_in_deg": -0.134
           },
           {
             "dz_mm": 200,
-            "delta_steer_deg": 0.1557
+            "delta_toe_in_deg": -0.1557
           },
           {
             "dz_mm": 220,
-            "delta_steer_deg": 0.1785
+            "delta_toe_in_deg": -0.1785
           },
           {
             "dz_mm": 240,
-            "delta_steer_deg": 0.2022
+            "delta_toe_in_deg": -0.2022
           }
         ]
       },
@@ -1620,107 +1686,107 @@
         "curve": [
           {
             "dz_mm": -260,
-            "delta_steer_deg": 1.7764
+            "delta_toe_in_deg": -1.7764
           },
           {
             "dz_mm": -240,
-            "delta_steer_deg": 1.4625
+            "delta_toe_in_deg": -1.4625
           },
           {
             "dz_mm": -220,
-            "delta_steer_deg": 1.2072
+            "delta_toe_in_deg": -1.2072
           },
           {
             "dz_mm": -200,
-            "delta_steer_deg": 0.9962
+            "delta_toe_in_deg": -0.9962
           },
           {
             "dz_mm": -180,
-            "delta_steer_deg": 0.8196
+            "delta_toe_in_deg": -0.8196
           },
           {
             "dz_mm": -160,
-            "delta_steer_deg": 0.6702
+            "delta_toe_in_deg": -0.6702
           },
           {
             "dz_mm": -140,
-            "delta_steer_deg": 0.5425
+            "delta_toe_in_deg": -0.5425
           },
           {
             "dz_mm": -120,
-            "delta_steer_deg": 0.4326
+            "delta_toe_in_deg": -0.4326
           },
           {
             "dz_mm": -100,
-            "delta_steer_deg": 0.337
+            "delta_toe_in_deg": -0.337
           },
           {
             "dz_mm": -80,
-            "delta_steer_deg": 0.2533
+            "delta_toe_in_deg": -0.2533
           },
           {
             "dz_mm": -60,
-            "delta_steer_deg": 0.1793
+            "delta_toe_in_deg": -0.1793
           },
           {
             "dz_mm": -40,
-            "delta_steer_deg": 0.1134
+            "delta_toe_in_deg": -0.1134
           },
           {
             "dz_mm": -20,
-            "delta_steer_deg": 0.0541
+            "delta_toe_in_deg": -0.0541
           },
           {
             "dz_mm": 0,
-            "delta_steer_deg": 0.0
+            "delta_toe_in_deg": -0.0
           },
           {
             "dz_mm": 20,
-            "delta_steer_deg": -0.0499
+            "delta_toe_in_deg": 0.0499
           },
           {
             "dz_mm": 40,
-            "delta_steer_deg": -0.0966
+            "delta_toe_in_deg": 0.0966
           },
           {
             "dz_mm": 60,
-            "delta_steer_deg": -0.141
+            "delta_toe_in_deg": 0.141
           },
           {
             "dz_mm": 80,
-            "delta_steer_deg": -0.1839
+            "delta_toe_in_deg": 0.1839
           },
           {
             "dz_mm": 100,
-            "delta_steer_deg": -0.2263
+            "delta_toe_in_deg": 0.2263
           },
           {
             "dz_mm": 120,
-            "delta_steer_deg": -0.2689
+            "delta_toe_in_deg": 0.2689
           },
           {
             "dz_mm": 140,
-            "delta_steer_deg": -0.3125
+            "delta_toe_in_deg": 0.3125
           },
           {
             "dz_mm": 160,
-            "delta_steer_deg": -0.3579
+            "delta_toe_in_deg": 0.3579
           },
           {
             "dz_mm": 180,
-            "delta_steer_deg": -0.406
+            "delta_toe_in_deg": 0.406
           },
           {
             "dz_mm": 200,
-            "delta_steer_deg": -0.4578
+            "delta_toe_in_deg": 0.4578
           },
           {
             "dz_mm": 220,
-            "delta_steer_deg": -0.5141
+            "delta_toe_in_deg": 0.5141
           },
           {
             "dz_mm": 240,
-            "delta_steer_deg": -0.5761
+            "delta_toe_in_deg": 0.5761
           }
         ]
       },
@@ -1729,107 +1795,107 @@
         "curve": [
           {
             "dz_mm": -260,
-            "delta_steer_deg": 5.9594
+            "delta_toe_in_deg": -5.9594
           },
           {
             "dz_mm": -240,
-            "delta_steer_deg": 4.7475
+            "delta_toe_in_deg": -4.7475
           },
           {
             "dz_mm": -220,
-            "delta_steer_deg": 3.8321
+            "delta_toe_in_deg": -3.8321
           },
           {
             "dz_mm": -200,
-            "delta_steer_deg": 3.1132
+            "delta_toe_in_deg": -3.1132
           },
           {
             "dz_mm": -180,
-            "delta_steer_deg": 2.5332
+            "delta_toe_in_deg": -2.5332
           },
           {
             "dz_mm": -160,
-            "delta_steer_deg": 2.0552
+            "delta_toe_in_deg": -2.0552
           },
           {
             "dz_mm": -140,
-            "delta_steer_deg": 1.6547
+            "delta_toe_in_deg": -1.6547
           },
           {
             "dz_mm": -120,
-            "delta_steer_deg": 1.3143
+            "delta_toe_in_deg": -1.3143
           },
           {
             "dz_mm": -100,
-            "delta_steer_deg": 1.0215
+            "delta_toe_in_deg": -1.0215
           },
           {
             "dz_mm": -80,
-            "delta_steer_deg": 0.7667
+            "delta_toe_in_deg": -0.7667
           },
           {
             "dz_mm": -60,
-            "delta_steer_deg": 0.5424
+            "delta_toe_in_deg": -0.5424
           },
           {
             "dz_mm": -40,
-            "delta_steer_deg": 0.343
+            "delta_toe_in_deg": -0.343
           },
           {
             "dz_mm": -20,
-            "delta_steer_deg": 0.1635
+            "delta_toe_in_deg": -0.1635
           },
           {
             "dz_mm": 0,
-            "delta_steer_deg": -0.0
+            "delta_toe_in_deg": 0.0
           },
           {
             "dz_mm": 20,
-            "delta_steer_deg": -0.1507
+            "delta_toe_in_deg": 0.1507
           },
           {
             "dz_mm": 40,
-            "delta_steer_deg": -0.2917
+            "delta_toe_in_deg": 0.2917
           },
           {
             "dz_mm": 60,
-            "delta_steer_deg": -0.4254
+            "delta_toe_in_deg": 0.4254
           },
           {
             "dz_mm": 80,
-            "delta_steer_deg": -0.5543
+            "delta_toe_in_deg": 0.5543
           },
           {
             "dz_mm": 100,
-            "delta_steer_deg": -0.6805
+            "delta_toe_in_deg": 0.6805
           },
           {
             "dz_mm": 120,
-            "delta_steer_deg": -0.806
+            "delta_toe_in_deg": 0.806
           },
           {
             "dz_mm": 140,
-            "delta_steer_deg": -0.9331
+            "delta_toe_in_deg": 0.9331
           },
           {
             "dz_mm": 160,
-            "delta_steer_deg": -1.0637
+            "delta_toe_in_deg": 1.0637
           },
           {
             "dz_mm": 180,
-            "delta_steer_deg": -1.1998
+            "delta_toe_in_deg": 1.1998
           },
           {
             "dz_mm": 200,
-            "delta_steer_deg": -1.3438
+            "delta_toe_in_deg": 1.3438
           },
           {
             "dz_mm": 220,
-            "delta_steer_deg": -1.4977
+            "delta_toe_in_deg": 1.4977
           },
           {
             "dz_mm": 240,
-            "delta_steer_deg": -1.6642
+            "delta_toe_in_deg": 1.6642
           }
         ]
       }
@@ -1851,13 +1917,14 @@
       "motion_ratio_max": 0.8452,
       "shock_stroke_total_mm": 543.23,
       "anti_squat_ride_pct": 40.87,
-      "anti_squat_bump_pct": -5.12,
-      "anti_squat_droop_pct": 97.47,
+      "anti_squat_bump_pct": -7.84,
+      "anti_squat_droop_pct": 69.34,
       "roll_center_z_ride_mm": 647.4,
-      "roll_center_z_bump_mm": 994.1,
-      "roll_center_z_droop_mm": 243.05,
+      "roll_center_z_bump_mm": 694.1,
+      "roll_center_z_droop_mm": 593.05,
       "roll_steer_ride_deg_per_deg": 0.0326,
       "roll_steer_bump_deg_per_deg": -0.1967,
+      "bump_striker_onset_dz_mm": 245.1,
       "limit_strap_ride_mm": 686.59,
       "limit_strap_taut_325_mm": 866.28,
       "limit_strap_hard_350_mm": 880.29,
@@ -1893,6 +1960,24 @@
       "rti_20_single_axle_front": 438.6,
       "rti_20_single_axle_rear": 571.1
     },
+    "strap_droop_station": {
+      "dz_mm": -325,
+      "axle_dx_mm": -0.0,
+      "axle_dy_mm": -62.02,
+      "pinion_pitch_deg": 0.353,
+      "shock_length_mm": 1215.9,
+      "motion_ratio": 0.8371,
+      "anti_squat_pct": 68.0,
+      "roll_center_z_ground_mm": 597.66,
+      "roll_center_z_chassis_mm": 272.66,
+      "roll_steer_deg_per_deg": 0.2918,
+      "pinion_cv_deg": 32.481,
+      "transfer_cv_deg": 32.179,
+      "prop_shaft_len_mm": 787.7,
+      "limit_strap_len_mm": 866.28,
+      "bump_striker_engagement_mm": -570.0,
+      "bump_canister_clear_mm": 650.0
+    },
     "heave_curve": [
       {
         "dz_mm": -350,
@@ -1901,8 +1986,9 @@
         "pinion_pitch_deg": 0.594,
         "shock_length_mm": 1236.84,
         "motion_ratio": 0.8386,
-        "anti_squat_pct": 97.47,
-        "roll_center_z_mm": 243.05,
+        "anti_squat_pct": 69.34,
+        "roll_center_z_ground_mm": 593.05,
+        "roll_center_z_chassis_mm": 243.05,
         "roll_steer_deg_per_deg": 0.3138,
         "pinion_cv_deg": 34.401,
         "transfer_cv_deg": 33.883,
@@ -1918,8 +2004,9 @@
         "pinion_pitch_deg": 0.493,
         "shock_length_mm": 1228.46,
         "motion_ratio": 0.838,
-        "anti_squat_pct": 95.95,
-        "roll_center_z_mm": 254.92,
+        "anti_squat_pct": 68.82,
+        "roll_center_z_ground_mm": 594.92,
+        "roll_center_z_chassis_mm": 254.92,
         "roll_steer_deg_per_deg": 0.3049,
         "pinion_cv_deg": 33.625,
         "transfer_cv_deg": 33.197,
@@ -1935,8 +2022,9 @@
         "pinion_pitch_deg": 0.398,
         "shock_length_mm": 1220.08,
         "motion_ratio": 0.8374,
-        "anti_squat_pct": 94.4,
-        "roll_center_z_mm": 266.75,
+        "anti_squat_pct": 68.28,
+        "roll_center_z_ground_mm": 596.75,
+        "roll_center_z_chassis_mm": 266.75,
         "roll_steer_deg_per_deg": 0.2962,
         "pinion_cv_deg": 32.859,
         "transfer_cv_deg": 32.517,
@@ -1952,8 +2040,9 @@
         "pinion_pitch_deg": 0.309,
         "shock_length_mm": 1211.71,
         "motion_ratio": 0.8368,
-        "anti_squat_pct": 92.85,
-        "roll_center_z_mm": 278.56,
+        "anti_squat_pct": 67.72,
+        "roll_center_z_ground_mm": 598.56,
+        "roll_center_z_chassis_mm": 278.56,
         "roll_steer_deg_per_deg": 0.2875,
         "pinion_cv_deg": 32.106,
         "transfer_cv_deg": 31.842,
@@ -1969,8 +2058,9 @@
         "pinion_pitch_deg": 0.226,
         "shock_length_mm": 1203.35,
         "motion_ratio": 0.8363,
-        "anti_squat_pct": 91.28,
-        "roll_center_z_mm": 290.33,
+        "anti_squat_pct": 67.15,
+        "roll_center_z_ground_mm": 600.33,
+        "roll_center_z_chassis_mm": 290.33,
         "roll_steer_deg_per_deg": 0.2789,
         "pinion_cv_deg": 31.364,
         "transfer_cv_deg": 31.173,
@@ -1986,8 +2076,9 @@
         "pinion_pitch_deg": 0.148,
         "shock_length_mm": 1194.99,
         "motion_ratio": 0.8358,
-        "anti_squat_pct": 89.7,
-        "roll_center_z_mm": 302.08,
+        "anti_squat_pct": 66.55,
+        "roll_center_z_ground_mm": 602.08,
+        "roll_center_z_chassis_mm": 302.08,
         "roll_steer_deg_per_deg": 0.2703,
         "pinion_cv_deg": 30.635,
         "transfer_cv_deg": 30.511,
@@ -2003,8 +2094,9 @@
         "pinion_pitch_deg": 0.075,
         "shock_length_mm": 1186.63,
         "motion_ratio": 0.8353,
-        "anti_squat_pct": 88.11,
-        "roll_center_z_mm": 313.8,
+        "anti_squat_pct": 65.94,
+        "roll_center_z_ground_mm": 603.8,
+        "roll_center_z_chassis_mm": 313.8,
         "roll_steer_deg_per_deg": 0.2618,
         "pinion_cv_deg": 29.918,
         "transfer_cv_deg": 29.855,
@@ -2020,8 +2112,9 @@
         "pinion_pitch_deg": 0.008,
         "shock_length_mm": 1178.28,
         "motion_ratio": 0.8349,
-        "anti_squat_pct": 86.5,
-        "roll_center_z_mm": 325.5,
+        "anti_squat_pct": 65.3,
+        "roll_center_z_ground_mm": 605.5,
+        "roll_center_z_chassis_mm": 325.5,
         "roll_steer_deg_per_deg": 0.2534,
         "pinion_cv_deg": 29.213,
         "transfer_cv_deg": 29.207,
@@ -2037,8 +2130,9 @@
         "pinion_pitch_deg": -0.055,
         "shock_length_mm": 1169.93,
         "motion_ratio": 0.8345,
-        "anti_squat_pct": 84.9,
-        "roll_center_z_mm": 337.17,
+        "anti_squat_pct": 64.66,
+        "roll_center_z_ground_mm": 607.17,
+        "roll_center_z_chassis_mm": 337.17,
         "roll_steer_deg_per_deg": 0.245,
         "pinion_cv_deg": 28.522,
         "transfer_cv_deg": 28.566,
@@ -2054,8 +2148,9 @@
         "pinion_pitch_deg": -0.112,
         "shock_length_mm": 1161.59,
         "motion_ratio": 0.8341,
-        "anti_squat_pct": 83.28,
-        "roll_center_z_mm": 348.82,
+        "anti_squat_pct": 63.99,
+        "roll_center_z_ground_mm": 608.82,
+        "roll_center_z_chassis_mm": 348.82,
         "roll_steer_deg_per_deg": 0.2366,
         "pinion_cv_deg": 27.843,
         "transfer_cv_deg": 27.933,
@@ -2071,8 +2166,9 @@
         "pinion_pitch_deg": -0.164,
         "shock_length_mm": 1153.25,
         "motion_ratio": 0.8337,
-        "anti_squat_pct": 81.66,
-        "roll_center_z_mm": 360.45,
+        "anti_squat_pct": 63.31,
+        "roll_center_z_ground_mm": 610.45,
+        "roll_center_z_chassis_mm": 360.45,
         "roll_steer_deg_per_deg": 0.2284,
         "pinion_cv_deg": 27.179,
         "transfer_cv_deg": 27.308,
@@ -2088,8 +2184,9 @@
         "pinion_pitch_deg": -0.211,
         "shock_length_mm": 1144.91,
         "motion_ratio": 0.8334,
-        "anti_squat_pct": 80.03,
-        "roll_center_z_mm": 372.06,
+        "anti_squat_pct": 62.61,
+        "roll_center_z_ground_mm": 612.06,
+        "roll_center_z_chassis_mm": 372.06,
         "roll_steer_deg_per_deg": 0.2201,
         "pinion_cv_deg": 26.528,
         "transfer_cv_deg": 26.693,
@@ -2105,8 +2202,9 @@
         "pinion_pitch_deg": -0.253,
         "shock_length_mm": 1136.58,
         "motion_ratio": 0.8331,
-        "anti_squat_pct": 78.4,
-        "roll_center_z_mm": 383.65,
+        "anti_squat_pct": 61.89,
+        "roll_center_z_ground_mm": 613.65,
+        "roll_center_z_chassis_mm": 383.65,
         "roll_steer_deg_per_deg": 0.2119,
         "pinion_cv_deg": 25.892,
         "transfer_cv_deg": 26.087,
@@ -2122,8 +2220,9 @@
         "pinion_pitch_deg": -0.29,
         "shock_length_mm": 1128.25,
         "motion_ratio": 0.8328,
-        "anti_squat_pct": 76.77,
-        "roll_center_z_mm": 395.22,
+        "anti_squat_pct": 61.16,
+        "roll_center_z_ground_mm": 615.22,
+        "roll_center_z_chassis_mm": 395.22,
         "roll_steer_deg_per_deg": 0.2038,
         "pinion_cv_deg": 25.272,
         "transfer_cv_deg": 25.491,
@@ -2139,8 +2238,9 @@
         "pinion_pitch_deg": -0.323,
         "shock_length_mm": 1119.93,
         "motion_ratio": 0.8326,
-        "anti_squat_pct": 75.13,
-        "roll_center_z_mm": 406.78,
+        "anti_squat_pct": 60.42,
+        "roll_center_z_ground_mm": 616.78,
+        "roll_center_z_chassis_mm": 406.78,
         "roll_steer_deg_per_deg": 0.1957,
         "pinion_cv_deg": 24.666,
         "transfer_cv_deg": 24.906,
@@ -2156,8 +2256,9 @@
         "pinion_pitch_deg": -0.351,
         "shock_length_mm": 1111.6,
         "motion_ratio": 0.8324,
-        "anti_squat_pct": 73.49,
-        "roll_center_z_mm": 418.32,
+        "anti_squat_pct": 59.66,
+        "roll_center_z_ground_mm": 618.32,
+        "roll_center_z_chassis_mm": 418.32,
         "roll_steer_deg_per_deg": 0.1876,
         "pinion_cv_deg": 24.077,
         "transfer_cv_deg": 24.332,
@@ -2173,8 +2274,9 @@
         "pinion_pitch_deg": -0.374,
         "shock_length_mm": 1103.28,
         "motion_ratio": 0.8322,
-        "anti_squat_pct": 71.85,
-        "roll_center_z_mm": 429.85,
+        "anti_squat_pct": 58.88,
+        "roll_center_z_ground_mm": 619.85,
+        "roll_center_z_chassis_mm": 429.85,
         "roll_steer_deg_per_deg": 0.1796,
         "pinion_cv_deg": 23.505,
         "transfer_cv_deg": 23.771,
@@ -2190,8 +2292,9 @@
         "pinion_pitch_deg": -0.393,
         "shock_length_mm": 1094.96,
         "motion_ratio": 0.832,
-        "anti_squat_pct": 70.2,
-        "roll_center_z_mm": 441.36,
+        "anti_squat_pct": 58.08,
+        "roll_center_z_ground_mm": 621.36,
+        "roll_center_z_chassis_mm": 441.36,
         "roll_steer_deg_per_deg": 0.1716,
         "pinion_cv_deg": 22.95,
         "transfer_cv_deg": 23.223,
@@ -2207,8 +2310,9 @@
         "pinion_pitch_deg": -0.408,
         "shock_length_mm": 1086.64,
         "motion_ratio": 0.8319,
-        "anti_squat_pct": 68.56,
-        "roll_center_z_mm": 452.86,
+        "anti_squat_pct": 57.27,
+        "roll_center_z_ground_mm": 622.86,
+        "roll_center_z_chassis_mm": 452.86,
         "roll_steer_deg_per_deg": 0.1637,
         "pinion_cv_deg": 22.413,
         "transfer_cv_deg": 22.688,
@@ -2224,8 +2328,9 @@
         "pinion_pitch_deg": -0.418,
         "shock_length_mm": 1078.32,
         "motion_ratio": 0.8318,
-        "anti_squat_pct": 66.92,
-        "roll_center_z_mm": 464.36,
+        "anti_squat_pct": 56.45,
+        "roll_center_z_ground_mm": 624.36,
+        "roll_center_z_chassis_mm": 464.36,
         "roll_steer_deg_per_deg": 0.1558,
         "pinion_cv_deg": 21.895,
         "transfer_cv_deg": 22.169,
@@ -2241,8 +2346,9 @@
         "pinion_pitch_deg": -0.423,
         "shock_length_mm": 1070.0,
         "motion_ratio": 0.8317,
-        "anti_squat_pct": 65.27,
-        "roll_center_z_mm": 475.84,
+        "anti_squat_pct": 55.6,
+        "roll_center_z_ground_mm": 625.84,
+        "roll_center_z_chassis_mm": 475.84,
         "roll_steer_deg_per_deg": 0.1479,
         "pinion_cv_deg": 21.396,
         "transfer_cv_deg": 21.665,
@@ -2258,8 +2364,9 @@
         "pinion_pitch_deg": -0.425,
         "shock_length_mm": 1061.69,
         "motion_ratio": 0.8316,
-        "anti_squat_pct": 63.63,
-        "roll_center_z_mm": 487.31,
+        "anti_squat_pct": 54.75,
+        "roll_center_z_ground_mm": 627.31,
+        "roll_center_z_chassis_mm": 487.31,
         "roll_steer_deg_per_deg": 0.1401,
         "pinion_cv_deg": 20.917,
         "transfer_cv_deg": 21.178,
@@ -2275,8 +2382,9 @@
         "pinion_pitch_deg": -0.422,
         "shock_length_mm": 1053.37,
         "motion_ratio": 0.8316,
-        "anti_squat_pct": 61.99,
-        "roll_center_z_mm": 498.77,
+        "anti_squat_pct": 53.87,
+        "roll_center_z_ground_mm": 628.77,
+        "roll_center_z_chassis_mm": 498.77,
         "roll_steer_deg_per_deg": 0.1323,
         "pinion_cv_deg": 20.46,
         "transfer_cv_deg": 20.708,
@@ -2292,8 +2400,9 @@
         "pinion_pitch_deg": -0.414,
         "shock_length_mm": 1045.05,
         "motion_ratio": 0.8316,
-        "anti_squat_pct": 60.35,
-        "roll_center_z_mm": 510.23,
+        "anti_squat_pct": 52.98,
+        "roll_center_z_ground_mm": 630.23,
+        "roll_center_z_chassis_mm": 510.23,
         "roll_steer_deg_per_deg": 0.1245,
         "pinion_cv_deg": 20.024,
         "transfer_cv_deg": 20.258,
@@ -2309,8 +2418,9 @@
         "pinion_pitch_deg": -0.403,
         "shock_length_mm": 1036.74,
         "motion_ratio": 0.8316,
-        "anti_squat_pct": 58.71,
-        "roll_center_z_mm": 521.68,
+        "anti_squat_pct": 52.07,
+        "roll_center_z_ground_mm": 631.68,
+        "roll_center_z_chassis_mm": 521.68,
         "roll_steer_deg_per_deg": 0.1167,
         "pinion_cv_deg": 19.61,
         "transfer_cv_deg": 19.827,
@@ -2326,8 +2436,9 @@
         "pinion_pitch_deg": -0.387,
         "shock_length_mm": 1028.42,
         "motion_ratio": 0.8316,
-        "anti_squat_pct": 57.07,
-        "roll_center_z_mm": 533.12,
+        "anti_squat_pct": 51.15,
+        "roll_center_z_ground_mm": 633.12,
+        "roll_center_z_chassis_mm": 533.12,
         "roll_steer_deg_per_deg": 0.109,
         "pinion_cv_deg": 19.22,
         "transfer_cv_deg": 19.418,
@@ -2343,8 +2454,9 @@
         "pinion_pitch_deg": -0.367,
         "shock_length_mm": 1020.11,
         "motion_ratio": 0.8317,
-        "anti_squat_pct": 55.44,
-        "roll_center_z_mm": 544.56,
+        "anti_squat_pct": 50.2,
+        "roll_center_z_ground_mm": 634.56,
+        "roll_center_z_chassis_mm": 544.56,
         "roll_steer_deg_per_deg": 0.1013,
         "pinion_cv_deg": 18.854,
         "transfer_cv_deg": 19.031,
@@ -2360,8 +2472,9 @@
         "pinion_pitch_deg": -0.342,
         "shock_length_mm": 1011.79,
         "motion_ratio": 0.8317,
-        "anti_squat_pct": 53.81,
-        "roll_center_z_mm": 556.0,
+        "anti_squat_pct": 49.24,
+        "roll_center_z_ground_mm": 636.0,
+        "roll_center_z_chassis_mm": 556.0,
         "roll_steer_deg_per_deg": 0.0936,
         "pinion_cv_deg": 18.513,
         "transfer_cv_deg": 18.667,
@@ -2377,8 +2490,9 @@
         "pinion_pitch_deg": -0.314,
         "shock_length_mm": 1003.47,
         "motion_ratio": 0.8318,
-        "anti_squat_pct": 52.18,
-        "roll_center_z_mm": 567.43,
+        "anti_squat_pct": 48.26,
+        "roll_center_z_ground_mm": 637.43,
+        "roll_center_z_chassis_mm": 567.43,
         "roll_steer_deg_per_deg": 0.0859,
         "pinion_cv_deg": 18.198,
         "transfer_cv_deg": 18.329,
@@ -2394,8 +2508,9 @@
         "pinion_pitch_deg": -0.281,
         "shock_length_mm": 995.15,
         "motion_ratio": 0.8319,
-        "anti_squat_pct": 50.55,
-        "roll_center_z_mm": 578.86,
+        "anti_squat_pct": 47.27,
+        "roll_center_z_ground_mm": 638.86,
+        "roll_center_z_chassis_mm": 578.86,
         "roll_steer_deg_per_deg": 0.0783,
         "pinion_cv_deg": 17.909,
         "transfer_cv_deg": 18.017,
@@ -2411,8 +2526,9 @@
         "pinion_pitch_deg": -0.245,
         "shock_length_mm": 986.83,
         "motion_ratio": 0.8321,
-        "anti_squat_pct": 48.93,
-        "roll_center_z_mm": 590.28,
+        "anti_squat_pct": 46.25,
+        "roll_center_z_ground_mm": 640.28,
+        "roll_center_z_chassis_mm": 590.28,
         "roll_steer_deg_per_deg": 0.0706,
         "pinion_cv_deg": 17.647,
         "transfer_cv_deg": 17.732,
@@ -2428,8 +2544,9 @@
         "pinion_pitch_deg": -0.204,
         "shock_length_mm": 978.51,
         "motion_ratio": 0.8322,
-        "anti_squat_pct": 47.31,
-        "roll_center_z_mm": 601.71,
+        "anti_squat_pct": 45.21,
+        "roll_center_z_ground_mm": 641.71,
+        "roll_center_z_chassis_mm": 601.71,
         "roll_steer_deg_per_deg": 0.063,
         "pinion_cv_deg": 17.412,
         "transfer_cv_deg": 17.475,
@@ -2445,8 +2562,9 @@
         "pinion_pitch_deg": -0.159,
         "shock_length_mm": 970.19,
         "motion_ratio": 0.8324,
-        "anti_squat_pct": 45.69,
-        "roll_center_z_mm": 613.13,
+        "anti_squat_pct": 44.16,
+        "roll_center_z_ground_mm": 643.13,
+        "roll_center_z_chassis_mm": 613.13,
         "roll_steer_deg_per_deg": 0.0554,
         "pinion_cv_deg": 17.205,
         "transfer_cv_deg": 17.248,
@@ -2462,8 +2580,9 @@
         "pinion_pitch_deg": -0.11,
         "shock_length_mm": 961.86,
         "motion_ratio": 0.8326,
-        "anti_squat_pct": 44.08,
-        "roll_center_z_mm": 624.55,
+        "anti_squat_pct": 43.08,
+        "roll_center_z_ground_mm": 644.55,
+        "roll_center_z_chassis_mm": 624.55,
         "roll_steer_deg_per_deg": 0.0478,
         "pinion_cv_deg": 17.026,
         "transfer_cv_deg": 17.052,
@@ -2479,8 +2598,9 @@
         "pinion_pitch_deg": -0.057,
         "shock_length_mm": 953.54,
         "motion_ratio": 0.8328,
-        "anti_squat_pct": 42.47,
-        "roll_center_z_mm": 635.98,
+        "anti_squat_pct": 41.99,
+        "roll_center_z_ground_mm": 645.98,
+        "roll_center_z_chassis_mm": 635.98,
         "roll_steer_deg_per_deg": 0.0402,
         "pinion_cv_deg": 16.875,
         "transfer_cv_deg": 16.886,
@@ -2497,7 +2617,8 @@
         "shock_length_mm": 945.21,
         "motion_ratio": 0.8331,
         "anti_squat_pct": 40.87,
-        "roll_center_z_mm": 647.4,
+        "roll_center_z_ground_mm": 647.4,
+        "roll_center_z_chassis_mm": 647.4,
         "roll_steer_deg_per_deg": 0.0326,
         "pinion_cv_deg": 16.753,
         "transfer_cv_deg": 16.753,
@@ -2513,8 +2634,9 @@
         "pinion_pitch_deg": 0.061,
         "shock_length_mm": 936.87,
         "motion_ratio": 0.8333,
-        "anti_squat_pct": 39.27,
-        "roll_center_z_mm": 658.83,
+        "anti_squat_pct": 39.73,
+        "roll_center_z_ground_mm": 648.83,
+        "roll_center_z_chassis_mm": 658.83,
         "roll_steer_deg_per_deg": 0.0251,
         "pinion_cv_deg": 16.659,
         "transfer_cv_deg": 16.653,
@@ -2530,8 +2652,9 @@
         "pinion_pitch_deg": 0.127,
         "shock_length_mm": 928.54,
         "motion_ratio": 0.8336,
-        "anti_squat_pct": 37.67,
-        "roll_center_z_mm": 670.26,
+        "anti_squat_pct": 38.56,
+        "roll_center_z_ground_mm": 650.26,
+        "roll_center_z_chassis_mm": 670.26,
         "roll_steer_deg_per_deg": 0.0175,
         "pinion_cv_deg": 16.594,
         "transfer_cv_deg": 16.586,
@@ -2547,8 +2670,9 @@
         "pinion_pitch_deg": 0.196,
         "shock_length_mm": 920.2,
         "motion_ratio": 0.8339,
-        "anti_squat_pct": 36.08,
-        "roll_center_z_mm": 681.69,
+        "anti_squat_pct": 37.38,
+        "roll_center_z_ground_mm": 651.69,
+        "roll_center_z_chassis_mm": 681.69,
         "roll_steer_deg_per_deg": 0.01,
         "pinion_cv_deg": 16.556,
         "transfer_cv_deg": 16.551,
@@ -2564,8 +2688,9 @@
         "pinion_pitch_deg": 0.27,
         "shock_length_mm": 911.86,
         "motion_ratio": 0.8342,
-        "anti_squat_pct": 34.49,
-        "roll_center_z_mm": 693.13,
+        "anti_squat_pct": 36.16,
+        "roll_center_z_ground_mm": 653.13,
+        "roll_center_z_chassis_mm": 693.13,
         "roll_steer_deg_per_deg": 0.0024,
         "pinion_cv_deg": 16.545,
         "transfer_cv_deg": 16.551,
@@ -2581,8 +2706,9 @@
         "pinion_pitch_deg": 0.347,
         "shock_length_mm": 903.52,
         "motion_ratio": 0.8345,
-        "anti_squat_pct": 32.9,
-        "roll_center_z_mm": 704.57,
+        "anti_squat_pct": 34.93,
+        "roll_center_z_ground_mm": 654.57,
+        "roll_center_z_chassis_mm": 704.57,
         "roll_steer_deg_per_deg": -0.0051,
         "pinion_cv_deg": 16.561,
         "transfer_cv_deg": 16.583,
@@ -2598,8 +2724,9 @@
         "pinion_pitch_deg": 0.429,
         "shock_length_mm": 895.17,
         "motion_ratio": 0.8348,
-        "anti_squat_pct": 31.32,
-        "roll_center_z_mm": 716.02,
+        "anti_squat_pct": 33.67,
+        "roll_center_z_ground_mm": 656.02,
+        "roll_center_z_chassis_mm": 716.02,
         "roll_steer_deg_per_deg": -0.0127,
         "pinion_cv_deg": 16.602,
         "transfer_cv_deg": 16.647,
@@ -2615,8 +2742,9 @@
         "pinion_pitch_deg": 0.515,
         "shock_length_mm": 886.82,
         "motion_ratio": 0.8352,
-        "anti_squat_pct": 29.75,
-        "roll_center_z_mm": 727.48,
+        "anti_squat_pct": 32.38,
+        "roll_center_z_ground_mm": 657.48,
+        "roll_center_z_chassis_mm": 727.48,
         "roll_steer_deg_per_deg": -0.0202,
         "pinion_cv_deg": 16.669,
         "transfer_cv_deg": 16.744,
@@ -2632,8 +2760,9 @@
         "pinion_pitch_deg": 0.605,
         "shock_length_mm": 878.47,
         "motion_ratio": 0.8355,
-        "anti_squat_pct": 28.18,
-        "roll_center_z_mm": 738.94,
+        "anti_squat_pct": 31.06,
+        "roll_center_z_ground_mm": 658.94,
+        "roll_center_z_chassis_mm": 738.94,
         "roll_steer_deg_per_deg": -0.0278,
         "pinion_cv_deg": 16.759,
         "transfer_cv_deg": 16.872,
@@ -2649,8 +2778,9 @@
         "pinion_pitch_deg": 0.699,
         "shock_length_mm": 870.11,
         "motion_ratio": 0.8359,
-        "anti_squat_pct": 26.61,
-        "roll_center_z_mm": 750.4,
+        "anti_squat_pct": 29.71,
+        "roll_center_z_ground_mm": 660.4,
+        "roll_center_z_chassis_mm": 750.4,
         "roll_steer_deg_per_deg": -0.0353,
         "pinion_cv_deg": 16.873,
         "transfer_cv_deg": 17.03,
@@ -2666,8 +2796,9 @@
         "pinion_pitch_deg": 0.797,
         "shock_length_mm": 861.75,
         "motion_ratio": 0.8363,
-        "anti_squat_pct": 25.05,
-        "roll_center_z_mm": 761.88,
+        "anti_squat_pct": 28.34,
+        "roll_center_z_ground_mm": 661.88,
+        "roll_center_z_chassis_mm": 761.88,
         "roll_steer_deg_per_deg": -0.0428,
         "pinion_cv_deg": 17.008,
         "transfer_cv_deg": 17.218,
@@ -2683,8 +2814,9 @@
         "pinion_pitch_deg": 0.9,
         "shock_length_mm": 853.39,
         "motion_ratio": 0.8367,
-        "anti_squat_pct": 23.5,
-        "roll_center_z_mm": 773.36,
+        "anti_squat_pct": 26.93,
+        "roll_center_z_ground_mm": 663.36,
+        "roll_center_z_chassis_mm": 773.36,
         "roll_steer_deg_per_deg": -0.0504,
         "pinion_cv_deg": 17.163,
         "transfer_cv_deg": 17.433,
@@ -2700,8 +2832,9 @@
         "pinion_pitch_deg": 1.007,
         "shock_length_mm": 845.02,
         "motion_ratio": 0.8371,
-        "anti_squat_pct": 21.94,
-        "roll_center_z_mm": 784.86,
+        "anti_squat_pct": 25.49,
+        "roll_center_z_ground_mm": 664.86,
+        "roll_center_z_chassis_mm": 784.86,
         "roll_steer_deg_per_deg": -0.058,
         "pinion_cv_deg": 17.339,
         "transfer_cv_deg": 17.676,
@@ -2717,8 +2850,9 @@
         "pinion_pitch_deg": 1.118,
         "shock_length_mm": 836.64,
         "motion_ratio": 0.8375,
-        "anti_squat_pct": 20.4,
-        "roll_center_z_mm": 796.36,
+        "anti_squat_pct": 24.02,
+        "roll_center_z_ground_mm": 666.36,
+        "roll_center_z_chassis_mm": 796.36,
         "roll_steer_deg_per_deg": -0.0655,
         "pinion_cv_deg": 17.532,
         "transfer_cv_deg": 17.944,
@@ -2734,8 +2868,9 @@
         "pinion_pitch_deg": 1.233,
         "shock_length_mm": 828.27,
         "motion_ratio": 0.838,
-        "anti_squat_pct": 18.86,
-        "roll_center_z_mm": 807.87,
+        "anti_squat_pct": 22.51,
+        "roll_center_z_ground_mm": 667.87,
+        "roll_center_z_chassis_mm": 807.87,
         "roll_steer_deg_per_deg": -0.0731,
         "pinion_cv_deg": 17.742,
         "transfer_cv_deg": 18.236,
@@ -2751,8 +2886,9 @@
         "pinion_pitch_deg": 1.352,
         "shock_length_mm": 819.88,
         "motion_ratio": 0.8384,
-        "anti_squat_pct": 17.32,
-        "roll_center_z_mm": 819.4,
+        "anti_squat_pct": 20.97,
+        "roll_center_z_ground_mm": 669.4,
+        "roll_center_z_chassis_mm": 819.4,
         "roll_steer_deg_per_deg": -0.0807,
         "pinion_cv_deg": 17.968,
         "transfer_cv_deg": 18.551,
@@ -2768,8 +2904,9 @@
         "pinion_pitch_deg": 1.476,
         "shock_length_mm": 811.5,
         "motion_ratio": 0.8388,
-        "anti_squat_pct": 15.79,
-        "roll_center_z_mm": 830.94,
+        "anti_squat_pct": 19.39,
+        "roll_center_z_ground_mm": 670.94,
+        "roll_center_z_chassis_mm": 830.94,
         "roll_steer_deg_per_deg": -0.0883,
         "pinion_cv_deg": 18.209,
         "transfer_cv_deg": 18.888,
@@ -2785,8 +2922,9 @@
         "pinion_pitch_deg": 1.604,
         "shock_length_mm": 803.11,
         "motion_ratio": 0.8393,
-        "anti_squat_pct": 14.26,
-        "roll_center_z_mm": 842.49,
+        "anti_squat_pct": 17.76,
+        "roll_center_z_ground_mm": 672.49,
+        "roll_center_z_chassis_mm": 842.49,
         "roll_steer_deg_per_deg": -0.0959,
         "pinion_cv_deg": 18.463,
         "transfer_cv_deg": 19.245,
@@ -2802,8 +2940,9 @@
         "pinion_pitch_deg": 1.737,
         "shock_length_mm": 794.71,
         "motion_ratio": 0.8398,
-        "anti_squat_pct": 12.74,
-        "roll_center_z_mm": 854.05,
+        "anti_squat_pct": 16.1,
+        "roll_center_z_ground_mm": 674.05,
+        "roll_center_z_chassis_mm": 854.05,
         "roll_steer_deg_per_deg": -0.1035,
         "pinion_cv_deg": 18.73,
         "transfer_cv_deg": 19.621,
@@ -2819,8 +2958,9 @@
         "pinion_pitch_deg": 1.874,
         "shock_length_mm": 786.31,
         "motion_ratio": 0.8402,
-        "anti_squat_pct": 11.23,
-        "roll_center_z_mm": 865.62,
+        "anti_squat_pct": 14.4,
+        "roll_center_z_ground_mm": 675.62,
+        "roll_center_z_chassis_mm": 865.62,
         "roll_steer_deg_per_deg": -0.1112,
         "pinion_cv_deg": 19.007,
         "transfer_cv_deg": 20.014,
@@ -2836,8 +2976,9 @@
         "pinion_pitch_deg": 2.015,
         "shock_length_mm": 777.91,
         "motion_ratio": 0.8407,
-        "anti_squat_pct": 9.71,
-        "roll_center_z_mm": 877.22,
+        "anti_squat_pct": 12.65,
+        "roll_center_z_ground_mm": 677.22,
+        "roll_center_z_chassis_mm": 877.22,
         "roll_steer_deg_per_deg": -0.1188,
         "pinion_cv_deg": 19.295,
         "transfer_cv_deg": 20.424,
@@ -2853,8 +2994,9 @@
         "pinion_pitch_deg": 2.161,
         "shock_length_mm": 769.5,
         "motion_ratio": 0.8412,
-        "anti_squat_pct": 8.21,
-        "roll_center_z_mm": 888.82,
+        "anti_squat_pct": 10.85,
+        "roll_center_z_ground_mm": 678.82,
+        "roll_center_z_chassis_mm": 888.82,
         "roll_steer_deg_per_deg": -0.1265,
         "pinion_cv_deg": 19.591,
         "transfer_cv_deg": 20.85,
@@ -2870,8 +3012,9 @@
         "pinion_pitch_deg": 2.312,
         "shock_length_mm": 761.08,
         "motion_ratio": 0.8416,
-        "anti_squat_pct": 6.71,
-        "roll_center_z_mm": 900.45,
+        "anti_squat_pct": 9.0,
+        "roll_center_z_ground_mm": 680.45,
+        "roll_center_z_chassis_mm": 900.45,
         "roll_steer_deg_per_deg": -0.1342,
         "pinion_cv_deg": 19.896,
         "transfer_cv_deg": 21.289,
@@ -2887,8 +3030,9 @@
         "pinion_pitch_deg": 2.467,
         "shock_length_mm": 752.67,
         "motion_ratio": 0.8421,
-        "anti_squat_pct": 5.21,
-        "roll_center_z_mm": 912.09,
+        "anti_squat_pct": 7.11,
+        "roll_center_z_ground_mm": 682.09,
+        "roll_center_z_chassis_mm": 912.09,
         "roll_steer_deg_per_deg": -0.1419,
         "pinion_cv_deg": 20.209,
         "transfer_cv_deg": 21.742,
@@ -2904,8 +3048,9 @@
         "pinion_pitch_deg": 2.626,
         "shock_length_mm": 744.24,
         "motion_ratio": 0.8426,
-        "anti_squat_pct": 3.72,
-        "roll_center_z_mm": 923.74,
+        "anti_squat_pct": 5.16,
+        "roll_center_z_ground_mm": 683.74,
+        "roll_center_z_chassis_mm": 923.74,
         "roll_steer_deg_per_deg": -0.1496,
         "pinion_cv_deg": 20.527,
         "transfer_cv_deg": 22.207,
@@ -2921,8 +3066,9 @@
         "pinion_pitch_deg": 2.79,
         "shock_length_mm": 735.81,
         "motion_ratio": 0.843,
-        "anti_squat_pct": 2.24,
-        "roll_center_z_mm": 935.42,
+        "anti_squat_pct": 3.15,
+        "roll_center_z_ground_mm": 685.42,
+        "roll_center_z_chassis_mm": 935.42,
         "roll_steer_deg_per_deg": -0.1574,
         "pinion_cv_deg": 20.851,
         "transfer_cv_deg": 22.684,
@@ -2938,8 +3084,9 @@
         "pinion_pitch_deg": 2.959,
         "shock_length_mm": 727.38,
         "motion_ratio": 0.8435,
-        "anti_squat_pct": 0.76,
-        "roll_center_z_mm": 947.11,
+        "anti_squat_pct": 1.08,
+        "roll_center_z_ground_mm": 687.11,
+        "roll_center_z_chassis_mm": 947.11,
         "roll_steer_deg_per_deg": -0.1652,
         "pinion_cv_deg": 21.18,
         "transfer_cv_deg": 23.171,
@@ -2955,8 +3102,9 @@
         "pinion_pitch_deg": 3.133,
         "shock_length_mm": 718.95,
         "motion_ratio": 0.8439,
-        "anti_squat_pct": -0.72,
-        "roll_center_z_mm": 958.83,
+        "anti_squat_pct": -1.05,
+        "roll_center_z_ground_mm": 688.83,
+        "roll_center_z_chassis_mm": 958.83,
         "roll_steer_deg_per_deg": -0.173,
         "pinion_cv_deg": 21.513,
         "transfer_cv_deg": 23.668,
@@ -2972,8 +3120,9 @@
         "pinion_pitch_deg": 3.311,
         "shock_length_mm": 710.5,
         "motion_ratio": 0.8444,
-        "anti_squat_pct": -2.19,
-        "roll_center_z_mm": 970.56,
+        "anti_squat_pct": -3.24,
+        "roll_center_z_ground_mm": 690.56,
+        "roll_center_z_chassis_mm": 970.56,
         "roll_steer_deg_per_deg": -0.1809,
         "pinion_cv_deg": 21.85,
         "transfer_cv_deg": 24.174,
@@ -2989,8 +3138,9 @@
         "pinion_pitch_deg": 3.495,
         "shock_length_mm": 702.06,
         "motion_ratio": 0.8448,
-        "anti_squat_pct": -3.66,
-        "roll_center_z_mm": 982.32,
+        "anti_squat_pct": -5.51,
+        "roll_center_z_ground_mm": 692.32,
+        "roll_center_z_chassis_mm": 982.32,
         "roll_steer_deg_per_deg": -0.1888,
         "pinion_cv_deg": 22.189,
         "transfer_cv_deg": 24.688,
@@ -3006,8 +3156,9 @@
         "pinion_pitch_deg": 3.683,
         "shock_length_mm": 693.61,
         "motion_ratio": 0.8452,
-        "anti_squat_pct": -5.12,
-        "roll_center_z_mm": 994.1,
+        "anti_squat_pct": -7.84,
+        "roll_center_z_ground_mm": 694.1,
+        "roll_center_z_chassis_mm": 994.1,
         "roll_steer_deg_per_deg": -0.1967,
         "pinion_cv_deg": 22.531,
         "transfer_cv_deg": 25.21,
@@ -6985,6 +7136,7 @@
       "front_tie_rod_moving": 93.82,
       "front_limit_strap_static": 33.2,
       "front_limit_strap_moving": 19.29,
+      "front_limit_strap_bowed_bump": 28.94,
       "front_bump_canister_over_striker": 30.22,
       "front_damper_to_rail": 41.198,
       "rear_tire_to_body": 22.498,
@@ -7018,6 +7170,9 @@
       "limit_strap_taut_m": 0.7221,
       "limit_strap_stretch_m": 0.0093,
       "airbump_psi": 200,
+      "airbump_onset_dz_mm": 92.8,
+      "airbump_striker_mr": 0.2908,
+      "airbump_late_onset_tuning_note": "Inboard upper_B striker (MR=0.291) contacts at +93 mm bump with 72 mm visual shaft; in Phase 05 JBeam set air-bump active contact offset ~+155 mm wheel travel (precompression shortening ~18 mm) for plush desert ride until final 85 mm bump.",
       "steering_rack_half_stroke_m": 0.07462,
       "recommended_caster_alignment_deg": 5.5
     },
@@ -7038,7 +7193,8 @@
       "bypass_rebound_Nsm": 4000,
       "limit_strap_taut_m": 0.8663,
       "limit_strap_stretch_m": 0.014,
-      "airbump_psi": 200
+      "airbump_psi": 200,
+      "airbump_onset_dz_mm": 245.1
     },
     "tt2_official_benchmark": {
       "name": "SP Dunekicker TT2 (racetruck)",

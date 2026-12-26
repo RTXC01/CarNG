@@ -2,8 +2,8 @@
   "master_sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
   "packaging_freeze_blend_sha256": "12cd080564ad5ed6ccab58360cec8b3b3cf5a34e576f6c9a6deb29c777934f5a",
   "blender": "5.3.1",
-  "source_blend_sha256": "47d1b09b97247905f120034d553b642cb931b6d055f15a326a7417fc28a22bdf",
-  "production_blend_sha256": "96eccb9679175cf5155e970b98b0b7f446197a19120470950ff8e9df3a9f9098",
+  "source_blend_sha256": "88f7b5f9f0e5da65e36ca2819d0a9f9e2f7d8f87a3b15a9a2c7ed692064a969c",
+  "production_blend_sha256": "95cd8f3057a509f3fa917e0cb096750965b562e6664ae7863b63ecac21d5816c",
   "part_count": 16,
   "total_triangles": 1216,
   "total_vertices": 656,
@@ -300,6 +300,11 @@
         "obstacle": "upper_A arm",
         "case": "dz=-120mm"
       },
+      "bowed_strap_full_bump_clearance": {
+        "mm": 28.94,
+        "obstacle": "Bumper mount.001",
+        "bow_amp_mm": 30.0
+      },
       "striker_canister_min_clear_mm": {
         "mm": 30.22,
         "case": "dz=240mm"
@@ -338,13 +343,13 @@
     "synthetic_intrusion_detected": true
   },
   "renders": {
-    "hero_articulation.png": "92fc863f97503c0454778fa853211eda633232a65f362766697df8c714796288",
-    "front_bump_lock.png": "c5092b7728d833ae023c816f4c80cdcaf6be0a21db8c0ba8b4cf4a21f6ce7ae6",
-    "front_droop_strap.png": "ed23c3eb41d10e1754295efa7577a39c1a332b24a355e39a31c1a5144041a562",
-    "front_raking.png": "d7c219ff17769a8f735ee730fb4203339bc11aca08136e737687f08699ff2ab9",
-    "rear_cross_flex.png": "f2512cd350094909b59c07f7243d42e80e8552b2949bc4408e296a973f0e82cc",
-    "rear_raking.png": "3121e0edf4f981d4260e8c324a60220119bb6b8319552ee8350dfe6f7f52668e",
-    "side_articulation.png": "b1bfc60a51dd516e1484e61c506f405f999253e877a9131d6abb93f7fa46c590",
-    "front_ortho_flex.png": "443365ab2c77b0bc5e63c0dd2b1d8259099ccd56f51aceede03388b033b7e40c"
+    "hero_articulation.png": "7a4427754d95d2cb912f7f8a835890a6d998685482b818e3e27b4f2b1b0d9892",
+    "front_bump_lock.png": "ed26ee3cd4de9384acf46137be8a12b29f8a9a723067c0e34f74c9f0763ef9dd",
+    "front_droop_strap.png": "7bf92d8eee940d0c136531d9ee6f353758c9537dcc249eccd3a1af2efd6d8128",
+    "front_raking.png": "9a1ec97afdf70bf510882c7d402ec33f668e17f76ce056fd5e36f2f28c8526f1",
+    "rear_cross_flex.png": "8f33cd24bae34e9be85b9622e251c6aad0dc864b83d880dbc08f0b3426481f31",
+    "rear_raking.png": "44d954319eea253f17f85de94fbd535da99e533d032b8337c21d9b8ed7d25fcb",
+    "side_articulation.png": "0c150dec403b058ee951854c59cde1d62660da9edbf5ad4ba345574ac39cf8bc",
+    "front_ortho_flex.png": "91714f108bdd0cf63216f39342b8280179bf618872819479fc3634248b6264b7"
   }
 }

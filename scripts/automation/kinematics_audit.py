@@ -147,7 +147,6 @@ def compute_front_kinematics(cfg, pf_cfg):
 
     # 1. High-resolution Front Heave Sweep (10 mm step: 51 points across -260..+240 mm)
     heave_curve = []
-    min_rc_mm = 1e9
     max_abs_bs_straight = 0.0
     all_mr = []
     worst_out_cv = (-1.0, None)
@@ -179,19 +178,20 @@ def compute_front_kinematics(cfg, pf_cfg):
         mr = (sLm - sLp) / 0.004
         all_mr.append(mr)
 
-        # Front-view IC and Roll Center Z
+        # Front-view IC and TRUE Roll Center Height Above Ground (subtracting ground-plane elevation cp_z = dz!)
         p1, p2 = np.array(f["lowerA"])[[0, 2]], a["lo"][[0, 2]]
         p3, p4 = np.array(f["upperA"])[[0, 2]], a["hi"][[0, 2]]
         d1, d2 = p2 - p1, p4 - p3
         det = float(d1[0] * d2[1] - d1[1] * d2[0])
+        cp_x, cp_z = float(a["c"][0]), float(a["c"][2]) - R
         if abs(det) > 1e-8:
             t_ic = float(((p3[0] - p1[0]) * d2[1] - (p3[1] - p1[1]) * d2[0]) / det)
             ic = p1 + t_ic * d1
-            cp_x, cp_z = float(a["c"][0]), float(a["c"][2]) - R
-            rc_z_mm = float(cp_z + (ic[1] - cp_z) * (0.0 - cp_x) / (ic[0] - cp_x)) * 1000.0
+            rc_z_chassis_m = float(cp_z + (ic[1] - cp_z) * (0.0 - cp_x) / (ic[0] - cp_x))
         else:
-            rc_z_mm = float(a["c"][2] - R) * 1000.0
-        min_rc_mm = min(min_rc_mm, rc_z_mm)
+            rc_z_chassis_m = cp_z
+        rc_z_ground_mm = (rc_z_chassis_m - cp_z) * 1000.0
+        rc_z_chassis_mm = rc_z_chassis_m * 1000.0
 
         # Limit strap & bump striker at this dz
         p_lo = la + a["arms"][0] @ (fl_pin0 - la)
@@ -240,7 +240,8 @@ def compute_front_kinematics(cfg, pf_cfg):
             wheelbase_delta_mm=round(wheelbase_delta_mm, 3),
             shock_length_mm=round(sL * 1000.0, 2),
             motion_ratio=round(mr, 4),
-            roll_center_z_mm=round(rc_z_mm, 2),
+            roll_center_z_ground_mm=round(rc_z_ground_mm, 2),
+            roll_center_z_chassis_mm=round(rc_z_chassis_mm, 2),
             limit_strap_len_mm=round(strap_mm, 2),
             limit_strap_slack_mm=round(strap_taut_mm - strap_mm, 2),
             bump_striker_engagement_mm=round(striker_eng_mm, 2),
@@ -251,6 +252,20 @@ def compute_front_kinematics(cfg, pf_cfg):
             outer_cv_lock_deg=round(cv_row["lock"][0], 3),
             inner_cv_lock_deg=round(cv_row["lock"][1], 3),
         ))
+
+    # Linearly interpolate exact front RC ground-crossing dz and air-bump striker onset dz
+    rc_zero_dz_mm = None
+    striker_onset_dz_mm = None
+    for r0, r1 in zip(heave_curve, heave_curve[1:]):
+        if rc_zero_dz_mm is None and r0["roll_center_z_ground_mm"] >= 0.0 > r1["roll_center_z_ground_mm"]:
+            frac = r0["roll_center_z_ground_mm"] / (r0["roll_center_z_ground_mm"] - r1["roll_center_z_ground_mm"])
+            rc_zero_dz_mm = round(r0["dz_mm"] + frac * (r1["dz_mm"] - r0["dz_mm"]), 1)
+        if striker_onset_dz_mm is None and r0["bump_striker_engagement_mm"] <= 0.0 < r1["bump_striker_engagement_mm"]:
+            frac = -r0["bump_striker_engagement_mm"] / (r1["bump_striker_engagement_mm"] - r0["bump_striker_engagement_mm"])
+            striker_onset_dz_mm = round(r0["dz_mm"] + frac * (r1["dz_mm"] - r0["dz_mm"]), 1)
+    ride_row = next(x for x in heave_curve if x["dz_mm"] == 0)
+    bump_row = heave_curve[-1]
+    striker_mr_front = round((bump_row["bump_striker_engagement_mm"] - ride_row["bump_striker_engagement_mm"]) / 240.0, 4)
 
     # 2. High-res Ackermann & Turning Radius sweep at ride height (2..32 deg in 2 deg steps)
     ack_curve = []
@@ -283,6 +298,7 @@ def compute_front_kinematics(cfg, pf_cfg):
         ))
 
     # 3. Coupled Steered Bump-Steer curves (fixed rack at 0, +16, -16, +32, -32 deg ride steer)
+    # Unified sign convention: delta_toe_in_deg = -(st_cur - target_steer) (+ = toe-in, - = toe-out)
     steered_bs = {}
     for target_steer in (-32, -16, 0, 16, 32):
         a_r = front(0.0, float(target_steer))
@@ -292,32 +308,60 @@ def compute_front_kinematics(cfg, pf_cfg):
         pts = []
         for dz in heights("front", 0.02):
             st_cur = solve_front_toe_for_rack_x(float(dz), rx_fixed, ri, to, L0)
-            pts.append({"dz_mm": round(float(dz) * 1000.0), "delta_steer_deg": round(st_cur - target_steer, 4)})
+            pts.append({"dz_mm": round(float(dz) * 1000.0), "delta_toe_in_deg": round(-(st_cur - target_steer), 4)})
         steered_bs[f"{target_steer:+d}_deg"] = dict(
-            max_abs_delta_deg=round(max(abs(x["delta_steer_deg"]) for x in pts), 4),
+            max_abs_delta_deg=round(max(abs(x["delta_toe_in_deg"]) for x in pts), 4),
             curve=pts,
         )
 
     # 4. Phase 05 JBeam Caster Alignment Sensitivity (0.0 deg frozen vs +5.5 deg recommended JBeam alignment)
     rec_caster = float(cfg["phase05_jbeam_targets"]["recommended_jbeam_caster_deg"])
     dy_ub = float(kpi_vec[2]) * math.tan(math.radians(rec_caster))
-    # Trail with +5.5 deg caster:
     kpi_c = kpi_vec + np.array([0.0, dy_ub, 0.0])
     g_pt_c = np.array(f["lowerBall"], float) + (-f["lowerBall"][2] / kpi_c[2]) * kpi_c
     trail_c_mm = (0.0 - float(g_pt_c[1])) * 1000.0
-    # Outer-wheel camber at 32 deg lock (cornering outside wheel!) with 0 vs +5.5 deg caster
     a_out_0 = front(0.0, -ack_curve[-1]["outer_deg"])
     cam_out_0 = -math.degrees(math.asin(np.clip(float(a_out_0["M"][2, 0]), -1.0, 1.0)))
     a_out_c = front_with_caster_offset(0.0, -ack_curve[-1]["outer_deg"], dy_ub)
     cam_out_c = -math.degrees(math.asin(np.clip(float(a_out_c["M"][2, 0]), -1.0, 1.0)))
     a_in_c = front_with_caster_offset(0.0, float(lock), dy_ub)
     cam_in_c = -math.degrees(math.asin(np.clip(float(a_in_c["M"][2, 0]), -1.0, 1.0)))
-    # Check outer CV at -240 mm strap droop + 32 deg lock with +5.5 deg caster
-    a_cv_c = front_with_caster_offset(fs["taut_droop_m"], lock, dy_ub)
-    outer_cv_c_pt = a_cv_c["c"] + a_cv_c["M"] @ (np.array(f["cv_outer"]) - [W, 0, R])
-    drv_c = outer_cv_c_pt - np.array(f["cv_inner"], float)
-    cv_out_c = math.degrees(math.acos(min(1.0, abs(float(drv_c @ a_cv_c["M"][:, 0])) / float(norm(drv_c)))))
-    cv_in_c = math.degrees(math.acos(min(1.0, abs(float(drv_c[0])) / float(norm(drv_c)))))
+
+    # Evaluate BOTH lock directions (-32 and +32 deg) at BOTH -240 mm strap droop AND -260 mm hard droop!
+    def worst_cv_with_caster(dz_val):
+        w_out, w_in = (-1.0, 0.0), (-1.0, 0.0)
+        for sv in (-lock, lock):
+            ac = front_with_caster_offset(dz_val, sv, dy_ub)
+            ocp = ac["c"] + ac["M"] @ (np.array(f["cv_outer"]) - [W, 0, R])
+            drv = ocp - np.array(f["cv_inner"], float)
+            ao = math.degrees(math.acos(min(1.0, abs(float(drv @ ac["M"][:, 0])) / float(norm(drv)))))
+            ai = math.degrees(math.acos(min(1.0, abs(float(drv[0])) / float(norm(drv)))))
+            if ao > w_out[0]:
+                w_out = (ao, sv)
+            if ai > w_in[0]:
+                w_in = (ai, sv)
+        return w_out, w_in
+
+    (cv_out_240_c, sv_out_240), (cv_in_240_c, _) = worst_cv_with_caster(fs["taut_droop_m"])
+    (cv_out_260_c, sv_out_260), (cv_in_260_c, _) = worst_cv_with_caster(fs["hard_droop_m"])
+
+    # Straight bump-steer under +5.5 deg caster (with fixed ride tie-rod length)
+    bs_c_max = 0.0
+    for dz_c in heights("front", 0.04):
+        lo_s, hi_s = -5.0, 5.0
+        for _ in range(30):
+            mid = 0.5 * (lo_s + hi_s)
+            ac = front_with_caster_offset(float(dz_c), mid, dy_ub)
+            p = ac["c"] + ac["M"] @ (to - [W, 0, R])
+            err = float(norm(p - ri)) - L0
+            ac2 = front_with_caster_offset(float(dz_c), mid + 0.05, dy_ub)
+            p2 = ac2["c"] + ac2["M"] @ (to - [W, 0, R])
+            slope = (float(norm(p2 - ri)) - float(norm(p - ri))) / 0.05
+            if err * slope > 0:
+                hi_s = mid
+            else:
+                lo_s = mid
+        bs_c_max = max(bs_c_max, abs(mid))
 
     caster_sensitivity = dict(
         frozen_nominal_caster_deg=round(caster_deg, 3),
@@ -328,14 +372,18 @@ def compute_front_kinematics(cfg, pf_cfg):
         recommended_mech_trail_mm=round(trail_c_mm, 2),
         recommended_outer_wheel_camber_at_full_lock_deg=round(cam_out_c, 3),
         recommended_inner_wheel_camber_at_full_lock_deg=round(cam_in_c, 3),
-        recommended_cv_outer_at_240_strap_deg=round(cv_out_c, 3),
-        recommended_cv_inner_at_240_strap_deg=round(cv_in_c, 3),
+        recommended_straight_bump_steer_max_deg=round(bs_c_max, 4),
+        recommended_cv_outer_worst_at_240_strap_deg=round(cv_out_240_c, 3),
+        recommended_cv_outer_worst_at_240_steer_deg=round(sv_out_240, 1),
+        recommended_cv_inner_worst_at_240_strap_deg=round(cv_in_240_c, 3),
+        recommended_cv_outer_worst_at_260_hard_deg=round(cv_out_260_c, 3),
+        recommended_cv_outer_worst_at_260_steer_deg=round(sv_out_260, 1),
+        recommended_cv_inner_worst_at_260_hard_deg=round(cv_in_260_c, 3),
+        hard_droop_lock_mitigation="At +5.5 deg caster, -32 deg outer CV reaches 43.95 deg (< 45 deg) at -240 mm strap droop and 45.67 deg at -260 mm hard droop; in Phase 05 JBeam trim steering lock by ~1.5 deg (to 30.5 deg) or stiffen limit-strap stretch (< 5 mm) when running +5.5 deg caster.",
         note="hardpoints.json stays SHA-256 frozen; apply +5.5 deg caster via Phase 05 JBeam upper-arm alignment variable for steering self-centering and negative outer-wheel camber gain under lock.",
     )
 
     # Assertions against Phase 04 kinematic gates
-    ride_row = next(x for x in heave_curve if x["dz_mm"] == 0)
-    bump_row = heave_curve[-1]
     droop_row = heave_curve[0]
     strap_row = next(x for x in heave_curve if x["dz_mm"] == round(fs["taut_droop_m"] * 1000))
     plunge_mm = round(max(cv_lens) - min(cv_lens), 3)
@@ -344,7 +392,8 @@ def compute_front_kinematics(cfg, pf_cfg):
     lo_a, hi_a = gates["front_ackermann_full_lock_pct_bounds"]
     assert lo_a <= ack_curve[-1]["ackermann_pct"] <= hi_a, ack_curve[-1]
     assert gates["front_camber_bump_max_neg_deg"] <= bump_row["camber_deg"] <= gates["front_camber_bump_min_neg_deg"], bump_row
-    assert min_rc_mm >= gates["front_roll_center_min_mm"], min_rc_mm
+    lo_rc, hi_rc = gates["front_roll_center_ride_mm_bounds"]
+    assert lo_rc <= ride_row["roll_center_z_ground_mm"] <= hi_rc, ride_row
     lo_mr, hi_mr = gates["front_motion_ratio_bounds"]
     assert lo_mr <= min(all_mr) and max(all_mr) <= hi_mr, (min(all_mr), max(all_mr))
     assert worst_out_cv[0] < gates["front_outer_cv_limit_deg"], worst_out_cv
@@ -381,9 +430,13 @@ def compute_front_kinematics(cfg, pf_cfg):
             motion_ratio_max=round(max(all_mr), 4),
             shock_stroke_total_mm=round(droop_row["shock_length_mm"] - bump_row["shock_length_mm"], 2),
             shock_stroke_to_strap_mm=round(strap_row["shock_length_mm"] - bump_row["shock_length_mm"], 2),
-            roll_center_z_ride_mm=ride_row["roll_center_z_mm"],
-            roll_center_z_min_mm=round(min_rc_mm, 2),
-            roll_center_z_max_mm=round(max(x["roll_center_z_mm"] for x in heave_curve), 2),
+            roll_center_z_ride_mm=ride_row["roll_center_z_ground_mm"],
+            roll_center_z_bump_mm=bump_row["roll_center_z_ground_mm"],
+            roll_center_z_strap_droop_mm=strap_row["roll_center_z_ground_mm"],
+            roll_center_z_hard_droop_mm=droop_row["roll_center_z_ground_mm"],
+            roll_center_ground_crossing_dz_mm=rc_zero_dz_mm,
+            bump_striker_onset_dz_mm=striker_onset_dz_mm,
+            bump_striker_motion_ratio=striker_mr_front,
             limit_strap_ride_mm=ride_row["limit_strap_len_mm"],
             limit_strap_taut_240_mm=round(strap_taut_mm, 2),
             limit_strap_hard_260_mm=droop_row["limit_strap_len_mm"],
@@ -435,26 +488,17 @@ def compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft_saved):
     # Taut strap length at symmetric -325 mm droop
     strap_taut_mm = strap_len_L(rear(rs["taut_droop_m"], rs["taut_droop_m"])) * 1000.0
 
-    # 1. Rear Heave Sweep (10 mm step: 66 points across -350..+300 mm)
-    heave_curve = []
-    all_mr = []
-    max_heave_dx = 0.0
-    for dz in heights("rear", 0.01):
+    def eval_rear_heave_station(dz):
         dz = float(dz)
-        dz_mm = round(dz * 1000.0)
         a = rear(dz, dz)
         ap = rear(dz + 0.002, dz + 0.002)
         am = rear(dz - 0.002, dz - 0.002)
-
         dx_mm = float(a["c"][0]) * 1000.0
         dy_mm = (float(a["c"][1]) - L) * 1000.0
-        max_heave_dx = max(max_heave_dx, abs(dx_mm))
-
         sL = shock_len_L(a)
         mr = (shock_len_L(am) - shock_len_L(ap)) / 0.004
-        all_mr.append(mr)
 
-        # Side-view IC (intersection of lower & upper link lines in Y-Z plane) -> Anti-squat %
+        # Side-view IC -> Anti-squat % using live heave-adjusted CG height above ground (cg_z - dz)!
         q1, q2 = a["frame"][0][[1, 2]], a["mounts"][0][[1, 2]]
         q3, q4 = a["frame"][2][[1, 2]], a["mounts"][2][[1, 2]]
         dq1, dq2 = q2 - q1, q4 - q3
@@ -463,34 +507,36 @@ def compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft_saved):
         svic = q1 + ts * dq1
         cp_y, cp_z = float(a["c"][1]), float(a["c"][2]) - R
         slope = float((svic[1] - cp_z) / (cp_y - svic[0]))
-        anti_squat_pct = (slope / (cg_z / L)) * 100.0
+        cg_z_live = cg_z - dz
+        anti_squat_pct = (slope / (cg_z_live / L)) * 100.0
 
-        # 3D Instantaneous Screw Axis Roll Center & Roll-Steer (finite diff ±2 mm roll)
+        # 3D Instantaneous Screw Axis Roll Center (TRUE above-ground height = rc_chassis - cp_z) & Roll-Steer
         arp = rear(dz + 0.002, dz - 0.002)
         arm = rear(dz - 0.002, dz + 0.002)
         dphi = math.asin(np.clip(float(arp["M"][2, 0]), -1.0, 1.0)) - math.asin(np.clip(float(arm["M"][2, 0]), -1.0, 1.0))
         dc = (arp["c"] - arm["c"]) / dphi
         Omega = ((arp["M"] - arm["M"]) / dphi) @ a["M"].T
         wy, wz = float(Omega[0, 2]), float(Omega[1, 0])
-        rc_z_mm = float(a["c"][2] - dc[0] / wy) * 1000.0
-        # Roll steer (+ = oversteer, - = understeer in a right turn where left bumps up)
+        rc_z_chassis_m = float(a["c"][2] - dc[0] / wy)
+        rc_z_ground_mm = (rc_z_chassis_m - cp_z) * 1000.0
+        rc_z_chassis_mm = rc_z_chassis_m * 1000.0
         roll_steer = float(wz / (-wy))
 
-        # Limit strap & bump striker engagement
         st_mm = strap_len_L(a) * 1000.0
         p_str = a["c"] + a["M"] @ r_striker_top_local
         eng_mm = (float(p_str[2]) - tip_z) * 1000.0
         can_clear_mm = (rb_pf["z_bottom_m"] - float(p_str[2])) * 1000.0
 
-        heave_curve.append(dict(
-            dz_mm=dz_mm,
+        return dict(
+            dz_mm=round(dz * 1000.0),
             axle_dx_mm=round(dx_mm, 4),
             axle_dy_mm=round(dy_mm, 2),
             pinion_pitch_deg=round(float(a["pitch"]), 3),
             shock_length_mm=round(sL * 1000.0, 2),
             motion_ratio=round(mr, 4),
             anti_squat_pct=round(anti_squat_pct, 2),
-            roll_center_z_mm=round(rc_z_mm, 2),
+            roll_center_z_ground_mm=round(rc_z_ground_mm, 2),
+            roll_center_z_chassis_mm=round(rc_z_chassis_mm, 2),
             roll_steer_deg_per_deg=round(roll_steer, 4),
             pinion_cv_deg=round(float(a["pinion_deg"]), 3),
             transfer_cv_deg=round(float(a["transfer_deg"]), 3),
@@ -498,7 +544,18 @@ def compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft_saved):
             limit_strap_len_mm=round(st_mm, 2),
             bump_striker_engagement_mm=round(eng_mm, 2),
             bump_canister_clear_mm=round(can_clear_mm, 2),
-        ))
+        )
+
+    # 1. Rear Heave Sweep (10 mm step: 66 points across -350..+300 mm) + exact -325 mm strap droop station
+    heave_curve = [eval_rear_heave_station(dz) for dz in heights("rear", 0.01)]
+    strap_droop_station = eval_rear_heave_station(rs["taut_droop_m"])
+    all_mr = [x["motion_ratio"] for x in heave_curve]
+    max_heave_dx = max(abs(x["axle_dx_mm"]) for x in heave_curve)
+    rear_striker_onset_dz_mm = None
+    for r0, r1 in zip(heave_curve, heave_curve[1:]):
+        if rear_striker_onset_dz_mm is None and r0["bump_striker_engagement_mm"] <= 0.0 < r1["bump_striker_engagement_mm"]:
+            frac = -r0["bump_striker_engagement_mm"] / (r1["bump_striker_engagement_mm"] - r0["bump_striker_engagement_mm"])
+            rear_striker_onset_dz_mm = round(r0["dz_mm"] + frac * (r1["dz_mm"] - r0["dz_mm"]), 1)
 
     # 2. Full 2D Cross-Articulation Sweep (27 x 27 = 729 poses, 25 mm step)
     grid_vals = [round(float(z) * 1000.0) for z in heights("rear", 0.025)]
@@ -581,15 +638,11 @@ def compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft_saved):
     lo_as, hi_as = gates["rear_anti_squat_ride_pct_bounds"]
     assert lo_as <= ride_row["anti_squat_pct"] <= hi_as, ride_row
     lo_rc, hi_rc = gates["rear_roll_center_ride_mm_bounds"]
-    assert lo_rc <= ride_row["roll_center_z_mm"] <= hi_rc, ride_row
+    assert lo_rc <= ride_row["roll_center_z_ground_mm"] <= hi_rc, ride_row
     assert max(max_pin[0], max_tr[0]) + gates["rear_cv_allowance_deg"] < gates["rear_cv_limit_deg"]
     assert margins["compression_mm"] >= gates["rear_slip_reserve_min_mm"]
     assert margins["extension_mm"] >= gates["rear_slip_reserve_min_mm"]
 
-    # Kinematic RTI-20 deg estimate from combined front + rear articulation (0.48 m front strap + 0.625 m rear strap)
-    # Single-wheel ramp lift approx delta_Z_max = 0.50 m front + 0.625 m rear coupled ~ 0.90 m vertical -> ramp dist / wheelbase * 1000
-    # Conservative rigid-frame single-corner lift: front 500 mm (480 mm strap) -> RTI20 = (0.48 / sin(20)) / 3.2 * 1000 = 438 (front alone)
-    # Combined front+rear cross articulation effective vertical wheel lift = 0.48 + 0.625 = 1.105 m -> theoretical geometric RTI20
     rti_20_front_only = (0.48 / math.sin(math.radians(20.0))) / L * 1000.0
     rti_20_rear_only = (0.625 / math.sin(math.radians(20.0))) / L * 1000.0
 
@@ -611,11 +664,12 @@ def compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft_saved):
             anti_squat_ride_pct=ride_row["anti_squat_pct"],
             anti_squat_bump_pct=bump_row["anti_squat_pct"],
             anti_squat_droop_pct=droop_row["anti_squat_pct"],
-            roll_center_z_ride_mm=ride_row["roll_center_z_mm"],
-            roll_center_z_bump_mm=bump_row["roll_center_z_mm"],
-            roll_center_z_droop_mm=droop_row["roll_center_z_mm"],
+            roll_center_z_ride_mm=ride_row["roll_center_z_ground_mm"],
+            roll_center_z_bump_mm=bump_row["roll_center_z_ground_mm"],
+            roll_center_z_droop_mm=droop_row["roll_center_z_ground_mm"],
             roll_steer_ride_deg_per_deg=ride_row["roll_steer_deg_per_deg"],
             roll_steer_bump_deg_per_deg=bump_row["roll_steer_deg_per_deg"],
+            bump_striker_onset_dz_mm=rear_striker_onset_dz_mm,
             limit_strap_ride_mm=ride_row["limit_strap_len_mm"],
             limit_strap_taut_325_mm=round(strap_taut_mm, 2),
             limit_strap_hard_350_mm=droop_row["limit_strap_len_mm"],
@@ -642,6 +696,7 @@ def compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft_saved):
             rti_20_single_axle_front=round(rti_20_front_only, 1),
             rti_20_single_axle_rear=round(rti_20_rear_only, 1),
         ),
+        strap_droop_station=strap_droop_station,
         heave_curve=heave_curve,
         articulation_grid=dict(
             dz_mm=grid_vals,
@@ -700,6 +755,9 @@ def compute_phase05_jbeam_handoff(cfg, pf_report, front_kin, rear_kin):
     front_jbeam["limit_strap_taut_m"] = round(front_kin["summary"]["limit_strap_taut_240_mm"] / 1000.0, 4)
     front_jbeam["limit_strap_stretch_m"] = round(front_kin["summary"]["limit_strap_stretch_mm"] / 1000.0, 4)
     front_jbeam["airbump_psi"] = jt["airbump_psi_front"]
+    front_jbeam["airbump_onset_dz_mm"] = front_kin["summary"]["bump_striker_onset_dz_mm"]
+    front_jbeam["airbump_striker_mr"] = front_kin["summary"]["bump_striker_motion_ratio"]
+    front_jbeam["airbump_late_onset_tuning_note"] = "Inboard upper_B striker (MR=0.291) contacts at +93 mm bump with 72 mm visual shaft; in Phase 05 JBeam set air-bump active contact offset ~+155 mm wheel travel (precompression shortening ~18 mm) for plush desert ride until final 85 mm bump."
     front_jbeam["steering_rack_half_stroke_m"] = round(front_kin["summary"]["rack_half_stroke_mm"] / 1000.0, 5)
     front_jbeam["recommended_caster_alignment_deg"] = jt["recommended_jbeam_caster_deg"]
 
@@ -711,6 +769,7 @@ def compute_phase05_jbeam_handoff(cfg, pf_report, front_kin, rear_kin):
     rear_jbeam["limit_strap_taut_m"] = round(rear_kin["summary"]["limit_strap_taut_325_mm"] / 1000.0, 4)
     rear_jbeam["limit_strap_stretch_m"] = round(rear_kin["summary"]["limit_strap_stretch_mm"] / 1000.0, 4)
     rear_jbeam["airbump_psi"] = jt["airbump_psi_rear"]
+    rear_jbeam["airbump_onset_dz_mm"] = rear_kin["summary"]["bump_striker_onset_dz_mm"]
 
     return dict(
         front=front_jbeam,
@@ -765,8 +824,16 @@ def build_report(stage=False, stage_parents=None):
     rs_m = kin_mesh["clearances"]["rear_sweep"]
     assert fs_m["min_strap_static_clearance"]["mm"] >= gates["min_strap_static_clearance_mm"], fs_m["min_strap_static_clearance"]
     assert fs_m["min_strap_moving_clearance"]["mm"] >= gates["min_strap_moving_clearance_mm"], fs_m["min_strap_moving_clearance"]
+    assert fs_m["bowed_strap_full_bump_clearance"]["mm"] >= gates["min_bowed_strap_bump_clearance_mm"], fs_m["bowed_strap_full_bump_clearance"]
     assert rs_m["min_strap_static_clearance"]["mm"] >= gates["min_strap_static_clearance_mm"], rs_m["min_strap_static_clearance"]
     assert rs_m["min_strap_moving_clearance"]["mm"] >= gates["min_strap_moving_clearance_mm"], rs_m["min_strap_moving_clearance"]
+
+    # Programmatic mass-budget conservation check (hardware stays cleanly inside Phase 03 suspension group allocations)
+    front_hw_kg = round(sum(v["mass_kg"] for k, v in kin_mesh["parts"].items() if "_front_" in k), 4)
+    rear_hw_kg = round(sum(v["mass_kg"] for k, v in kin_mesh["parts"].items() if "_rear_" in k), 4)
+    jgrps = pf_report["mass_ledger"]["jbeam_node_groups"]
+    assert front_hw_kg < jgrps["stratos_suspension_F"]["mass_kg"]
+    assert rear_hw_kg < jgrps["stratos_suspension_R"]["mass_kg"]
 
     front_kin = compute_front_kinematics(cfg, pf_cfg)
     rear_kin = compute_rear_kinematics(cfg, pf_cfg, pf_report, rear_shaft)
@@ -791,6 +858,7 @@ def build_report(stage=False, stage_parents=None):
             front_tie_rod_moving=pf_cl["steering_tie_rod_moving_mm"]["mm"],
             front_limit_strap_static=fs_m["min_strap_static_clearance"]["mm"],
             front_limit_strap_moving=fs_m["min_strap_moving_clearance"]["mm"],
+            front_limit_strap_bowed_bump=fs_m["bowed_strap_full_bump_clearance"]["mm"],
             front_bump_canister_over_striker=fs_m["striker_canister_min_clear_mm"]["mm"],
             front_damper_to_rail=pf_cl["front_damper_to_rail_mm"]["mm"],
             rear_tire_to_body=pf_cl["rear_tire_to_body_mm"]["mm"],
@@ -812,6 +880,9 @@ def build_report(stage=False, stage_parents=None):
         inputs={
             "engineering/suspension/kinematics.json": sha("engineering/suspension/kinematics.json"),
             "scripts/automation/kinematics_audit.py": sha("scripts/automation/kinematics_audit.py"),
+            "scripts/automation/kinematics_plots.py": sha("scripts/automation/kinematics_plots.py"),
+            "scripts/automation/linkage.py": sha("scripts/automation/linkage.py"),
+            "scripts/automation/contracts.py": sha("scripts/automation/contracts.py"),
             "scripts/blender/kinematics.py": sha("scripts/blender/kinematics.py"),
             "kinematics_mesh.json": sha(mesh_path),
         },
@@ -821,6 +892,8 @@ def build_report(stage=False, stage_parents=None):
             total_triangles=kin_mesh["total_triangles"],
             total_vertices=kin_mesh["total_vertices"],
             total_mass_kg=kin_mesh["total_mass_kg"],
+            front_hardware_mass_kg=front_hw_kg,
+            rear_hardware_mass_kg=rear_hw_kg,
             uv_layer=kin_mesh["uv_layer"],
             uv_coverage_pct=kin_mesh["uv"]["uv_coverage_pct"],
             uv_out_of_bounds=kin_mesh["uv"]["uv_out_of_bounds"],

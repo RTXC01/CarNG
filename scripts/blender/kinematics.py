@@ -507,6 +507,29 @@ def run_clearances(sc, dg, kin_parts):
     assert f_striker_can_min[0] >= fb_st["min_canister_clear_mm"], f_striker_can_min
     assert f_striker_max_eng >= fb_st["min_striker_engagement_mm"], f_striker_max_eng
 
+    # 2b. Full-bump (+240 mm) bowed front limit-strap ribbon BVH clearance check (verifying slack bow clears Bumper mount & chassis!)
+    a_fb = front(0.24, 0.0)
+    p_lo_fb = la + a_fb["arms"][0] @ (fl_pin0 - la)
+    bow_fb_amp = 0.030
+    bm_fb = build_strap_ribbon_bm(fu_pin, p_lo_fb, (1, 0, 0), fs["strap_width_m"], fs["strap_thickness_m"], (0, -1, 0), bow_amp=bow_fb_amp)
+    bmesh.ops.triangulate(bm_fb, faces=bm_fb.faces)
+    fb_verts = np.array([list(v.co) for v in bm_fb.verts], dtype=np.float64)
+    fb_tris = [tuple(v.index for v in f_.verts) for f_ in bm_fb.faces]
+    bm_fb.free()
+    bvh_fb = BVHTree.FromPolygons(fb_verts.tolist(), fb_tris, all_triangles=True)
+    fb_bow_overlaps = []
+    min_fb_bow = (1e9, None)
+    mn_fb, mx_fb = fb_verts.min(0) - 0.12, fb_verts.max(0) + 0.12
+    for mname, marr, mtree in static_f_obs:
+        if (marr.max(0) < mn_fb).any() or (marr.min(0) > mx_fb).any():
+            continue
+        if bvh_fb.overlap(mtree):
+            fb_bow_overlaps.append(mname)
+        d = min(mtree.find_nearest(p)[3] for p in fb_verts[::2])
+        if d < min_fb_bow[0]:
+            min_fb_bow = (d, mname)
+    assert not fb_bow_overlaps, f"Bowed full-bump front strap overlaps: {fb_bow_overlaps}"
+
     # 3. Moving rear sweep (392 poses: 14 x 14 x 2 sides):
     #    - Rear limit strap taut clearance vs chassis, shocks, upper link, tire
     #    - Rear bump striker pad top vs rear air-bump canister & shaft tip
@@ -583,19 +606,18 @@ def run_clearances(sc, dg, kin_parts):
                 if dt_rt < min_r_strap_moving[0]:
                     min_r_strap_moving = (dt_rt, "Rear tire", f"side={sign:+},L={l_mm},R={r_mm}")
 
-                # Static chassis check on sampled grid
-                if (l_mm % 100 == 0 or l_mm in (-350, 300)) and (r_mm % 100 == 0 or r_mm in (-350, 300)):
-                    bvh_s = ringmesh_bvh(sp0, sp1, r_strap_rad, 14)
-                    mn, mx = np.minimum(sp0, sp1) - 0.10, np.maximum(sp0, sp1) + 0.10
-                    pts_chk = np.linspace(sp0, sp1, 13)
-                    for mname, marr, mtree in static_r_obs:
-                        if (marr.max(0) < mn).any() or (marr.min(0) > mx).any():
-                            continue
-                        if bvh_s.overlap(mtree):
-                            r_strap_overlaps.append(f"side={sign:+} L={l_mm} R={r_mm} / {mname}")
-                        d = min(mtree.find_nearest(p)[3] for p in pts_chk) - r_strap_rad
-                        if d < min_r_strap_static[0]:
-                            min_r_strap_static = (d, mname, f"side={sign:+},L={l_mm},R={r_mm}")
+                # Static chassis check across ALL 392 rear poses (no subsampling!)
+                bvh_s = ringmesh_bvh(sp0, sp1, r_strap_rad, 14)
+                mn, mx = np.minimum(sp0, sp1) - 0.10, np.maximum(sp0, sp1) + 0.10
+                pts_chk = np.linspace(sp0, sp1, 13)
+                for mname, marr, mtree in static_r_obs:
+                    if (marr.max(0) < mn).any() or (marr.min(0) > mx).any():
+                        continue
+                    if bvh_s.overlap(mtree):
+                        r_strap_overlaps.append(f"side={sign:+} L={l_mm} R={r_mm} / {mname}")
+                    d = min(mtree.find_nearest(p)[3] for p in pts_chk) - r_strap_rad
+                    if d < min_r_strap_static[0]:
+                        min_r_strap_static = (d, mname, f"side={sign:+},L={l_mm},R={r_mm}")
 
     assert r_striker_can_min[0] >= rb_st["min_canister_clear_mm"], r_striker_can_min
     assert r_striker_max_eng >= rb_st["min_striker_engagement_mm"], r_striker_max_eng
@@ -619,6 +641,7 @@ def run_clearances(sc, dg, kin_parts):
             strap_lengths_mm=f_strap_lens,
             min_strap_static_clearance=dict(mm=round(min_f_strap_static[0] * 1000.0, 2), obstacle=min_f_strap_static[1], case=min_f_strap_static[2]),
             min_strap_moving_clearance=dict(mm=round(min_f_strap_moving[0] * 1000.0, 2), obstacle=min_f_strap_moving[1], case=min_f_strap_moving[2]),
+            bowed_strap_full_bump_clearance=dict(mm=round(min_fb_bow[0] * 1000.0, 2), obstacle=min_fb_bow[1], bow_amp_mm=round(bow_fb_amp * 1000.0, 1)),
             striker_canister_min_clear_mm=dict(mm=round(f_striker_can_min[0], 2), case=f_striker_can_min[1]),
             striker_ride_tip_gap_mm=f_striker_ride_gap,
             striker_full_bump_engagement_mm=round(f_striker_max_eng, 2),
@@ -749,12 +772,12 @@ def apply_articulated_pose(sc, pose, saved_mats, saved_meshes):
         p_out_0 = np.array([sign * to[0], to[1], to[2]])
         xform(bpy.data.objects.get(f"stratos_tie_rod_{tag}"), mat4_between_points(p_in_0, p_out_0, p_in_new, p_out, scale_along=False))
 
-        # Front limit strap: straight taut near droop (-240 mm), progressive slack in bump
+        # Front limit strap: straight taut near droop (-240 mm), progressive slack in bump (max 30 mm verified BVH clear)
         fs = tl["front_limit_strap"]
         la = np.array(f["lowerA"], float)
         p_fu = np.array(fs["upper_pin_L"], float) * mir
         p_fl = (la + a["arms"][0] @ (np.array(fs["lower_pin_L"], float) - la)) * mir
-        bow_f = max(0.0, (dz - fs["taut_droop_m"]) / (0.24 - fs["taut_droop_m"])) * 0.048
+        bow_f = max(0.0, (dz - fs["taut_droop_m"]) / (0.24 - fs["taut_droop_m"])) * 0.030
         replace_strap_mesh(f"stratos_limit_strap_front_{tag}", p_fu, p_fl, (1, 0, 0), fs["strap_width_m"], fs["strap_thickness_m"], (0, -1, 0), bow_amp=bow_f)
 
         # Master col21 front parts on this side
@@ -781,7 +804,18 @@ def apply_articulated_pose(sc, pose, saved_mats, saved_meshes):
                 xform(o, M_hs)
             elif o.name.startswith(("Piston", "Damper", "Collar", "Progressive spring", "Bypass tube")):
                 dy = H["shock_offsets"][0] if ctr.y < 0 else H["shock_offsets"][1]
-                M_sh = mat4_between_points(top_0 + [0, dy, 0], foot_0 + [0, dy, 0], top_0 + [0, dy, 0], foot_n + [0, dy, 0], scale_along=o.name.startswith(("Piston", "Progressive spring")))
+                t0, f0, fn = top_0 + [0, dy, 0], foot_0 + [0, dy, 0], foot_n + [0, dy, 0]
+                is_lower_collar = o.name.startswith("Collar") and ctr.z < 1.0
+                if is_lower_collar:
+                    # Keep lower spring perch seated against compressed/extended coil bottom (t=0.486 from foot->top)
+                    M_sh = mat4_between_points(t0, f0, t0, fn, scale_along=False)
+                    l0, ln = float(norm(f0 - t0)), float(norm(fn - t0))
+                    u_new = (fn - t0) / ln
+                    # Original collar center sits at 0.532 along top->foot; move to 0.532*ln so it tracks coil end cleanly
+                    shift = Vector(u_new * (0.532 * (ln - l0)))
+                    M_sh = Matrix.Translation(shift) @ M_sh
+                else:
+                    M_sh = mat4_between_points(t0, f0, t0, fn, scale_along=o.name.startswith(("Piston", "Progressive spring")))
                 xform(o, M_sh)
 
     # --- REAR SUSPENSION (live axle + 4 links + shocks + limit straps) ---
@@ -832,7 +866,16 @@ def apply_articulated_pose(sc, pose, saved_mats, saved_meshes):
                 xform(o, M_ul)
             elif o.name.startswith(("Piston", "Damper", "Collar", "Progressive spring", "Bypass tube")):
                 dy = H["shock_offsets"][0] if ctr.y < 2.93 else H["shock_offsets"][1]
-                M_sh = mat4_between_points(top_0 + [0, dy, 0], foot_0 + [0, dy, 0], top_0 + [0, dy, 0], foot_n + [0, dy, 0], scale_along=o.name.startswith(("Piston", "Progressive spring")))
+                t0, f0, fn = top_0 + [0, dy, 0], foot_0 + [0, dy, 0], foot_n + [0, dy, 0]
+                is_lower_collar = o.name.startswith("Collar") and ctr.z < 1.1
+                if is_lower_collar:
+                    M_sh = mat4_between_points(t0, f0, t0, fn, scale_along=False)
+                    l0, ln = float(norm(f0 - t0)), float(norm(fn - t0))
+                    u_new = (fn - t0) / ln
+                    shift = Vector(u_new * (0.532 * (ln - l0)))
+                    M_sh = Matrix.Translation(shift) @ M_sh
+                else:
+                    M_sh = mat4_between_points(t0, f0, t0, fn, scale_along=o.name.startswith(("Piston", "Progressive spring")))
                 xform(o, M_sh)
 
     bpy.context.view_layer.update()

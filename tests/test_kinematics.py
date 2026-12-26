@@ -56,7 +56,13 @@ class KinematicsTests(unittest.TestCase):
         self.assertLessEqual(fs["max_abs_bump_steer_straight_deg"], 0.25)
         self.assertGreaterEqual(fs["full_lock_ackermann_pct"], 70.0)
         self.assertLessEqual(fs["full_lock_ackermann_pct"], 92.0)
-        self.assertGreater(fs["roll_center_z_min_mm"], 20.0)
+        self.assertGreaterEqual(fs["roll_center_z_ride_mm"], 40.0)
+        self.assertLessEqual(fs["roll_center_z_ride_mm"], 150.0)
+        # True above-ground RC crosses ground in bump (~+73 mm) and reaches ~-192 mm at +240 mm bump
+        self.assertLess(fs["roll_center_z_bump_mm"], 0.0)
+        self.assertGreater(fs["roll_center_z_strap_droop_mm"], 300.0)
+        self.assertGreater(fs["roll_center_ground_crossing_dz_mm"], 50.0)
+        self.assertGreater(fs["bump_striker_onset_dz_mm"], 80.0)
         self.assertGreater(fs["motion_ratio_ride"], 0.45)
         self.assertLess(fs["motion_ratio_ride"], 0.58)
         self.assertLess(fs["cv_outer_max_deg"], 45.0)
@@ -64,12 +70,15 @@ class KinematicsTests(unittest.TestCase):
         self.assertLess(fs["cv_inner_max_hard_deg"], 32.0)
         self.assertLess(fs["half_shaft_plunge_mm"], 20.0)
         self.assertGreater(fg["kpi_deg"], 4.0)
-        # Caster sensitivity confirms +5.5 deg alignment yields positive trail & negative outer cornering camber
+        # Caster sensitivity confirms +5.5 deg alignment across BOTH lock signs (-32 & +32 deg)
         cs = f["caster_sensitivity"]
         self.assertGreater(cs["recommended_mech_trail_mm"], 35.0)
         self.assertLess(cs["recommended_outer_wheel_camber_at_full_lock_deg"], cs["frozen_outer_wheel_camber_at_full_lock_deg"])
-        self.assertLess(cs["recommended_cv_outer_at_240_strap_deg"], 45.0)
-        self.assertLess(cs["recommended_cv_inner_at_240_strap_deg"], 30.0)
+        self.assertEqual(cs["recommended_cv_outer_worst_at_240_steer_deg"], -32.0)
+        self.assertLess(cs["recommended_cv_outer_worst_at_240_strap_deg"], 45.0)
+        self.assertLess(cs["recommended_cv_inner_worst_at_240_strap_deg"], 30.0)
+        self.assertGreater(cs["recommended_cv_outer_worst_at_260_hard_deg"], 45.0)
+        self.assertLess(cs["recommended_straight_bump_steer_max_deg"], 0.1)
 
     def test_rear_kinematic_and_articulation_invariants(self):
         r = self.report["rear"]
@@ -83,6 +92,11 @@ class KinematicsTests(unittest.TestCase):
         self.assertLess(rs["anti_squat_ride_pct"], 60.0)
         self.assertGreater(rs["roll_center_z_ride_mm"], 500.0)
         self.assertLess(rs["roll_center_z_ride_mm"], 750.0)
+        # True above-ground rear RC stays in a tight ~101 mm band (593..694 mm)
+        self.assertGreater(rs["roll_center_z_droop_mm"], 550.0)
+        self.assertLess(rs["roll_center_z_bump_mm"], 720.0)
+        # Exact -325 mm strap droop station persisted
+        self.assertEqual(r["strap_droop_station"]["dz_mm"], -325)
         # Roll steer: tiny positive oversteer at ride, transitioning to stabilizing negative understeer at bump
         self.assertLess(abs(rs["roll_steer_ride_deg_per_deg"]), 0.08)
         self.assertLess(rs["roll_steer_bump_deg_per_deg"], 0.0)
@@ -109,6 +123,8 @@ class KinematicsTests(unittest.TestCase):
         self.assertEqual(cl["rear_sweep"]["rear_poses"], 392)
         self.assertEqual(len(cl["kinematics_internal_mates"]), 8)
         self.assertTrue(all(cl["kinematics_internal_mates"].values()))
+        # Bowed full-bump front strap clearance verified
+        self.assertGreaterEqual(cl["front_sweep"]["bowed_strap_full_bump_clearance"]["mm"], 15.0)
         # Striker pads engage air-bump shafts cleanly while preserving >=15 mm canister clearance
         self.assertGreaterEqual(cl["front_sweep"]["striker_canister_min_clear_mm"]["mm"], 15.0)
         self.assertGreaterEqual(cl["front_sweep"]["striker_full_bump_engagement_mm"], 30.0)

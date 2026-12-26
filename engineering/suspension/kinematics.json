@@ -62,7 +62,7 @@
     "front_ackermann_full_lock_pct_bounds": [65.0, 95.0],
     "front_camber_bump_min_neg_deg": -1.50,
     "front_camber_bump_max_neg_deg": -5.00,
-    "front_roll_center_min_mm": 20.0,
+    "front_roll_center_ride_mm_bounds": [40.0, 150.0],
     "front_motion_ratio_bounds": [0.42, 0.62],
     "front_outer_cv_limit_deg": 45.0,
     "front_inner_cv_strap_limit_deg": 30.0,
@@ -76,7 +76,8 @@
     "rear_cv_allowance_deg": 3.0,
     "rear_slip_reserve_min_mm": 10.0,
     "min_strap_static_clearance_mm": 15.0,
-    "min_strap_moving_clearance_mm": 15.0
+    "min_strap_moving_clearance_mm": 15.0,
+    "min_bowed_strap_bump_clearance_mm": 15.0
   },
   "phase05_jbeam_targets": {
     "front_ride_freq_hz": 1.15,

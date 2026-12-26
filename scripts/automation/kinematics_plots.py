@@ -61,24 +61,24 @@ def render_plots(stage=False):
     lns = l1 + l2
     ax.legend(lns, [l.get_label() for l in lns], fontsize=8.0, loc="lower center")
 
-    # Panel 2: Bump Steer (Straight + Coupled Steered)
+    # Panel 2: Bump Steer (Straight + Coupled Steered, unified + = Toe-In / - = Toe-Out)
     ax = axes[0, 1]
-    ax.plot(dz, [r["toe_in_deg"] for r in hc], color="#1D5D8F", lw=2.5, label="Straight ahead (0° steer, toe-in +)")
+    ax.plot(dz, [r["toe_in_deg"] for r in hc], color="#1D5D8F", lw=2.5, label="Straight ahead (0° steer)")
     for key, col, lbl in [
-        ("+16_deg", "#2A9D8F", "+16° steer delta"),
-        ("-16_deg", "#E9C46A", "−16° steer delta"),
-        ("+32_deg", "#D94E14", "+32° lock delta"),
-        ("-32_deg", "#6A4C93", "−32° lock delta"),
+        ("+16_deg", "#2A9D8F", "+16° steer"),
+        ("-16_deg", "#E9C46A", "−16° steer"),
+        ("+32_deg", "#D94E14", "+32° lock"),
+        ("-32_deg", "#6A4C93", "−32° lock"),
     ]:
         sc = f["steered_bump_steer"][key]["curve"]
-        ax.plot([p["dz_mm"] for p in sc], [p["delta_steer_deg"] for p in sc], color=col, lw=1.4, ls="--", label=lbl)
+        ax.plot([p["dz_mm"] for p in sc], [p["delta_toe_in_deg"] for p in sc], color=col, lw=1.4, ls="--", label=lbl)
     ax.axhspan(-0.5, 0.5, color="#D8F3DC", alpha=0.45)
     ax.axhline(0.0, color="#495057", lw=0.8)
-    ax.set_title("Bump Steer (Straight & Coupled Steered)", fontsize=10.2, fontweight="bold")
+    ax.set_title("Bump Steer (Unified Toe-In Sign)", fontsize=10.2, fontweight="bold")
     ax.set_xlabel("Front Wheel Vertical Travel dz (mm)")
-    ax.set_ylabel("Steer / Toe Change (deg)")
+    ax.set_ylabel("Toe-In Change (+ = Toe-In, − = Toe-Out) (deg)")
     ax.grid(True, alpha=0.35)
-    ax.legend(fontsize=7.4, loc="upper right", ncol=1)
+    ax.legend(fontsize=7.4, loc="lower right", ncol=1)
 
     # Panel 3: Ackermann Progression & Turning Circle
     ax = axes[0, 2]
@@ -102,44 +102,46 @@ def render_plots(stage=False):
         bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#ADB5BD", alpha=0.93),
     )
 
-    # Panel 4: Motion Ratio, Shock Stroke & Travel Limits (Limit Strap + Air-Bump Striker)
+    # Panel 4: Motion Ratio, Shock Stroke & Travel Limits (Data-Driven Labeled Markers)
     ax = axes[1, 0]
     ax2 = ax.twinx()
     l1 = ax.plot(dz, [r["motion_ratio"] for r in hc], color="#264653", lw=2.4, label="Shock motion ratio (dL/dz)")
     l2 = ax2.plot(dz, [r["shock_length_mm"] for r in hc], color="#457B9D", lw=1.9, ls="--", label="Shock eye-to-eye (mm)")
     l3 = ax2.plot(dz, [r["limit_strap_len_mm"] for r in hc], color="#D94E14", lw=1.8, ls="-.", label="Limit strap pin-to-pin (mm)")
-    ax.axvline(-240, color="#D94E14", ls=":", lw=1.2)
-    ax.axvline(190, color="#2A9D8F", ls=":", lw=1.2)
+    onset_dz = fs["bump_striker_onset_dz_mm"]
+    l4 = ax.axvline(-240, color="#D94E14", ls=":", lw=1.3, label="Limit strap taut (−240 mm)")
+    l5 = ax.axvline(onset_dz, color="#2A9D8F", ls=":", lw=1.3, label=f"Air-bump contact (+{onset_dz:.0f} mm)")
     ax.set_title(f"Motion Ratio & Travel Stops (Stroke {fs['shock_stroke_total_mm']:.0f} mm)", fontsize=10.2, fontweight="bold")
     ax.set_xlabel("Front Wheel Vertical Travel dz (mm)")
     ax.set_ylabel("Motion Ratio", color="#264653")
     ax2.set_ylabel("Length (mm)", color="#457B9D")
     ax.set_ylim(0.42, 0.60)
     ax.grid(True, alpha=0.35)
-    lns = l1 + l2 + l3
-    ax.legend(lns, [l.get_label() for l in lns], fontsize=7.6, loc="upper right")
+    lns = l1 + l2 + l3 + [l4, l5]
+    ax.legend(lns, [l.get_label() for l in lns], fontsize=7.0, loc="upper right")
 
-    # Panel 5: Front Roll Center Height & Phase 05 Caster Sensitivity
+    # Panel 5: Front Roll Center Height Above Ground & Phase 05 Caster Sensitivity
     ax = axes[1, 1]
-    ax.plot(dz, [r["roll_center_z_mm"] for r in hc], color="#2A9D8F", lw=2.4, label="Front Roll Center Z (mm)")
-    ax.axhline(0.0, color="#A8201A", ls=":", lw=1.2, label="Ground plane (Z=0)")
+    ax.plot(dz, [r["roll_center_z_ground_mm"] for r in hc], color="#2A9D8F", lw=2.4, label="Front RC Height Above Ground (mm)")
+    ax.axhline(0.0, color="#A8201A", ls=":", lw=1.2, label=f"Ground plane (crosses @ +{fs['roll_center_ground_crossing_dz_mm']:.0f} mm)")
     ax.axvline(-240, color="#6C757D", ls=":", lw=1.1)
-    ax.set_title("Front Roll Center Migration & Caster Sensitivity", fontsize=10.2, fontweight="bold")
+    ax.set_title("Front Roll Center (Above Ground) & Caster Sensitivity", fontsize=10.0, fontweight="bold")
     ax.set_xlabel("Front Wheel Vertical Travel dz (mm)")
     ax.set_ylabel("Roll Center Height Above Ground (mm)")
-    ax.set_ylim(-10, 185)
+    ax.set_ylim(-230, 450)
     ax.grid(True, alpha=0.35)
-    ax.legend(fontsize=8.0, loc="upper right")
+    ax.legend(fontsize=7.6, loc="upper right")
     cs = f["caster_sensitivity"]
     ax.text(
-        0.03, 0.06,
+        0.03, 0.05,
         f"Frozen nominal caster: {cs['frozen_nominal_caster_deg']:.1f}° (trail {cs['frozen_mech_trail_mm']:.1f} mm)\n"
         f"  Outer wheel camber @ 32° lock: {cs['frozen_outer_wheel_camber_at_full_lock_deg']:+.2f}°\n"
         f"Phase 05 JBeam rec.: +{cs['recommended_jbeam_caster_deg']:.1f}° (+{cs['upper_ball_aft_shift_mm']:.1f} mm aft)\n"
         f"  Trail: {cs['recommended_mech_trail_mm']:.1f} mm | Outer camber: {cs['recommended_outer_wheel_camber_at_full_lock_deg']:+.2f}°\n"
-        f"  Strap CV: {cs['recommended_cv_outer_at_240_strap_deg']:.2f}° out / {cs['recommended_cv_inner_at_240_strap_deg']:.2f}° in",
-        transform=ax.transAxes, ha="left", va="bottom", fontsize=7.6,
-        bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#ADB5BD", alpha=0.93),
+        f"  Worst ±32° CV: {cs['recommended_cv_outer_worst_at_240_strap_deg']:.2f}°/{cs['recommended_cv_inner_worst_at_240_strap_deg']:.2f}° (−240)\n"
+        f"  Hard droop (−260): {cs['recommended_cv_outer_worst_at_260_hard_deg']:.2f}° out → trim lock ~1.5°",
+        transform=ax.transAxes, ha="left", va="bottom", fontsize=7.1,
+        bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#ADB5BD", alpha=0.94),
     )
 
     # Panel 6: Front Half-Shaft CV Angles & Plunge Across Travel
@@ -218,19 +220,20 @@ def render_plots(stage=False):
     lns = l1 + l2
     ax.legend(lns, [l.get_label() for l in lns], fontsize=7.8, loc="upper right")
 
-    # Panel 3: Rear 3D Roll Center Height & Roll-Steer
+    # Panel 3: Rear 3D Roll Center Height Above Ground & Roll-Steer
     ax = axes[0, 2]
     ax2 = ax.twinx()
-    l1 = ax.plot(rdz, [r["roll_center_z_mm"] for r in rh], color="#2A9D8F", lw=2.4, label="3D Rear Roll Center Z (mm)")
+    l1 = ax.plot(rdz, [r["roll_center_z_ground_mm"] for r in rh], color="#2A9D8F", lw=2.4, label="3D Rear RC Above Ground (mm)")
     l2 = ax2.plot(rdz, [r["roll_steer_deg_per_deg"] for r in rh], color="#6A4C93", lw=2.2, ls="--", label="Roll-steer (+OS / −US deg/deg)")
     ax2.axhline(0.0, color="#495057", lw=0.9, ls=":")
-    ax.set_title("Rear 3D Instantaneous Roll Center & Roll-Steer", fontsize=10.2, fontweight="bold")
+    ax.set_title("Rear 3D Roll Center (Above Ground) & Roll-Steer", fontsize=10.0, fontweight="bold")
     ax.set_xlabel("Rear Wheel Vertical Travel dz (mm)")
-    ax.set_ylabel("Roll Center Z (mm)", color="#2A9D8F")
+    ax.set_ylabel("Roll Center Above Ground (mm)", color="#2A9D8F")
     ax2.set_ylabel("Roll-Steer Rate (deg/deg)", color="#6A4C93")
+    ax.set_ylim(560, 725)
     ax.grid(True, alpha=0.35)
     lns = l1 + l2
-    ax.legend(lns, [l.get_label() for l in lns], fontsize=7.8, loc="upper center")
+    ax.legend(lns, [l.get_label() for l in lns], fontsize=7.6, loc="upper center")
 
     # Panel 4: 2D Rear Cross-Articulation Heatmap — Axle Roll & Roll-Steer Contours (729 poses)
     ax = axes[1, 0]
@@ -270,6 +273,7 @@ def render_plots(stage=False):
         ("F air-bump can → striker", cl["front_bump_canister_over_striker"]),
         ("R air-bump can → striker", cl["rear_bump_canister_over_striker"]),
         ("F limit strap (moving)", cl["front_limit_strap_moving"]),
+        ("F limit strap (bowed bump)", cl["front_limit_strap_bowed_bump"]),
         ("R limit strap (static)", cl["rear_limit_strap_static"]),
         ("R shaft → V8 sump", cl["rear_shaft_to_sump"]),
         ("R axle → spares", cl["rear_axle_to_spares"]),
