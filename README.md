@@ -1,5 +1,5 @@
 # Stratos Prerunner
-Phase 05 complete (Rolling chassis) • original modular BeamNG.drive 0.41 JBeam chassis, 37-mesh Collada `.dae`, and live Gridmap V2 verification (`121.1 s` settle, `0` instability, `2,324.37 kg`, steering, drop, and `12/28/40 psi` tire pressure checks) ready for Phase 06 (Driveable prototype).
+Phase 05 complete (Rolling chassis) • original modular BeamNG.drive 0.41 JBeam chassis (`429` live nodes, `2,696` beams, `2` roll-only `torsionbars`), 37-mesh Collada `.dae`, and live Gridmap V2 verification (`86.7 s` settle, `0` instability, `2,324.37 kg`, steering, drop, and `12/28/40 psi` tire pressure checks) ready for Phase 06 (Driveable prototype).
 
 Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) or [STRATOS_ROLLING_CHASSIS.blend](blender/production/STRATOS_ROLLING_CHASSIS.blend) in Blender 5.3.1. Start with [rolling chassis live telemetry](renders/rolling_chassis/telemetry_summary.png), [in-game Gridmap V2 settled view](renders/rolling_chassis/ingame_gridmap_settled.png), [rolling chassis 3/4 front render](renders/rolling_chassis/hero_3q_front.png), [articulated kinematics hero](renders/kinematics/hero_articulation.png), [front perspective](renders/progress/hero.png), or [rear perspective](renders/progress/chase.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
 

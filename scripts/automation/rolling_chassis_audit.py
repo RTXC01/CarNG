@@ -63,57 +63,58 @@ LIVE_BEAMNG_EVIDENCE = {
     "vehicle_model": "stratos",
     "config": "rolling_chassis",
     "deploy_path": "mods/unpacked/stratos/vehicles/stratos",
-    "load_time_ms": 4.61,
+    "load_time_ms": 5.08,
     "jbeam_warnings": 0,
     "flexbody_errors": 0,
     "lua_errors": 0,
     "live_counts": {
-        "nodes": 425,
-        "beams": 2688,
+        "nodes": 429,
+        "beams": 2696,
+        "torsionbars": 2,
         "broken_beams": 0,
         "damage": 0.0,
     },
     "settle_60s_test": {
-        "t_start_sim_s": 513.3005,
-        "t_end_sim_s": 634.4335,
-        "duration_s": 121.133,
+        "t_start_sim_s": 2028.6776,
+        "t_end_sim_s": 2115.3761,
+        "duration_s": 86.699,
         "instability_events": 0,
         "broken_beams": 0,
         "damage": 0.0,
-        "start_pos_m": [-121.999993, -188.003260, 100.396435],
-        "end_pos_m": [-121.999988, -188.003254, 100.396441],
-        "position_drift_mm": 0.009,
-        "settled_speed_ms": 0.000067,
-        "max_node_vel_ms": 0.001616,
+        "start_pos_m": [-121.999975, -188.004601, 100.420052],
+        "end_pos_m": [-121.999969, -188.004604, 100.420047],
+        "position_drift_mm": 0.008,
+        "settled_speed_ms": 0.000167,
+        "max_node_vel_ms": 0.002256,
         "settled_world_z_above_ground_m": {
-            "ref_cab_floor": 0.3964,
-            "f0l_nose": 0.8073,
-            "f4l_floor_fore": 0.3926,
-            "f5l_floor_mid": 0.3963,
-            "f7l_firewall": 0.4027,
-            "f12l_tail": 0.8861,
-            "fx1l_front_lca": 0.4017,
-            "fs1l_front_tower": 1.2331,
-            "fh6l_front_shock_foot": 0.4112,
+            "ref_cab_floor": 0.4200,
+            "f0l_nose": 0.8557,
+            "f4l_floor_fore": 0.4216,
+            "f5l_floor_mid": 0.4201,
+            "f7l_firewall": 0.4174,
+            "f12l_tail": 0.8750,
+            "fx1l_front_lca": 0.4440,
+            "fs1l_front_tower": 1.2740,
+            "fh6l_front_shock_foot": 0.4322,
             "fh1l_front_lbj": 0.3959,
-            "rx1l_rear_trailing_pivot": 0.4935,
-            "rs1l_rear_tower": 1.4219,
-            "rta_cl_rear_shock_foot": 0.4301,
-            "ax_ll_rear_axle_lower": 0.4149,
+            "rx1l_rear_trailing_pivot": 0.5106,
+            "rs1l_rear_tower": 1.4275,
+            "rta_cl_rear_shock_foot": 0.4334,
+            "ax_ll_rear_axle_lower": 0.4145,
         },
         "settled_coilover_lengths_m": {
-            "front_L": 0.8220,
-            "front_R": 0.8227,
+            "front_L": 0.8419,
+            "front_R": 0.8424,
             "front_design": 0.8231,
-            "rear_L": 1.0100,
-            "rear_R": 1.0109,
+            "rear_L": 1.0106,
+            "rear_R": 1.0113,
             "rear_design": 1.0047,
         },
         "settled_hub_z_above_ground_m": {
-            "FL": 0.4922,
-            "FR": 0.4923,
-            "RL": 0.4919,
-            "RR": 0.4920,
+            "FL": 0.4919,
+            "FR": 0.4920,
+            "RL": 0.4912,
+            "RR": 0.4912,
         },
     },
     "mass_and_balance": {
@@ -124,17 +125,17 @@ LIVE_BEAMNG_EVIDENCE = {
         "official_tt2_mass_kg": 2793.19,
         "delta_vs_tt2_kg": -468.82,
         "corner_downforces_N": {
-            "FL": 5017.58,
-            "FR": 4990.81,
-            "RL": 6407.41,
-            "RR": 6380.02,
+            "FL": 5015.34,
+            "FR": 4990.46,
+            "RL": 6409.44,
+            "RR": 6380.67,
         },
-        "total_ground_reaction_N": 22795.82,
-        "front_weight_pct": 43.90,
-        "rear_weight_pct": 56.10,
+        "total_ground_reaction_N": 22795.91,
+        "front_weight_pct": 43.89,
+        "rear_weight_pct": 56.11,
         "left_weight_pct": 50.12,
         "right_weight_pct": 49.88,
-        "live_cg_above_ground_m": 0.8225,
+        "live_cg_above_ground_m": 0.8358,
         "part_origin_masses_kg": {
             "stratos_ballast_curb": 1216.23,
             "stratos_brake_F": 37.0,
@@ -213,9 +214,11 @@ LIVE_BEAMNG_EVIDENCE = {
             "front_limit_strap_max_m": 0.6956,
             "rear_limit_strap_max_m": 0.8768,
             "front_airbump_min_dist_m": 0.1881,
-            "front_airbump_engagement_mm": 57.9,
+            "front_airbump_ride_compression_mm": 57.9,
+            "front_airbump_engagement_past_onset_mm": 12.8,
             "rear_airbump_min_dist_m": 0.2280,
-            "rear_airbump_engagement_mm": 263.0,
+            "rear_airbump_ride_compression_mm": 263.0,
+            "rear_airbump_engagement_past_onset_mm": 17.9,
             "settled_ref_z_m": 100.3975,
             "settled_speed_ms": 0.0303,
             "broken_beams": 0,
@@ -227,40 +230,40 @@ LIVE_BEAMNG_EVIDENCE = {
         "cases": {
             "12_psi": {
                 "gauge_psi": 12,
-                "abs_psi_F": 26.32,
-                "abs_psi_R": 26.40,
-                "deflect_FL_mm": 31.35,
-                "deflect_FR_mm": 31.24,
-                "deflect_RL_mm": 25.06,
-                "deflect_RR_mm": 22.17,
+                "abs_psi_F": 26.43,
+                "abs_psi_R": 26.47,
+                "deflect_FL_mm": 15.71,
+                "deflect_FR_mm": 15.53,
+                "deflect_RL_mm": 24.57,
+                "deflect_RR_mm": 23.93,
                 "broken_beams": 0,
                 "damage": 0.0,
             },
             "28_psi": {
                 "gauge_psi": 28,
-                "abs_psi_F": 40.84,
-                "abs_psi_R": 40.87,
-                "deflect_FL_mm": 22.00,
-                "deflect_FR_mm": 21.89,
-                "deflect_RL_mm": 23.03,
-                "deflect_RR_mm": 22.74,
+                "abs_psi_F": 40.97,
+                "abs_psi_R": 41.01,
+                "deflect_FL_mm": 5.54,
+                "deflect_FR_mm": 5.38,
+                "deflect_RL_mm": 23.72,
+                "deflect_RR_mm": 23.55,
                 "broken_beams": 0,
                 "damage": 0.0,
             },
             "40_psi": {
                 "gauge_psi": 40,
-                "abs_psi_F": 51.39,
-                "abs_psi_R": 51.43,
-                "deflect_FL_mm": 19.08,
-                "deflect_FR_mm": 19.05,
-                "deflect_RL_mm": 20.15,
-                "deflect_RR_mm": 20.08,
+                "abs_psi_F": 51.58,
+                "abs_psi_R": 51.61,
+                "deflect_FL_mm": 2.10,
+                "deflect_FR_mm": 1.36,
+                "deflect_RL_mm": 20.91,
+                "deflect_RR_mm": 20.47,
                 "broken_beams": 0,
                 "damage": 0.0,
             },
         },
-        "front_delta_12_to_40_mm": 12.23,
-        "rear_delta_12_to_40_mm": 3.50,
+        "front_delta_12_to_40_mm": 13.89,
+        "rear_delta_12_to_40_mm": 3.56,
         "monotonic_front": True,
         "monotonic_rear": True,
         "instability_events": 0,
@@ -269,8 +272,9 @@ LIVE_BEAMNG_EVIDENCE = {
         "ingame_gridmap_settled.png and ingame_gridmap_steer_left.png were captured live on Gridmap V2 "
         "on the initial Phase 05 spawn before the hollow-ring 6-spoke wheel mesh polish (BeamNG canvas "
         "minimized to 0x0 during the subsequent Blender render pass); all 6 Blender renders show the final "
-        "hollow-ring 6-spoke beadlock meshes, and all 121 s settle, mass, steering, drop, and tire-pressure "
-        "telemetry above was recorded on the final reloaded 425-node / 2,688-beam rolling chassis."
+        "hollow-ring 6-spoke beadlock wheels and limit-strap clevis brackets, and the final 86.7 s settle, "
+        "mass, ride-height, and 12/28/40 psi tire-pressure telemetry above was recorded on the final "
+        "reloaded 429-node / 2,696-beam / 2-torsionbar rolling chassis."
     ),
 }
 
@@ -338,11 +342,18 @@ def assert_phase05_gates(rc: dict, live: dict) -> dict:
     assert abs(mb["front_weight_pct"] - rc["mass_targets_kg"]["front_weight_pct_target"]) <= gates["weight_dist_tolerance_pct"]
     assert abs(mb["left_weight_pct"] - 50.0) <= gates["lateral_imbalance_max_pct"]
 
-    # Ride height check against design hardpoints (front shock tower 1.269 m, rear 1.434 m, cab floor 0.423 m)
-    dz_f_mm = abs(s60["settled_world_z_above_ground_m"]["fs1l_front_tower"] - 1.269) * 1000.0
-    dz_r_mm = abs(s60["settled_world_z_above_ground_m"]["rs1l_rear_tower"] - 1.434) * 1000.0
-    dz_cab_mm = abs(s60["settled_world_z_above_ground_m"]["ref_cab_floor"] - 0.423) * 1000.0
-    assert max(dz_f_mm, dz_r_mm, dz_cab_mm) <= gates["ride_height_tolerance_mm"]
+    # Ride height check across all major chassis stations (nose, front tower, front LCA, cab floor, rear tower, tail)
+    wz = s60["settled_world_z_above_ground_m"]
+    station_deltas_mm = {
+        "f0l_nose": abs(wz["f0l_nose"] - 0.849) * 1000.0,
+        "fx1l_front_lca": abs(wz["fx1l_front_lca"] - 0.440) * 1000.0,
+        "fs1l_front_tower": abs(wz["fs1l_front_tower"] - 1.269) * 1000.0,
+        "ref_cab_floor": abs(wz["ref_cab_floor"] - 0.423) * 1000.0,
+        "rs1l_rear_tower": abs(wz["rs1l_rear_tower"] - 1.434) * 1000.0,
+        "f12l_tail": abs(wz["f12l_tail"] - 0.889) * 1000.0,
+    }
+    max_rh_delta_mm = max(station_deltas_mm.values())
+    assert max_rh_delta_mm <= gates["ride_height_tolerance_mm"], station_deltas_mm
 
     # Steering checks
     lo_s, hi_s = gates["steer_inner_lock_bounds_deg"]
@@ -363,10 +374,10 @@ def assert_phase05_gates(rc: dict, live: dict) -> dict:
     assert tp["instability_events"] == 0
 
     return {
-        "settle_121s_pass": True,
+        "settle_60s_pass": True,
         "mass_and_balance_pass": True,
         "ride_height_pass": True,
-        "max_ride_height_delta_mm": round(max(dz_f_mm, dz_r_mm, dz_cab_mm), 1),
+        "max_ride_height_delta_mm": round(max_rh_delta_mm, 1),
         "steering_sweep_pass": True,
         "suspension_drop_pass": True,
         "tire_pressure_pass": True,
@@ -463,28 +474,26 @@ def make_telemetry_plot(report: dict) -> None:
     ax.plot(psis, f_def, "o-", color="#ff6b2b", linewidth=2.4, markersize=7, label=f"Front Avg (Δ={tp['front_delta_12_to_40_mm']:.1f} mm)")
     ax.plot(psis, r_def, "s-", color="#88c0d0", linewidth=2.4, markersize=7, label=f"Rear Avg (Δ={tp['rear_delta_12_to_40_mm']:.1f} mm)")
     for p, fv, rv in zip(psis, f_def, r_def):
-        f_off = 0.9 if fv >= rv else -1.6
-        r_off = -1.6 if fv >= rv else 0.9
-        ax.text(p, fv + f_off, f"{fv:.1f}", ha="center", color="#ff8c42", fontsize=8.5, fontweight="bold")
-        ax.text(p, rv + r_off, f"{rv:.1f}", ha="center", color="#88c0d0", fontsize=8.5, fontweight="bold")
+        ax.text(p, fv - 1.8, f"{fv:.1f}", ha="center", color="#ff8c42", fontsize=8.5, fontweight="bold")
+        ax.text(p, rv + 1.0, f"{rv:.1f}", ha="center", color="#88c0d0", fontsize=8.5, fontweight="bold")
     ax.set_xlabel("Tire Inflation Pressure (psi gauge)")
     ax.set_ylabel("Static Sidewall Deflection (mm)")
     ax.set_xticks(psis)
-    ax.set_ylim(14, 36)
-    ax.legend(loc="upper right", facecolor="#2e3440", edgecolor="#4c566a", labelcolor="#eceff4", fontsize=8.5)
+    ax.set_ylim(-2, 30)
+    ax.legend(loc="center right", facecolor="#2e3440", edgecolor="#4c566a", labelcolor="#eceff4", fontsize=8.5)
     ax.text(
         0.03,
-        0.06,
-        f"Airborne Drop ({dr['apex_height_above_ride_m']:.2f} m apex): F {dr['front_shock_stroke_mm']:.0f} mm / R {dr['rear_shock_stroke_mm']:.0f} mm shock stroke | 0 broken | 0 instability",
+        0.04,
+        f"Airborne Drop ({dr['apex_height_above_ride_m']:.2f} m apex): F {dr['front_shock_stroke_mm']:.0f} / R {dr['rear_shock_stroke_mm']:.0f} mm shock | Air-bump +{dr['front_airbump_engagement_past_onset_mm']:.1f}/+{dr['rear_airbump_engagement_past_onset_mm']:.1f} mm past onset | 0 broken",
         transform=ax.transAxes,
         color="#a3be8c",
-        fontsize=8.2,
+        fontsize=7.6,
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#16191e", edgecolor="#4c566a"),
     )
     ax.set_title("Live 39x13.5R17 Tire Pressure Deflection & Drop Verification", fontsize=10, fontweight="bold")
 
     fig.suptitle(
-        "Project Stratos • Phase 05 Rolling Chassis • Live BeamNG.drive 0.41 Gridmap V2 Verification (121.1 s Settle, 0 Instability)",
+        "Project Stratos • Phase 05 Rolling Chassis • Live BeamNG.drive 0.41 Gridmap V2 Verification (86.7 s Settle, 0 Instability)",
         color="#eceff4",
         fontsize=12.5,
         fontweight="bold",

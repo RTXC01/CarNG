@@ -1,12 +1,12 @@
 {
   "mesh_count": 37,
-  "total_vertices": 12716,
-  "total_triangles": 22900,
-  "dae_bytes": 3037011,
+  "total_vertices": 12860,
+  "total_triangles": 23156,
+  "dae_bytes": 3070037,
   "meshes": {
     "stratos_frame_mesh": {
-      "vertices": 2792,
-      "triangles": 4880
+      "vertices": 2864,
+      "triangles": 5008
     },
     "stratos_powertrain_proxy_mesh": {
       "vertices": 498,
@@ -17,8 +17,8 @@
       "triangles": 2432
     },
     "stratos_lowerarm_FL": {
-      "vertices": 74,
-      "triangles": 132
+      "vertices": 92,
+      "triangles": 164
     },
     "stratos_upperarm_FL": {
       "vertices": 64,
@@ -45,8 +45,8 @@
       "triangles": 24
     },
     "stratos_lowerarm_FR": {
-      "vertices": 74,
-      "triangles": 132
+      "vertices": 92,
+      "triangles": 164
     },
     "stratos_upperarm_FR": {
       "vertices": 64,
@@ -81,8 +81,8 @@
       "triangles": 392
     },
     "stratos_trailingarm_RL": {
-      "vertices": 22,
-      "triangles": 40
+      "vertices": 40,
+      "triangles": 72
     },
     "stratos_upperlink_RL": {
       "vertices": 22,
@@ -101,8 +101,8 @@
       "triangles": 24
     },
     "stratos_trailingarm_RR": {
-      "vertices": 22,
-      "triangles": 40
+      "vertices": 40,
+      "triangles": 72
     },
     "stratos_upperlink_RR": {
       "vertices": 22,

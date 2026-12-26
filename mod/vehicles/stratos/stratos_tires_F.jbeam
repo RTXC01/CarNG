@@ -103,7 +103,7 @@
       },
       {
         "wheelSideReinfTransitionZone": 0.09,
-        "wheelSideBeamPrecompression": 0.99
+        "wheelSideReinfBeamPrecompression": 0.99
       },
       {
         "wheelReinfBeamSpring": 4500,
@@ -163,6 +163,10 @@
       },
       {
         "wheelPeripheryBeamDeform": 95000,
+        "wheelPeripheryBeamStrength": 95000
+      },
+      {
+        "wheelPeripheryReinfBeamDeform": 95000,
         "wheelPeripheryReinfBeamStrength": 95000
       }
     ]

@@ -243,6 +243,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
             "variables": [
                 ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
                 ["$brakestrength", "range", "", "Brakes", 1.0, 0.6, 1.2, "Brake Force Multiplier", "Scales brake torque", {"minDis": 60, "maxDis": 120}],
+                ["$brakebias", "range", "", "Brakes", 0.62, 0.4, 0.85, "Front/Rear Brake Bias", "Percent brake torque to front", {"minDis": 40, "maxDis": 85}],
                 ["$ffbstrength", "range", "", "Chassis", 1.0, 0.5, 1.5, "FFB Strength Multiplier", "Scales force feedback", {"minDis": 50, "maxDis": 150}],
             ],
             "controller": [
@@ -695,23 +696,38 @@ def build_all() -> tuple[dict[str, dict], dict]:
     fls_taut = float(rc["suspension_tuning"]["front"]["limit_strap_taut_m"])
     fls_long_range = r4(fls_taut - fls_ride)
 
+    # Front Anti-Roll Bar: genuine roll-only BeamNG torsionbars (0 heave spring coupling!)
+    # Frame pivot axis fsb1l/r at Y=-1.920 (X=±0.500, Z=0.720), free-pivoting arm tips fsb2l/r at Y=-1.681 (L_arm = 0.239 m)
     sway_f_nodes = [
         ["id", "posX", "posY", "posZ"],
         {"collision": False, "selfCollision": False, "nodeMaterial": "|NM_METAL", "frictionCoef": 0.5},
         {"group": "stratos_swaybar_F"},
-        *sym_nodes("fsb", [0.460, -0.320, 0.720], y_off, 1.5),
+        *sym_nodes("fsb1", [0.500, -0.320, 0.720], y_off, 0.75),
+        *sym_nodes("fsb2", [0.600, -0.081, 0.720], y_off, 0.75),
         {"group": ""},
     ]
     sway_f_beams = [
         ["id1:", "id2:"],
-        {"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamSpring": 1001000, "beamDamp": 45, "beamDeform": 100000, "beamStrength": "FLT_MAX", "dampCutoffHz": 400},
-        ["fsbl", "f0l"], ["fsbl", "f1l"], ["fsbl", "fx1l"], ["fsbl", "fx3l"],
-        ["fsbr", "f0r"], ["fsbr", "f1r"], ["fsbr", "fx1r"], ["fsbr", "fx3r"],
-        ["fsbl", "fsbr"],
-        {"beamSpring": "$arb_spring_F", "beamDamp": 100},
-        ["fsbl", "fh6l"],
-        ["fsbr", "fh6r"],
+        {"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamDeform": 100000, "beamStrength": "FLT_MAX", "dampCutoffHz": 400},
+        # Frame-mounted transverse torsion-bar pivot bearings (fsb1l <-> fsb1r)
+        {"beamSpring": 651000, "beamDamp": 25},
+        ["fsb1l", "f0l"], ["fsb1l", "f1l"], ["fsb1l", "fx1l"], ["fsb1l", "fx3l"],
+        ["fsb1r", "f0r"], ["fsb1r", "f1r"], ["fsb1r", "fx1r"], ["fsb1r", "fx3r"],
+        ["fsb1l", "fsb1r"],
+        # Free-pivoting ARB lever arms (constrained axially by fsb1l/fsb1r, free to rotate in pitch!)
+        {"beamSpring": 801000, "beamDamp": 25},
+        ["fsb2l", "fsb1l"], ["fsb2l", "fsb1r"],
+        ["fsb2r", "fsb1r"], ["fsb2r", "fsb1l"],
+        # Vertical drop-links to lower A-arm shock feet
+        {"beamSpring": 801000, "beamDamp": 30},
+        ["fsb2l", "fh6l"],
+        ["fsb2r", "fh6r"],
         {"dampCutoffHz": ""},
+    ]
+    sway_f_torsionbars = [
+        ["id1:", "id2:", "id3:", "id4:"],
+        {"spring": "$=$arb_spring_F*0.239*0.239", "damp": 5, "deform": 10000, "strength": 250000},
+        ["fsb2r", "fsb1r", "fsb1l", "fsb2l"],
     ]
 
     stratos_suspension_F = {
@@ -750,10 +766,6 @@ def build_all() -> tuple[dict[str, dict], dict]:
         "stratos_brake_F": {
             "information": {"authors": "Project Stratos", "name": "Front 6-Piston Off-Road Disc Brakes", "value": 1400},
             "slotType": "stratos_brake_F",
-            "variables": [
-                ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-                ["$brakebias", "range", "", "Brakes", 0.62, 0.4, 0.85, "Front/Rear Brake Bias", "Percent brake torque to front", {"minDis": 40, "maxDis": 85}],
-            ],
             "nodes": brake_f_nodes,
             "beams": brake_f_beams,
             "pressureWheels": [
@@ -788,9 +800,10 @@ def build_all() -> tuple[dict[str, dict], dict]:
             "slotType": "stratos_swaybar_F",
             "variables": [
                 ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-                ["$arb_spring_F", "range", "N/m", "Suspension", 12000, 0, 35000, "Front Anti-Roll Stiffness", "Torsion bar roll stiffness", {"stepDis": 500, "subCategory": "Front"}],
+                ["$arb_spring_F", "range", "N/m", "Suspension", 12000, 0, 35000, "Front Anti-Roll Stiffness", "Roll-only torsion bar rate at end-links", {"stepDis": 500, "subCategory": "Front"}],
             ],
             "nodes": sway_f_nodes,
+            "torsionbars": sway_f_torsionbars,
             "beams": sway_f_beams,
         },
         "stratos_wheeldata_F": {
@@ -803,7 +816,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
                 ["FR", "wheel_FR", "tire_FR", "fw1rr", "fw1r", 9999, "fh5r", 1, {"torqueCoupling:": "fx1r", "torqueArm:": "fx2r", "steerAxisUp:": "fh2r", "steerAxisDown:": "fh1r"}],
                 {"axleBeams": ["axle_FL"]},
                 ["FL", "wheel_FL", "tire_FL", "fw1ll", "fw1l", 9999, "fh5l", -1, {"torqueCoupling:": "fx1l", "torqueArm:": "fx2l", "steerAxisUp:": "fh2l", "steerAxisDown:": "fh1l"}],
-                {"selfCollision": False, "triangleCollision": False, "axleBeams": []},
+                {"selfCollision": False, "triangleCollision": False, "axleBeams": [], "brakeTorque": 0, "parkingTorque": 0},
                 {"enableTireLbeams": False, "enableTireSideReinfBeams": False, "enableTireReinfBeams": False, "enableTreadReinfBeams": False, "enableTirePeripheryReinfBeams": False},
                 {"loadSensitivitySlope": "", "noLoadCoef": "", "fullLoadCoef": "", "frictionCoef": "", "slidingFrictionCoef": "", "softnessCoef": 0.5, "treadCoef": 1.0},
             ],
@@ -1170,23 +1183,37 @@ def build_all() -> tuple[dict[str, dict], dict]:
             brake_r_beams.append([f"rbk{s}", f"{an}{s}"])
     brake_r_beams.append({"dampCutoffHz": ""})
 
+    # Rear Anti-Roll Bar: genuine roll-only BeamNG torsionbars (0 heave spring coupling!)
+    # Frame pivot axis rsb1l/r at Y_stratos=3.450 (X=±0.510, Z=0.880), free-pivoting arm tips rsb2l/r at Y_stratos=3.200 (L_arm = 0.250 m)
     sway_r_nodes = [
         ["id", "posX", "posY", "posZ"],
         {"collision": False, "selfCollision": False, "nodeMaterial": "|NM_METAL", "frictionCoef": 0.5},
         {"group": "stratos_swaybar_R"},
-        *sym_nodes("rsb", [0.510, 3.404, 0.900], y_off, 1.5),
+        *sym_nodes("rsb1", [0.510, 3.450, 0.880], y_off, 0.75),
+        *sym_nodes("rsb2", [0.736, wb, 0.880], y_off, 0.75),
         {"group": ""},
     ]
     sway_r_beams = [
         ["id1:", "id2:"],
-        {"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamSpring": 1001000, "beamDamp": 45, "beamDeform": 100000, "beamStrength": "FLT_MAX", "dampCutoffHz": 400},
-        ["rsbl", "f10l"], ["rsbl", "f11l"], ["rsbl", "f12bl"], ["rsbl", "rs2l"],
-        ["rsbr", "f10r"], ["rsbr", "f11r"], ["rsbr", "f12br"], ["rsbr", "rs2r"],
-        ["rsbl", "rsbr"],
-        {"beamSpring": "$arb_spring_R", "beamDamp": 90},
-        ["rsbl", "ax_ll"],
-        ["rsbr", "ax_lr"],
+        {"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamDeform": 100000, "beamStrength": "FLT_MAX", "dampCutoffHz": 400},
+        {"beamSpring": 651000, "beamDamp": 25},
+        ["rsb1l", "f10l"], ["rsb1l", "f11l"], ["rsb1l", "f12bl"], ["rsb1l", "rs2l"],
+        ["rsb1r", "f10r"], ["rsb1r", "f11r"], ["rsb1r", "f12br"], ["rsb1r", "rs2r"],
+        ["rsb1l", "rsb1r"],
+        # Free-pivoting rear ARB lever arms (constrained axially by rsb1l/rsb1r, free to rotate in heave!)
+        {"beamSpring": 801000, "beamDamp": 25},
+        ["rsb2l", "rsb1l"], ["rsb2l", "rsb1r"],
+        ["rsb2r", "rsb1r"], ["rsb2r", "rsb1l"],
+        # Vertical drop-links to rear live axle
+        {"beamSpring": 801000, "beamDamp": 30},
+        ["rsb2l", "ax_ll"],
+        ["rsb2r", "ax_lr"],
         {"dampCutoffHz": ""},
+    ]
+    sway_r_torsionbars = [
+        ["id1:", "id2:", "id3:", "id4:"],
+        {"spring": "$=$arb_spring_R*0.250*0.250", "damp": 5, "deform": 10000, "strength": 250000},
+        ["rsb2r", "rsb1r", "rsb1l", "rsb2l"],
     ]
 
     stratos_suspension_R = {
@@ -1254,9 +1281,10 @@ def build_all() -> tuple[dict[str, dict], dict]:
             "slotType": "stratos_swaybar_R",
             "variables": [
                 ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-                ["$arb_spring_R", "range", "N/m", "Suspension", 8000, 0, 28000, "Rear Anti-Roll Stiffness", "Rear torsion bar roll stiffness", {"stepDis": 500, "subCategory": "Rear"}],
+                ["$arb_spring_R", "range", "N/m", "Suspension", 8000, 0, 28000, "Rear Anti-Roll Stiffness", "Roll-only rear torsion bar rate at end-links", {"stepDis": 500, "subCategory": "Rear"}],
             ],
             "nodes": sway_r_nodes,
+            "torsionbars": sway_r_torsionbars,
             "beams": sway_r_beams,
         },
         "stratos_wheeldata_R": {
@@ -1269,7 +1297,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
                 ["RR", "wheel_RR", "tire_RR", "rw1rr", "rw1r", 9999, "ax_err", 1, {"torqueCoupling:": "ax1", "torqueArm:": "ax3"}],
                 {"axleBeams": ["axle_RL"]},
                 ["RL", "wheel_RL", "tire_RL", "rw1ll", "rw1l", 9999, "ax_erl", -1, {"torqueCoupling:": "ax1", "torqueArm:": "ax3"}],
-                {"selfCollision": False, "triangleCollision": False, "axleBeams": []},
+                {"selfCollision": False, "triangleCollision": False, "axleBeams": [], "brakeTorque": 0, "parkingTorque": 0},
                 {"enableTireLbeams": False, "enableTireSideReinfBeams": False, "enableTireReinfBeams": False, "enableTreadReinfBeams": False, "enableTirePeripheryReinfBeams": False},
                 {"loadSensitivitySlope": "", "noLoadCoef": "", "fullLoadCoef": "", "frictionCoef": "", "slidingFrictionCoef": "", "softnessCoef": 0.5, "treadCoef": 1.0},
             ],
@@ -1539,7 +1567,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
                     {"wheelSideTransitionZone": 0.10, "wheelSideBeamPrecompression": 0.99},
                     {"wheelSideReinfBeamSpring": f"$={psi_var}*320", "wheelSideReinfBeamDamp": 80},
                     {"wheelSideReinfBeamSpringExpansion": 201000, "wheelSideReinfBeamDampExpansion": 40},
-                    {"wheelSideReinfTransitionZone": 0.09, "wheelSideBeamPrecompression": 0.99},
+                    {"wheelSideReinfTransitionZone": 0.09, "wheelSideReinfBeamPrecompression": 0.99},
                     {"wheelReinfBeamSpring": 4500, "wheelReinfBeamDamp": 350, "wheelReinfBeamDampCutoffHz": 250, "wheelReinfBeamPrecompression": 0.99},
                     {"wheelTreadBeamSpring": 68000, "wheelTreadBeamDamp": 240, "wheelTreadBeamDampCutoffHz": 500, "wheelTreadBeamPrecompression": 0.99},
                     {"wheelTreadReinfBeamSpring": 125000, "wheelTreadReinfBeamDamp": 130, "wheelTreadReinfBeamDampCutoffHz": 500, "wheelTreadReinfBeamPrecompression": 0.99},
@@ -1550,7 +1578,8 @@ def build_all() -> tuple[dict[str, dict], dict]:
                     {"noLoadCoef": 1.38, "loadSensitivitySlope": 0.0001, "fullLoadCoef": 0.42, "softnessCoef": 0.88},
                     {"wheelSideBeamDeform": 52000, "wheelSideBeamStrength": 62000},
                     {"wheelTreadBeamDeform": 36000, "wheelTreadBeamStrength": 44000},
-                    {"wheelPeripheryBeamDeform": 95000, "wheelPeripheryReinfBeamStrength": 95000},
+                    {"wheelPeripheryBeamDeform": 95000, "wheelPeripheryBeamStrength": 95000},
+                    {"wheelPeripheryReinfBeamDeform": 95000, "wheelPeripheryReinfBeamStrength": 95000},
                 ],
             }
         }
@@ -1595,6 +1624,7 @@ def validate_jbeam_set(
     beams: list[tuple[str, str, float, float, str]] = []
     rails: dict[str, list[str]] = {}
     slidenodes: list[tuple[str, str, float]] = []
+    torsionbars: list[tuple[str, str, str, str, str]] = []
     tris: list[tuple[str, str, str]] = []
     flex_meshes: list[tuple[str, list[str]]] = []
     groups_defined: set[str] = set()
@@ -1668,6 +1698,9 @@ def validate_jbeam_set(
             for row in part.get("slidenodes", [])[1:]:
                 if isinstance(row, list):
                     slidenodes.append((row[0], row[1], float(row[5])))
+            for row in part.get("torsionbars", [])[1:]:
+                if isinstance(row, list):
+                    torsionbars.append((row[0], row[1], row[2], row[3], pname))
             for row in part.get("triangles", [])[1:]:
                 if isinstance(row, list):
                     tris.append((row[0], row[1], row[2]))
@@ -1704,6 +1737,10 @@ def validate_jbeam_set(
     for sn, rname, _ in slidenodes:
         if sn not in nodes or rname not in rails:
             raise ValueError(f"Invalid slidenode {sn} @ {rname}")
+    for n1, n2, n3, n4, pname in torsionbars:
+        for n in (n1, n2, n3, n4):
+            if n not in nodes:
+                raise ValueError(f"Missing node in torsionbar {pname}: {n}")
     for a, b, c in tris:
         for n in (a, b, c):
             if n not in nodes:
@@ -1787,6 +1824,7 @@ def validate_jbeam_set(
         "total_beam_count": len(beams),
         "rail_count": len(rails),
         "slidenode_count": len(slidenodes),
+        "torsionbar_count": len(torsionbars),
         "triangle_count": len(tris),
         "flexbody_count": len(flex_meshes),
         "min_beam_length_m": round(min_beam_len, 4),

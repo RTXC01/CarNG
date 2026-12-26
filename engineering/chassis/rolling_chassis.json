@@ -34,7 +34,7 @@
       "coilover_rebound_fast_Nsm": 4600,
       "bypass_bump_Nsm": 3900,
       "bypass_rebound_Nsm": 7100,
-      "preload_m": 0.095,
+      "preload_m": 0.112,
       "airbump_psi": 200,
       "airbump_onset_wheel_m": 0.155,
       "limit_strap_taut_m": 0.7221,

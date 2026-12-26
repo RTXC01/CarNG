@@ -358,7 +358,8 @@ def export_collada_141(objects: list[bpy.types.Object], materials: list[bpy.type
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tree = ET.ElementTree(root)
     ET.indent(tree, space="  ")
-    tree.write(out_path, encoding="utf-8", xml_declaration=True)
+    xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True).replace(b"\r\n", b"\n") + b"\n"
+    out_path.write_bytes(xml_bytes)
     return {
         "mesh_count": len(objects),
         "total_vertices": total_verts,
@@ -417,10 +418,13 @@ def render_verification_views(out_dir: Path) -> list[str]:
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
 
-    def aim_cam(loc, target, lens=42.0, ortho=False, ortho_scale=6.0):
+    def aim_cam(loc, target, lens=42.0, ortho=False, ortho_scale=6.0, roll_z_deg=0.0):
         cam_obj.location = Vector(loc)
         direction = Vector(target) - Vector(loc)
-        cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+        rot_q = direction.to_track_quat("-Z", "Y")
+        if abs(roll_z_deg) > 1e-6:
+            rot_q = rot_q @ Matrix.Rotation(math.radians(roll_z_deg), 4, "Z").to_quaternion()
+        cam_obj.rotation_euler = rot_q.to_euler()
         cam_data.type = "ORTHO" if ortho else "PERSP"
         if ortho:
             cam_data.ortho_scale = ortho_scale
@@ -428,15 +432,15 @@ def render_verification_views(out_dir: Path) -> list[str]:
             cam_data.lens = lens
 
     views = [
-        ("hero_3q_front.png", (4.3, -4.4, 2.0), (0.0, 0.0, 0.85), 42.0, False, 6.0, False),
-        ("hero_3q_rear.png", (-4.3, 4.6, 2.0), (0.0, 0.2, 0.90), 42.0, False, 6.0, False),
-        ("side_ortho.png", (7.5, 0.0, 0.95), (0.0, 0.0, 0.95), 50.0, True, 6.2, False),
-        ("top_ortho.png", (0.0, 0.0, 8.0), (0.0, 0.0, 0.80), 50.0, True, 6.2, False),
-        ("front_susp_detail.png", (2.1, -3.1, 1.15), (0.35, -1.55, 0.65), 50.0, False, 3.0, False),
-        ("raking_chassis.png", (4.5, -3.6, 1.35), (0.0, 0.1, 0.85), 45.0, False, 6.0, True),
+        ("hero_3q_front.png", (4.3, -4.4, 2.0), (0.0, 0.0, 0.85), 42.0, False, 6.0, False, 0.0),
+        ("hero_3q_rear.png", (-4.3, 4.6, 2.0), (0.0, 0.2, 0.90), 42.0, False, 6.0, False, 0.0),
+        ("side_ortho.png", (7.5, 0.0, 0.95), (0.0, 0.0, 0.95), 50.0, True, 6.2, False, 0.0),
+        ("top_ortho.png", (0.0, 0.0, 8.0), (0.0, 0.0, 0.80), 50.0, True, 6.6, False, 90.0),
+        ("front_susp_detail.png", (2.1, -3.1, 1.15), (0.35, -1.55, 0.65), 50.0, False, 3.0, False, 0.0),
+        ("raking_chassis.png", (4.5, -3.6, 1.35), (0.0, 0.1, 0.85), 45.0, False, 6.0, True, 0.0),
     ]
     rendered = []
-    for fname, loc, tgt, lens, ortho, oscale, raking in views:
+    for fname, loc, tgt, lens, ortho, oscale, raking, roll_z in views:
         if raking:
             key.location = Vector((6.0, 0.2, 0.7))
             key.data.energy = 2600
@@ -447,7 +451,7 @@ def render_verification_views(out_dir: Path) -> list[str]:
             key.data.energy = 1400
             fill.data.energy = 600
             rim.data.energy = 900
-        aim_cam(loc, tgt, lens, ortho, oscale)
+        aim_cam(loc, tgt, lens, ortho, oscale, roll_z)
         scene.render.filepath = str(out_dir / fname)
         bpy.ops.render.render(write_still=True)
         rendered.append(fname)
@@ -511,11 +515,17 @@ def main() -> None:
         add_pipe_bm(bm_frame, [V(p, s) for p in [hp["front"]["tower"][4], (0.671, 0.658, 1.331), (0.772, 0.688, 1.366)]], 0.026, segs=8, mat_idx=0)
         for letter in ("A", "B"):
             add_pipe_bm(bm_frame, [V(hp["front"]["lower" + letter], s), V(hp["front"]["upper" + letter], s), V([0.416, hp["front"]["upper" + letter][1], 0.893], s)], 0.022, segs=8, mat_idx=0)
-        # Front/rear air-bump canisters on frame
+        # Front/rear air-bump canisters + upper limit-strap clevis brackets on frame
         bs_f = pf["bump_stops"]["front"]
         add_cylinder_bm(bm_frame, V([bs_f["x_m"], bs_f["y_m"], bs_f["z_bottom_m"]], s), V([bs_f["x_m"], bs_f["y_m"], bs_f["z_top_m"]], s), bs_f["canister_radius_m"], segs=12, mat_idx=1)
         bs_r = pf["bump_stops"]["rear"]
         add_cylinder_bm(bm_frame, V([bs_r["x_m"], bs_r["y_m"], bs_r["z_bottom_m"]], s), V([bs_r["x_m"], bs_r["y_m"], bs_r["z_top_m"]], s), bs_r["canister_radius_m"], segs=12, mat_idx=1)
+        ls_f_cfg = kin["travel_limits"]["front_limit_strap"]
+        add_cylinder_bm(bm_frame, V(ls_f_cfg["upper_frame_root_L"], s), V(ls_f_cfg["upper_pin_L"], s), 0.018, segs=8, mat_idx=1)
+        ls_r_cfg = kin["travel_limits"]["rear_limit_strap"]
+        rt_tw = hp["rear"]["tower"]
+        r_tw_root = [rt_tw[0][i] + 0.65 * (rt_tw[1][i] - rt_tw[0][i]) for i in range(3)]
+        add_cylinder_bm(bm_frame, V(r_tw_root, s), V(ls_r_cfg["upper_pin_L"], s), 0.020, segs=8, mat_idx=1)
         # Rear roof/bulkhead diagonal braces
         add_cylinder_bm(bm_frame, V([0.59, 2.355, 1.706], s), V([-0.565, 3.107, 1.507], s), 0.022, segs=8, mat_idx=0)
         add_cylinder_bm(bm_frame, V([0.587, 1.957, 1.82], s), V([-0.71, 1.975, 0.678], s), 0.024, segs=8, mat_idx=0)
@@ -556,10 +566,13 @@ def main() -> None:
     ft = hp["front"]
     ub_l = [ft["upperBall"][0], ft["upperBall"][1] + caster_dy, ft["upperBall"][2]]
     for s, suf in ((1, "L"), (-1, "R")):
-        # Lower A-arm
+        # Lower A-arm + lower limit-strap clevis bracket
         bm_la = bmesh.new()
         add_pipe_bm(bm_la, [V(ft["lowerA"], s), V(ft["lowerBall"], s), V(ft["lowerB"], s)], 0.036, segs=10, mat_idx=3)
         add_cylinder_bm(bm_la, V(ft["lowerA"], s), V(ft["lowerB"], s), 0.026, segs=8, mat_idx=3)
+        ls_f_cfg = kin["travel_limits"]["front_limit_strap"]
+        la_clev_root = [ft["lowerA"][i] + ls_f_cfg["lower_arm_t"] * (ft["lowerBall"][i] - ft["lowerA"][i]) for i in range(3)]
+        add_cylinder_bm(bm_la, V(la_clev_root, s), V(ls_f_cfg["lower_pin_L"], s), 0.018, segs=8, mat_idx=1)
         exported_objs.append(finalize_mesh_obj(f"stratos_lowerarm_F{suf}", bm_la, mats, col))
 
         # Upper A-arm + striker pad
@@ -630,9 +643,12 @@ def main() -> None:
     exported_objs.append(finalize_mesh_obj("stratos_axle_R", bm_ax, mats, col))
 
     for s, suf in ((1, "L"), (-1, "R")):
-        # Trailing arm
+        # Trailing arm + lower rear limit-strap clevis bracket
         bm_ta = bmesh.new()
         add_cylinder_bm(bm_ta, V(rt["lowerFrame"], s), V(rt["lowerAxle"], s), 0.056, segs=10, mat_idx=3)
+        ls_r_cfg = kin["travel_limits"]["rear_limit_strap"]
+        ta_clev_root = [rt["lowerFrame"][i] + ls_r_cfg["trailing_arm_t"] * (rt["lowerAxle"][i] - rt["lowerFrame"][i]) for i in range(3)]
+        add_cylinder_bm(bm_ta, V(ta_clev_root, s), V(ls_r_cfg["lower_pin_L"], s), 0.020, segs=8, mat_idx=1)
         exported_objs.append(finalize_mesh_obj(f"stratos_trailingarm_R{suf}", bm_ta, mats, col))
 
         # Upper link

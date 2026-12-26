@@ -928,34 +928,6 @@
       "value": 1400
     },
     "slotType": "stratos_brake_F",
-    "variables": [
-      [
-        "name",
-        "type",
-        "unit",
-        "category",
-        "default",
-        "min",
-        "max",
-        "title",
-        "description"
-      ],
-      [
-        "$brakebias",
-        "range",
-        "",
-        "Brakes",
-        0.62,
-        0.4,
-        0.85,
-        "Front/Rear Brake Bias",
-        "Percent brake torque to front",
-        {
-          "minDis": 40,
-          "maxDis": 85
-        }
-      ]
-    ],
     "nodes": [
       [
         "id",
@@ -1177,7 +1149,7 @@
         0,
         35000,
         "Front Anti-Roll Stiffness",
-        "Torsion bar roll stiffness",
+        "Roll-only torsion bar rate at end-links",
         {
           "stepDis": 500,
           "subCategory": "Front"
@@ -1201,26 +1173,64 @@
         "group": "stratos_swaybar_F"
       },
       [
-        "fsbl",
-        0.46,
+        "fsb1l",
+        0.5,
         -1.92,
         0.72,
         {
-          "nodeWeight": 1.5
+          "nodeWeight": 0.75
         }
       ],
       [
-        "fsbr",
-        -0.46,
+        "fsb1r",
+        -0.5,
         -1.92,
         0.72,
         {
-          "nodeWeight": 1.5
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "fsb2l",
+        0.6,
+        -1.681,
+        0.72,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "fsb2r",
+        -0.6,
+        -1.681,
+        0.72,
+        {
+          "nodeWeight": 0.75
         }
       ],
       {
         "group": ""
       }
+    ],
+    "torsionbars": [
+      [
+        "id1:",
+        "id2:",
+        "id3:",
+        "id4:"
+      ],
+      {
+        "spring": "$=$arb_spring_F*0.239*0.239",
+        "damp": 5,
+        "deform": 10000,
+        "strength": 250000
+      },
+      [
+        "fsb2r",
+        "fsb1r",
+        "fsb1l",
+        "fsb2l"
+      ]
     ],
     "beams": [
       [
@@ -1230,58 +1240,80 @@
       {
         "beamPrecompression": 1.0,
         "beamType": "|NORMAL",
-        "beamSpring": 1001000,
-        "beamDamp": 45,
         "beamDeform": 100000,
         "beamStrength": "FLT_MAX",
         "dampCutoffHz": 400
       },
+      {
+        "beamSpring": 651000,
+        "beamDamp": 25
+      },
       [
-        "fsbl",
+        "fsb1l",
         "f0l"
       ],
       [
-        "fsbl",
+        "fsb1l",
         "f1l"
       ],
       [
-        "fsbl",
+        "fsb1l",
         "fx1l"
       ],
       [
-        "fsbl",
+        "fsb1l",
         "fx3l"
       ],
       [
-        "fsbr",
+        "fsb1r",
         "f0r"
       ],
       [
-        "fsbr",
+        "fsb1r",
         "f1r"
       ],
       [
-        "fsbr",
+        "fsb1r",
         "fx1r"
       ],
       [
-        "fsbr",
+        "fsb1r",
         "fx3r"
       ],
       [
-        "fsbl",
-        "fsbr"
+        "fsb1l",
+        "fsb1r"
       ],
       {
-        "beamSpring": "$arb_spring_F",
-        "beamDamp": 100
+        "beamSpring": 801000,
+        "beamDamp": 25
       },
       [
-        "fsbl",
+        "fsb2l",
+        "fsb1l"
+      ],
+      [
+        "fsb2l",
+        "fsb1r"
+      ],
+      [
+        "fsb2r",
+        "fsb1r"
+      ],
+      [
+        "fsb2r",
+        "fsb1l"
+      ],
+      {
+        "beamSpring": 801000,
+        "beamDamp": 30
+      },
+      [
+        "fsb2l",
         "fh6l"
       ],
       [
-        "fsbr",
+        "fsb2r",
         "fh6r"
       ],
       {
@@ -1357,7 +1389,9 @@
       {
         "selfCollision": false,
         "triangleCollision": false,
-        "axleBeams": []
+        "axleBeams": [],
+        "brakeTorque": 0,
+        "parkingTorque": 0
       },
       {
         "enableTireLbeams": false,

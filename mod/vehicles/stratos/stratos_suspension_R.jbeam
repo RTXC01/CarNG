@@ -1186,7 +1186,7 @@
         0,
         28000,
         "Rear Anti-Roll Stiffness",
-        "Rear torsion bar roll stiffness",
+        "Roll-only rear torsion bar rate at end-links",
         {
           "stepDis": 500,
           "subCategory": "Rear"
@@ -1210,26 +1210,64 @@
         "group": "stratos_swaybar_R"
       },
       [
-        "rsbl",
+        "rsb1l",
         0.51,
-        1.804,
-        0.9,
+        1.85,
+        0.88,
         {
-          "nodeWeight": 1.5
+          "nodeWeight": 0.75
         }
       ],
       [
-        "rsbr",
+        "rsb1r",
         -0.51,
-        1.804,
-        0.9,
+        1.85,
+        0.88,
         {
-          "nodeWeight": 1.5
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "rsb2l",
+        0.736,
+        1.6,
+        0.88,
+        {
+          "nodeWeight": 0.75
+        }
+      ],
+      [
+        "rsb2r",
+        -0.736,
+        1.6,
+        0.88,
+        {
+          "nodeWeight": 0.75
         }
       ],
       {
         "group": ""
       }
+    ],
+    "torsionbars": [
+      [
+        "id1:",
+        "id2:",
+        "id3:",
+        "id4:"
+      ],
+      {
+        "spring": "$=$arb_spring_R*0.250*0.250",
+        "damp": 5,
+        "deform": 10000,
+        "strength": 250000
+      },
+      [
+        "rsb2r",
+        "rsb1r",
+        "rsb1l",
+        "rsb2l"
+      ]
     ],
     "beams": [
       [
@@ -1239,58 +1277,80 @@
       {
         "beamPrecompression": 1.0,
         "beamType": "|NORMAL",
-        "beamSpring": 1001000,
-        "beamDamp": 45,
         "beamDeform": 100000,
         "beamStrength": "FLT_MAX",
         "dampCutoffHz": 400
       },
+      {
+        "beamSpring": 651000,
+        "beamDamp": 25
+      },
       [
-        "rsbl",
+        "rsb1l",
         "f10l"
       ],
       [
-        "rsbl",
+        "rsb1l",
         "f11l"
       ],
       [
-        "rsbl",
+        "rsb1l",
         "f12bl"
       ],
       [
-        "rsbl",
+        "rsb1l",
         "rs2l"
       ],
       [
-        "rsbr",
+        "rsb1r",
         "f10r"
       ],
       [
-        "rsbr",
+        "rsb1r",
         "f11r"
       ],
       [
-        "rsbr",
+        "rsb1r",
         "f12br"
       ],
       [
-        "rsbr",
+        "rsb1r",
         "rs2r"
       ],
       [
-        "rsbl",
-        "rsbr"
+        "rsb1l",
+        "rsb1r"
       ],
       {
-        "beamSpring": "$arb_spring_R",
-        "beamDamp": 90
+        "beamSpring": 801000,
+        "beamDamp": 25
       },
       [
-        "rsbl",
+        "rsb2l",
+        "rsb1l"
+      ],
+      [
+        "rsb2l",
+        "rsb1r"
+      ],
+      [
+        "rsb2r",
+        "rsb1r"
+      ],
+      [
+        "rsb2r",
+        "rsb1l"
+      ],
+      {
+        "beamSpring": 801000,
+        "beamDamp": 30
+      },
+      [
+        "rsb2l",
         "ax_ll"
       ],
       [
-        "rsbr",
+        "rsb2r",
         "ax_lr"
       ],
       {
@@ -1362,7 +1422,9 @@
       {
         "selfCollision": false,
         "triangleCollision": false,
-        "axleBeams": []
+        "axleBeams": [],
+        "brakeTorque": 0,
+        "parkingTorque": 0
       },
       {
         "enableTireLbeams": false,

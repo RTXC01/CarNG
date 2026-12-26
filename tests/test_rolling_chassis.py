@@ -31,8 +31,9 @@ class TestRollingChassis(unittest.TestCase):
     def test_jbeam_generation_deterministic_and_valid(self) -> None:
         summary, mod_hashes = self.rca.verify_mod_reproducibility()
         self.assertEqual(len(mod_hashes), 19)
-        self.assertEqual(summary["explicit_node_count"], 167)
+        self.assertEqual(summary["explicit_node_count"], 171)
         self.assertEqual(summary["pressure_wheel_node_count"], 256)
+        self.assertEqual(summary["torsionbar_count"], 2)
         self.assertEqual(summary["flexbody_count"], 37)
         self.assertGreater(summary["min_beam_length_m"], 0.05)
         self.assertLess(summary["max_nodal_lambda_k_over_m"], 8.0e6)
@@ -57,6 +58,7 @@ class TestRollingChassis(unittest.TestCase):
         self.assertEqual(s60["damage"], 0.0)
         self.assertLess(s60["settled_speed_ms"], 0.01)
         self.assertLess(s60["position_drift_mm"], 1.0)
+        self.assertLess(self.report["gate_results"]["max_ride_height_delta_mm"], 20.0)
 
     def test_beamng_mass_and_corner_scales(self) -> None:
         mb = self.report["beamng_live"]["mass_and_balance"]
@@ -85,8 +87,8 @@ class TestRollingChassis(unittest.TestCase):
         air = dr["extreme_airborne_drop_test"]
         self.assertGreater(air["front_shock_stroke_mm"], 200.0)
         self.assertGreater(air["rear_shock_stroke_mm"], 300.0)
-        self.assertGreater(air["front_airbump_engagement_mm"], 30.0)
-        self.assertGreater(air["rear_airbump_engagement_mm"], 200.0)
+        self.assertAlmostEqual(air["front_airbump_engagement_past_onset_mm"], 12.8, places=1)
+        self.assertAlmostEqual(air["rear_airbump_engagement_past_onset_mm"], 17.9, places=1)
 
     def test_beamng_tire_pressure_monotonic_response(self) -> None:
         tp = self.report["beamng_live"]["tire_pressure_test"]
@@ -96,6 +98,9 @@ class TestRollingChassis(unittest.TestCase):
         self.assertGreater(c28["deflect_FL_mm"], c40["deflect_FL_mm"])
         self.assertGreater(c12["deflect_RL_mm"], c28["deflect_RL_mm"])
         self.assertGreater(c28["deflect_RL_mm"], c40["deflect_RL_mm"])
+        # Heavier rear axle deflects more than lighter front axle at every pressure
+        for c in (c12, c28, c40):
+            self.assertGreater(c["deflect_RL_mm"], c["deflect_FL_mm"])
         self.assertGreaterEqual(tp["front_delta_12_to_40_mm"], 10.0)
         self.assertGreaterEqual(tp["rear_delta_12_to_40_mm"], 3.0)
 
