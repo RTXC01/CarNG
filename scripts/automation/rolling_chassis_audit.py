@@ -6,7 +6,7 @@ Validates:
 - Deterministic JBeam reproduction (`generate_rolling_chassis.build_all()` matches
   committed `mod/vehicles/stratos/*.jbeam`, `*.json`, `*.pc` byte-for-byte).
 - Collada 1.4.1 `.dae` XML integrity and 1:1 flexbody mesh name & material coverage.
-- Live BeamNG.drive 0.41 Gridmap V2 verification gates (121.1 s uninterrupted settle,
+- Live BeamNG.drive 0.41 Gridmap V2 verification gates (86.7 s uninterrupted settle,
   zero instability, zero broken beams, curb mass & 4-corner scale balance, ride height,
   steering lock/Ackermann/return-to-center, full-travel suspension drop, and 12/28/40 psi
   monotonic tire sidewall deflection).

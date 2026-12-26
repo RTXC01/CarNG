@@ -5,7 +5,7 @@
     "engineering/chassis/rolling_chassis.json": "132e0ac530a0cd823c09bc17c168f9141c2b078d89f996dfca81ec29e9d12fa2",
     "scripts/automation/generate_rolling_chassis.py": "9b96d27cb052b4170b30cf4d0c8d155e4f6fa684d7e3c442752f1313d1feff47",
     "scripts/blender/rolling_chassis_dae.py": "79490262d2ef7458fa59f6cbc230a69a24ea396738ac29a7cd54e467eedd367c",
-    "scripts/automation/rolling_chassis_audit.py": "4115e880f7a66d9389b31a9833d98604b1dc933e221faf858396a0801c5fcd44",
+    "scripts/automation/rolling_chassis_audit.py": "e42e625082f34c519f03f90074f29d25d8a234352736e54a17d098a999b834cb",
     "tests/validation/rolling_chassis_mesh.json": "e765d586cc5f30b10933cf30f21f013a30baea3bd33b3012d79d8dbbd0f5afd6"
   },
   "frozen_parents": {

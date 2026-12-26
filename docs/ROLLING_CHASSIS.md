@@ -36,7 +36,7 @@ Tested live in BeamNG.drive 0.41 on `/levels/gridmap_v2/main.level.json` (`surfa
 | **Instability events / Broken beams / Damage** | `0 / 0 / 0` | **`0 / 0 / 0`** | **PASS** (`≥ 60 s` gate) |
 | **Vehicle CG speed / Max nodal velocity** | `0.00027 m/s` | **`0.000167 m/s` / `0.00226 m/s`** | **PASS** (`< 0.05 m/s` gate) |
 | **3D position drift over 86.7 s** | `[-121.999975, -188.004601, 100.420052]` | `[-121.999969, -188.004604, 100.420047]` | **`0.008 mm` total drift** |
-| **Settled chassis heights above ground** | Nose `0.8558 m`, Front tower `1.2740 m`, Cab `0.4201 m`, Rear tower `1.4275 m`, Tail `0.8751 m` | Nose **`+6.7 mm`**, Front tower **`+5.0 mm`**, Front LCA **`+4.0 mm`**, Cab **`-3.0 mm`**, Rear tower **`-6.5 mm`**, Tail **`-14.0 mm`** | **PASS** (all 9 frame stations within **`±13.9 mm`** of design!) |
+| **Settled chassis heights above ground** | Nose `0.8558 m`, Front tower `1.2740 m`, Cab `0.4201 m`, Rear tower `1.4275 m`, Tail `0.8751 m` | Nose **`+6.7 mm`**, Front tower **`+5.0 mm`**, Front LCA **`+4.0 mm`**, Cab **`-3.0 mm`**, Rear tower **`-6.5 mm`**, Tail **`-14.0 mm`** | **PASS** (all 9 frame stations within **`±14.0 mm`** of design!) |
 | **Settled hub heights (FL / FR / RL / RR)** | `0.4919 / 0.4920 / 0.4912 / 0.4912 m` | **`0.4919 / 0.4920 / 0.4912 / 0.4912 m`** | **Symmetric to `0.1 mm`** |
 
 ### 2.2 Recorded Masses & 4-Corner Scale Balance (vs Phase 03 Ledger & Official TT2)
