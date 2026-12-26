@@ -1,9 +1,25 @@
 # Stratos Prerunner
-Phase 03 • editable rear-mid chassis and mechanical package for a future BeamNG.drive mod.
+Phase 03 complete (BeamNG packaging freeze) • editable rear-mid chassis and mechanical package ready for Phase 04 (Kinematics) and Phase 05 (Rolling chassis).
 
-Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [powertrain](renders/comparison/powertrain.png) or [bare chassis](renders/progress/packaging.png). The mod directory remains empty until the rolling chassis phase.
+Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. The file includes four packed reference plates, six cameras and a studio. Start with [front perspective](renders/progress/hero.png), [rear perspective](renders/progress/chase.png), [packaging freeze cutaway](renders/packaging_freeze/hero_cutaway.png), [freeze summary](renders/packaging_freeze/summary.png) or [powertrain](renders/comparison/powertrain.png). The mod directory remains empty until the rolling chassis phase.
 
-## Phase 03
+## Phase 03 Exit · BeamNG Packaging Freeze
+
+Start with the [packaging freeze study](docs/PACKAGING_FREEZE.md), [freeze spec](engineering/chassis/packaging_freeze.json) and [calibrated summary](renders/packaging_freeze/summary.png). Install the [packaging freeze production hardware](blender/production/STRATOS_PACKAGING_FREEZE.blend) (or [editable source](blender/master/STRATOS_PACKAGING_FREEZE_SOURCE.blend)) alongside `STRATOS_MASTER.blend` (`e1eb1eba`), `STRATOS_CELL.blend`, and the frozen transfer-case assemblies.
+
+Rebuild and audit the Phase 03 Packaging Freeze hardware against the saved master with Blender 5.3.1, Windows Arial, Python 3.14 and `OPENBLAS_NUM_THREADS=1`:
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS=1
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/packaging_freeze.py" -- --stage --render
+Get-Content builds/packaging_freeze/run.log
+py scripts/automation/packaging_freeze_audit.py --write --stage
+py scripts/automation/packaging_freeze_overlay.py --stage
+py scripts/automation/packaging_freeze_audit.py --compare
+py -m unittest tests/test_packaging_freeze.py -v
+~~~
+
+## Historical Phase 03 Transfer-Case Studies (Frozen for BeamNG Scope)
 
 Start with the [integral internal cover ribs and lower-corner gusset](docs/COVER_RIBS.md) and [calibrated elevation summary](renders/cover_ribs/fit.png). Add the [cover ribs production set](blender/production/STRATOS_COVER_RIBS.blend) (or [editable source](blender/master/STRATOS_COVER_RIBS_SOURCE.blend)) alongside the [output-end rail production set](blender/production/STRATOS_END_CLAMP.blend), [stepped return production set](blender/production/STRATOS_RETURN.blend), [collared production set](blender/production/STRATOS_COLLAR.blend), production transfer and remaining saddle hardware. No torque is specified.
 
