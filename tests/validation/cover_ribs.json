@@ -1,0 +1,229 @@
+{
+  "parts": {
+    "stratos_corner_film": {
+      "kg": 0.000126,
+      "triangles": 60,
+      "digest": "1307c99df75dd8d8d94fdcde76dcb7d8075f5d9644e057a77c7d7a5ddd7d528c"
+    },
+    "stratos_corner_gusset_aft": {
+      "kg": 0.019369,
+      "triangles": 108,
+      "digest": "8e3f89af701659fc36c3764c95ded75a97a9f35e4bbe21828913c21735da22ae"
+    },
+    "stratos_corner_gusset_fore": {
+      "kg": 0.019369,
+      "triangles": 108,
+      "digest": "9c850bf6f90f4dbeb925293fb831d4c9d6d8d5d45c7e4479b4fc503a37eacae2"
+    },
+    "stratos_rib_grid_aft": {
+      "kg": 0.541618,
+      "triangles": 1500,
+      "digest": "46c0c22af1362a3c061b62b927e9e2876d3c60f6da6d657415672b89639a4cc1"
+    },
+    "stratos_rib_grid_fore": {
+      "kg": 0.541618,
+      "triangles": 1500,
+      "digest": "1b7d76c1635dd3d3affa66698e4f9b7f7caf50e7a0d3d9116e7f4f94a9a2debf"
+    }
+  },
+  "uv": {
+    "area": 0.264887,
+    "minimum": 3.980238361123156e-10,
+    "overlaps": 0
+  },
+  "source": "469aa7121bf75c2ba5c71d95a22d40c4680b2ce3d43c00ffd10590869ffd7dd3",
+  "product": "0664ba04ac87884e1a349618f3326ad3909b6b0d685110532bacbabe2143e0aa",
+  "master": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c",
+  "transfer": "2cdd4965f7dd065fd784faddeac79053ec06b72ede72c477bba77b6d8b7d0e7f",
+  "blender": "5.3.1",
+  "saddle": "eefd797a64254071ee7926106b210f9653acb2f5f5a2c0572ff50ea89a2b2de6",
+  "collar": "55020453372fd822a8912623300cb98887d1d10b1e128c1457ae9e87c160a864",
+  "lower_return": "a514ccc0b5819891218256a9f5af1c6effafcf8c913a353d5387955628914d03",
+  "end_clamp": "87bc79d82f8cbeedd3bf48af740861ae22730502ce92c50bb0454b371c909ef4",
+  "inputs": {
+    "engineering/hardpoints.json": "6bad3bd5f21914235719fc1a9f8104da4d116827fb54cab985ffe39d6128a78f",
+    "engineering/vehicle_spec.json": "9155cc46a560d246bf29e72267332cb815ead254ccbafb9376166f132fa16761",
+    "engineering/powertrain/transfer.json": "50dbac7df5429188b328c231c42046c63c0676c50aa898783c323ffa49732e22",
+    "engineering/powertrain/saddle.json": "82766986705bc4660f800cf1aae3134695e9860b100f071be3bef090c7e818c6",
+    "engineering/powertrain/joints.json": "cc28765946a73ef7f240732cb9e8d9b70657a443cc54b479b7972dedf2c0c76f",
+    "engineering/powertrain/flange.json": "e016b479432c5559baed7337adfe419c833e531fc6679e9fa5da5c436a40d16d",
+    "engineering/powertrain/collar.json": "840f006d0772e094b215416b5e93922749bfd3c31b9b944284be79eaf57f35bc",
+    "engineering/powertrain/return.json": "23ac9bdaf94995b7e91f1c2f2a265c5525e44acf68dc8793cf7cb479f068adc0",
+    "engineering/powertrain/end_clamp.json": "6a572579c14143744774774aba56368559ae4f2792542e786571daf3a5e65564",
+    "engineering/powertrain/cover_ribs.json": "cf59854fcc94588bc7cbf41f20d143da6325aee9ab07af575b45fc49ddaeb5d1",
+    "scripts/blender/saddle.py": "37d1fbf5017844b16ccdee5b5efe3d748166513acdeb92f7a946092114dfe104",
+    "scripts/blender/saddle_views.py": "7623b9a53a50d9e85ca449cf95b7dad4b1886bb52f93ddc1bd60fac1d425e89c",
+    "scripts/blender/flange.py": "28440b7cb103aa16bf792f86e0e94bdaad682af8043a05af113d5d96049cb0eb",
+    "scripts/blender/flange_service.py": "bad49d4eb983c3e9de6ecce6bd4ed5a7c5741034fabaaf299fc6bcb3d419a41f",
+    "scripts/blender/lower_return.py": "b9369fb367ec363bfa870937f80b9cd591a73b3b934a8e7a94c78855845dffff",
+    "scripts/blender/end_clamp.py": "fdcf270d9cde9461945446e0c7638a96d442b04f0960a6a438d1aab5a4c8b412",
+    "scripts/blender/cover_ribs.py": "9b8b4bebbbf4f9847848fc940d7c80255177e4eef3e839e703f8c2926ab7f08a",
+    "scripts/blender/transfer_check.py": "ad01352e9319927653d2e435690a26d1ba7accaa0bd0f3525d64b83a66f40e3b",
+    "scripts/automation/cover_ribs_layout.py": "1bba49c1a55aa71f6c07f357730ddc00f1bcbeed35d0feac89e2800297d55035",
+    "scripts/automation/end_clamp_layout.py": "eef17e74d9f2a9c30416e0684818c77ee2cae60f8133a68d8c2b8aca5b2b2859",
+    "scripts/automation/return_layout.py": "21d9efc0606ac0f7fac1a23d6eb3cb48d993a7aef5b7efa92b9abbd8f85e5cfc",
+    "scripts/automation/saddle_layout.py": "8a5f84007e01dadcbe883bfb0fc1a2a7e89e78f64ce3afc0e61c24509fb8690d",
+    "scripts/automation/flange_layout.py": "f753a31ea74c8101d3fca496682798493cfcac2c7bd3a1f53f55fe46b61acbc4",
+    "scripts/automation/collar_motion.py": "b55711cd4f8f3695cade0e966bac67d6cec7a359764cd1a74e688ce242edc11d",
+    "scripts/automation/withdrawal.py": "dc44016247fdf46a55fc41d84997301b1681fe39bbd4a5293f60112043961588",
+    "scripts/automation/joints.py": "9567681c186c0e7a3562e1243abf447fb0c942e64ce38f890bbf65c58d81ada8",
+    "scripts/automation/transfer.py": "b19788f3b7c410767abe0ed36dbeffa24e91140c52abd259b88cae9d288c91fc"
+  },
+  "screened": 1096,
+  "rib_roots": {
+    "stratos_rib_grid_fore": [
+      194,
+      0.23842,
+      0.23842
+    ],
+    "stratos_rib_grid_aft": [
+      194,
+      0.0,
+      0.0
+    ]
+  },
+  "gusset_gauges": {
+    "stratos_corner_gusset_fore": {
+      "z_wall": [
+        44,
+        -0.0298,
+        -0.0298
+      ],
+      "x_wall": [
+        24,
+        0.0,
+        0.0
+      ],
+      "film": [
+        50,
+        -0.0,
+        -0.0
+      ]
+    },
+    "stratos_corner_gusset_aft": {
+      "z_wall": [
+        44,
+        -0.0298,
+        -0.0298
+      ],
+      "x_wall": [
+        24,
+        0.0,
+        0.0
+      ],
+      "film": [
+        50,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "gear_clearance": {
+    "phases_checked": 96,
+    "rib_min_3d_mm": 5.9998,
+    "gusset_min_3d_mm": 9.0707
+  },
+  "packs": {
+    "fore": {
+      "count": 25,
+      "hits": {},
+      "removed": [
+        "CV boot",
+        "CV boot.001",
+        "CV boot.002",
+        "CV boot.003",
+        "CV housing",
+        "CV register",
+        "CV socket",
+        "CV socket.001",
+        "CV socket.002",
+        "CV socket.003",
+        "CV socket.004",
+        "CV socket.005",
+        "CV stub",
+        "Cooling run",
+        "Dog lug",
+        "Dog lug.001",
+        "Dog lug.002",
+        "Dog lug.003",
+        "Dog lug.004",
+        "Dog lug.005",
+        "Dog lug.006",
+        "Dog lug.007",
+        "Dog lug.008",
+        "Dog lug.009",
+        "Dog lug.010",
+        "Dog lug.011",
+        "Fixed dog flange",
+        "Fixed lug",
+        "Fixed lug.001",
+        "Fixed lug.002",
+        "Fixed lug.003",
+        "Fixed lug.004",
+        "Fixed lug.005",
+        "Fixed lug.006",
+        "Fixed lug.007",
+        "Fixed lug.008",
+        "Fixed lug.009",
+        "Fixed lug.010",
+        "Fixed lug.011",
+        "Front dog input",
+        "Sliding dog flange",
+        "Sliding dog sleeve",
+        "gearbox",
+        "primary"
+      ]
+    },
+    "aft": {
+      "count": 25,
+      "hits": {},
+      "removed": [
+        "CV boot",
+        "CV boot.001",
+        "CV boot.002",
+        "CV boot.003",
+        "CV housing",
+        "CV register",
+        "CV socket",
+        "CV socket.001",
+        "CV socket.002",
+        "CV socket.003",
+        "CV socket.004",
+        "CV socket.005",
+        "CV stub",
+        "Cooling run",
+        "Dog lug",
+        "Dog lug.001",
+        "Dog lug.002",
+        "Dog lug.003",
+        "Dog lug.004",
+        "Dog lug.005",
+        "Dog lug.006",
+        "Dog lug.007",
+        "Dog lug.008",
+        "Dog lug.009",
+        "Dog lug.010",
+        "Dog lug.011",
+        "Fixed dog flange",
+        "Fixed lug",
+        "Fixed lug.001",
+        "Fixed lug.002",
+        "Fixed lug.003",
+        "Fixed lug.004",
+        "Fixed lug.005",
+        "Fixed lug.006",
+        "Fixed lug.007",
+        "Fixed lug.008",
+        "Fixed lug.009",
+        "Fixed lug.010",
+        "Fixed lug.011",
+        "Front dog input",
+        "Sliding dog flange",
+        "Sliding dog sleeve",
+        "gearbox",
+        "primary"
+      ]
+    }
+  },
+  "intrusion_detected": true
+}
