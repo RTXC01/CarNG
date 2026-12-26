@@ -2,7 +2,7 @@
   "phase": "03_packaging_freeze",
   "status": "FROZEN_FOR_PHASE_04_KINEMATICS_AND_PHASE_05_JBEAM",
   "inputs": {
-    "engineering/chassis/packaging_freeze.json": "82ac2605df31233f43ae7c7cf3b442ef9c799daa42dcd9fd2a9fec3adf75376d",
+    "engineering/chassis/packaging_freeze.json": "47763c8a46124e4a107bb749b830d574a8cfe800d096398a061c2b9219cb7461",
     "scripts/automation/packaging_freeze_audit.py": "777a187e2b719ec6b7c04359413f0b7a7c6aadd9f4c5e669d1676f45cd5b86ec",
     "scripts/blender/packaging_freeze.py": "2416582ed1c6aadcca4013858c85427cef44bca28df03ffb30192841ecc4e8f7",
     "packaging_freeze_mesh.json": "6007e534f96a84e1ec83a3fce111fe118f61a01599f8e9334bcc4907660e3cc5"
