@@ -1,0 +1,195 @@
+{
+  "phase": "07_exterior",
+  "scope": "BeamNG.drive Phase 07 production exterior body panels, panel gaps, wall thickness, hinges/latches/mirrors, recessed glazing/seals, LED lamp optics, trim, relieved wheel tubs, studio/grazing/zebra renders, calibrated overlays, and live BeamNG visual shell preview",
+  "units": "m, mm, deg, px/m",
+  "coordinate_systems": {
+    "blender_engineering": "Stratos engineering frame (+X left, +Y aft, +Z up; front axle Y=0.0 m, rear axle Y=3.20 m, ground Z=0.0 m)",
+    "beamng_export_offset_m": [0.0, -1.6, 0.0]
+  },
+  "frozen_parents": {
+    "vehicle_spec": "engineering/vehicle_spec.json",
+    "hardpoints": "engineering/hardpoints.json",
+    "packaging_freeze": "engineering/chassis/packaging_freeze.json",
+    "kinematics": "engineering/suspension/kinematics.json",
+    "rolling_chassis": "engineering/chassis/rolling_chassis.json",
+    "driveable_prototype": "engineering/powertrain/driveable_prototype.json",
+    "master_blend": "blender/master/STRATOS_MASTER.blend"
+  },
+  "silhouette_corrections": {
+    "description": "Resolve Phase 02/03 blockout plan width offsets (+15 px wider nose at col 102, +2 px wider tail at col 868) while preserving 5.15 m length, 2.45 m tire-to-tire width, 2.05 m roof intake height, orange shoulders, lit angular nose, black intake roof, and paired upright spares.",
+    "nose_extra_taper_per_side_m": 0.052,
+    "tail_extra_taper_per_side_m": 0.002,
+    "plan_landmarks_target_px": {
+      "col_102_nose_max_abs_delta_px": 5,
+      "col_455_waist_max_abs_delta_px": 6,
+      "col_868_tail_max_abs_delta_px": 4
+    }
+  },
+  "panel_standards": {
+    "target_panel_gap_mm": 4.5,
+    "gap_tolerance_mm": [3.0, 6.5],
+    "jamb_return_depth_m": 0.018,
+    "thickness_m": {
+      "composite_body_panel": 0.0035,
+      "composite_roof_panel": 0.004,
+      "wheel_eyebrow_composite": 0.004,
+      "wheel_tub_hdpe": 0.003,
+      "laminated_glazing": 0.0055,
+      "lamp_polycarbonate_lens": 0.003,
+      "aluminum_skid_plate": 0.005,
+      "steel_hinge_bracket": 0.006
+    },
+    "shut_lines": {
+      "hood_to_fender_gap_m": 0.0045,
+      "fender_to_door_y_m": 0.680,
+      "fender_to_door_gap_m": 0.0045,
+      "door_to_bedside_y_m": 1.950,
+      "door_to_bedside_gap_m": 0.0045,
+      "hood_to_fascia_y_m": -0.745,
+      "hood_to_fascia_gap_m": 0.0045,
+      "door_to_rocker_gap_m": 0.005,
+      "roof_to_cant_rail_gap_m": 0.004
+    }
+  },
+  "wheel_tub_relief": {
+    "description": "Relieve production front inner wheel-tub liner & arch lip inboard/upward around Y=-0.56 m, Z=0.92 m to increase front tire sidewall clearance from 7.37 mm blockout to >= 18.0 mm across all 468 front lock/travel poses.",
+    "front_tub_inboard_x_m": 0.715,
+    "front_tub_radial_relief_m": 0.032,
+    "front_arch_lip_lift_m": 0.012,
+    "rear_tub_inboard_x_m": 0.710,
+    "min_front_tire_clearance_mm": 16.0,
+    "min_rear_tire_clearance_mm": 22.0
+  },
+  "closures_and_hardware": {
+    "door_hinges_L": {
+      "axis_point": [1.042, 0.686, 1.055],
+      "axis_dir": [0.0, 0.0, 1.0],
+      "upper_z_m": 1.240,
+      "lower_z_m": 0.870,
+      "barrel_radius_m": 0.012,
+      "barrel_length_m": 0.058,
+      "max_open_angle_deg": 62.0
+    },
+    "door_latch_L": {
+      "striker_pos": [0.855, 1.930, 1.185],
+      "handle_center": [0.955, 1.795, 1.258],
+      "handle_size_m": [0.024, 0.190, 0.032]
+    },
+    "hood_hinges_L": {
+      "pivot_pos": [0.545, 0.445, 1.462],
+      "axis_dir": [1.0, 0.0, 0.0],
+      "bracket_size_m": [0.022, 0.085, 0.032],
+      "max_open_angle_deg": 50.0
+    },
+    "hood_pins_L": {
+      "center": [0.460, -0.665, 1.202],
+      "size_m": [0.044, 0.095, 0.014]
+    },
+    "wing_mirror_L": {
+      "base_pos": [0.870, 0.855, 1.405],
+      "housing_center": [1.045, 0.875, 1.465],
+      "housing_size_m": [0.165, 0.088, 0.105]
+    }
+  },
+  "glazing": {
+    "windshield_recess_m": 0.006,
+    "side_glass_recess_m": 0.006,
+    "backlight_recess_m": 0.006,
+    "b_pillar_split_y_m": 1.855,
+    "frit_band_width_m": 0.024,
+    "seal_radius_m": 0.014
+  },
+  "materials": {
+    "stratos_paint_orange": {
+      "baseColorFactor": [0.81, 0.133, 0.012, 1.0],
+      "metallicFactor": 0.58,
+      "roughnessFactor": 0.22,
+      "clearCoatFactor": 0.85,
+      "clearCoatRoughnessFactor": 0.08
+    },
+    "stratos_paint_copper": {
+      "baseColorFactor": [0.58, 0.085, 0.012, 1.0],
+      "metallicFactor": 0.65,
+      "roughnessFactor": 0.24,
+      "clearCoatFactor": 0.70,
+      "clearCoatRoughnessFactor": 0.10
+    },
+    "stratos_carbon_composite": {
+      "baseColorFactor": [0.038, 0.043, 0.052, 1.0],
+      "metallicFactor": 0.22,
+      "roughnessFactor": 0.30,
+      "clearCoatFactor": 0.45,
+      "clearCoatRoughnessFactor": 0.16
+    },
+    "stratos_trim_recess": {
+      "baseColorFactor": [0.014, 0.017, 0.022, 1.0],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.68
+    },
+    "stratos_rubber_seal": {
+      "baseColorFactor": [0.022, 0.024, 0.028, 1.0],
+      "metallicFactor": 0.02,
+      "roughnessFactor": 0.78
+    },
+    "stratos_trim_gunmetal": {
+      "baseColorFactor": [0.16, 0.185, 0.21, 1.0],
+      "metallicFactor": 0.76,
+      "roughnessFactor": 0.30
+    },
+    "stratos_machined_silver": {
+      "baseColorFactor": [0.58, 0.60, 0.62, 1.0],
+      "metallicFactor": 0.88,
+      "roughnessFactor": 0.22
+    },
+    "stratos_armor_titanium": {
+      "baseColorFactor": [0.21, 0.23, 0.255, 1.0],
+      "metallicFactor": 0.72,
+      "roughnessFactor": 0.32
+    },
+    "stratos_glass_laminated": {
+      "baseColorFactor": [0.08, 0.14, 0.18, 0.48],
+      "metallicFactor": 0.10,
+      "roughnessFactor": 0.06,
+      "translucent": true
+    },
+    "stratos_glass_lens": {
+      "baseColorFactor": [0.94, 0.97, 1.0, 0.14],
+      "metallicFactor": 0.02,
+      "roughnessFactor": 0.02,
+      "translucent": true
+    },
+    "stratos_led_white": {
+      "baseColorFactor": [0.92, 0.97, 1.0, 1.0],
+      "metallicFactor": 0.10,
+      "roughnessFactor": 0.12,
+      "emissiveFactor": [2.2, 2.5, 2.8]
+    },
+    "stratos_led_red": {
+      "baseColorFactor": [0.95, 0.04, 0.02, 1.0],
+      "metallicFactor": 0.12,
+      "roughnessFactor": 0.14,
+      "emissiveFactor": [2.4, 0.08, 0.03]
+    },
+    "stratos_led_amber": {
+      "baseColorFactor": [1.0, 0.34, 0.02, 1.0],
+      "metallicFactor": 0.10,
+      "roughnessFactor": 0.18,
+      "emissiveFactor": [1.8, 0.55, 0.04]
+    },
+    "stratos_ruby_accent": {
+      "baseColorFactor": [0.64, 0.025, 0.015, 1.0],
+      "metallicFactor": 0.48,
+      "roughnessFactor": 0.20,
+      "clearCoatFactor": 0.65,
+      "clearCoatRoughnessFactor": 0.10
+    }
+  },
+  "lod0_budgets": {
+    "min_mesh_count": 32,
+    "max_total_triangles": 85000,
+    "min_total_triangles": 15000,
+    "max_non_manifold_edges": 0,
+    "max_uv_out_of_bounds": 0,
+    "min_uv_coverage_fraction": 0.15
+  }
+}
