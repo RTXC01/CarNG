@@ -138,7 +138,8 @@ def write_and_deploy(deploy: bool = False) -> None:
     files = build_exterior_preview_files()
     for fname, obj in sorted(files.items()):
         p = MOD_DIR / fname
-        p.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8", newline="\n")
+        nl = "\r\n" if p.suffix == ".json" else "\n"
+        p.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8", newline=nl)
     print(f"Wrote {len(files)} Phase 07 exterior preview mod files to {MOD_DIR.relative_to(ROOT)}")
 
     if deploy:
