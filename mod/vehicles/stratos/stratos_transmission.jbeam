@@ -1,0 +1,347 @@
+{
+  "stratos_transmission_6A": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "6-Speed Heavy-Duty Automatic (PRNDSM)",
+      "value": 9800
+    },
+    "slotType": "stratos_transmission",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_converter",
+        [
+          "stratos_converter"
+        ],
+        [],
+        "stratos_converter_hd",
+        "Torque Converter",
+        {
+          "coreSlot": true
+        }
+      ],
+      [
+        "stratos_transfer_case",
+        [
+          "stratos_transfer_case"
+        ],
+        [],
+        "stratos_transfer_case_4WD",
+        "Transfer Case",
+        {
+          "coreSlot": true
+        }
+      ]
+    ],
+    "powertrain": [
+      [
+        "type",
+        "name",
+        "inputName",
+        "inputIndex"
+      ],
+      [
+        "torqueConverter",
+        "torqueConverter",
+        "mainEngine",
+        1
+      ],
+      [
+        "automaticGearbox",
+        "gearbox",
+        "torqueConverter",
+        1
+      ]
+    ],
+    "gearbox": {
+      "uiName": "Gearbox",
+      "gearRatios": [
+        -2.8,
+        0,
+        3.1,
+        2.1,
+        1.52,
+        1.16,
+        0.94,
+        0.77
+      ],
+      "parkLockTorque": 3200,
+      "oneWayViscousCoef": 55,
+      "gearChangeTime": 0.16,
+      "shiftEfficiency": 0.85,
+      "friction": 1.75,
+      "dynamicFriction": 0.0017,
+      "torqueLossCoef": 0.017,
+      "gearboxNode:": [
+        "tra1l"
+      ]
+    },
+    "vehicleController": {
+      "automaticModes": "PRNDSM",
+      "shiftDownRPMOffsetCoef": 1.15,
+      "calculateOptimalLoadShiftPoints": true,
+      "transmissionGearChangeDelay": 0.45,
+      "aggressionHoldOffThrottleDelay": 2.0,
+      "aggressionSmoothingUp": 2.0,
+      "aggressionSmoothingDown": 0.25,
+      "gearboxDecisionSmoothingUp": 2.0,
+      "gearboxDecisionSmoothingDown": 2.0,
+      "lowShiftDownRPM": 1300,
+      "lowShiftUpRPM": [
+        0,
+        0,
+        2200,
+        2000,
+        1900,
+        1850,
+        1850
+      ],
+      "maxGearChangeTime": 0.45,
+      "minGearChangeTime": 0.2,
+      "sportGearChangeTime": 0.18,
+      "throttleCoefWhileShifting": 0.55,
+      "torqueConverterHasPartialLockup": true
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_transmission_mesh",
+        [
+          "stratos_transmission",
+          "stratos_engine"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false
+      },
+      {
+        "group": "stratos_transmission",
+        "nodeWeight": 27.75
+      },
+      [
+        "tra1l",
+        0.2685,
+        0.6582,
+        0.6934
+      ],
+      [
+        "tra1r",
+        -0.0115,
+        0.6582,
+        0.6934
+      ],
+      [
+        "tra2l",
+        0.2685,
+        1.0582,
+        0.6934
+      ],
+      [
+        "tra2r",
+        -0.0115,
+        1.0582,
+        0.6934
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 2801000,
+        "beamDamp": 110,
+        "beamDeform": 220000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "tra1l",
+        "tra1r"
+      ],
+      [
+        "tra2l",
+        "tra2r"
+      ],
+      [
+        "tra1l",
+        "tra2l"
+      ],
+      [
+        "tra1r",
+        "tra2r"
+      ],
+      [
+        "tra1l",
+        "tra2r"
+      ],
+      [
+        "tra1r",
+        "tra2l"
+      ],
+      [
+        "tra1l",
+        "e1l"
+      ],
+      [
+        "tra1l",
+        "e1r"
+      ],
+      [
+        "tra1l",
+        "e2l"
+      ],
+      [
+        "tra1r",
+        "e1r"
+      ],
+      [
+        "tra1r",
+        "e1l"
+      ],
+      [
+        "tra1r",
+        "e2r"
+      ],
+      [
+        "tra2l",
+        "e2l"
+      ],
+      [
+        "tra2l",
+        "e2r"
+      ],
+      [
+        "tra2l",
+        "e1l"
+      ],
+      [
+        "tra2r",
+        "e2r"
+      ],
+      [
+        "tra2r",
+        "e2l"
+      ],
+      [
+        "tra2r",
+        "e1r"
+      ],
+      {
+        "beamSpring": 1601000,
+        "beamDamp": 100
+      },
+      [
+        "tra1l",
+        "f7l"
+      ],
+      [
+        "tra1l",
+        "f8l"
+      ],
+      [
+        "tra1l",
+        "rx2l"
+      ],
+      [
+        "tra1l",
+        "f7r"
+      ],
+      [
+        "tra1r",
+        "f7r"
+      ],
+      [
+        "tra1r",
+        "f8r"
+      ],
+      [
+        "tra1r",
+        "rx2r"
+      ],
+      [
+        "tra1r",
+        "f7l"
+      ],
+      [
+        "tra2l",
+        "f8l"
+      ],
+      [
+        "tra2l",
+        "f9l"
+      ],
+      [
+        "tra2l",
+        "rx2l"
+      ],
+      [
+        "tra2r",
+        "f8r"
+      ],
+      [
+        "tra2r",
+        "f9r"
+      ],
+      [
+        "tra2r",
+        "rx2r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_converter_hd": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Billet 1.9:1 Locking Torque Converter",
+      "value": 1600
+    },
+    "slotType": "stratos_converter",
+    "torqueConverter": {
+      "uiName": "Torque Converter",
+      "converterDiameter": 0.326,
+      "converterStiffness": 11,
+      "couplingAVRatio": 0.86,
+      "stallTorqueRatio": 1.9,
+      "lockupClutchTorque": 1350,
+      "additionalEngineInertia": 0.16
+    },
+    "vehicleController": {
+      "torqueConverterLockupRPM": 1900,
+      "torqueConverterLockupMinGear": 2,
+      "torqueConverterLockupRate": 4
+    }
+  }
+}

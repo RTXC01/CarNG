@@ -1,0 +1,237 @@
+{
+  "stratos_differential_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 10-Inch Heavy-Duty LSD Differential",
+      "value": 2800
+    },
+    "slotType": "stratos_differential_R",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_driveshaft_R",
+        [
+          "stratos_driveshaft_R"
+        ],
+        [],
+        "stratos_driveshaft_R",
+        "Rear Slip-Yoke Driveshaft"
+      ]
+    ],
+    "powertrain": [
+      [
+        "type",
+        "name",
+        "inputName",
+        "inputIndex"
+      ],
+      [
+        "differential",
+        "differential_R",
+        "driveshaft_R",
+        1,
+        {
+          "diffType": "lsd",
+          "gearRatio": "$finaldrive",
+          "lsdPreload": 350,
+          "lsdLockCoef": 0.28,
+          "lsdRevLockCoef": 0.22,
+          "friction": 6.2,
+          "dynamicFriction": 0.003,
+          "torqueLossCoef": 0.028,
+          "uiName": "Rear Differential",
+          "defaultVirtualInertia": 0.5
+        }
+      ],
+      [
+        "shaft",
+        "wheelaxleRL",
+        "differential_R",
+        1,
+        {
+          "connectedWheel": "RL",
+          "breakTriggerBeam": "axle_RL",
+          "uiName": "Rear Left Axle",
+          "friction": 2.8,
+          "dynamicFriction": 0.0055
+        }
+      ],
+      [
+        "shaft",
+        "wheelaxleRR",
+        "differential_R",
+        2,
+        {
+          "connectedWheel": "RR",
+          "breakTriggerBeam": "axle_RR",
+          "uiName": "Rear Right Axle",
+          "friction": 2.8,
+          "dynamicFriction": 0.0055
+        }
+      ]
+    ]
+  },
+  "stratos_driveshaft_R": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear Heavy-Duty CV Slip Driveshaft",
+      "value": 850
+    },
+    "slotType": "stratos_driveshaft_R",
+    "powertrain": [
+      [
+        "type",
+        "name",
+        "inputName",
+        "inputIndex"
+      ],
+      [
+        "torsionReactor",
+        "torsionReactorR",
+        "transfercase",
+        1,
+        {}
+      ],
+      [
+        "shaft",
+        "driveshaft_R",
+        "torsionReactorR",
+        1,
+        {
+          "breakTriggerBeam": "driveshaft_R",
+          "electricsName": "driveshaft_R",
+          "uiName": "Rear Driveshaft",
+          "friction": 0.52,
+          "dynamicFriction": 0.0011
+        }
+      ]
+    ],
+    "torsionReactorR": {
+      "torqueReactionNodes:": [
+        "f8l",
+        "f9l",
+        "f9r"
+      ]
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_driveshaft_R_mesh",
+        [
+          "stratos_transfercase",
+          "axle_R"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      {
+        "group": "stratos_driveline",
+        "nodeWeight": 22.0
+      },
+      [
+        "dsh_r1",
+        0.007,
+        0.233,
+        0.546
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 1401000,
+        "beamDamp": 90,
+        "beamDeform": 180000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "dsh_r1",
+        "f5l"
+      ],
+      [
+        "dsh_r1",
+        "f5r"
+      ],
+      [
+        "dsh_r1",
+        "f6l"
+      ],
+      [
+        "dsh_r1",
+        "f6r"
+      ],
+      [
+        "dsh_r1",
+        "f7l"
+      ],
+      [
+        "dsh_r1",
+        "f7r"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|BOUNDED",
+        "beamLongBound": 0.35,
+        "beamShortBound": 0.35
+      },
+      {
+        "beamSpring": 0,
+        "beamDamp": 0,
+        "beamLimitSpring": 5001000,
+        "beamLimitDamp": 300,
+        "beamDeform": 12000,
+        "beamStrength": 18000
+      },
+      [
+        "ax3",
+        "tc1r",
+        {
+          "name": "driveshaft_R",
+          "optional": true,
+          "breakGroup": "driveshaft_R"
+        }
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "breakGroup": "",
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

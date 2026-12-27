@@ -6,12 +6,12 @@
   "Type": "Truck",
   "Body Style": "Pickup",
   "Derby Class": "Medium Truck",
-  "Description": "Original 2026 rear-mid V8 two-seat long-travel prerunner (Phase 05 Rolling Chassis).",
+  "Description": "Original 2026 rear-mid 6.2L supercharged V8 two-seat long-travel prerunner (Phase 06 Driveable Prototype + Phase 05 Rolling Chassis).",
   "Years": {
     "min": 2026,
     "max": 2026
   },
-  "default_pc": "rolling_chassis",
+  "default_pc": "driveable_prototype",
   "paints": {
     "Stratos Orange": {
       "baseColor": [

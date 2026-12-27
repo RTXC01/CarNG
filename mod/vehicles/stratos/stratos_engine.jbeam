@@ -1,0 +1,888 @@
+{
+  "stratos_engine_v8_62sc": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "6.2L Supercharged V8 Engine",
+      "value": 34000
+    },
+    "slotType": "stratos_engine",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_intake",
+        [
+          "stratos_intake"
+        ],
+        [],
+        "stratos_supercharger_roots",
+        "Forced Induction / Intake",
+        {
+          "coreSlot": true
+        }
+      ],
+      [
+        "stratos_ecu",
+        [
+          "stratos_ecu"
+        ],
+        [],
+        "stratos_ecu_race",
+        "Engine Management",
+        {
+          "coreSlot": true
+        }
+      ],
+      [
+        "stratos_exhaust",
+        [
+          "stratos_exhaust"
+        ],
+        [],
+        "stratos_exhaust",
+        "Twin Center-Channel Exhaust"
+      ],
+      [
+        "stratos_transmission",
+        [
+          "stratos_transmission"
+        ],
+        [],
+        "stratos_transmission_6A",
+        "Transmission"
+      ]
+    ],
+    "powertrain": [
+      [
+        "type",
+        "name",
+        "inputName",
+        "inputIndex"
+      ],
+      [
+        "combustionEngine",
+        "mainEngine",
+        "dummy",
+        0
+      ]
+    ],
+    "mainEngine": {
+      "torque": [
+        [
+          "rpm",
+          "torque"
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          500,
+          290
+        ],
+        [
+          1000,
+          445
+        ],
+        [
+          1500,
+          535
+        ],
+        [
+          2000,
+          590
+        ],
+        [
+          2500,
+          625
+        ],
+        [
+          3000,
+          648
+        ],
+        [
+          3500,
+          658
+        ],
+        [
+          4000,
+          662
+        ],
+        [
+          4500,
+          654
+        ],
+        [
+          5000,
+          638
+        ],
+        [
+          5500,
+          618
+        ],
+        [
+          6000,
+          596
+        ],
+        [
+          6200,
+          588
+        ],
+        [
+          6500,
+          570
+        ],
+        [
+          6800,
+          540
+        ],
+        [
+          7200,
+          450
+        ],
+        [
+          7800,
+          300
+        ],
+        [
+          8500,
+          160
+        ]
+      ],
+      "idleRPM": 800,
+      "maxRPM": 6800,
+      "maxPhysicalRPM": 7500,
+      "inertia": 0.16,
+      "friction": 22,
+      "dynamicFriction": 0.028,
+      "engineBrakeTorque": 62,
+      "burnEfficiency": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.05,
+          0.22
+        ],
+        [
+          0.4,
+          0.34
+        ],
+        [
+          0.7,
+          0.36
+        ],
+        [
+          1.0,
+          0.25
+        ]
+      ],
+      "energyStorage": "mainTank",
+      "requiredEnergyType": "gasoline",
+      "instantAfterFireSound": "event:>Vehicle>Afterfire>v8_crossflow_03>single",
+      "sustainedAfterFireSound": "event:>Vehicle>Afterfire>v8_crossflow_03>multi",
+      "shiftAfterFireSound": "event:>Vehicle>Afterfire>v8_crossflow_03>shift",
+      "particulates": 0.025,
+      "afterFireAudibleThresholdInstant": 500000,
+      "instantAfterFireCoef": 1.2,
+      "instantAfterFireVolumeCoef": 0.85,
+      "afterFireAudibleThresholdShift": 150000,
+      "shiftAfterFireVolumeCoef": 0.75,
+      "afterFireAudibleThresholdSustained": 40000,
+      "sustainedAfterFireCoef": 0.5,
+      "sustainedAfterFireTime": 0.7,
+      "sustainedAfterFireVolumeCoef": 0.5,
+      "thermalsEnabled": true,
+      "engineBlockMaterial": "aluminum",
+      "oilVolume": 9.5,
+      "engineBlockAirCoolingEfficiency": 14,
+      "torqueReactionNodes:": [
+        "e1l",
+        "e2l",
+        "e4r"
+      ],
+      "engineBlockTemperatureDamageThreshold": 135,
+      "cylinderWallTemperatureDamageThreshold": 145.0,
+      "headGasketDamageThreshold": 1200000,
+      "pistonRingDamageThreshold": 1500000,
+      "connectingRodDamageThreshold": 2000000,
+      "maxTorqueRating": 1650,
+      "maxOverTorqueDamage": 1200,
+      "overRevDamage": 1500,
+      "waterDamage": {
+        "[engineGroup]:": [
+          "engine_intake"
+        ]
+      },
+      "radiator": {
+        "[engineGroup]:": [
+          "radiator"
+        ]
+      },
+      "engineBlock": {
+        "[engineGroup]:": [
+          "engine_block"
+        ]
+      },
+      "breakTriggerBeam": "engine_mount",
+      "uiName": "Engine",
+      "soundConfig": "soundConfig",
+      "soundConfigExhaust": "soundConfigExhaust",
+      "starterSample": "event:>Engine>Starter>v8_20xy_eng",
+      "starterSampleExhaust": "event:>Engine>Starter>v8_20xy_exh",
+      "shutOffSampleEngine": "event:>Engine>Shutoff>v8_20xy_eng",
+      "shutOffSampleExhaust": "event:>Engine>Shutoff>v8_20xy_exh",
+      "starterVolume": 0.76,
+      "starterVolumeExhaust": 0.76,
+      "shutOffVolumeEngine": 0.76,
+      "shutOffVolumeExhaust": 0.76,
+      "idleRPMStartRate": 1.25,
+      "idleRPMStartCoef": 1.0,
+      "deformGroups": [
+        "mainEngine",
+        "mainEngine_intake"
+      ],
+      "deformGroups_oilPan": [
+        "oilpan_damage"
+      ]
+    },
+    "soundConfig": {
+      "sampleName": "V8_cross_02_engine",
+      "intakeMuffling": 0.85,
+      "mainGain": 0,
+      "onLoadGain": 1.0,
+      "offLoadGain": 0.65,
+      "maxLoadMix": 0.75,
+      "minLoadMix": 0.0,
+      "lowShelfGain": 6,
+      "lowShelfFreq": 120,
+      "highShelfGain": 0,
+      "highShelfFreq": 6000,
+      "eqLowGain": 0,
+      "eqLowFreq": 300,
+      "eqLowWidth": 0.5,
+      "eqHighGain": 0,
+      "eqHighFreq": 2500,
+      "eqHighWidth": 0.5,
+      "fundamentalFrequencyCylinderCount": 8,
+      "eqFundamentalGain": 0
+    },
+    "soundConfigExhaust": {
+      "sampleName": "V8_cross_02_exhaust",
+      "mainGain": 3,
+      "onLoadGain": 1.0,
+      "offLoadGain": 0.62,
+      "maxLoadMix": 0.8,
+      "minLoadMix": 0.0,
+      "lowShelfGain": -4,
+      "lowShelfFreq": 70,
+      "highShelfGain": 4,
+      "highShelfFreq": 2400,
+      "eqLowGain": -1,
+      "eqLowFreq": 110,
+      "eqLowWidth": 0.5,
+      "eqHighGain": 0,
+      "eqHighFreq": 4000,
+      "eqHighWidth": 0.5,
+      "fundamentalFrequencyCylinderCount": 8,
+      "eqFundamentalGain": 2
+    },
+    "vehicleController": {
+      "clutchLaunchStartRPM": 1600,
+      "clutchLaunchTargetRPM": 2400,
+      "highShiftDownRPM": [
+        0,
+        0,
+        0,
+        3200,
+        3600,
+        3800,
+        3900,
+        4000
+      ],
+      "highShiftUpRPM": 6450
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_engine_mesh",
+        [
+          "stratos_engine"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.55,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false
+      },
+      {
+        "group": "stratos_engine",
+        "engineGroup": "engine_block"
+      },
+      {
+        "nodeWeight": 34.25,
+        "chemEnergy": 1000,
+        "burnRate": 0.39,
+        "flashPoint": 800,
+        "specHeat": 0.1,
+        "selfIgnitionCoef": false,
+        "smokePoint": 650,
+        "baseTemp": "thermals",
+        "conductionRadius": 0.2
+      },
+      [
+        "e1l",
+        0.24,
+        0.7576,
+        0.9458,
+        {
+          "isExhaust": "mainEngine",
+          "nodeWeight": 34.25
+        }
+      ],
+      [
+        "e1r",
+        -0.24,
+        0.7576,
+        0.9458,
+        {
+          "isExhaust": "mainEngine",
+          "nodeWeight": 34.25
+        }
+      ],
+      [
+        "e2l",
+        0.24,
+        1.2376,
+        0.9458,
+        {
+          "nodeWeight": 34.25
+        }
+      ],
+      [
+        "e2r",
+        -0.24,
+        1.2376,
+        0.9458,
+        {
+          "nodeWeight": 34.25
+        }
+      ],
+      {
+        "chemEnergy": false,
+        "burnRate": false,
+        "flashPoint": false,
+        "specHeat": false,
+        "smokePoint": false,
+        "selfIgnitionCoef": false,
+        "baseTemp": false,
+        "conductionRadius": false
+      },
+      {
+        "engineGroup": [
+          "engine_block",
+          "engine_intake"
+        ]
+      },
+      [
+        "e3l",
+        0.24,
+        0.7576,
+        1.2858,
+        {
+          "nodeWeight": 34.25
+        }
+      ],
+      [
+        "e3r",
+        -0.24,
+        0.7576,
+        1.2858,
+        {
+          "nodeWeight": 34.25
+        }
+      ],
+      [
+        "e4l",
+        0.24,
+        1.2376,
+        1.2858,
+        {
+          "nodeWeight": 34.25
+        }
+      ],
+      [
+        "e4r",
+        -0.24,
+        1.2376,
+        1.2858,
+        {
+          "nodeWeight": 34.25
+        }
+      ],
+      {
+        "engineGroup": "",
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 3501000,
+        "beamDamp": 120,
+        "beamDeform": 300000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "e1l",
+        "e1r",
+        {
+          "deformGroup": "oilpan_damage",
+          "deformationTriggerRatio": 0.03
+        }
+      ],
+      [
+        "e1l",
+        "e2l",
+        {
+          "deformGroup": "oilpan_damage",
+          "deformationTriggerRatio": 0.03
+        }
+      ],
+      [
+        "e1l",
+        "e2r",
+        {
+          "deformGroup": "oilpan_damage",
+          "deformationTriggerRatio": 0.03
+        }
+      ],
+      [
+        "e1l",
+        "e3l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1l",
+        "e3r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1l",
+        "e4l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1l",
+        "e4r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1r",
+        "e2l",
+        {
+          "deformGroup": "oilpan_damage",
+          "deformationTriggerRatio": 0.03
+        }
+      ],
+      [
+        "e1r",
+        "e2r",
+        {
+          "deformGroup": "oilpan_damage",
+          "deformationTriggerRatio": 0.03
+        }
+      ],
+      [
+        "e1r",
+        "e3l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1r",
+        "e3r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1r",
+        "e4l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e1r",
+        "e4r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2l",
+        "e2r",
+        {
+          "deformGroup": "oilpan_damage",
+          "deformationTriggerRatio": 0.03
+        }
+      ],
+      [
+        "e2l",
+        "e3l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2l",
+        "e3r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2l",
+        "e4l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2l",
+        "e4r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2r",
+        "e3l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2r",
+        "e3r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2r",
+        "e4l",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e2r",
+        "e4r",
+        {
+          "deformGroup": "mainEngine",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e3l",
+        "e3r",
+        {
+          "deformGroup": "mainEngine_supercharger",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e3l",
+        "e4l",
+        {
+          "deformGroup": "mainEngine_supercharger",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e3l",
+        "e4r",
+        {
+          "deformGroup": "mainEngine_supercharger",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e3r",
+        "e4l",
+        {
+          "deformGroup": "mainEngine_supercharger",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e3r",
+        "e4r",
+        {
+          "deformGroup": "mainEngine_supercharger",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      [
+        "e4l",
+        "e4r",
+        {
+          "deformGroup": "mainEngine_supercharger",
+          "deformationTriggerRatio": 0.02
+        }
+      ],
+      {
+        "beamSpring": 1601000,
+        "beamDamp": 100,
+        "beamDeform": 120000,
+        "beamStrength": 350000,
+        "breakGroup": "enginemount"
+      },
+      [
+        "e1l",
+        "f8l",
+        {
+          "name": "engine_mount"
+        }
+      ],
+      [
+        "e1l",
+        "f9l"
+      ],
+      [
+        "e1l",
+        "c5l"
+      ],
+      [
+        "e1l",
+        "f8r"
+      ],
+      [
+        "e1r",
+        "f8r"
+      ],
+      [
+        "e1r",
+        "f9r"
+      ],
+      [
+        "e1r",
+        "c5r"
+      ],
+      [
+        "e1r",
+        "f8l"
+      ],
+      [
+        "e2l",
+        "f9l"
+      ],
+      [
+        "e2l",
+        "f10l"
+      ],
+      [
+        "e2l",
+        "rs1l"
+      ],
+      [
+        "e2l",
+        "f10r"
+      ],
+      [
+        "e2r",
+        "f9r"
+      ],
+      [
+        "e2r",
+        "f10r"
+      ],
+      [
+        "e2r",
+        "rs1r"
+      ],
+      [
+        "e2r",
+        "f10l"
+      ],
+      [
+        "e3l",
+        "c5l"
+      ],
+      [
+        "e3l",
+        "f9l"
+      ],
+      [
+        "e3l",
+        "rs1l"
+      ],
+      [
+        "e3r",
+        "c5r"
+      ],
+      [
+        "e3r",
+        "f9r"
+      ],
+      [
+        "e3r",
+        "rs1r"
+      ],
+      [
+        "e4l",
+        "rs1l"
+      ],
+      [
+        "e4l",
+        "rs_topl"
+      ],
+      [
+        "e4l",
+        "f10l"
+      ],
+      [
+        "e4r",
+        "rs1r"
+      ],
+      [
+        "e4r",
+        "rs_topr"
+      ],
+      [
+        "e4r",
+        "f10r"
+      ],
+      {
+        "breakGroup": "",
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_supercharger_roots": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "3.0L Twisted-Lobe Roots Supercharger",
+      "value": 8200
+    },
+    "slotType": "stratos_intake",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_supercharger_mesh",
+        [
+          "stratos_engine"
+        ]
+      ]
+    ],
+    "supercharger": {
+      "gearRatio": 1.85,
+      "clutchEngageRPM": 100,
+      "clutchEngageRange": 50,
+      "pressureRatePSI": 260.0,
+      "pressurePSIPer1kRPM": 2.0,
+      "crankLossPer1kRPM": 0.022,
+      "type": "roots",
+      "twistedLobes": true,
+      "lobes": 4,
+      "whineLoopEvent": "event:>Vehicle>Forced_Induction>Supercharger_05>supercharger",
+      "whineVolumePerPSI": 0.032,
+      "whinePitchPer10kRPM": 1.05,
+      "boostController": [
+        [
+          0,
+          0.2
+        ],
+        [
+          100,
+          1.0
+        ]
+      ]
+    },
+    "mainEngine": {
+      "supercharger": "supercharger",
+      "deformGroups_supercharger": [
+        "mainEngine_supercharger"
+      ]
+    },
+    "soundConfig": {
+      "$+intakeMuffling": -0.35,
+      "$+maxLoadMix": 0.15
+    }
+  },
+  "stratos_ecu_race": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos Motorsport ECU (6,800 RPM)",
+      "value": 1800
+    },
+    "slotType": "stratos_ecu",
+    "mainEngine": {
+      "hasRevLimiter": true,
+      "revLimiterRPM": 6800,
+      "revLimiterType": "rpmDrop",
+      "revLimiterRPMDrop": 180,
+      "revLimiterCutTime": 0.08,
+      "idleRPMRoughness": 35
+    }
+  }
+}

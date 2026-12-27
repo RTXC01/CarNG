@@ -1,0 +1,11 @@
+{
+  "Configuration": "Phase 06 Driveable Prototype (6.2L SC V8 4WD)",
+  "Description": "Original driveable Stratos Prerunner prototype with live rear-mid 6.2L supercharged V8 (~850 hp / 1,050 Nm), 6-speed heavy-duty automatic with manual override (PRNDSM), selectable 2WD/4WD transfer case, front/rear LSDs, active front radiator cooling, 47 L forward safety fuel cell, and twin center-channel exhaust (2,324 kg, 43/57 F/R).",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 185000,
+  "defaultPaintName1": "Stratos Orange"
+}

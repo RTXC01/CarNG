@@ -26,7 +26,12 @@
     "stratos_wheeldata_R": "stratos_wheeldata_R",
     "stratos_wheel_R": "stratos_wheel_R_17x9",
     "stratos_tire_R": "stratos_tire_R_39x135_17",
-    "stratos_mod": ""
+    "stratos_mod": "",
+    "stratos_engine": "",
+    "stratos_radiator": "",
+    "stratos_fueltank": "",
+    "stratos_differential_F": "",
+    "stratos_differential_R": ""
   },
   "vars": {
     "$tirepressure_F": 28,

@@ -222,5 +222,49 @@
       {}
     ],
     "translucentBlendOp": "None"
+  },
+  "stratos_radiator_core": {
+    "name": "stratos_radiator_core",
+    "mapTo": "stratos_radiator_core",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.14,
+          0.16,
+          0.18,
+          1.0
+        ],
+        "metallicFactor": 0.72,
+        "roughnessFactor": 0.45
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_coolant_hose": {
+    "name": "stratos_coolant_hose",
+    "mapTo": "stratos_coolant_hose",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.06,
+          0.07,
+          0.08,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.78
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
   }
 }

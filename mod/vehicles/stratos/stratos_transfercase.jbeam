@@ -1,0 +1,293 @@
+{
+  "stratos_transfer_case_4WD": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Selectable 2WD / 4WD Gear-Driven Transfer Case",
+      "value": 6500
+    },
+    "slotType": "stratos_transfer_case",
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "driveModes",
+        {
+          "name": "transfercaseControl"
+        }
+      ],
+      [
+        "4wd",
+        {
+          "driveModesTransfercaseNames": [
+            "transfercaseControl"
+          ]
+        }
+      ]
+    ],
+    "transfercaseControl": {
+      "uiName": "Drive Mode (2WD/4WD)",
+      "quickAccessTitle": "Transfer Case",
+      "quickAccessIcon": "radial_highrangebox",
+      "quickAccessLevel": "/vehicleFeatures/",
+      "enabledModes": [
+        "2wd",
+        "4wd"
+      ],
+      "defaultMode": "4wd",
+      "modes": {
+        "2wd": {
+          "name": "2WD Prerunner (RWD)",
+          "order": 10,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "powertrainDeviceMode",
+              {
+                "deviceName": "transfercase_F",
+                "mode": "disconnected"
+              }
+            ],
+            [
+              "electricsValue",
+              {
+                "electricsName": "transfercase_state",
+                "value": 1
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "transfercase",
+                "icon": "powertrain_transfercase_high-2",
+                "uiName": "2WD / 4WD"
+              }
+            ],
+            [
+              "quickAccess",
+              {
+                "icon": "rangeboxHi2"
+              }
+            ]
+          ]
+        },
+        "4wd": {
+          "name": "4WD Locked Center",
+          "order": 20,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "powertrainDeviceMode",
+              {
+                "deviceName": "transfercase_F",
+                "mode": "connected"
+              }
+            ],
+            [
+              "electricsValue",
+              {
+                "electricsName": "transfercase_state",
+                "value": 0
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "transfercase",
+                "icon": "powertrain_transfercase_high-4",
+                "uiName": "2WD / 4WD"
+              }
+            ],
+            [
+              "quickAccess",
+              {
+                "icon": "rangeboxHi4"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "powertrain": [
+      [
+        "type",
+        "name",
+        "inputName",
+        "inputIndex"
+      ],
+      [
+        "differential",
+        "transfercase",
+        "gearbox",
+        1,
+        {
+          "diffType": "locked",
+          "lockTorque": 14000,
+          "friction": 0.48,
+          "dynamicFriction": 0.0005,
+          "torqueLossCoef": 0.014,
+          "uiName": "Transfer Case",
+          "defaultVirtualInertia": 0.12
+        }
+      ],
+      [
+        "shaft",
+        "transfercase_F",
+        "transfercase",
+        2,
+        {
+          "uiSimpleModeControl": false,
+          "canDisconnect": true,
+          "friction": 0.45,
+          "dynamicFriction": 0.00048,
+          "uiName": "Front Dog Clutch Output"
+        }
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_transfercase_mesh",
+        [
+          "stratos_transfercase",
+          "stratos_transmission"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false
+      },
+      {
+        "group": "stratos_transfercase",
+        "nodeWeight": 46.61
+      },
+      [
+        "tc1l",
+        0.1486,
+        0.5273,
+        0.6825
+      ],
+      [
+        "tc1r",
+        -0.1314,
+        0.5273,
+        0.6825
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 2801000,
+        "beamDamp": 110,
+        "beamDeform": 220000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "tc1l",
+        "tc1r"
+      ],
+      [
+        "tc1l",
+        "tra1l"
+      ],
+      [
+        "tc1l",
+        "tra1r"
+      ],
+      [
+        "tc1r",
+        "tra1r"
+      ],
+      [
+        "tc1r",
+        "tra1l"
+      ],
+      {
+        "beamSpring": 1801000,
+        "beamDamp": 100
+      },
+      [
+        "tc1l",
+        "f6l"
+      ],
+      [
+        "tc1l",
+        "f7l"
+      ],
+      [
+        "tc1l",
+        "f8l"
+      ],
+      [
+        "tc1l",
+        "f7r"
+      ],
+      [
+        "tc1l",
+        "rx1l"
+      ],
+      [
+        "tc1l",
+        "rx2l"
+      ],
+      [
+        "tc1r",
+        "f6r"
+      ],
+      [
+        "tc1r",
+        "f7r"
+      ],
+      [
+        "tc1r",
+        "f8r"
+      ],
+      [
+        "tc1r",
+        "f7l"
+      ],
+      [
+        "tc1r",
+        "rx1r"
+      ],
+      [
+        "tc1r",
+        "rx2r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}
