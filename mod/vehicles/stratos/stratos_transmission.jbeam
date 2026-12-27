@@ -259,7 +259,10 @@
       ],
       {
         "beamSpring": 1601000,
-        "beamDamp": 100
+        "beamDamp": 100,
+        "beamDeform": 110000,
+        "beamStrength": 320000,
+        "breakGroup": "enginemount"
       },
       [
         "tra1l",
@@ -318,6 +321,7 @@
         "rx2r"
       ],
       {
+        "breakGroup": "",
         "dampCutoffHz": ""
       }
     ]

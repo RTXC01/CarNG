@@ -278,7 +278,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
             if e_ids[i].startswith(("e3", "e4")) and e_ids[j].startswith(("e3", "e4")):
                 eng_beams.append([e_ids[i], e_ids[j], {"deformGroup": "mainEngine_supercharger", "deformationTriggerRatio": 0.02}])
             elif e_ids[i].startswith(("e1", "e2")) and e_ids[j].startswith(("e1", "e2")):
-                eng_beams.append([e_ids[i], e_ids[j], {"deformGroup": "oilpan_damage", "deformationTriggerRatio": 0.03}])
+                eng_beams.append([e_ids[i], e_ids[j], {"beamDeform": 45000, "deformGroup": "oilpan_damage", "deformationTriggerRatio": 0.03}])
             else:
                 eng_beams.append([e_ids[i], e_ids[j], {"deformGroup": "mainEngine", "deformationTriggerRatio": 0.02}])
 
@@ -405,7 +405,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
                 "shutOffVolumeExhaust": 0.76,
                 "idleRPMStartRate": 1.25,
                 "idleRPMStartCoef": 1.0,
-                "deformGroups": ["mainEngine", "mainEngine_intake"],
+                "deformGroups": ["mainEngine"],
                 "deformGroups_oilPan": ["oilpan_damage"],
             },
             "soundConfig": {
@@ -536,13 +536,13 @@ def build_all() -> tuple[dict[str, dict], dict]:
         ["tra1r", "e1r"], ["tra1r", "e1l"], ["tra1r", "e2r"],
         ["tra2l", "e2l"], ["tra2l", "e2r"], ["tra2l", "e1l"],
         ["tra2r", "e2r"], ["tra2r", "e2l"], ["tra2r", "e1r"],
-        # Mount transmission to rear frame rails & crossmembers
-        {"beamSpring": 1601000, "beamDamp": 100},
+        # Mount transmission to rear frame rails & crossmembers (breakable with engine mounts on extreme impact)
+        {"beamSpring": 1601000, "beamDamp": 100, "beamDeform": 110000, "beamStrength": 320000, "breakGroup": "enginemount"},
         ["tra1l", "f7l"], ["tra1l", "f8l"], ["tra1l", "rx2l"], ["tra1l", "f7r"],
         ["tra1r", "f7r"], ["tra1r", "f8r"], ["tra1r", "rx2r"], ["tra1r", "f7l"],
         ["tra2l", "f8l"], ["tra2l", "f9l"], ["tra2l", "rx2l"],
         ["tra2r", "f8r"], ["tra2r", "f9r"], ["tra2r", "rx2r"],
-        {"dampCutoffHz": ""},
+        {"breakGroup": "", "dampCutoffHz": ""},
     ]
 
     stratos_transmission = {
@@ -712,22 +712,25 @@ def build_all() -> tuple[dict[str, dict], dict]:
     # -------------------------------------------------------------------------
     # 6. Front Differential, Front Driveshaft & CV Halfshafts (`stratos_differential_F.jbeam`)
     # -------------------------------------------------------------------------
+    # 3 non-collinear nodes (15 kg each = 45.0 kg exact at CG [-0.137, 0.0, 0.554]) so stratos_diff_F defines a full 3D flexbody basis
     fd_c = hp["front_diff"]["center"]  # [-0.137, 0.0, 0.554]
     fd_nodes = [
         ["id", "posX", "posY", "posZ"],
         {"frictionCoef": 0.5, "nodeMaterial": "|NM_METAL", "collision": False, "selfCollision": False},
-        {"group": "stratos_diff_F", "nodeWeight": 22.5},
-        ["fdiffl", r4(fd_c[0] + 0.12), r4(fd_c[1] + y_off), r4(fd_c[2])],
-        ["fdiffr", r4(fd_c[0] - 0.12), r4(fd_c[1] + y_off), r4(fd_c[2])],
+        {"group": "stratos_diff_F", "nodeWeight": 15.0},
+        ["fdiffl", r4(fd_c[0] + 0.12), r4(fd_c[1] - 0.065 + y_off), r4(fd_c[2])],
+        ["fdiffr", r4(fd_c[0] - 0.12), r4(fd_c[1] - 0.065 + y_off), r4(fd_c[2])],
+        ["fdiffp", r4(fd_c[0]), r4(fd_c[1] + 0.130 + y_off), r4(fd_c[2])],
         {"group": ""},
     ]
     fd_beams = [
         ["id1:", "id2:"],
         {"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamLongBound": 1.0, "beamShortBound": 1.0},
         {"beamSpring": 2201000, "beamDamp": 100, "beamDeform": 180000, "beamStrength": "FLT_MAX", "dampCutoffHz": 400},
-        ["fdiffl", "fdiffr"],
+        ["fdiffl", "fdiffr"], ["fdiffl", "fdiffp"], ["fdiffr", "fdiffp"],
         ["fdiffl", "fx1l"], ["fdiffl", "fx2l"], ["fdiffl", "fx3l"], ["fdiffl", "fx4l"], ["fdiffl", "fx1r"], ["fdiffl", "fx2r"],
         ["fdiffr", "fx1r"], ["fdiffr", "fx2r"], ["fdiffr", "fx3r"], ["fdiffr", "fx4r"], ["fdiffr", "fx1l"], ["fdiffr", "fx2l"],
+        ["fdiffp", "fx2l"], ["fdiffp", "fx2r"], ["fdiffp", "fx4l"], ["fdiffp", "fx4r"],
         {"dampCutoffHz": ""},
     ]
 
@@ -814,8 +817,8 @@ def build_all() -> tuple[dict[str, dict], dict]:
             "slotType": "stratos_halfshafts_F",
             "flexbodies": [
                 ["mesh", "[group]:", "nonFlexMaterials"],
-                ["stratos_halfshaft_FL", ["stratos_diff_F", "stratos_frame", "hub_FL"]],
-                ["stratos_halfshaft_FR", ["stratos_diff_F", "stratos_frame", "hub_FR"]],
+                ["stratos_halfshaft_FL", ["stratos_diff_F", "hub_FL"]],
+                ["stratos_halfshaft_FR", ["stratos_diff_F", "hub_FR"]],
             ],
             "powertrain": [
                 ["type", "name", "inputName", "inputIndex"],
@@ -997,7 +1000,7 @@ def build_all() -> tuple[dict[str, dict], dict]:
         ["id1:", "id2:"],
         {"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamLongBound": 1.0, "beamShortBound": 1.0},
         {"beamSpring": 500000, "beamDamp": 50, "beamDeform": 25000, "beamStrength": 95000, "dampCutoffHz": 400},
-        ["ft1l", "ft1r", {"name": "fuelTank"}],
+        ["ft1l", "ft1r", {"name": "fuelTank", "containerBeam": "fuelTank"}],
         ["ft2l", "ft2r"], ["ft1l", "ft2l"], ["ft1r", "ft2r"], ["ft1l", "ft2r"], ["ft1r", "ft2l"],
         ["ft1l", "f2l"], ["ft1l", "f3l"], ["ft1l", "c1l"], ["ft1l", "f2r"],
         ["ft1r", "f2r"], ["ft1r", "f3r"], ["ft1r", "c1r"], ["ft1r", "f2l"],
@@ -1103,25 +1106,88 @@ def build_all() -> tuple[dict[str, dict], dict]:
     rc_summary = rc_gen.validate_jbeam_set(rc_subset, rc, y_off, num_rays, hub_nw, tire_nw)
     dp_summary = rc_gen.validate_jbeam_set(dp_subset, rc, y_off, num_rays, hub_nw, tire_nw)
 
+    # Include 4.0 kg internal camera nodes in stratos_frame part mass ledger so sum(part_masses_kg) == analytical_dry_mass_kg
+    for cfg_sum in (rc_summary, dp_summary):
+        if "stratos_frame" in cfg_sum["part_masses_kg"]:
+            cfg_sum["part_masses_kg"]["stratos_frame"] = round(cfg_sum["part_masses_kg"]["stratos_frame"] + 4.0, 2)
+
     # Add live fuel mass (47 L * 0.75 kg/L = 35.25 kg) to analytical wet total for driveable_prototype
     live_fuel_kg = round(fuel_cap * float(dp["fuel_and_exhaust"]["fuel_density_kg_L"]), 2)
     dp_summary["analytical_dry_mass_kg"] = dp_summary["analytical_total_mass_kg"]
     dp_summary["live_fuel_mass_kg"] = live_fuel_kg
     dp_summary["analytical_wet_mass_kg"] = round(dp_summary["analytical_dry_mass_kg"] + live_fuel_kg, 2)
 
-    # Verify powertrain device graph connectivity statically
+    # Verify powertrain device graph connectivity + all breakTriggerBeams, deformGroups, and containerBeams statically
     pt_devices: dict[str, dict] = {}
+    beam_names: set[str] = set()
+    beam_deform_groups: set[str] = set()
+    beam_container_beams: set[str] = set()
+    req_break_triggers: set[str] = set()
+    req_deform_groups: set[str] = set()
+    req_container_beams: set[str] = set()
+
     for content in dp_subset.values():
         for pname, part in content.items():
+            cur_dg = ""
+            cur_cb = ""
+            for item in part.get("beams", [])[1:]:
+                if isinstance(item, dict):
+                    if "deformGroup" in item:
+                        cur_dg = item["deformGroup"] or ""
+                    if "containerBeam" in item:
+                        cur_cb = item["containerBeam"] or ""
+                elif isinstance(item, list):
+                    meta = item[2] if len(item) > 2 and isinstance(item[2], dict) else {}
+                    if meta.get("name"):
+                        beam_names.add(meta["name"])
+                    dg = meta.get("deformGroup", cur_dg)
+                    if dg:
+                        beam_deform_groups.add(dg)
+                    cb = meta.get("containerBeam", cur_cb)
+                    if cb:
+                        beam_container_beams.add(cb)
+            cur_node_cb = ""
+            for item in part.get("nodes", [])[1:]:
+                if isinstance(item, dict) and "containerBeam" in item:
+                    cur_node_cb = item["containerBeam"] or ""
+                elif isinstance(item, list):
+                    meta = item[4] if len(item) > 4 and isinstance(item[4], dict) else {}
+                    ncb = meta.get("containerBeam", cur_node_cb)
+                    if ncb:
+                        req_container_beams.add(ncb)
             for row in part.get("powertrain", [])[1:]:
                 if isinstance(row, list) and len(row) >= 4:
                     pt_devices[row[1]] = {"type": row[0], "input": row[2], "index": row[3], "part": pname}
+                    if len(row) > 4 and isinstance(row[4], dict) and row[4].get("breakTriggerBeam"):
+                        req_break_triggers.add(row[4]["breakTriggerBeam"])
+            for sec_name in ("mainEngine", "mainTank"):
+                sec = part.get(sec_name, {})
+                if isinstance(sec, dict):
+                    if sec.get("breakTriggerBeam"):
+                        req_break_triggers.add(sec["breakTriggerBeam"])
+                    for k, val in sec.items():
+                        if k.startswith("deformGroups") and isinstance(val, list):
+                            req_deform_groups.update(val)
+
     for dname, dinfo in pt_devices.items():
         inp = dinfo["input"]
         if inp != "dummy" and inp not in pt_devices:
             raise ValueError(f"Powertrain device '{dname}' references missing input '{inp}'")
+    missing_bt = sorted(req_break_triggers - beam_names)
+    if missing_bt:
+        raise ValueError(f"Missing breakTriggerBeam(s): {missing_bt}")
+    missing_dg = sorted(req_deform_groups - beam_deform_groups)
+    if missing_dg:
+        raise ValueError(f"Missing deformGroup(s) on beams: {missing_dg}")
+    missing_cb = sorted(req_container_beams - beam_container_beams)
+    if missing_cb:
+        raise ValueError(f"Missing containerBeam(s) on beams: {missing_cb}")
+
     dp_summary["powertrain_device_count"] = len(pt_devices)
     dp_summary["powertrain_devices"] = sorted(pt_devices.keys())
+    dp_summary["verified_break_triggers"] = sorted(req_break_triggers)
+    dp_summary["verified_deform_groups"] = sorted(req_deform_groups)
+    dp_summary["verified_container_beams"] = sorted(req_container_beams)
 
     summary = {
         "total_mod_json_jbeam_files": len(files),

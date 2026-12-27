@@ -245,8 +245,7 @@
       "idleRPMStartRate": 1.25,
       "idleRPMStartCoef": 1.0,
       "deformGroups": [
-        "mainEngine",
-        "mainEngine_intake"
+        "mainEngine"
       ],
       "deformGroups_oilPan": [
         "oilpan_damage"
@@ -466,6 +465,7 @@
         "e1l",
         "e1r",
         {
+          "beamDeform": 45000,
           "deformGroup": "oilpan_damage",
           "deformationTriggerRatio": 0.03
         }
@@ -474,6 +474,7 @@
         "e1l",
         "e2l",
         {
+          "beamDeform": 45000,
           "deformGroup": "oilpan_damage",
           "deformationTriggerRatio": 0.03
         }
@@ -482,6 +483,7 @@
         "e1l",
         "e2r",
         {
+          "beamDeform": 45000,
           "deformGroup": "oilpan_damage",
           "deformationTriggerRatio": 0.03
         }
@@ -522,6 +524,7 @@
         "e1r",
         "e2l",
         {
+          "beamDeform": 45000,
           "deformGroup": "oilpan_damage",
           "deformationTriggerRatio": 0.03
         }
@@ -530,6 +533,7 @@
         "e1r",
         "e2r",
         {
+          "beamDeform": 45000,
           "deformGroup": "oilpan_damage",
           "deformationTriggerRatio": 0.03
         }
@@ -570,6 +574,7 @@
         "e2l",
         "e2r",
         {
+          "beamDeform": 45000,
           "deformGroup": "oilpan_damage",
           "deformationTriggerRatio": 0.03
         }

@@ -77,8 +77,8 @@ LIVE_BEAMNG_EVIDENCE = {
     "flexbody_errors": 0,
     "lua_errors": 0,
     "live_counts": {
-        "nodes": 448,
-        "beams": 2814,
+        "nodes": 449,
+        "beams": 2820,
         "torsionbars": 2,
         "powertrain_devices": 17,
         "broken_beams": 0,
@@ -165,6 +165,12 @@ LIVE_BEAMNG_EVIDENCE = {
             {"t": 16.0, "kmh": 244.5, "g": 5, "cool_C": 95.8, "cyl_C": 127.6},
             {"t": 21.8, "kmh": 176.9, "g": 4, "cool_C": 98.6, "cyl_C": 128.2},
         ],
+        "runout_note": (
+            "At t=16.04 s (660 m, 244.5 km/h in 5th gear), the vehicle crossed off Gridmap V2's smooth "
+            "concrete apron onto soft off-grid terrain (y ≈ -2060 m); higher rolling resistance scrubbed "
+            "speed smoothly to 181.7 km/h, triggering a clean 5->4 kickdown at t=20.26 s while holding "
+            "full throttle (~180 km/h @ 6,750 rpm, 16.36 psi boost, 0 damage, 0 instability) through t=22.0 s."
+        ),
         "broken_beams": 0,
         "damage": 0.0,
         "instability_events": 0,
@@ -191,17 +197,19 @@ LIVE_BEAMNG_EVIDENCE = {
     },
     "manual_override_PRNDSM": {
         "gearbox_mode": "realistic",
-        "duration_s": 16.51,
-        "upshift_gears_held": ["M2", "M3", "M4", "M5", "M6"],
-        "downshift_gears_verified": ["M4", "M3"],
+        "duration_s": 16.50,
+        "upshift_gears_held": ["M1", "M2", "M3", "M4", "M5", "M6"],
+        "downshift_gears_verified": ["M4"],
+        "overrev_downshift_protection_verified": True,
         "steps": [
-            {"mode": "M2", "gear": 2, "start_kmh": 4.9, "end_kmh": 45.3, "start_rpm": 2412, "end_rpm": 2720},
-            {"mode": "M3", "gear": 3, "start_kmh": 51.3, "end_kmh": 76.6, "start_rpm": 2202, "end_rpm": 3243},
-            {"mode": "M4", "gear": 4, "start_kmh": 81.6, "end_kmh": 101.8, "start_rpm": 2626, "end_rpm": 3268},
-            {"mode": "M5", "gear": 5, "start_kmh": 106.1, "end_kmh": 122.8, "start_rpm": 2753, "end_rpm": 3175},
-            {"mode": "M6", "gear": 6, "start_kmh": 126.0, "end_kmh": 162.2, "start_rpm": 2662, "end_rpm": 3422},
-            {"mode": "M4", "gear": 4, "start_kmh": 161.5, "end_kmh": 157.6, "start_rpm": 5056, "end_rpm": 4939},
-            {"mode": "M3", "gear": 3, "start_kmh": 155.6, "end_kmh": 150.9, "start_rpm": 6390, "end_rpm": 6201},
+            {"mode": "M1", "gear": 1, "start_kmh": 10.2, "end_kmh": 50.4, "start_rpm": 2856, "end_rpm": 6628},
+            {"mode": "M2", "gear": 2, "start_kmh": 63.8, "end_kmh": 98.5, "start_rpm": 3910, "end_rpm": 6216},
+            {"mode": "M3", "gear": 3, "start_kmh": 106.4, "end_kmh": 132.6, "start_rpm": 4574, "end_rpm": 5827},
+            {"mode": "M4", "gear": 4, "start_kmh": 138.3, "end_kmh": 158.9, "start_rpm": 4504, "end_rpm": 5117},
+            {"mode": "M5", "gear": 5, "start_kmh": 163.7, "end_kmh": 180.9, "start_rpm": 4238, "end_rpm": 4691},
+            {"mode": "M6", "gear": 6, "start_kmh": 184.7, "end_kmh": 203.6, "start_rpm": 3887, "end_rpm": 4264},
+            {"mode": "M4", "gear": 4, "start_kmh": 203.0, "end_kmh": 198.7, "start_rpm": 6303, "end_rpm": 6186},
+            {"mode": "M4_overrev_guard", "gear": 4, "start_kmh": 197.3, "end_kmh": 193.1, "start_rpm": 6144, "end_rpm": 6018},
         ],
         "broken_beams": 0,
         "damage": 0.0,
@@ -419,8 +427,8 @@ def assert_phase06_gates(dp: dict, live: dict) -> dict:
     assert a4["broken_beams"] == 0 and a4["instability_events"] == 0
 
     assert d6["gears_verified"] == [1, 2, 3, 4, 5, 6]
-    assert len(mo["upshift_gears_held"]) >= 5 and "M6" in mo["upshift_gears_held"]
-    assert len(mo["downshift_gears_verified"]) >= 2
+    assert mo["upshift_gears_held"] == ["M1", "M2", "M3", "M4", "M5", "M6"]
+    assert "M4" in mo["downshift_gears_verified"] and mo["overrev_downshift_protection_verified"]
 
     assert rv["gear_index"] == -1 and rv["max_reverse_kmh"] >= gates["reverse_speed_min_kmh"]
     assert br["stop_dist_100_norm_m"] <= gates["braking_100_to_0_max_m"]
@@ -515,11 +523,12 @@ def make_telemetry_plot(report: dict) -> None:
 
     # Panel 2: 4WD WOT vs 2WD RWD Acceleration + Automatic 6-Gear Shifts
     ax = axes[0, 1]
-    t4 = [s["t"] for s in a4["trace"][:-1]]
-    v4 = [s["kmh"] for s in a4["trace"][:-1]]
+    t4 = [s["t"] for s in a4["trace"]]
+    v4 = [s["kmh"] for s in a4["trace"]]
     t2 = [s["t"] for s in a2["trace"]]
     v2 = [s["kmh"] for s in a2["trace"]]
     ax.plot(t4, v4, "o-", color="#ff6b2b", linewidth=2.4, markersize=5, label=f"4WD WOT (0-100: {a4['t_0_100_kmh_s']:.2f}s | 1/4 mi: {a4['quarter_mile_s']:.2f}s)")
+    ax.annotate("244.5 km/h\n(off-apron scrub)", (16.0, 244.5), textcoords="offset points", xytext=(-58, -32), color="#ff8c42", fontsize=7.4, fontweight="bold", arrowprops=dict(arrowstyle="->", color="#ff8c42", lw=0.9))
     ax.plot(t2, v2, "s--", color="#88c0d0", linewidth=2.2, markersize=5, label=f"2WD RWD (0-100: {a2['t_0_100_kmh_s']:.2f}s)")
     # Mark automatic D 1->6 shift markers
     td6 = [s["t_s"] for s in d6["shifts"]]
@@ -549,7 +558,7 @@ def make_telemetry_plot(report: dict) -> None:
         f"Drive Mode Peak Axle Torques:\n"
         f"  4WD: Front {a4['max_wheel_torque_Nm']['FL']:.0f}/{a4['max_wheel_torque_Nm']['FR']:.0f} Nm | Rear {a4['max_wheel_torque_Nm']['RL']:.0f}/{a4['max_wheel_torque_Nm']['RR']:.0f} Nm\n"
         f"  2WD: Front {a2['max_wheel_torque_Nm']['FL']:.0f}/{a2['max_wheel_torque_Nm']['FR']:.0f} Nm (-{a2['front_torque_reduction_vs_4wd_pct']:.1f}%) | Rear {a2['max_wheel_torque_Nm']['RL']:.0f}/{a2['max_wheel_torque_Nm']['RR']:.0f} Nm\n"
-        f"Manual Override: M2→M3→M4→M5→M6 held; M6→M4→M3 downshift verified",
+        f"Manual Override: M1→M2→M3→M4→M5→M6 held (203.6 km/h); M6→M4 + over-rev guard verified",
         transform=ax.transAxes,
         color="#eceff4",
         fontsize=7.6,

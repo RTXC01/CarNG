@@ -128,18 +128,24 @@
       },
       {
         "group": "stratos_diff_F",
-        "nodeWeight": 22.5
+        "nodeWeight": 15.0
       },
       [
         "fdiffl",
         -0.017,
-        -1.6,
+        -1.665,
         0.554
       ],
       [
         "fdiffr",
         -0.257,
-        -1.6,
+        -1.665,
+        0.554
+      ],
+      [
+        "fdiffp",
+        -0.137,
+        -1.47,
         0.554
       ],
       {
@@ -167,6 +173,14 @@
       [
         "fdiffl",
         "fdiffr"
+      ],
+      [
+        "fdiffl",
+        "fdiffp"
+      ],
+      [
+        "fdiffr",
+        "fdiffp"
       ],
       [
         "fdiffl",
@@ -215,6 +229,22 @@
       [
         "fdiffr",
         "fx2l"
+      ],
+      [
+        "fdiffp",
+        "fx2l"
+      ],
+      [
+        "fdiffp",
+        "fx2r"
+      ],
+      [
+        "fdiffp",
+        "fx4l"
+      ],
+      [
+        "fdiffp",
+        "fx4r"
       ],
       {
         "dampCutoffHz": ""
@@ -381,7 +411,6 @@
         "stratos_halfshaft_FL",
         [
           "stratos_diff_F",
-          "stratos_frame",
           "hub_FL"
         ]
       ],
@@ -389,7 +418,6 @@
         "stratos_halfshaft_FR",
         [
           "stratos_diff_F",
-          "stratos_frame",
           "hub_FR"
         ]
       ]

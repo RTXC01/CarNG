@@ -3,8 +3,8 @@
   "status": "PHASE_05_ROLLING_CHASSIS_COMPLETE_READY_FOR_PHASE_06_DRIVEABLE_PROTOTYPE",
   "inputs": {
     "engineering/chassis/rolling_chassis.json": "132e0ac530a0cd823c09bc17c168f9141c2b078d89f996dfca81ec29e9d12fa2",
-    "scripts/automation/generate_rolling_chassis.py": "9b96d27cb052b4170b30cf4d0c8d155e4f6fa684d7e3c442752f1313d1feff47",
-    "scripts/automation/generate_driveable_prototype.py": "af319ed0c15b3a60b302cbba38941b3b295b77b8c3d6176f2b094c9a737b1c54",
+    "scripts/automation/generate_rolling_chassis.py": "00a0e995c054870a97fade085323bba5d15145771ddced77c378ddee62b0e342",
+    "scripts/automation/generate_driveable_prototype.py": "c38e48152399b9d5eda60f622cdbe0a99e86edd83a8ea6550d7b44e53ac03170",
     "scripts/blender/rolling_chassis_dae.py": "79490262d2ef7458fa59f6cbc230a69a24ea396738ac29a7cd54e467eedd367c",
     "scripts/automation/rolling_chassis_audit.py": "316ebe3709b72b808699e0fca0773daf2482a05b3c8f5a40e77d89ab66715f9a",
     "tests/validation/rolling_chassis_mesh.json": "e765d586cc5f30b10933cf30f21f013a30baea3bd33b3012d79d8dbbd0f5afd6"
@@ -103,7 +103,7 @@
       "stratos_brake_R": 37.0,
       "stratos_coilover_F": 3.0,
       "stratos_coilover_R": 3.0,
-      "stratos_frame": 458.14,
+      "stratos_frame": 462.14,
       "stratos_steering": 29.0,
       "stratos_suspension_F": 101.0,
       "stratos_suspension_R": 186.0,

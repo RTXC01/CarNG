@@ -32,13 +32,20 @@ class TestDriveablePrototype(unittest.TestCase):
         summary, mod_hashes = self.dpa.verify_mod_reproducibility()
         self.assertEqual(len(mod_hashes), 29)
         dp_cfg = summary["driveable_prototype_config"]
-        self.assertEqual(dp_cfg["explicit_node_count"], 190)
+        self.assertEqual(dp_cfg["explicit_node_count"], 191)
         self.assertEqual(dp_cfg["pressure_wheel_node_count"], 256)
         self.assertEqual(dp_cfg["torsionbar_count"], 2)
         self.assertEqual(dp_cfg["flexbody_count"], 48)
         self.assertEqual(dp_cfg["powertrain_device_count"], 17)
+        self.assertEqual(dp_cfg["verified_container_beams"], ["fuelTank"])
+        self.assertEqual(len(dp_cfg["verified_break_triggers"]), 10)
+        self.assertEqual(
+            dp_cfg["verified_deform_groups"],
+            ["mainEngine", "mainEngine_supercharger", "oilpan_damage", "radiator_damage"],
+        )
         self.assertLess(dp_cfg["max_nodal_lambda_k_over_m"], 8.0e6)
         self.assertLess(dp_cfg["max_nodal_lambda_d_over_m"], 1500.0)
+        self.assertAlmostEqual(sum(dp_cfg["part_masses_kg"].values()), dp_cfg["analytical_dry_mass_kg"], places=1)
         self.assertAlmostEqual(dp_cfg["analytical_wet_mass_kg"], 2324.37, places=1)
 
     def test_dual_dae_matches_all_flexbodies_and_materials(self) -> None:
@@ -76,9 +83,9 @@ class TestDriveablePrototype(unittest.TestCase):
         self.assertEqual(d6["gears_verified"], [1, 2, 3, 4, 5, 6])
         self.assertEqual(d6["broken_beams"], 0)
         self.assertEqual(d6["instability_events"], 0)
-        self.assertIn("M6", mo["upshift_gears_held"])
-        self.assertGreaterEqual(len(mo["upshift_gears_held"]), 5)
-        self.assertGreaterEqual(len(mo["downshift_gears_verified"]), 2)
+        self.assertEqual(mo["upshift_gears_held"], ["M1", "M2", "M3", "M4", "M5", "M6"])
+        self.assertIn("M4", mo["downshift_gears_verified"])
+        self.assertTrue(mo["overrev_downshift_protection_verified"])
         self.assertEqual(mo["broken_beams"], 0)
         self.assertEqual(mo["instability_events"], 0)
 

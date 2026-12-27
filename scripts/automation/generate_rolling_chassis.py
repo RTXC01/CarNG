@@ -1855,9 +1855,20 @@ def write_and_deploy(files: dict[str, dict], deploy: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Stratos Phase 05 rolling chassis JBeam files.")
+    parser = argparse.ArgumentParser(description="Generate Stratos rolling chassis / unified mod JBeam files.")
     parser.add_argument("--deploy", action="store_true", help="Copy mod/vehicles/stratos files to BeamNG unpacked mod folder.")
+    parser.add_argument("--phase05-only", action="store_true", help="Write only Phase 05 rolling-chassis files (overwrites Phase 06 shared files).")
     args = parser.parse_args()
+
+    if not args.phase05_only and (Path(__file__).parent / "generate_driveable_prototype.py").exists():
+        import generate_driveable_prototype as dp_gen
+
+        files, summary = dp_gen.build_all()
+        write_and_deploy(files, deploy=args.deploy)
+        print(json.dumps(summary, indent=2))
+        if args.deploy:
+            print(f"Deployed {len(list(MOD_DIR.iterdir()))} items to {DEPLOY_DIR}")
+        return
 
     files, summary = build_all()
     write_and_deploy(files, deploy=args.deploy)
