@@ -3,9 +3,10 @@
   "status": "PHASE_05_ROLLING_CHASSIS_COMPLETE_READY_FOR_PHASE_06_DRIVEABLE_PROTOTYPE",
   "inputs": {
     "engineering/chassis/rolling_chassis.json": "132e0ac530a0cd823c09bc17c168f9141c2b078d89f996dfca81ec29e9d12fa2",
-    "scripts/automation/generate_rolling_chassis.py": "9b96d27cb052b4170b30cf4d0c8d155e4f6fa684d7e3c442752f1313d1feff47",
+    "scripts/automation/generate_rolling_chassis.py": "00a0e995c054870a97fade085323bba5d15145771ddced77c378ddee62b0e342",
+    "scripts/automation/generate_driveable_prototype.py": "c38e48152399b9d5eda60f622cdbe0a99e86edd83a8ea6550d7b44e53ac03170",
     "scripts/blender/rolling_chassis_dae.py": "79490262d2ef7458fa59f6cbc230a69a24ea396738ac29a7cd54e467eedd367c",
-    "scripts/automation/rolling_chassis_audit.py": "e42e625082f34c519f03f90074f29d25d8a234352736e54a17d098a999b834cb",
+    "scripts/automation/rolling_chassis_audit.py": "316ebe3709b72b808699e0fca0773daf2482a05b3c8f5a40e77d89ab66715f9a",
     "tests/validation/rolling_chassis_mesh.json": "e765d586cc5f30b10933cf30f21f013a30baea3bd33b3012d79d8dbbd0f5afd6"
   },
   "frozen_parents": {
@@ -39,16 +40,16 @@
     }
   },
   "mod_files_sha256": {
-    "mod/vehicles/stratos/info.json": "969a4215d8de1721bf87bddefecb6ba6869ad208a869af36dbd240a6438e496f",
+    "mod/vehicles/stratos/info.json": "510164d59f20488779eac6c0c1390eb93ad9ba2f99703926183446e2d5104bde",
     "mod/vehicles/stratos/info_rolling_chassis.json": "b26affa97fc46ca97dd323f4af06a697dbfb8b3f88416b8c710e23d7187a0c86",
-    "mod/vehicles/stratos/main.materials.json": "5c9b855c30350800cd42de6f5d7ce6570a84159258bdb883ac8c182d135f3efe",
-    "mod/vehicles/stratos/rolling_chassis.pc": "202820656a3549532ff0804d9d94911116328be1fc0fc88fdee23beeaaf93b84",
+    "mod/vehicles/stratos/main.materials.json": "68228ed71284ebb3331f455c84a6f954d309d9d1a2ea677070e636b4a2cb7553",
+    "mod/vehicles/stratos/rolling_chassis.pc": "74ae631b13591ed16def5568d1e0b1cac4d8483a06a3ba1e476b088461142d1b",
     "mod/vehicles/stratos/stratos.jbeam": "f42c53f7689e39949cbebd319bfffec6ce33674eb7d0280b40202fcd465e4010",
     "mod/vehicles/stratos/stratos_airbump_F.jbeam": "6c6d73cb28e16e8f3dcbe8cae8bde4eb819fe34faac6f077deb72286193e310c",
     "mod/vehicles/stratos/stratos_airbump_R.jbeam": "c4d1ad47ba5d5fd7e318d6ddaf40e46895a9a666978af8b3cbc9dbcbaf554feb",
     "mod/vehicles/stratos/stratos_coilover_F.jbeam": "86d6730a30b1a0cb73725e10fa37df478f81336548a033acc24181d17f493d6b",
     "mod/vehicles/stratos/stratos_coilover_R.jbeam": "1e7affd280167ff8c6ff2631355d44192b6f56352bc2b08ef5a883a7e8036d91",
-    "mod/vehicles/stratos/stratos_frame.jbeam": "3849bee9f264b7c81f40cc91e32c9acc0b47bcfde72ee201bc9d26ae90d6c9d2",
+    "mod/vehicles/stratos/stratos_frame.jbeam": "20cae575c250804d7e918d7bb54459cc281190346c6c3f49d1e44ce064b3f527",
     "mod/vehicles/stratos/stratos_shock_F.jbeam": "fd55094573d45a16af6cfb9066b291a88dd4694ecba07f358a8435099a74917c",
     "mod/vehicles/stratos/stratos_shock_R.jbeam": "dd857997f96372805b0351bd465d6ab618b8f9e5933c11e99f108969fb3d3baa",
     "mod/vehicles/stratos/stratos_steering.jbeam": "3601710077523991ea5cb5810a42d0a395dd23049e39d21fd96f70877bdeeff4",
@@ -102,7 +103,7 @@
       "stratos_brake_R": 37.0,
       "stratos_coilover_F": 3.0,
       "stratos_coilover_R": 3.0,
-      "stratos_frame": 458.14,
+      "stratos_frame": 462.14,
       "stratos_steering": 29.0,
       "stratos_suspension_F": 101.0,
       "stratos_suspension_R": 186.0,

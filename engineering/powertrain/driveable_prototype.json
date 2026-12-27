@@ -1,0 +1,97 @@
+{
+  "phase": "06_driveable_prototype",
+  "scope": "BeamNG.drive Phase 06 driveable prototype: live rear-mid 6.2L supercharged V8, 6-speed automatic with torque converter and manual override (PRNDSM), selectable 2WD/4WD transfer case, differentials/driveline, active front radiator cooling, forward 47 L safety fuel cell, twin exhaust, and verified cooling & failure paths",
+  "units": "m, kg, deg, rpm, Nm, hp, kW, km/h, m/s, s, degC, L",
+  "frozen_parents": {
+    "vehicle_spec": "engineering/vehicle_spec.json",
+    "hardpoints": "engineering/hardpoints.json",
+    "packaging_freeze": "engineering/chassis/packaging_freeze.json",
+    "kinematics": "engineering/suspension/kinematics.json",
+    "rolling_chassis": "engineering/chassis/rolling_chassis.json",
+    "master_blend": "blender/master/STRATOS_MASTER.blend"
+  },
+  "engine": {
+    "name": "Stratos 6.2L Supercharged V8",
+    "layout": "rear-mid longitudinal V8, flywheel forward",
+    "displacement_L": 6.2,
+    "target_peak_hp": 850.0,
+    "target_peak_kW": 633.8,
+    "target_peak_Nm": 1050.0,
+    "idle_rpm": 800,
+    "redline_rpm": 6800,
+    "max_physical_rpm": 7500,
+    "supercharger": {
+      "type": "roots",
+      "twisted_lobes": true,
+      "gear_ratio": 1.85,
+      "pressure_psi_per_1k_rpm": 2.0,
+      "pressure_rate_psi": 260,
+      "crank_loss_per_1k_rpm": 0.022
+    },
+    "mass_kg": 274.0
+  },
+  "transmission": {
+    "name": "Stratos 6-Speed Heavy-Duty Automatic (PRNDSM)",
+    "converter_stall_ratio": 1.9,
+    "converter_diameter_m": 0.326,
+    "gear_ratios": [-2.8, 0, 3.1, 2.1, 1.52, 1.16, 0.94, 0.77],
+    "automatic_modes": "PRNDSM",
+    "mass_kg": 111.0
+  },
+  "driveline": {
+    "transfer_case_modes": ["2wd", "4wd"],
+    "default_drive_mode": "4wd",
+    "final_drive_default": 5.13,
+    "final_drive_range": [3.55, 5.88],
+    "rear_diff_type": "lsd",
+    "front_diff_type": "lsd",
+    "transfer_case_mass_kg": 93.22,
+    "front_diff_mass_kg": 45.0,
+    "driveshafts_mass_kg": 54.0
+  },
+  "cooling": {
+    "radiator_area_m2": 0.56,
+    "radiator_effectiveness": 24000,
+    "coolant_volume_L": 18.0,
+    "thermostat_C": 88.0,
+    "fan_type": "electric",
+    "fan_temp_C": 96.0,
+    "fan_max_air_speed_ms": 18.0,
+    "oil_volume_L": 9.5,
+    "oil_radiator_area_m2": 0.20,
+    "oil_radiator_effectiveness": 1600,
+    "oil_thermostat_C": 105.0,
+    "cylinder_wall_damage_C": 145.0,
+    "mass_kg": 63.0
+  },
+  "fuel_and_exhaust": {
+    "fuel_capacity_L": 47.0,
+    "fuel_density_kg_L": 0.75,
+    "fuel_tank_dry_mass_kg": 20.76,
+    "fuel_tank_wet_mass_kg": 56.01,
+    "exhaust_mass_kg": 35.0
+  },
+  "mass_targets_kg": {
+    "total_curb_target_kg": 2324.36,
+    "powertrain_and_systems_total_kg": 731.23,
+    "body_interior_spares_ballast_kg": 485.0,
+    "rolling_chassis_base_kg": 1108.14
+  },
+  "phase06_gates": {
+    "peak_power_hp_bounds": [815.0, 885.0],
+    "peak_torque_Nm_bounds": [1000.0, 1105.0],
+    "zero_to_100_kmh_max_s": 5.5,
+    "min_top_speed_tested_kmh": 195.0,
+    "all_six_forward_gears_verified": true,
+    "manual_override_verified": true,
+    "reverse_speed_min_kmh": 25.0,
+    "braking_100_to_0_max_m": 58.0,
+    "both_drive_modes_verified": true,
+    "cooling_normal_max_coolant_C": 125.0,
+    "cooling_failure_overheat_verified": true,
+    "driveline_failure_verified": true,
+    "fuel_starvation_failure_verified": true,
+    "max_instability_events": 0,
+    "curb_mass_tolerance_pct": 2.5
+  }
+}

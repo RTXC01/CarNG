@@ -1,0 +1,264 @@
+{
+  "stratos_fueltank": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Forward 47 L FIA Safety Fuel Cell",
+      "value": 2400
+    },
+    "slotType": "stratos_fueltank",
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$fuel",
+        "range",
+        "L",
+        "Chassis",
+        47.0,
+        0,
+        47.0,
+        "Fuel Volume",
+        "Initial gasoline volume in forward safety cell",
+        {
+          "stepDis": 0.5
+        }
+      ]
+    ],
+    "energyStorage": [
+      [
+        "type",
+        "name"
+      ],
+      [
+        "fuelTank",
+        "mainTank"
+      ]
+    ],
+    "mainTank": {
+      "energyType": "gasoline",
+      "fuelCapacity": 47.0,
+      "startingFuelCapacity": "$fuel",
+      "fuel": {
+        "[engineGroup]:": [
+          "fuel"
+        ]
+      },
+      "breakTriggerBeam": "fuelTank"
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_fuelcell_mesh",
+        [
+          "stratos_fueltank",
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.6,
+        "nodeMaterial": "|NM_PLASTIC",
+        "collision": true,
+        "selfCollision": false
+      },
+      {
+        "group": "stratos_fueltank",
+        "engineGroup": [
+          "fuel"
+        ]
+      },
+      {
+        "chemEnergy": 50,
+        "burnRate": 1.2,
+        "flashPoint": 220,
+        "vaporPoint": 97,
+        "specHeat": 0.03,
+        "selfIgnitionCoef": 0.03,
+        "smokePoint": 220,
+        "containerBeam": "fuelTank"
+      },
+      [
+        "ft1l",
+        0.24,
+        -1.24,
+        1.005,
+        {
+          "nodeWeight": 5.19
+        }
+      ],
+      [
+        "ft1r",
+        -0.24,
+        -1.24,
+        1.005,
+        {
+          "nodeWeight": 5.19
+        }
+      ],
+      [
+        "ft2l",
+        0.24,
+        -1.02,
+        1.005,
+        {
+          "nodeWeight": 5.19
+        }
+      ],
+      [
+        "ft2r",
+        -0.24,
+        -1.02,
+        1.005,
+        {
+          "nodeWeight": 5.19
+        }
+      ],
+      {
+        "engineGroup": "",
+        "chemEnergy": false,
+        "burnRate": false,
+        "flashPoint": false,
+        "vaporPoint": false,
+        "specHeat": false,
+        "selfIgnitionCoef": false,
+        "smokePoint": false,
+        "containerBeam": false,
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 500000,
+        "beamDamp": 50,
+        "beamDeform": 25000,
+        "beamStrength": 95000,
+        "dampCutoffHz": 400
+      },
+      [
+        "ft1l",
+        "ft1r",
+        {
+          "name": "fuelTank",
+          "containerBeam": "fuelTank"
+        }
+      ],
+      [
+        "ft2l",
+        "ft2r"
+      ],
+      [
+        "ft1l",
+        "ft2l"
+      ],
+      [
+        "ft1r",
+        "ft2r"
+      ],
+      [
+        "ft1l",
+        "ft2r"
+      ],
+      [
+        "ft1r",
+        "ft2l"
+      ],
+      [
+        "ft1l",
+        "f2l"
+      ],
+      [
+        "ft1l",
+        "f3l"
+      ],
+      [
+        "ft1l",
+        "c1l"
+      ],
+      [
+        "ft1l",
+        "f2r"
+      ],
+      [
+        "ft1r",
+        "f2r"
+      ],
+      [
+        "ft1r",
+        "f3r"
+      ],
+      [
+        "ft1r",
+        "c1r"
+      ],
+      [
+        "ft1r",
+        "f2l"
+      ],
+      [
+        "ft2l",
+        "f3l"
+      ],
+      [
+        "ft2l",
+        "c1l"
+      ],
+      [
+        "ft2l",
+        "c2l"
+      ],
+      [
+        "ft2l",
+        "f3r"
+      ],
+      [
+        "ft2r",
+        "f3r"
+      ],
+      [
+        "ft2r",
+        "c1r"
+      ],
+      [
+        "ft2r",
+        "c2r"
+      ],
+      [
+        "ft2r",
+        "f3l"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

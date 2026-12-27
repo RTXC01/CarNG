@@ -1,0 +1,64 @@
+{
+  "mesh_count": 12,
+  "total_vertices": 2276,
+  "total_triangles": 4016,
+  "dae_bytes": 549114,
+  "meshes": {
+    "stratos_engine_mesh": {
+      "vertices": 116,
+      "triangles": 204
+    },
+    "stratos_supercharger_mesh": {
+      "vertices": 110,
+      "triangles": 200
+    },
+    "stratos_transmission_mesh": {
+      "vertices": 50,
+      "triangles": 88
+    },
+    "stratos_transfercase_mesh": {
+      "vertices": 46,
+      "triangles": 80
+    },
+    "stratos_diff_F_mesh": {
+      "vertices": 38,
+      "triangles": 68
+    },
+    "stratos_driveshaft_F_mesh": {
+      "vertices": 78,
+      "triangles": 144
+    },
+    "stratos_driveshaft_R_mesh": {
+      "vertices": 86,
+      "triangles": 160
+    },
+    "stratos_halfshaft_FL": {
+      "vertices": 74,
+      "triangles": 136
+    },
+    "stratos_halfshaft_FR": {
+      "vertices": 74,
+      "triangles": 136
+    },
+    "stratos_radiator_mesh": {
+      "vertices": 780,
+      "triangles": 1364
+    },
+    "stratos_fuelcell_mesh": {
+      "vertices": 276,
+      "triangles": 468
+    },
+    "stratos_exhaust_mesh": {
+      "vertices": 548,
+      "triangles": 968
+    }
+  },
+  "renders": [
+    "hero_3q_front.png",
+    "hero_3q_rear.png",
+    "side_ortho.png",
+    "top_ortho.png",
+    "powertrain_bay_detail.png",
+    "front_cooling_driveline_raking.png"
+  ]
+}

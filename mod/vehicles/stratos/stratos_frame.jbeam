@@ -140,6 +140,51 @@
         [],
         "stratos_suspension_R",
         "Rear Triangulated 4-Link Suspension"
+      ],
+      [
+        "stratos_engine",
+        [
+          "stratos_engine"
+        ],
+        [],
+        "",
+        "Rear-Mid 6.2L Supercharged V8 Engine"
+      ],
+      [
+        "stratos_radiator",
+        [
+          "stratos_radiator"
+        ],
+        [],
+        "",
+        "Front Radiator & Cooling System"
+      ],
+      [
+        "stratos_fueltank",
+        [
+          "stratos_fueltank"
+        ],
+        [],
+        "",
+        "Forward 47 L Safety Fuel Cell"
+      ],
+      [
+        "stratos_differential_F",
+        [
+          "stratos_differential_F"
+        ],
+        [],
+        "",
+        "Front Differential & Halfshafts"
+      ],
+      [
+        "stratos_differential_R",
+        [
+          "stratos_differential_R"
+        ],
+        [],
+        "",
+        "Rear Differential & Driveshaft"
       ]
     ],
     "flexbodies": [
@@ -4381,6 +4426,468 @@
       [
         "bal_exh_l",
         "bal_exh_r"
+      ],
+      [
+        "bal_int_l",
+        "bal_int_r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  },
+  "stratos_ballast_body": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Phase 06 Body/Interior/Spares Ballast (485 kg)",
+      "value": 0
+    },
+    "slotType": "stratos_ballast",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_spares_proxy_mesh",
+        [
+          "stratos_frame",
+          "stratos_ballast_body"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      {
+        "group": "stratos_ballast_body"
+      },
+      [
+        "bal_spare_l",
+        0.263,
+        2.105,
+        1.227,
+        {
+          "nodeWeight": 65.5
+        }
+      ],
+      [
+        "bal_spare_r",
+        -0.263,
+        2.105,
+        1.227,
+        {
+          "nodeWeight": 65.5
+        }
+      ],
+      [
+        "bal_int_l",
+        0.481,
+        -0.282,
+        1.074,
+        {
+          "nodeWeight": 34.5
+        }
+      ],
+      [
+        "bal_int_r",
+        -0.481,
+        -0.282,
+        1.074,
+        {
+          "nodeWeight": 34.5
+        }
+      ],
+      [
+        "bal_bmf_l",
+        0.42,
+        -2.35,
+        0.897,
+        {
+          "nodeWeight": 22.0
+        }
+      ],
+      [
+        "bal_bmf_r",
+        -0.42,
+        -2.35,
+        0.897,
+        {
+          "nodeWeight": 22.0
+        }
+      ],
+      [
+        "bal_bmr_l",
+        0.42,
+        2.348,
+        0.931,
+        {
+          "nodeWeight": 13.5
+        }
+      ],
+      [
+        "bal_bmr_r",
+        -0.42,
+        2.348,
+        0.931,
+        {
+          "nodeWeight": 13.5
+        }
+      ],
+      [
+        "bal_cab_l",
+        0.72,
+        -0.123,
+        1.318,
+        {
+          "nodeWeight": 44.0
+        }
+      ],
+      [
+        "bal_cab_r",
+        -0.72,
+        -0.123,
+        1.318,
+        {
+          "nodeWeight": 44.0
+        }
+      ],
+      [
+        "bal_shf_l",
+        0.68,
+        -0.804,
+        1.255,
+        {
+          "nodeWeight": 31.5
+        }
+      ],
+      [
+        "bal_shf_r",
+        -0.68,
+        -0.804,
+        1.255,
+        {
+          "nodeWeight": 31.5
+        }
+      ],
+      [
+        "bal_shr_l",
+        0.68,
+        0.996,
+        1.255,
+        {
+          "nodeWeight": 31.5
+        }
+      ],
+      [
+        "bal_shr_r",
+        -0.68,
+        0.996,
+        1.255,
+        {
+          "nodeWeight": 31.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 1401000,
+        "beamDamp": 120,
+        "beamDeform": 250000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "bal_spare_l",
+        "f10l"
+      ],
+      [
+        "bal_spare_l",
+        "f11l"
+      ],
+      [
+        "bal_spare_l",
+        "f12l"
+      ],
+      [
+        "bal_spare_l",
+        "f12bl"
+      ],
+      [
+        "bal_spare_l",
+        "rs_topl"
+      ],
+      [
+        "bal_spare_r",
+        "f10r"
+      ],
+      [
+        "bal_spare_r",
+        "f11r"
+      ],
+      [
+        "bal_spare_r",
+        "f12r"
+      ],
+      [
+        "bal_spare_r",
+        "f12br"
+      ],
+      [
+        "bal_spare_r",
+        "rs_topr"
+      ],
+      [
+        "bal_int_l",
+        "f4l"
+      ],
+      [
+        "bal_int_l",
+        "f5l"
+      ],
+      [
+        "bal_int_l",
+        "c1l"
+      ],
+      [
+        "bal_int_l",
+        "c3l"
+      ],
+      [
+        "bal_int_l",
+        "c6l"
+      ],
+      [
+        "bal_int_r",
+        "f4r"
+      ],
+      [
+        "bal_int_r",
+        "f5r"
+      ],
+      [
+        "bal_int_r",
+        "c1r"
+      ],
+      [
+        "bal_int_r",
+        "c3r"
+      ],
+      [
+        "bal_int_r",
+        "c6r"
+      ],
+      [
+        "bal_bmf_l",
+        "f0l"
+      ],
+      [
+        "bal_bmf_l",
+        "f1l"
+      ],
+      [
+        "bal_bmf_l",
+        "f0r"
+      ],
+      [
+        "bal_bmf_l",
+        "fx1l"
+      ],
+      [
+        "bal_bmf_r",
+        "f0r"
+      ],
+      [
+        "bal_bmf_r",
+        "f1r"
+      ],
+      [
+        "bal_bmf_r",
+        "f0l"
+      ],
+      [
+        "bal_bmf_r",
+        "fx1r"
+      ],
+      [
+        "bal_bmr_l",
+        "f11l"
+      ],
+      [
+        "bal_bmr_l",
+        "f12l"
+      ],
+      [
+        "bal_bmr_l",
+        "f12bl"
+      ],
+      [
+        "bal_bmr_l",
+        "rs_topl"
+      ],
+      [
+        "bal_bmr_r",
+        "f11r"
+      ],
+      [
+        "bal_bmr_r",
+        "f12r"
+      ],
+      [
+        "bal_bmr_r",
+        "f12br"
+      ],
+      [
+        "bal_bmr_r",
+        "rs_topr"
+      ],
+      [
+        "bal_cab_l",
+        "c1l"
+      ],
+      [
+        "bal_cab_l",
+        "c2l"
+      ],
+      [
+        "bal_cab_l",
+        "c3l"
+      ],
+      [
+        "bal_cab_l",
+        "c4l"
+      ],
+      [
+        "bal_cab_l",
+        "c5l"
+      ],
+      [
+        "bal_cab_r",
+        "c1r"
+      ],
+      [
+        "bal_cab_r",
+        "c2r"
+      ],
+      [
+        "bal_cab_r",
+        "c3r"
+      ],
+      [
+        "bal_cab_r",
+        "c4r"
+      ],
+      [
+        "bal_cab_r",
+        "c5r"
+      ],
+      [
+        "bal_shf_l",
+        "f1l"
+      ],
+      [
+        "bal_shf_l",
+        "f2l"
+      ],
+      [
+        "bal_shf_l",
+        "c1l"
+      ],
+      [
+        "bal_shf_l",
+        "c2l"
+      ],
+      [
+        "bal_shf_l",
+        "fs2l"
+      ],
+      [
+        "bal_shf_r",
+        "f1r"
+      ],
+      [
+        "bal_shf_r",
+        "f2r"
+      ],
+      [
+        "bal_shf_r",
+        "c1r"
+      ],
+      [
+        "bal_shf_r",
+        "c2r"
+      ],
+      [
+        "bal_shf_r",
+        "fs2r"
+      ],
+      [
+        "bal_shr_l",
+        "c4l"
+      ],
+      [
+        "bal_shr_l",
+        "c5l"
+      ],
+      [
+        "bal_shr_l",
+        "f9l"
+      ],
+      [
+        "bal_shr_l",
+        "f10l"
+      ],
+      [
+        "bal_shr_l",
+        "rs1l"
+      ],
+      [
+        "bal_shr_r",
+        "c4r"
+      ],
+      [
+        "bal_shr_r",
+        "c5r"
+      ],
+      [
+        "bal_shr_r",
+        "f9r"
+      ],
+      [
+        "bal_shr_r",
+        "f10r"
+      ],
+      [
+        "bal_shr_r",
+        "rs1r"
+      ],
+      [
+        "bal_spare_l",
+        "bal_spare_r"
       ],
       [
         "bal_int_l",

@@ -1,0 +1,282 @@
+{
+  "stratos_radiator": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "High-Capacity Front Aluminum Radiator & Oil Cooler",
+      "value": 2600
+    },
+    "slotType": "stratos_radiator",
+    "mainEngine": {
+      "radiatorArea": 0.56,
+      "radiatorEffectiveness": 24000.0,
+      "coolantVolume": 18.0,
+      "radiatorFanType": "electric",
+      "electricRadiatorFanOverrideIgnitionLevel": 1,
+      "radiatorFanTemperature": 96.0,
+      "radiatorFanMaxAirSpeed": 18.0,
+      "thermostatTemperature": 88.0,
+      "radiatorFanLoopEvent": "event:>Vehicle>Cooling Fan>Electric_05",
+      "radiatorFanVolume": 0.65,
+      "oilRadiatorArea": 0.2,
+      "oilRadiatorEffectiveness": 1600.0,
+      "oilThermostatTemperature": 105.0,
+      "deformGroups_radiator": [
+        "radiator_damage"
+      ]
+    },
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_radiator_mesh",
+        [
+          "stratos_radiator",
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false
+      },
+      {
+        "group": "stratos_radiator",
+        "engineGroup": "radiator"
+      },
+      {
+        "chemEnergy": 200,
+        "burnRate": 0.4,
+        "flashPoint": 250,
+        "specHeat": 0.8,
+        "smokePoint": 150,
+        "selfIgnitionCoef": false
+      },
+      [
+        "rad1l",
+        0.35,
+        -2.078,
+        1.18,
+        {
+          "nodeWeight": 8.0
+        }
+      ],
+      [
+        "rad1r",
+        -0.35,
+        -2.078,
+        1.18,
+        {
+          "nodeWeight": 8.0
+        }
+      ],
+      [
+        "rad2l",
+        0.35,
+        -2.078,
+        0.732,
+        {
+          "nodeWeight": 8.0
+        }
+      ],
+      [
+        "rad2r",
+        -0.35,
+        -2.078,
+        0.732,
+        {
+          "nodeWeight": 8.0
+        }
+      ],
+      {
+        "chemEnergy": false,
+        "burnRate": false,
+        "flashPoint": false,
+        "specHeat": false,
+        "smokePoint": false,
+        "selfIgnitionCoef": false,
+        "engineGroup": ""
+      },
+      {
+        "collision": false
+      },
+      [
+        "cooll",
+        0.2,
+        -0.564,
+        0.64,
+        {
+          "nodeWeight": 15.5
+        }
+      ],
+      [
+        "coolr",
+        -0.2,
+        -0.564,
+        0.64,
+        {
+          "nodeWeight": 15.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 550000,
+        "beamDamp": 50,
+        "beamDeform": 6500,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      {
+        "deformGroup": "radiator_damage",
+        "deformationTriggerRatio": 0.05
+      },
+      [
+        "rad1l",
+        "rad1r"
+      ],
+      [
+        "rad2l",
+        "rad2r"
+      ],
+      [
+        "rad1l",
+        "rad2l"
+      ],
+      [
+        "rad1r",
+        "rad2r"
+      ],
+      [
+        "rad1l",
+        "rad2r"
+      ],
+      [
+        "rad1r",
+        "rad2l"
+      ],
+      {
+        "deformGroup": ""
+      },
+      {
+        "beamDeform": 24000
+      },
+      [
+        "rad1l",
+        "f0l"
+      ],
+      [
+        "rad1l",
+        "f1l"
+      ],
+      [
+        "rad1l",
+        "fs1l"
+      ],
+      [
+        "rad1r",
+        "f0r"
+      ],
+      [
+        "rad1r",
+        "f1r"
+      ],
+      [
+        "rad1r",
+        "fs1r"
+      ],
+      [
+        "rad2l",
+        "f0l"
+      ],
+      [
+        "rad2l",
+        "f1l"
+      ],
+      [
+        "rad2l",
+        "fx1l"
+      ],
+      [
+        "rad2r",
+        "f0r"
+      ],
+      [
+        "rad2r",
+        "f1r"
+      ],
+      [
+        "rad2r",
+        "fx1r"
+      ],
+      {
+        "beamSpring": 1201000,
+        "beamDamp": 80,
+        "beamDeform": 180000
+      },
+      [
+        "cooll",
+        "coolr"
+      ],
+      [
+        "cooll",
+        "f4l"
+      ],
+      [
+        "cooll",
+        "f5l"
+      ],
+      [
+        "cooll",
+        "f4r"
+      ],
+      [
+        "cooll",
+        "f5r"
+      ],
+      [
+        "coolr",
+        "f4r"
+      ],
+      [
+        "coolr",
+        "f5r"
+      ],
+      [
+        "coolr",
+        "f4l"
+      ],
+      [
+        "coolr",
+        "f5l"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

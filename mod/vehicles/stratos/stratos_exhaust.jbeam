@@ -1,0 +1,258 @@
+{
+  "stratos_exhaust": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Twin Stainless Center-Channel V8 Exhaust",
+      "value": 2200
+    },
+    "slotType": "stratos_exhaust",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_exhaust_mesh",
+        [
+          "stratos_exhaust",
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": false,
+        "selfCollision": false
+      },
+      {
+        "group": "stratos_exhaust"
+      },
+      [
+        "ex1l",
+        0.41,
+        1.04,
+        0.8,
+        {
+          "nodeWeight": 11.5
+        }
+      ],
+      [
+        "ex1r",
+        -0.41,
+        1.04,
+        0.8,
+        {
+          "nodeWeight": 11.5
+        }
+      ],
+      [
+        "ex2l",
+        0.06,
+        1.57,
+        1.14,
+        {
+          "nodeWeight": 3.5
+        }
+      ],
+      [
+        "ex2r",
+        -0.06,
+        1.57,
+        1.14,
+        {
+          "nodeWeight": 3.5
+        }
+      ],
+      [
+        "ex3l",
+        0.044,
+        2.54,
+        1.09,
+        {
+          "afterFireAudioCoef": 1.0,
+          "afterFireVisualCoef": 1.0,
+          "afterFireVolumeCoef": 1.0,
+          "afterFireMufflingCoef": 0.9,
+          "exhaustAudioMufflingCoef": 0.85,
+          "exhaustAudioGainChange": -1.5,
+          "nodeWeight": 2.5
+        }
+      ],
+      [
+        "ex3r",
+        -0.044,
+        2.54,
+        1.09,
+        {
+          "afterFireAudioCoef": 1.0,
+          "afterFireVisualCoef": 1.0,
+          "afterFireVolumeCoef": 1.0,
+          "afterFireMufflingCoef": 0.9,
+          "exhaustAudioMufflingCoef": 0.85,
+          "exhaustAudioGainChange": -1.5,
+          "nodeWeight": 2.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 350000,
+        "beamDamp": 35,
+        "beamDeform": 35000,
+        "beamStrength": 180000,
+        "dampCutoffHz": 400
+      },
+      [
+        "e1l",
+        "ex1l",
+        {
+          "isExhaust": "mainEngine"
+        }
+      ],
+      [
+        "e1r",
+        "ex1r",
+        {
+          "isExhaust": "mainEngine"
+        }
+      ],
+      [
+        "ex1l",
+        "ex2l",
+        {
+          "isExhaust": "mainEngine"
+        }
+      ],
+      [
+        "ex1r",
+        "ex2r",
+        {
+          "isExhaust": "mainEngine"
+        }
+      ],
+      [
+        "ex2l",
+        "ex3l",
+        {
+          "isExhaust": "mainEngine"
+        }
+      ],
+      [
+        "ex2r",
+        "ex3r",
+        {
+          "isExhaust": "mainEngine"
+        }
+      ],
+      [
+        "ex1l",
+        "ex1r"
+      ],
+      [
+        "ex2l",
+        "ex2r"
+      ],
+      [
+        "ex3l",
+        "ex3r"
+      ],
+      [
+        "ex1l",
+        "f9l"
+      ],
+      [
+        "ex1l",
+        "f10l"
+      ],
+      [
+        "ex1l",
+        "e2l"
+      ],
+      [
+        "ex1r",
+        "f9r"
+      ],
+      [
+        "ex1r",
+        "f10r"
+      ],
+      [
+        "ex1r",
+        "e2r"
+      ],
+      [
+        "ex2l",
+        "f10l"
+      ],
+      [
+        "ex2l",
+        "f11l"
+      ],
+      [
+        "ex2l",
+        "rs_topl"
+      ],
+      [
+        "ex2r",
+        "f10r"
+      ],
+      [
+        "ex2r",
+        "f11r"
+      ],
+      [
+        "ex2r",
+        "rs_topr"
+      ],
+      [
+        "ex3l",
+        "f11l"
+      ],
+      [
+        "ex3l",
+        "f12l"
+      ],
+      [
+        "ex3l",
+        "f12bl"
+      ],
+      [
+        "ex3r",
+        "f11r"
+      ],
+      [
+        "ex3r",
+        "f12r"
+      ],
+      [
+        "ex3r",
+        "f12br"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ]
+  }
+}

@@ -1,18 +1,32 @@
 # Stratos Prerunner
-Phase 05 complete (Rolling chassis) • original modular BeamNG.drive 0.41 JBeam chassis (`429` live nodes, `2,696` beams, `2` roll-only `torsionbars`), 37-mesh Collada `.dae`, and live Gridmap V2 verification (`86.7 s` settle, `0` instability, `2,324.37 kg`, steering, drop, and `12/28/40 psi` tire pressure checks) ready for Phase 06 (Driveable prototype).
+Phase 06 complete (Driveable prototype) • original modular BeamNG.drive 0.41 driveable vehicle mod (`449` live nodes, `2,820` beams, `2` roll-only `torsionbars`, `17` connected powertrain devices, `49` Collada flexbody meshes across `stratos_rolling_chassis.dae` + `stratos_powertrain.dae`), live Gridmap V2 verified rear-mid `6.2 L` Roots SC V8 (`855.8 hp` / `1,052 Nm`, `0–100 km/h` `4.36 s`, `244.5 km/h` peak, 6-speed auto `D1–D6` + `PRNDSM` manual override `M1–M6`, selectable `2WD/4WD`, active liquid cooling, and 3 verified failure paths) ready for Phase 07 (Exterior).
 
-Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) or [STRATOS_ROLLING_CHASSIS.blend](blender/production/STRATOS_ROLLING_CHASSIS.blend) in Blender 5.3.1. Start with [rolling chassis live telemetry](renders/rolling_chassis/telemetry_summary.png), [in-game Gridmap V2 settled view](renders/rolling_chassis/ingame_gridmap_settled.png), [rolling chassis 3/4 front render](renders/rolling_chassis/hero_3q_front.png), [articulated kinematics hero](renders/kinematics/hero_articulation.png), [front perspective](renders/progress/hero.png), or [rear perspective](renders/progress/chase.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
+Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend), [STRATOS_DRIVEABLE_PROTOTYPE.blend](blender/production/STRATOS_DRIVEABLE_PROTOTYPE.blend), or [STRATOS_ROLLING_CHASSIS.blend](blender/production/STRATOS_ROLLING_CHASSIS.blend) in Blender 5.3.1. Start with [driveable prototype live telemetry](renders/driveable_prototype/telemetry_summary.png), [in-game Gridmap V2 rear chase view](renders/driveable_prototype/ingame_gridmap_rear.png), [in-game Gridmap V2 3/4 view](renders/driveable_prototype/ingame_gridmap_3q.png), [driveable prototype 3/4 front render](renders/driveable_prototype/hero_3q_front.png), [rolling chassis live telemetry](renders/rolling_chassis/telemetry_summary.png), or [articulated kinematics hero](renders/kinematics/hero_articulation.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
+
+## Phase 06 Exit · Driveable Prototype (BeamNG.drive 0.41)
+
+Start with the [driveable prototype record](docs/DRIVEABLE_PROTOTYPE.md), [powertrain spec](engineering/powertrain/driveable_prototype.json), [live BeamNG validation report](tests/validation/driveable_prototype.json), and [4-panel telemetry chart](renders/driveable_prototype/telemetry_summary.png).
+
+Regenerate the unified Phase 05+06 mod, build the 12-mesh powertrain Collada `.dae` + 6 Blender renders, deploy to BeamNG's unpacked mod folder (`mods/unpacked/stratos/vehicles/stratos`), and run the Phase 06 audit & unit tests:
+
+~~~powershell
+py scripts/automation/generate_driveable_prototype.py
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/driveable_prototype_dae.py" -- --render
+py scripts/automation/generate_driveable_prototype.py --deploy
+py scripts/automation/driveable_prototype_audit.py --write
+py -m unittest tests/test_rolling_chassis.py tests/test_driveable_prototype.py -v
+~~~
 
 ## Phase 05 Exit · Rolling Chassis (BeamNG.drive 0.41)
 
 Start with the [rolling chassis record](docs/ROLLING_CHASSIS.md), [rolling chassis spec](engineering/chassis/rolling_chassis.json), [live BeamNG validation report](tests/validation/rolling_chassis.json), and [4-panel telemetry chart](renders/rolling_chassis/telemetry_summary.png).
 
-Regenerate, build the Collada `.dae` + 6 Blender renders, deploy to BeamNG's unpacked mod folder (`mods/unpacked/stratos/vehicles/stratos`), and run the Phase 05 audit & unit tests:
+Regenerate the unified mod (which preserves `rolling_chassis.pc` alongside `driveable_prototype.pc`), build the rolling-chassis Collada `.dae` + 6 Blender renders, deploy to BeamNG's unpacked mod folder (`mods/unpacked/stratos/vehicles/stratos`), and run the Phase 05 audit & unit tests:
 
 ~~~powershell
-py scripts/automation/generate_rolling_chassis.py
+py scripts/automation/generate_driveable_prototype.py
 blender-launcher.exe -b --factory-startup -t 4 --python-exit-code 1 -P "$PWD/scripts/blender/rolling_chassis_dae.py" -- --render
-py scripts/automation/generate_rolling_chassis.py --deploy
+py scripts/automation/generate_driveable_prototype.py --deploy
 py scripts/automation/rolling_chassis_audit.py --write
 py -m unittest tests/test_rolling_chassis.py -v
 ~~~
