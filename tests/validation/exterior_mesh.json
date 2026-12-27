@@ -1,0 +1,1082 @@
+{
+  "phase": "07_exterior_mesh",
+  "blender_version": "5.3.1",
+  "source_blend": "blender/master/STRATOS_EXTERIOR_SOURCE.blend",
+  "production_blend": "blender/production/STRATOS_EXTERIOR.blend",
+  "bounds_m": {
+    "min_m": [
+      -1.1586,
+      -0.899,
+      0.396
+    ],
+    "max_m": [
+      1.1586,
+      4.2485,
+      2.05
+    ],
+    "extent_m": [
+      2.3171,
+      5.1475,
+      1.654
+    ]
+  },
+  "topology_and_uv": {
+    "mesh_count": 64,
+    "total_vertices": 30920,
+    "total_triangles": 60500,
+    "total_non_manifold_edges": 0,
+    "uv_out_of_bounds": 0,
+    "mean_uv_coverage_fraction": 0.2046,
+    "meshes": {
+      "stratos_fender_FL": {
+        "collection": "01_Body_Shell",
+        "vertices": 1092,
+        "triangles": 2180,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.1766,
+        "uv_area": 0.4139,
+        "texel_density_px_per_m_at_2k": 893.0,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "ecf09f192fdf3903"
+      },
+      "stratos_fender_FR": {
+        "collection": "01_Body_Shell",
+        "vertices": 1092,
+        "triangles": 2180,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.1766,
+        "uv_area": 0.4288,
+        "texel_density_px_per_m_at_2k": 909.0,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "d38aa3009d1d9556"
+      },
+      "stratos_hood": {
+        "collection": "01_Body_Shell",
+        "vertices": 1304,
+        "triangles": 2604,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.5894,
+        "uv_area": 0.7792,
+        "texel_density_px_per_m_at_2k": 954.2,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "573dda72f6694511"
+      },
+      "stratos_hood_extractor": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 900,
+        "triangles": 1732,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.7667,
+        "uv_area": 0.5025,
+        "texel_density_px_per_m_at_2k": 1092.2,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal"
+        ],
+        "geom_sha256": "dee66e8e6adbea5d"
+      },
+      "stratos_door_L": {
+        "collection": "01_Body_Shell",
+        "vertices": 814,
+        "triangles": 1624,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.7868,
+        "uv_area": 0.8178,
+        "texel_density_px_per_m_at_2k": 1385.6,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "ee5a016b7a3d0311"
+      },
+      "stratos_door_R": {
+        "collection": "01_Body_Shell",
+        "vertices": 814,
+        "triangles": 1624,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.7868,
+        "uv_area": 0.3495,
+        "texel_density_px_per_m_at_2k": 905.7,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "544dc1a9cd81d42b"
+      },
+      "stratos_bedside_L": {
+        "collection": "01_Body_Shell",
+        "vertices": 1052,
+        "triangles": 2100,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 4.2639,
+        "uv_area": 0.2685,
+        "texel_density_px_per_m_at_2k": 513.9,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "7ea0a6c60daf382d"
+      },
+      "stratos_bed_liner_L": {
+        "collection": "01_Body_Shell",
+        "vertices": 318,
+        "triangles": 632,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.3059,
+        "uv_area": 0.095,
+        "texel_density_px_per_m_at_2k": 552.3,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "208b7f850a091d43"
+      },
+      "stratos_bedside_R": {
+        "collection": "01_Body_Shell",
+        "vertices": 1052,
+        "triangles": 2100,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 4.2639,
+        "uv_area": 0.1779,
+        "texel_density_px_per_m_at_2k": 418.3,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "acaf9c30dbda042c"
+      },
+      "stratos_bed_liner_R": {
+        "collection": "01_Body_Shell",
+        "vertices": 318,
+        "triangles": 632,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.3059,
+        "uv_area": 0.0677,
+        "texel_density_px_per_m_at_2k": 466.4,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "8e792f74b0d25ce5"
+      },
+      "stratos_cant_rail_L": {
+        "collection": "01_Body_Shell",
+        "vertices": 143,
+        "triangles": 282,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3854,
+        "uv_area": 0.1205,
+        "texel_density_px_per_m_at_2k": 1145.1,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "705d6aceec77c1c0"
+      },
+      "stratos_belt_reveal_L": {
+        "collection": "01_Body_Shell",
+        "vertices": 128,
+        "triangles": 252,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.061,
+        "uv_area": 0.0195,
+        "texel_density_px_per_m_at_2k": 1158.4,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "d0a37f9372c5158a"
+      },
+      "stratos_sail_L": {
+        "collection": "01_Body_Shell",
+        "vertices": 278,
+        "triangles": 552,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5949,
+        "uv_area": 0.1336,
+        "texel_density_px_per_m_at_2k": 970.5,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "f1fdf9f2ac476a0e"
+      },
+      "stratos_side_intake_L": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 668,
+        "triangles": 1284,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4554,
+        "uv_area": 0.0841,
+        "texel_density_px_per_m_at_2k": 880.4,
+        "materials": [
+          "stratos_paint_copper",
+          "stratos_carbon_composite",
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal"
+        ],
+        "geom_sha256": "1e604526a220b882"
+      },
+      "stratos_cant_rail_R": {
+        "collection": "01_Body_Shell",
+        "vertices": 143,
+        "triangles": 282,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3854,
+        "uv_area": 0.0633,
+        "texel_density_px_per_m_at_2k": 830.3,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "6403e0139b7b1ef6"
+      },
+      "stratos_belt_reveal_R": {
+        "collection": "01_Body_Shell",
+        "vertices": 128,
+        "triangles": 252,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.061,
+        "uv_area": 0.0096,
+        "texel_density_px_per_m_at_2k": 814.1,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "39a414e82203fb43"
+      },
+      "stratos_sail_R": {
+        "collection": "01_Body_Shell",
+        "vertices": 278,
+        "triangles": 552,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5949,
+        "uv_area": 0.0767,
+        "texel_density_px_per_m_at_2k": 735.2,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "d4973a07d778d47d"
+      },
+      "stratos_side_intake_R": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 668,
+        "triangles": 1284,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4554,
+        "uv_area": 0.0468,
+        "texel_density_px_per_m_at_2k": 656.3,
+        "materials": [
+          "stratos_paint_copper",
+          "stratos_carbon_composite",
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal"
+        ],
+        "geom_sha256": "a6f29e9846cda6f3"
+      },
+      "stratos_eyebrow_FL": {
+        "collection": "01_Body_Shell",
+        "vertices": 981,
+        "triangles": 1958,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.8125,
+        "uv_area": 0.1789,
+        "texel_density_px_per_m_at_2k": 961.0,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "d9a15dc9d12f61b6"
+      },
+      "stratos_wheeltub_FL": {
+        "collection": "01_Body_Shell",
+        "vertices": 270,
+        "triangles": 536,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1142,
+        "uv_area": 0.2698,
+        "texel_density_px_per_m_at_2k": 1007.8,
+        "materials": [
+          "stratos_trim_recess"
+        ],
+        "geom_sha256": "8353b2336ac4d760"
+      },
+      "stratos_eyebrow_FR": {
+        "collection": "01_Body_Shell",
+        "vertices": 981,
+        "triangles": 1958,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.8126,
+        "uv_area": 0.1714,
+        "texel_density_px_per_m_at_2k": 940.6,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "bcb0d2475c849685"
+      },
+      "stratos_wheeltub_FR": {
+        "collection": "01_Body_Shell",
+        "vertices": 270,
+        "triangles": 536,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1142,
+        "uv_area": 0.2585,
+        "texel_density_px_per_m_at_2k": 986.4,
+        "materials": [
+          "stratos_trim_recess"
+        ],
+        "geom_sha256": "f757fbe5bdd59433"
+      },
+      "stratos_eyebrow_RL": {
+        "collection": "01_Body_Shell",
+        "vertices": 1006,
+        "triangles": 2008,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.7747,
+        "uv_area": 0.0692,
+        "texel_density_px_per_m_at_2k": 611.9,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "8576aee663f60034"
+      },
+      "stratos_wheeltub_RL": {
+        "collection": "01_Body_Shell",
+        "vertices": 270,
+        "triangles": 536,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1718,
+        "uv_area": 0.0965,
+        "texel_density_px_per_m_at_2k": 587.8,
+        "materials": [
+          "stratos_trim_recess"
+        ],
+        "geom_sha256": "291c4398064bf253"
+      },
+      "stratos_eyebrow_RR": {
+        "collection": "01_Body_Shell",
+        "vertices": 1006,
+        "triangles": 2008,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.7747,
+        "uv_area": 0.0393,
+        "texel_density_px_per_m_at_2k": 461.0,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "44e222436611b94b"
+      },
+      "stratos_wheeltub_RR": {
+        "collection": "01_Body_Shell",
+        "vertices": 270,
+        "triangles": 536,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1718,
+        "uv_area": 0.0615,
+        "texel_density_px_per_m_at_2k": 469.2,
+        "materials": [
+          "stratos_trim_recess"
+        ],
+        "geom_sha256": "2a67e9881afb237e"
+      },
+      "stratos_roof": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 934,
+        "triangles": 1864,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.5548,
+        "uv_area": 0.6984,
+        "texel_density_px_per_m_at_2k": 1070.8,
+        "materials": [
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "f8a0cfc07f5f3740"
+      },
+      "stratos_roof_duct": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 530,
+        "triangles": 1044,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.7056,
+        "uv_area": 0.215,
+        "texel_density_px_per_m_at_2k": 1130.5,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_recess",
+          "stratos_rubber_seal",
+          "stratos_trim_gunmetal"
+        ],
+        "geom_sha256": "e8532f7752e6ee7b"
+      },
+      "stratos_lightbar_F": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 972,
+        "triangles": 1832,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3389,
+        "uv_area": 0.1701,
+        "texel_density_px_per_m_at_2k": 1451.0,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_led_white"
+        ],
+        "geom_sha256": "bb272e14dcc153a0"
+      },
+      "stratos_lightbar_R": {
+        "collection": "06_Roof_Intakes_Trim",
+        "vertices": 972,
+        "triangles": 1832,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3303,
+        "uv_area": 0.2281,
+        "texel_density_px_per_m_at_2k": 1702.0,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_led_red"
+        ],
+        "geom_sha256": "8bee2dd19b43876e"
+      },
+      "stratos_windshield": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 506,
+        "triangles": 1008,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.4683,
+        "uv_area": 0.5821,
+        "texel_density_px_per_m_at_2k": 994.6,
+        "materials": [
+          "stratos_glass_laminated"
+        ],
+        "geom_sha256": "080455c916dbb902"
+      },
+      "stratos_windshield_seal": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 588,
+        "triangles": 1144,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4595,
+        "uv_area": 0.1075,
+        "texel_density_px_per_m_at_2k": 990.5,
+        "materials": [
+          "stratos_rubber_seal",
+          "stratos_trim_gunmetal"
+        ],
+        "geom_sha256": "f9e8ca8ea3aac6a8"
+      },
+      "stratos_doorglass_L": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 32,
+        "triangles": 60,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.8226,
+        "uv_area": 0.4689,
+        "texel_density_px_per_m_at_2k": 1546.3,
+        "materials": [
+          "stratos_glass_laminated"
+        ],
+        "geom_sha256": "1d0a799ba75b8dfe"
+      },
+      "stratos_quarterglass_L": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 16,
+        "triangles": 28,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1871,
+        "uv_area": 0.1263,
+        "texel_density_px_per_m_at_2k": 1682.4,
+        "materials": [
+          "stratos_glass_laminated"
+        ],
+        "geom_sha256": "4912f4902b663a1b"
+      },
+      "stratos_doorglass_R": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 32,
+        "triangles": 60,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.8226,
+        "uv_area": 0.2055,
+        "texel_density_px_per_m_at_2k": 1023.7,
+        "materials": [
+          "stratos_glass_laminated"
+        ],
+        "geom_sha256": "56d48280625bf5cf"
+      },
+      "stratos_quarterglass_R": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 16,
+        "triangles": 28,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1871,
+        "uv_area": 0.0649,
+        "texel_density_px_per_m_at_2k": 1206.1,
+        "materials": [
+          "stratos_glass_laminated"
+        ],
+        "geom_sha256": "0b195db53e30cb5a"
+      },
+      "stratos_backlight": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 12,
+        "triangles": 20,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1489,
+        "uv_area": 0.5454,
+        "texel_density_px_per_m_at_2k": 1411.1,
+        "materials": [
+          "stratos_glass_laminated"
+        ],
+        "geom_sha256": "3153655742d8e041"
+      },
+      "stratos_glass_seals": {
+        "collection": "03_Glazing_Seals",
+        "vertices": 432,
+        "triangles": 848,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.9947,
+        "uv_area": 0.1321,
+        "texel_density_px_per_m_at_2k": 746.3,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_rubber_seal"
+        ],
+        "geom_sha256": "6beb5928b826cfb8"
+      },
+      "stratos_door_hinges_L": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 456,
+        "triangles": 864,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0552,
+        "uv_area": 0.1831,
+        "texel_density_px_per_m_at_2k": 3729.7,
+        "materials": [
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "d7c564fb5b784fc9"
+      },
+      "stratos_door_latch_L": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 204,
+        "triangles": 388,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0683,
+        "uv_area": 0.0626,
+        "texel_density_px_per_m_at_2k": 1960.7,
+        "materials": [
+          "stratos_paint_copper",
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "9889915c71ce9394"
+      },
+      "stratos_mirror_L": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 180,
+        "triangles": 336,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1691,
+        "uv_area": 0.625,
+        "texel_density_px_per_m_at_2k": 3937.3,
+        "materials": [
+          "stratos_paint_orange",
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_led_amber"
+        ],
+        "geom_sha256": "d9f31eb33a1a84eb"
+      },
+      "stratos_door_hinges_R": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 456,
+        "triangles": 864,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0552,
+        "uv_area": 0.041,
+        "texel_density_px_per_m_at_2k": 1764.9,
+        "materials": [
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "3522f3ddff8bab2e"
+      },
+      "stratos_door_latch_R": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 204,
+        "triangles": 388,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0683,
+        "uv_area": 0.0243,
+        "texel_density_px_per_m_at_2k": 1221.2,
+        "materials": [
+          "stratos_paint_copper",
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "c490d3ebd8bcab28"
+      },
+      "stratos_mirror_R": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 180,
+        "triangles": 336,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1691,
+        "uv_area": 0.0956,
+        "texel_density_px_per_m_at_2k": 1539.6,
+        "materials": [
+          "stratos_paint_orange",
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_led_amber"
+        ],
+        "geom_sha256": "b7494d6d23ee8961"
+      },
+      "stratos_hood_hardware": {
+        "collection": "02_Closures_Hinges_Latches",
+        "vertices": 432,
+        "triangles": 812,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0877,
+        "uv_area": 0.0248,
+        "texel_density_px_per_m_at_2k": 1089.9,
+        "materials": [
+          "stratos_paint_copper",
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver"
+        ],
+        "geom_sha256": "b0a57cfd85b7a406"
+      },
+      "stratos_front_fascia_L": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 88,
+        "triangles": 172,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4059,
+        "uv_area": 0.0826,
+        "texel_density_px_per_m_at_2k": 923.7,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "fe24e2d17a22d9eb"
+      },
+      "stratos_headlight_L": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 522,
+        "triangles": 1004,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.357,
+        "uv_area": 0.0636,
+        "texel_density_px_per_m_at_2k": 864.2,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_led_white",
+          "stratos_led_amber"
+        ],
+        "geom_sha256": "136c2711d11b5a80"
+      },
+      "stratos_headlight_glass_L": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 20,
+        "triangles": 36,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1663,
+        "uv_area": 0.0353,
+        "texel_density_px_per_m_at_2k": 943.1,
+        "materials": [
+          "stratos_glass_lens"
+        ],
+        "geom_sha256": "0f36ddadbb3dbe4f"
+      },
+      "stratos_front_fascia_R": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 88,
+        "triangles": 172,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4059,
+        "uv_area": 0.2503,
+        "texel_density_px_per_m_at_2k": 1608.3,
+        "materials": [
+          "stratos_paint_orange"
+        ],
+        "geom_sha256": "fce3b0ce82e2d391"
+      },
+      "stratos_headlight_R": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 522,
+        "triangles": 1004,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.357,
+        "uv_area": 0.1955,
+        "texel_density_px_per_m_at_2k": 1515.6,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_led_white",
+          "stratos_led_amber"
+        ],
+        "geom_sha256": "5514a995c21190a3"
+      },
+      "stratos_headlight_glass_R": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 20,
+        "triangles": 36,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1663,
+        "uv_area": 0.1531,
+        "texel_density_px_per_m_at_2k": 1964.7,
+        "materials": [
+          "stratos_glass_lens"
+        ],
+        "geom_sha256": "e61278b603407ec5"
+      },
+      "stratos_grille": {
+        "collection": "04_Front_Mask_Optics",
+        "vertices": 430,
+        "triangles": 716,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.175,
+        "uv_area": 0.3519,
+        "texel_density_px_per_m_at_2k": 1120.7,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal"
+        ],
+        "geom_sha256": "e08a274647a58b19"
+      },
+      "stratos_rear_cap_L": {
+        "collection": "05_Rear_Tail_Optics",
+        "vertices": 78,
+        "triangles": 148,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5799,
+        "uv_area": 0.0388,
+        "texel_density_px_per_m_at_2k": 529.5,
+        "materials": [
+          "stratos_paint_orange",
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "9f6844ab77f8105c"
+      },
+      "stratos_taillight_L": {
+        "collection": "05_Rear_Tail_Optics",
+        "vertices": 420,
+        "triangles": 820,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4549,
+        "uv_area": 0.0297,
+        "texel_density_px_per_m_at_2k": 523.7,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_led_white",
+          "stratos_led_red"
+        ],
+        "geom_sha256": "74890ffca510dead"
+      },
+      "stratos_taillight_glass_L": {
+        "collection": "05_Rear_Tail_Optics",
+        "vertices": 12,
+        "triangles": 20,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1022,
+        "uv_area": 0.0074,
+        "texel_density_px_per_m_at_2k": 549.6,
+        "materials": [
+          "stratos_glass_lens"
+        ],
+        "geom_sha256": "178f9b279de50eac"
+      },
+      "stratos_rear_cap_R": {
+        "collection": "05_Rear_Tail_Optics",
+        "vertices": 78,
+        "triangles": 148,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5799,
+        "uv_area": 0.0258,
+        "texel_density_px_per_m_at_2k": 432.1,
+        "materials": [
+          "stratos_paint_orange",
+          "stratos_carbon_composite"
+        ],
+        "geom_sha256": "9ebd288a5a514dd6"
+      },
+      "stratos_taillight_R": {
+        "collection": "05_Rear_Tail_Optics",
+        "vertices": 420,
+        "triangles": 820,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4549,
+        "uv_area": 0.0198,
+        "texel_density_px_per_m_at_2k": 427.4,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_led_white",
+          "stratos_led_red"
+        ],
+        "geom_sha256": "a06366a2a0fa63c8"
+      },
+      "stratos_taillight_glass_R": {
+        "collection": "05_Rear_Tail_Optics",
+        "vertices": 12,
+        "triangles": 20,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1022,
+        "uv_area": 0.0052,
+        "texel_density_px_per_m_at_2k": 459.8,
+        "materials": [
+          "stratos_glass_lens"
+        ],
+        "geom_sha256": "577b6502f299b7bf"
+      },
+      "stratos_bumper_F": {
+        "collection": "07_Armor_Recovery_Spares_Trim",
+        "vertices": 1310,
+        "triangles": 2580,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.2528,
+        "uv_area": 0.2627,
+        "texel_density_px_per_m_at_2k": 937.8,
+        "materials": [
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_armor_titanium",
+          "stratos_ruby_accent"
+        ],
+        "geom_sha256": "f0a34233292e64e5"
+      },
+      "stratos_skidplate_F": {
+        "collection": "07_Armor_Recovery_Spares_Trim",
+        "vertices": 418,
+        "triangles": 796,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.3339,
+        "uv_area": 0.4873,
+        "texel_density_px_per_m_at_2k": 1237.8,
+        "materials": [
+          "stratos_trim_recess",
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver"
+        ],
+        "geom_sha256": "ba40716e6be3c448"
+      },
+      "stratos_rocker_L": {
+        "collection": "07_Armor_Recovery_Spares_Trim",
+        "vertices": 344,
+        "triangles": 664,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.1644,
+        "uv_area": 0.4752,
+        "texel_density_px_per_m_at_2k": 959.6,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "7f28273ae31793e1"
+      },
+      "stratos_rocker_R": {
+        "collection": "07_Armor_Recovery_Spares_Trim",
+        "vertices": 344,
+        "triangles": 664,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.1644,
+        "uv_area": 0.2472,
+        "texel_density_px_per_m_at_2k": 692.1,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "ddabbe9ce341ee4e"
+      },
+      "stratos_bumper_R": {
+        "collection": "07_Armor_Recovery_Spares_Trim",
+        "vertices": 1412,
+        "triangles": 2780,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.5266,
+        "uv_area": 0.0996,
+        "texel_density_px_per_m_at_2k": 406.6,
+        "materials": [
+          "stratos_trim_gunmetal",
+          "stratos_machined_silver",
+          "stratos_armor_titanium",
+          "stratos_ruby_accent"
+        ],
+        "geom_sha256": "e66129f4cd14ccf1"
+      },
+      "stratos_spare_restraints": {
+        "collection": "07_Armor_Recovery_Spares_Trim",
+        "vertices": 984,
+        "triangles": 1920,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.2656,
+        "uv_area": 0.0608,
+        "texel_density_px_per_m_at_2k": 448.8,
+        "materials": [
+          "stratos_carbon_composite",
+          "stratos_trim_gunmetal",
+          "stratos_armor_titanium"
+        ],
+        "geom_sha256": "330599ddbef7f52b"
+      }
+    }
+  },
+  "collada_export": {
+    "dae_path": "mod/vehicles/stratos/stratos_exterior.dae",
+    "mesh_count": 64,
+    "total_vertices": 30920,
+    "total_triangles": 60500,
+    "dae_bytes": 4311809,
+    "dae_sha256": "eac5f60c01eae4c06e08e0ceeb7bc2ed51979d0d63330aa2a178da88af8038c5",
+    "smooth_corner_normals": true
+  },
+  "panel_gaps_mm": {
+    "hood_to_fender_L": 3.39,
+    "fender_to_door_L": 4.5,
+    "door_to_bedside_L": 4.36,
+    "hood_to_fascia_L": 3.22,
+    "door_to_rocker_L": 4.88,
+    "roof_to_cant_rail_L": 4.9
+  },
+  "panel_thickness_mm": {
+    "stratos_hood": 3.58,
+    "stratos_fender_FL": 3.5,
+    "stratos_door_L": 3.54,
+    "stratos_bedside_L": 3.66,
+    "stratos_sail_L": 3.61,
+    "stratos_roof": 4.0,
+    "stratos_eyebrow_FL": 4.02,
+    "stratos_wheeltub_FL": 2.98,
+    "stratos_windshield": 5.5,
+    "stratos_doorglass_L": 5.49,
+    "stratos_backlight": 5.5,
+    "stratos_headlight_glass_L": 3.0
+  },
+  "closure_swings": {
+    "door_swing_0_to_62_deg": {
+      "fender_overlaps": 0,
+      "min_clearance_mm": 5.99
+    },
+    "hood_swing_0_to_50_deg": {
+      "windshield_overlaps": 0,
+      "min_clearance_mm": 33.52
+    }
+  },
+  "clearances": {
+    "front_468_poses": {
+      "poses_evaluated": 468,
+      "collisions": 0,
+      "min_clearances_mm": {
+        "stratos_wheeltub_F": 21.26,
+        "stratos_eyebrow_F": 19.16,
+        "stratos_fender_F": 29.69,
+        "stratos_front_fascia": 45.15,
+        "stratos_bumper_F": 82.81,
+        "stratos_rocker": 67.6
+      },
+      "worst_poses": {
+        "stratos_wheeltub_F": {
+          "side": 1,
+          "dz_mm": 240.0,
+          "steer_deg": -32.0
+        },
+        "stratos_eyebrow_F": {
+          "side": 1,
+          "dz_mm": 240.0,
+          "steer_deg": -32.0
+        },
+        "stratos_fender_F": {
+          "side": -1,
+          "dz_mm": 240.0,
+          "steer_deg": -32.0
+        },
+        "stratos_front_fascia": {
+          "side": -1,
+          "dz_mm": 240.0,
+          "steer_deg": -32.0
+        },
+        "stratos_bumper_F": {
+          "side": -1,
+          "dz_mm": 240.0,
+          "steer_deg": -32.0
+        },
+        "stratos_rocker": {
+          "side": 1,
+          "dz_mm": 100.0,
+          "steer_deg": 24.0
+        }
+      },
+      "overall_min_mm": 19.16
+    },
+    "rear_392_poses": {
+      "poses_evaluated": 392,
+      "collisions": 0,
+      "min_clearances_mm": {
+        "stratos_wheeltub": 26.22,
+        "stratos_eyebrow": 28.51,
+        "stratos_bedside": 39.79,
+        "stratos_rear_cap": 91.17,
+        "stratos_bumper": 234.89,
+        "stratos_rocker": 158.49
+      },
+      "worst_poses": {
+        "stratos_wheeltub": {
+          "side": 1,
+          "dl_mm": 300.0,
+          "dr_mm": -350.0
+        },
+        "stratos_eyebrow": {
+          "side": 1,
+          "dl_mm": 300.0,
+          "dr_mm": -350.0
+        },
+        "stratos_bedside": {
+          "side": -1,
+          "dl_mm": -200.0,
+          "dr_mm": 300.0
+        },
+        "stratos_rear_cap": {
+          "side": 1,
+          "dl_mm": 250.0,
+          "dr_mm": -350.0
+        },
+        "stratos_bumper": {
+          "side": 1,
+          "dl_mm": 200.0,
+          "dr_mm": -350.0
+        },
+        "stratos_rocker": {
+          "side": 1,
+          "dl_mm": 300.0,
+          "dr_mm": 200.0
+        }
+      },
+      "overall_min_mm": 26.22
+    },
+    "occupant_clearance_mm": {
+      "helmet_crown_to_roof_mm": 133.21,
+      "helmet_side_to_doorglass_mm": 156.75
+    }
+  },
+  "renders": [
+    "hero_3q_front.png",
+    "hero_3q_rear.png",
+    "side_ortho.png",
+    "front_ortho.png",
+    "rear_ortho.png",
+    "top_ortho.png",
+    "grazing_shoulder_raking.png",
+    "grazing_hood_nose_raking.png",
+    "detail_hinges_glazing.png",
+    "zebra_reflection_check.png"
+  ]
+}

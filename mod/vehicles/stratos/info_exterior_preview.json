@@ -1,0 +1,11 @@
+{
+  "Configuration": "Phase 07 Exterior Visual Shell (6.2L SC V8 4WD)",
+  "Description": "Driveable 2026 Stratos Prerunner fitted with the Phase 07 production exterior body shell (64 game-ready smooth-normal panels, 4.5 mm shut-lines, billet door/hood hinges & latches, 5.5 mm laminated glazing, lit angular LED nose, black intake roof, and relieved wheel tubs). Visual shell bound to tubular spaceframe pending Phase 10 deformable body physics.",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 203500,
+  "defaultPaintName1": "Stratos Orange"
+}
