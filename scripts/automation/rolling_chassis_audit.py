@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "automation"))
+import generate_driveable_prototype as dp_gen  # noqa: E402
 import generate_rolling_chassis as gen  # noqa: E402
 
 MOD_DIR = ROOT / "mod" / "vehicles" / "stratos"
@@ -313,16 +314,17 @@ def verify_dae_integrity(expected_flexbodies: list[str]) -> dict:
 
 
 def verify_mod_reproducibility() -> tuple[dict, dict[str, str]]:
-    files, summary = gen.build_all()
+    rc_base_files, _ = gen.build_all()
+    unified_files, unified_summary = dp_gen.build_all()
     mod_hashes = {}
-    for fname, obj in sorted(files.items()):
+    for fname in sorted(rc_base_files.keys()):
         p = MOD_DIR / fname
         assert p.exists(), f"Missing generated mod file: {p}"
-        expected_txt = json.dumps(obj, indent=2) + "\n"
+        expected_txt = json.dumps(unified_files[fname], indent=2) + "\n"
         actual_txt = p.read_text(encoding="utf-8")
-        assert actual_txt == expected_txt, f"Committed {fname} drifted from generate_rolling_chassis.py"
+        assert actual_txt == expected_txt, f"Committed {fname} drifted from unified Stratos generator"
         mod_hashes[f"mod/vehicles/stratos/{fname}"] = sha(p)
-    return summary, mod_hashes
+    return unified_summary["rolling_chassis_config"], mod_hashes
 
 
 def assert_phase05_gates(rc: dict, live: dict) -> dict:
@@ -510,7 +512,7 @@ def build_report() -> dict:
     mesh_rep = load_json("tests/validation/rolling_chassis_mesh.json")
     jbeam_summary, mod_hashes = verify_mod_reproducibility()
 
-    # Collect expected flexbodies from generated JBeam
+    # Collect expected flexbodies for rolling_chassis.pc
     files, _ = gen.build_all()
     flex_names = []
     for fname, content in files.items():
@@ -533,6 +535,7 @@ def build_report() -> dict:
         "inputs": {
             "engineering/chassis/rolling_chassis.json": sha(SPEC_PATH),
             "scripts/automation/generate_rolling_chassis.py": sha("scripts/automation/generate_rolling_chassis.py"),
+            "scripts/automation/generate_driveable_prototype.py": sha("scripts/automation/generate_driveable_prototype.py"),
             "scripts/blender/rolling_chassis_dae.py": sha("scripts/blender/rolling_chassis_dae.py"),
             "scripts/automation/rolling_chassis_audit.py": sha("scripts/automation/rolling_chassis_audit.py"),
             "tests/validation/rolling_chassis_mesh.json": sha(MESH_REPORT),
