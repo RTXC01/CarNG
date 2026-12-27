@@ -2,7 +2,7 @@
   "phase": "06_driveable_prototype",
   "status": "PHASE_06_DRIVEABLE_PROTOTYPE_COMPLETE_READY_FOR_PHASE_07_EXTERIOR",
   "inputs": {
-    "engineering/powertrain/driveable_prototype.json": "e05f7f2bcf2d316bfc8b3795538bcdc2ddf6aaf4a53fc2b02e1ad9b58cab5c69",
+    "engineering/powertrain/driveable_prototype.json": "3f45fa1aafb896c989dc49f69febb999b418871b363a6214b1f699b9fcb1067a",
     "scripts/automation/generate_driveable_prototype.py": "af319ed0c15b3a60b302cbba38941b3b295b77b8c3d6176f2b094c9a737b1c54",
     "scripts/blender/driveable_prototype_dae.py": "16ec292eac78dabc5d21de72b8ef9c948b7abc09ba33fd62f5c45c36e9ad4ed8",
     "scripts/automation/driveable_prototype_audit.py": "50d9f368cd11e21f4279ce3b5a55a0ca29d540b9e7d4b6f9530a084de9a9ad77",
