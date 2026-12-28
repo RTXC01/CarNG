@@ -4831,10 +4831,10 @@
           "y": 0,
           "z": 0
         },
-        -900,
-        900,
+        -1080,
+        1080,
         0,
-        2.5
+        3.0
       ],
       [
         "rpmspin",
@@ -4857,10 +4857,10 @@
           "y": 0,
           "z": 0
         },
-        -540,
-        540,
+        -720,
+        720,
         0,
-        -1.4
+        -2.0
       ]
     ]
   },
@@ -4964,7 +4964,7 @@
         -720,
         720,
         0,
-        1.85
+        2.0
       ]
     ]
   },
@@ -6888,9 +6888,9 @@
         "f4l",
         "f5r",
         {
-          "x": -90,
+          "x": -89.44,
           "y": 0,
-          "z": 0
+          "z": 2.35
         },
         {
           "x": 0,
@@ -9530,15 +9530,13 @@
       [
         "stratos_mech_rotor_FL",
         [
-          "wheel_FL",
-          "wheelhub_FL"
+          "wheel_FL"
         ]
       ],
       [
         "stratos_mech_rotor_FR",
         [
-          "wheel_FR",
-          "wheelhub_FR"
+          "wheel_FR"
         ]
       ],
       [
@@ -9589,15 +9587,13 @@
       [
         "stratos_mech_wheel_FL",
         [
-          "wheel_FL",
-          "wheelhub_FL"
+          "wheel_FL"
         ]
       ],
       [
         "stratos_mech_wheel_FR",
         [
-          "wheel_FR",
-          "wheelhub_FR"
+          "wheel_FR"
         ]
       ]
     ],
@@ -11957,15 +11953,13 @@
       [
         "stratos_mech_rotor_RL",
         [
-          "wheel_RL",
-          "wheelhub_RL"
+          "wheel_RL"
         ]
       ],
       [
         "stratos_mech_rotor_RR",
         [
-          "wheel_RR",
-          "wheelhub_RR"
+          "wheel_RR"
         ]
       ],
       [
@@ -12016,15 +12010,13 @@
       [
         "stratos_mech_wheel_RL",
         [
-          "wheel_RL",
-          "wheelhub_RL"
+          "wheel_RL"
         ]
       ],
       [
         "stratos_mech_wheel_RR",
         [
-          "wheel_RR",
-          "wheelhub_RR"
+          "wheel_RR"
         ]
       ]
     ],

@@ -443,7 +443,6 @@ def add_pulley_bm(
     mat_rim: int,
     mat_hub: int,
     mat_bolt: int,
-    grooves: int = 4,
     bolts: int = 6,
 ) -> None:
     """Build a ribbed billet pulley centered at local (0,0,0) with spin axis along local +Y."""
@@ -596,7 +595,7 @@ def build_engine_and_charge(mats: list, m: dict[str, int]) -> list[bpy.types.Obj
         add_swept_pipe_bm(bm_blk, br_pts, 0.020, segs=10, mat_idx=m["stratos_mech_frame_coat"])
         add_cylinder_bm(bm_blk, br_pts[1], br_pts[1] + Vector((0, 0, -0.055)), 0.028, segs=12, mat_idx=m["stratos_mech_anodized_orange"])
         add_hex_bolt_bm(bm_blk, br_pts[1] + Vector((0, 0, 0.018)), Vector((0, 0, 1)), head_r=0.009, head_h=0.008, mat_idx=m["stratos_mech_fastener_zinc"])
-    objs.append(finalize_bmesh_obj("stratos_mech_engine_block", bm_blk, mats, col))
+    objs.append(finalize_bmesh_obj("stratos_mech_engine_block", bm_blk, mats, col, bevel_w=0.0020))
 
     # 2. V8 Cylinder Heads, Billet Orange Valve Covers, 8 Coil Packs, Fuel Rails & Perimeter Bolts
     bm_hd = bmesh.new()
@@ -652,7 +651,7 @@ def build_engine_and_charge(mats: list, m: dict[str, int]) -> list[bpy.types.Obj
     # Intercooler AN-10 water manifold barbs at forward lid
     for s in (1, -1):
         add_cylinder_bm(bm_sc, V([0.095, tb_y + 0.04, lid_z], s), V([0.095, tb_y - 0.035, lid_z], s), 0.014, segs=10, mat_idx=m["stratos_mech_anodized_red"])
-    objs.append(finalize_bmesh_obj("stratos_mech_supercharger", bm_sc, mats, col))
+    objs.append(finalize_bmesh_obj("stratos_mech_supercharger", bm_sc, mats, col, bevel_w=0.0020))
 
     # 4. Charge-Air Intake Circuit (Carbon Plenum to Roof Scoop + Intercooler Braided Lines + Front Charge HX)
     bm_ch = bmesh.new()
@@ -660,18 +659,18 @@ def build_engine_and_charge(mats: list, m: dict[str, int]) -> list[bpy.types.Obj
     add_cylinder_bm(bm_ch, V([0.0, tb_y - 0.050, scc[2] + 0.012]), V([0.0, tb_y - 0.125, scc[2] + 0.025]), 0.059, 0.059, segs=16, mat_idx=m["stratos_mech_silicone_blue"])
     for dy_c in (-0.062, -0.112):
         add_cylinder_bm(bm_ch, V([0.0, tb_y + dy_c, scc[2] + 0.016]), V([0.0, tb_y + dy_c - 0.010, scc[2] + 0.018]), 0.063, segs=16, mat_idx=m["stratos_mech_billet_alu"])
-    # Carbon fiber cold-air intake tube sweeping up to rear roof intake plenum (clearing firewall & roof interior!)
+    # Carbon fiber cold-air intake tube sweeping up cleanly AFT of exterior stratos_backlight (Y >= 2.15 m!)
     intake_pts = [
         V([0.0, tb_y - 0.115, scc[2] + 0.024]),
-        V([0.0, 2.13, 1.48]),
-        V([0.0, 2.08, 1.63]),
-        V([0.0, 2.00, 1.75]),
+        V([0.0, 2.21, 1.48]),
+        V([0.0, 2.23, 1.62]),
+        V([0.0, 2.24, 1.71]),
     ]
-    add_swept_pipe_bm(bm_ch, intake_pts, 0.054, segs=14, mat_idx=m["stratos_mech_carbon"])
-    # Carbon airbox plenum chamber tucked directly beneath rear roof intake duct
-    add_box_bm(bm_ch, V([0.0, 1.98, 1.775]), (0.34, 0.18, 0.095), mat_idx=m["stratos_mech_carbon"])
+    add_swept_pipe_bm(bm_ch, intake_pts, 0.052, segs=14, mat_idx=m["stratos_mech_carbon"])
+    # Compact carbon airbox plenum tucked cleanly behind stratos_backlight beneath rear roof deck
+    add_box_bm(bm_ch, V([0.0, 2.26, 1.735]), (0.30, 0.16, 0.078), mat_idx=m["stratos_mech_carbon"])
     for s in (1, -1):
-        add_hex_bolt_bm(bm_ch, V([0.14, 1.98, 1.823], s), Vector((0, 0, 1)), head_r=0.005, head_h=0.004, mat_idx=m["stratos_mech_fastener_zinc"])
+        add_hex_bolt_bm(bm_ch, V([0.12, 2.26, 1.774], s), Vector((0, 0, 1)), head_r=0.005, head_h=0.004, mat_idx=m["stratos_mech_fastener_zinc"])
     # Front Auxiliary Water-to-Air Charge-Cooler Heat Exchanger (HX) mounted forward of main radiator
     hx_c = SPEC["subsystems"]["engine_and_charge"]["intercooler_hx_center_m"]
     hx_s = SPEC["subsystems"]["engine_and_charge"]["intercooler_hx_size_m"]
@@ -735,14 +734,14 @@ def build_cooling_and_fuel(mats: list, m: dict[str, int]) -> list[bpy.types.Obje
         add_box_bm(bm_rad, V([sx_mid, rm["side_y_m"], rm["side_z_m"]], s), (rm["side_x_outer_m"] - rm["side_x_inner_m"] + 0.008, rm["side_size_yz_m"][0], rm["side_size_yz_m"][1]), mat_idx=m["stratos_mech_frame_coat"])
         add_cylinder_bm(bm_rad, V([rm["cradle_half_x_m"], rm["cradle_y_m"], rm["cradle_z_m"]], s), V(rm["cradle_strut_top_L"], s), rm["cradle_strut_radius_m"], segs=10, mat_idx=m["stratos_mech_frame_coat"])
         add_box_bm(bm_rad, V([rm["pad_x_m"], rm["cradle_y_m"], rm["pad_z_top_m"] - 0.012], s), (0.068, 0.056, 0.024), mat_idx=m["stratos_mech_rubber"])
-        # Dual contoured fan shrouds (hollow rings around spinning fans!) + 4-spoke motor spider
+        # Dual contoured fan shrouds (hollow rings around spinning fans with clean axial clearance!) + 4-spoke motor spider
         fc = V(cf_cfg["fan_centers_L_m"], s)
-        add_hollow_tube_bm(bm_rad, fc - Vector((0, 0.022, 0)), fc + Vector((0, 0.022, 0)), cf_cfg["fan_radius_m"] + 0.014, cf_cfg["fan_radius_m"] + 0.005, segs=22, mat_idx=m["stratos_mech_anodized_black"])
-        add_cylinder_bm(bm_rad, fc + Vector((0, 0.016, 0)), fc + Vector((0, 0.036, 0)), 0.044, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
+        add_hollow_tube_bm(bm_rad, fc - Vector((0, 0.016, 0)), fc + Vector((0, 0.026, 0)), cf_cfg["fan_radius_m"] + 0.014, cf_cfg["fan_radius_m"] + 0.005, segs=22, mat_idx=m["stratos_mech_anodized_black"])
+        add_cylinder_bm(bm_rad, fc + Vector((0, 0.024, 0)), fc + Vector((0, 0.042, 0)), 0.042, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
         for ang_d in (45, 135, 225, 315):
             a = math.radians(ang_d)
-            p_start = fc + Vector((math.cos(a) * 0.040, 0.024, math.sin(a) * 0.040))
-            p_end = fc + Vector((math.cos(a) * (cf_cfg["fan_radius_m"] + 0.009), 0.024, math.sin(a) * (cf_cfg["fan_radius_m"] + 0.009)))
+            p_start = fc + Vector((math.cos(a) * 0.042, 0.032, math.sin(a) * 0.042))
+            p_end = fc + Vector((math.cos(a) * (cf_cfg["fan_radius_m"] + 0.009), 0.032, math.sin(a) * (cf_cfg["fan_radius_m"] + 0.009)))
             add_cylinder_bm(bm_rad, p_start, p_end, 0.006, segs=6, mat_idx=m["stratos_mech_anodized_black"])
     # Lower cradle bar across radiator bottom
     add_cylinder_bm(bm_rad, V([-rm["cradle_half_x_m"], rm["cradle_y_m"], rm["cradle_z_m"]]), V([rm["cradle_half_x_m"], rm["cradle_y_m"], rm["cradle_z_m"]]), rm["cradle_radius_m"], segs=12, mat_idx=m["stratos_mech_frame_coat"])
@@ -795,7 +794,7 @@ def build_cooling_and_fuel(mats: list, m: dict[str, int]) -> list[bpy.types.Obje
     add_swept_pipe_bm(bm_cool, [et_c - Vector((0, 0, 0.095)), V([0.33, 2.28, 1.15]), V([0.26, 2.34, 1.13])], 0.009, segs=8, mat_idx=m["stratos_mech_braided_line"])
     objs.append(finalize_bmesh_obj("stratos_mech_coolant_circuit", bm_cool, mats, col))
 
-    # 4. Forward 47 L FIA Safety Fuel Cell, Billet 24-Bolt Access Plate, Dry-Break Neck, Straps & Braided Lines
+    # 4. Forward 47 L FIA Safety Fuel Cell, Billet 12-Bolt Access Plate, Dry-Break Neck, Straps & Braided Lines
     bm_fc = bmesh.new()
     fcc = HP["fuel_cell"]["center"]
     fcs = HP["fuel_cell"]["size"]
@@ -820,7 +819,7 @@ def build_cooling_and_fuel(mats: list, m: dict[str, int]) -> list[bpy.types.Obje
     add_cylinder_bm(bm_fc, V([0.149, 0.92, 0.553]), V([0.149, 1.07, 0.553]), 0.024, segs=14, mat_idx=m["stratos_mech_anodized_red"])
     # Billet fuel pressure regulator on rear engine firewall side
     add_cylinder_bm(bm_fc, V([0.301, 2.04, 0.92]), V([0.301, 2.04, 0.99]), 0.026, segs=12, mat_idx=m["stratos_mech_anodized_orange"])
-    objs.append(finalize_bmesh_obj("stratos_mech_fuelcell", bm_fc, mats, col))
+    objs.append(finalize_bmesh_obj("stratos_mech_fuelcell", bm_fc, mats, col, bevel_w=0.0020))
 
     return objs
 
@@ -839,7 +838,7 @@ def build_gearbox_and_driveline(mats: list, m: dict[str, int]) -> list[bpy.types
     fdc = HP["front_diff"]["center"]
     fds = HP["front_diff"]["size"]
 
-    # 1. 6-Speed Heavy-Duty Automatic Gearbox + Ribbed Case + Deep Finned Orange Pan + 14 Pan Bolts
+    # 1. 6-Speed Heavy-Duty Automatic Gearbox + Ribbed Case + Deep Finned Orange Pan + 12 Pan Bolts
     bm_tr = bmesh.new()
     add_cylinder_bm(bm_tr, V([gc[0], gc[1] - gs[1] * 0.48, gc[2]]), V([gc[0], gc[1] + gs[1] * 0.48, gc[2]]), 0.142, 0.108, segs=20, mat_idx=m["stratos_mech_cast_alu"])
     add_box_bm(bm_tr, V([gc[0], gc[1], gc[2] - 0.02]), (gs[0] * 0.90, gs[1] * 0.86, gs[2] * 0.72), mat_idx=m["stratos_mech_cast_alu"])
@@ -859,7 +858,7 @@ def build_gearbox_and_driveline(mats: list, m: dict[str, int]) -> list[bpy.types
     add_box_bm(bm_tr, V([gc[0] + gs[0] * 0.49, gc[1] - 0.06, gc[2] - 0.02]), (0.014, 0.028, 0.095), mat_idx=m["stratos_mech_billet_alu"])
     for dy_f in (-0.14, 0.08):
         add_cylinder_bm(bm_tr, V([gc[0] + gs[0] * 0.45, gc[1] + dy_f, gc[2] - 0.06]), V([gc[0] + gs[0] * 0.56, gc[1] + dy_f, gc[2] - 0.06]), 0.012, segs=8, mat_idx=m["stratos_mech_anodized_red"])
-    objs.append(finalize_bmesh_obj("stratos_mech_transmission", bm_tr, mats, col))
+    objs.append(finalize_bmesh_obj("stratos_mech_transmission", bm_tr, mats, col, bevel_w=0.0020))
 
     # 2. Vertical Primary Drop-Gear Box (Machined Split Case + Perimeter Socket Fasteners)
     bm_pr = bmesh.new()
@@ -897,9 +896,9 @@ def build_gearbox_and_driveline(mats: list, m: dict[str, int]) -> list[bpy.types
     # Front & rear machined output companion flanges
     add_cylinder_bm(bm_tc, V(HP["front_output"]), V(HP["front_output"]) + Vector((0, -0.032, 0)), 0.056, segs=16, mat_idx=m["stratos_mech_steel_dark"])
     add_cylinder_bm(bm_tc, V(HP["rear_output"]), V(HP["rear_output"]) + Vector((0, 0.032, 0)), 0.058, segs=16, mat_idx=m["stratos_mech_steel_dark"])
-    objs.append(finalize_bmesh_obj("stratos_mech_transfercase", bm_tc, mats, col))
+    objs.append(finalize_bmesh_obj("stratos_mech_transfercase", bm_tc, mats, col, bevel_w=0.0018))
 
-    # 4. Front Torsen/LSD Differential (Finned Cast Case, Orange Billet Cover, 10 Bolts, Stub Flanges)
+    # 4. Front Torsen/LSD Differential (Finned Cast Case, Orange Billet Cover, 8 Bolts, Stub Flanges)
     bm_fd = bmesh.new()
     add_box_bm(bm_fd, V(fdc), (fds[0] * 0.88, fds[1] * 0.82, fds[2] * 0.86), mat_idx=m["stratos_mech_cast_alu"])
     add_cylinder_bm(bm_fd, V([fdc[0] - 0.165, fdc[1], fdc[2]]), V([fdc[0] + 0.165, fdc[1], fdc[2]]), 0.066, segs=18, mat_idx=m["stratos_mech_cast_alu"])
@@ -938,11 +937,8 @@ def build_gearbox_and_driveline(mats: list, m: dict[str, int]) -> list[bpy.types
         for k in range(4):
             ang = k * math.pi * 0.5 + math.pi * 0.25
             add_hex_bolt_bm(bm_df_spin, Vector((math.cos(ang) * 0.038, sy * (hl - 0.002), math.sin(ang) * 0.038)), Vector((0, sy, 0)), head_r=0.0045, head_h=0.004, mat_idx=m["stratos_mech_fastener_zinc"])
-    # Compute exact Euler rotation aligning local +Y to (p_fo - p_fd)
-    s_dir = (p_fo - p_fd).normalized()
-    yaw_z = math.atan2(-s_dir.x, s_dir.y)
-    pitch_x = math.asin(max(-1.0, min(1.0, s_dir.z)))
-    objs.append(finalize_bmesh_obj("stratos_mech_driveshaft_F_spin", bm_df_spin, mats, col, location=p_mid, rotation_euler=(pitch_x, 0.0, yaw_z)))
+    # Export axis-aligned along local +Y in DAE (exact 2.35 deg yaw / 0.56 deg pitch applied via JBeam baseRotation!)
+    objs.append(finalize_bmesh_obj("stratos_mech_driveshaft_F_spin", bm_df_spin, mats, col, location=p_mid, rotation_euler=(0.0, 0.0, 0.0)))
 
     # 6. Rear Heavy-Duty Slip-Yoke CV Driveshaft (650 mm articulating flexbody with convoluted CV boots!)
     bm_dr = bmesh.new()
@@ -1012,14 +1008,29 @@ def build_suspension_and_travel_limits(mats: list, m: dict[str, int]) -> list[bp
         add_hex_bolt_bm(bm_la, lp_f + Vector((0, -0.014, 0)), Vector((0, -1, 0)), head_r=0.0075, head_h=0.006, mat_idx=m["stratos_mech_fastener_zinc"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_lowerarm_F{suf}", bm_la, mats, col))
 
-        # Front Upper A-Arm + Uniball Cup + Hardened Hydraulic Bump-Stop Striker Pad
+        # Front Bowed Upper A-Arm (routes cleanly around Y=-0.081 coilover & Y=+0.084 5-tube bypass!) + Uniball Cup + Striker Pad
         bm_ua = bmesh.new()
         p_ua, p_ub, p_uball = V(ft["upperA"], s), V(ft["upperB"], s), V(ub_l, s)
-        add_swept_pipe_bm(bm_ua, [p_ua, p_uball, p_ub], 0.025, segs=12, mat_idx=m["stratos_mech_billet_alu"])
+        fore_bow = [
+            p_ua,
+            V([0.52, -0.215, 0.635], s),
+            V([0.70, -0.185, 0.625], s),
+            V([0.82, -0.075, 0.618], s),
+            p_uball,
+        ]
+        aft_bow = [
+            p_ub,
+            V([0.50, 0.215, 0.635], s),
+            V([0.68, 0.205, 0.626], s),
+            V([0.79, 0.115, 0.619], s),
+            p_uball,
+        ]
+        add_swept_pipe_bm(bm_ua, fore_bow, 0.022, segs=12, mat_idx=m["stratos_mech_billet_alu"])
+        add_swept_pipe_bm(bm_ua, aft_bow, 0.022, segs=12, mat_idx=m["stratos_mech_billet_alu"])
         add_cylinder_bm(bm_ua, p_uball - Vector((0, 0, 0.026)), p_uball + Vector((0, 0, 0.026)), 0.038, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
         for p_piv in (p_ua, p_ub):
             add_cylinder_bm(bm_ua, p_piv - Vector((0, 0.032, 0)), p_piv + Vector((0, 0.032, 0)), 0.028, segs=12, mat_idx=m["stratos_mech_steel_dark"])
-        # Hardened striker pad directly beneath front air-bump shaft (exact kinematics.json coordinates!)
+        # Hardened striker pad directly beneath front air-bump shaft (seated solidly on aft bowed leg!)
         st_f = KIN["travel_limits"]["bump_strikers"]["front"]
         add_box_bm(bm_ua, V(st_f["center_L"], s), tuple(st_f["size_m"]), mat_idx=m["stratos_mech_anodized_orange"])
         add_box_bm(bm_ua, V([st_f["center_L"][0], st_f["center_L"][1], st_f["center_L"][2] + 0.007], s), (st_f["size_m"][0] * 0.85, st_f["size_m"][1] * 0.85, 0.005), mat_idx=m["stratos_mech_chrome"])
@@ -1109,12 +1120,12 @@ def build_suspension_and_travel_limits(mats: list, m: dict[str, int]) -> list[bp
         add_cylinder_bm(bm_abf, p_can_t, p_can_t + Vector((0, 0, 0.016)), 0.012, segs=10, mat_idx=m["stratos_mech_fastener_zinc"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_airbump_F{suf}", bm_abf, mats, col))
 
-        # Front Quad-Wrap Nylon Webbing Limit Strap + Stitched Steel Eyelets
+        # Front Quad-Wrap Nylon Webbing Limit Strap + Stitched Steel Eyelets (continuous seat into eyelets!)
         bm_lsf = bmesh.new()
         ls_f = KIN["travel_limits"]["front_limit_strap"]
         p_up = V(ls_f["upper_pin_L"], s)
         p_lo = V(ls_f["lower_pin_L"], s)
-        add_oriented_box_bm(bm_lsf, p_up.lerp(p_lo, 0.05), p_up.lerp(p_lo, 0.95), width=ls_f["strap_width_m"], thickness=ls_f["strap_thickness_m"] * 1.25, up_hint=Vector((0, 1, 0)), mat_idx=m["stratos_mech_webbing"])
+        add_oriented_box_bm(bm_lsf, p_up.lerp(p_lo, 0.01), p_up.lerp(p_lo, 0.99), width=ls_f["strap_width_m"], thickness=ls_f["strap_thickness_m"] * 1.25, up_hint=Vector((0, 1, 0)), mat_idx=m["stratos_mech_webbing"])
         for p_end in (p_up, p_lo):
             add_cylinder_bm(bm_lsf, p_end - Vector((0, 0.012, 0)), p_end + Vector((0, 0.012, 0)), 0.022, segs=12, mat_idx=m["stratos_mech_steel_dark"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_limitstrap_F{suf}", bm_lsf, mats, col))
@@ -1184,10 +1195,10 @@ def build_suspension_and_travel_limits(mats: list, m: dict[str, int]) -> list[bp
         add_hex_bolt_bm(bm_ta, V(ls_r["lower_pin_L"], s) + Vector((s * 0.026, 0, 0)), Vector((s, 0, 0)), head_r=0.008, head_h=0.007, mat_idx=m["stratos_mech_fastener_zinc"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_trailingarm_R{suf}", bm_ta, mats, col))
 
-        # Heavy-Duty Chromoly Rear Upper Link + Heim Joints
+        # Heavy-Duty Chromoly Rear Upper Link + Heim Joints (tube seated solidly into both Heim collars!)
         bm_ul = bmesh.new()
         p_uf, p_ua = V(rt["upperFrame"], s), V(rt["upperAxle"], s)
-        add_cylinder_bm(bm_ul, p_uf.lerp(p_ua, 0.06), p_uf.lerp(p_ua, 0.94), 0.030, segs=12, mat_idx=m["stratos_mech_frame_coat"])
+        add_cylinder_bm(bm_ul, p_uf.lerp(p_ua, 0.018), p_uf.lerp(p_ua, 0.982), 0.030, segs=12, mat_idx=m["stratos_mech_frame_coat"])
         for p_end in (p_uf, p_ua):
             add_cylinder_bm(bm_ul, p_end - Vector((0.036, 0, 0)), p_end + Vector((0.036, 0, 0)), 0.034, segs=12, mat_idx=m["stratos_mech_anodized_orange"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_upperlink_R{suf}", bm_ul, mats, col))
@@ -1237,33 +1248,33 @@ def build_suspension_and_travel_limits(mats: list, m: dict[str, int]) -> list[bp
         add_cylinder_bm(bm_abr, p_can_t, p_can_t + Vector((0, 0, 0.016)), 0.012, segs=10, mat_idx=m["stratos_mech_fastener_zinc"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_airbump_R{suf}", bm_abr, mats, col))
 
-        # Rear Quad-Wrap Nylon Webbing Limit Strap
+        # Rear Quad-Wrap Nylon Webbing Limit Strap (continuous seat into steel eyelets!)
         bm_lsr = bmesh.new()
         ls_r = KIN["travel_limits"]["rear_limit_strap"]
         p_up = V(ls_r["upper_pin_L"], s)
         p_lo = V(ls_r["lower_pin_L"], s)
-        add_oriented_box_bm(bm_lsr, p_up.lerp(p_lo, 0.04), p_up.lerp(p_lo, 0.96), width=ls_r["strap_width_m"], thickness=ls_r["strap_thickness_m"] * 1.25, up_hint=Vector((0, 1, 0)), mat_idx=m["stratos_mech_webbing"])
+        add_oriented_box_bm(bm_lsr, p_up.lerp(p_lo, 0.01), p_up.lerp(p_lo, 0.99), width=ls_r["strap_width_m"], thickness=ls_r["strap_thickness_m"] * 1.25, up_hint=Vector((0, 1, 0)), mat_idx=m["stratos_mech_webbing"])
         for p_end in (p_up, p_lo):
             add_cylinder_bm(bm_lsr, p_end - Vector((0.014, 0, 0)), p_end + Vector((0.014, 0, 0)), 0.024, segs=12, mat_idx=m["stratos_mech_steel_dark"])
         objs.append(finalize_bmesh_obj(f"stratos_mech_limitstrap_R{suf}", bm_lsr, mats, col))
 
     # 5. Front & Rear Splined Chromoly Torsion Anti-Roll (Sway) Bars + Billet Arms + End Links
-    # Front swaybar (mounted ahead of front shock tower lower rail, Y = -0.34 m, Z = 0.78 m)
+    # Front swaybar mounted cleanly BELOW coolant lines (Z = 0.640 m vs coolant Z = 0.77 m) & ABOVE front diff!
     bm_sbf = bmesh.new()
-    add_cylinder_bm(bm_sbf, V([-0.46, -0.34, 0.78]), V([0.46, -0.34, 0.78]), 0.018, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
+    add_cylinder_bm(bm_sbf, V([-0.44, -0.34, 0.640]), V([0.44, -0.34, 0.640]), 0.017, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
     for s in (1, -1):
-        add_box_bm(bm_sbf, V([0.415, -0.34, 0.78], s), (0.042, 0.056, 0.056), mat_idx=m["stratos_mech_anodized_black"])
-        add_oriented_box_bm(bm_sbf, V([0.455, -0.34, 0.78], s), V([0.555, -0.15, 0.76], s), width=0.018, thickness=0.036, mat_idx=m["stratos_mech_billet_alu"])
-        add_cylinder_bm(bm_sbf, V([0.555, -0.15, 0.76], s), V([0.555, -0.15, 0.47], s), 0.0085, segs=8, mat_idx=m["stratos_mech_chrome"])
+        add_box_bm(bm_sbf, V([0.395, -0.34, 0.640], s), (0.040, 0.052, 0.052), mat_idx=m["stratos_mech_anodized_black"])
+        add_oriented_box_bm(bm_sbf, V([0.435, -0.34, 0.640], s), V([0.545, -0.18, 0.625], s), width=0.018, thickness=0.032, mat_idx=m["stratos_mech_billet_alu"])
+        add_cylinder_bm(bm_sbf, V([0.545, -0.18, 0.625], s), V([0.545, -0.18, 0.465], s), 0.0085, segs=8, mat_idx=m["stratos_mech_chrome"])
     objs.append(finalize_bmesh_obj("stratos_mech_swaybar_F", bm_sbf, mats, col))
 
-    # Rear swaybar (mounted across rear frame cross-rail, Y = 2.74 m, Z = 1.03 m)
+    # Rear swaybar mounted cleanly AFT of V8/rear axle & BELOW upright spares (Y = 3.46 m, Z = 0.665 m!)
     bm_sbr = bmesh.new()
-    add_cylinder_bm(bm_sbr, V([-0.54, 2.74, 1.03]), V([0.54, 2.74, 1.03]), 0.020, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
+    add_cylinder_bm(bm_sbr, V([-0.54, 3.46, 0.665]), V([0.54, 3.46, 0.665]), 0.019, segs=14, mat_idx=m["stratos_mech_anodized_orange"])
     for s in (1, -1):
-        add_box_bm(bm_sbr, V([0.465, 2.74, 1.03], s), (0.044, 0.058, 0.058), mat_idx=m["stratos_mech_anodized_black"])
-        add_oriented_box_bm(bm_sbr, V([0.535, 2.74, 1.03], s), V([0.665, 3.04, 1.01], s), width=0.020, thickness=0.040, mat_idx=m["stratos_mech_billet_alu"])
-        add_cylinder_bm(bm_sbr, V([0.665, 3.04, 1.01], s), V([0.695, 3.04, 0.56], s), 0.0095, segs=8, mat_idx=m["stratos_mech_chrome"])
+        add_box_bm(bm_sbr, V([0.485, 3.46, 0.665], s), (0.044, 0.056, 0.056), mat_idx=m["stratos_mech_anodized_black"])
+        add_oriented_box_bm(bm_sbr, V([0.535, 3.46, 0.665], s), V([0.695, 3.20, 0.665], s), width=0.020, thickness=0.036, mat_idx=m["stratos_mech_billet_alu"])
+        add_cylinder_bm(bm_sbr, V([0.695, 3.20, 0.665], s), V([0.695, 3.20, 0.545], s), 0.0095, segs=8, mat_idx=m["stratos_mech_chrome"])
     objs.append(finalize_bmesh_obj("stratos_mech_swaybar_R", bm_sbr, mats, col))
 
     return objs
@@ -1341,8 +1352,22 @@ def _build_tire_detail(bm: bmesh.types.BMesh, center: Vector, side: int, radius:
             f = bm.faces.new((r0[j], r1[j], r1[j1], r0[j1]))
             f.material_index = m["stratos_mech_rubber"]
 
-    # Staggered off-road shoulder & center tread lugs (28 sculpted low-profile Baja blocks)
+    # Staggered off-road shoulder & center tread lugs seated directly into the superellipse carcass!
+    def _carcass_r_at(x_abs: float) -> float:
+        u = min(0.99, abs(x_abs) / (hw * 0.98))
+        ca = u ** (1.0 / 0.72)
+        sa = math.sqrt(max(0.0, 1.0 - ca * ca))
+        return mid_r + half_h * (sa ** 0.76)
+
     n_lug = int(SPEC["subsystems"]["wheels_and_tires"]["tread_blocks_around"])
+    lug_x = hw * 0.58
+    lug_w = hw * 0.36
+    r_inner_edge = _carcass_r_at(lug_x - lug_w * 0.5)
+    r_outer_edge = _carcass_r_at(lug_x + lug_w * 0.5)
+    slope_ang = math.atan2(r_inner_edge - r_outer_edge, lug_w)
+    r_mid_shoulder = 0.5 * (r_inner_edge + r_outer_edge)
+    r_crown = _carcass_r_at(0.0)
+
     for k in range(n_lug):
         theta = (k / n_lug) * 2.0 * math.pi
         ct, st = math.cos(theta), math.sin(theta)
@@ -1350,16 +1375,17 @@ def _build_tire_detail(bm: bmesh.types.BMesh, center: Vector, side: int, radius:
         tan_dir = Vector((0.0, -st, ct))
         x_dir = Vector((1.0, 0.0, 0.0))
         rot = Matrix((x_dir, tan_dir, rad_dir)).transposed().to_4x4()
-        # Left & right staggered shoulder lugs + center chevron lug embedded smoothly into carcass
+        # Left & right shoulder lugs tilted along exact carcass shoulder tangent & embedded 10 mm into carcass!
         for sx in (-1, 1):
             phase = 0.016 if (k % 2 == 0) else -0.016
-            pos = center + Vector((sx * hw * 0.68, 0.0, 0.0)) + rad_dir * (radius * 0.976) + tan_dir * (side * sx * phase)
-            mat = Matrix.Translation(pos) @ rot @ Matrix.Diagonal((hw * 0.46, 0.068, 0.015, 1.0))
+            pos = center + Vector((sx * lug_x, 0.0, 0.0)) + rad_dir * (r_mid_shoulder - 0.002) + tan_dir * (side * sx * phase)
+            tilt = Matrix.Rotation(sx * slope_ang, 4, "Y")
+            mat = Matrix.Translation(pos) @ rot @ tilt @ Matrix.Diagonal((lug_w, 0.064, 0.022, 1.0))
             ret = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
             _tag_faces(ret["verts"], m["stratos_mech_rubber"])
-        # Center alternating lug (mirrored cleanly L/R via side!)
-        pos_c = center + Vector((side * (0.024 if k % 2 == 0 else -0.024), 0.0, 0.0)) + rad_dir * (radius * 0.980)
-        mat_c = Matrix.Translation(pos_c) @ rot @ Matrix.Diagonal((hw * 0.56, 0.058, 0.014, 1.0))
+        # Center alternating lug embedded smoothly into crown carcass (mirrored cleanly L/R via side!)
+        pos_c = center + Vector((side * (0.020 if k % 2 == 0 else -0.020), 0.0, 0.0)) + rad_dir * (r_crown - 0.001)
+        mat_c = Matrix.Translation(pos_c) @ rot @ Matrix.Diagonal((hw * 0.48, 0.056, 0.020, 1.0))
         ret_c = bmesh.ops.create_cube(bm, size=1.0, matrix=mat_c)
         _tag_faces(ret_c["verts"], m["stratos_mech_rubber"])
 
@@ -1421,7 +1447,7 @@ def build_brakes_and_wheels(mats: list, m: dict[str, int]) -> list[bpy.types.Obj
             add_oriented_box_bm(bm_cal, c_cal + Vector((-s * (thick * 0.5 + 0.022), 0, 0)), V([0.922, y_pos, WHEEL_Z], s) + rad_v * 0.052, width=0.022, thickness=0.036, mat_idx=m["stratos_mech_billet_alu"])
             # Braided stainless brake hose stub
             add_swept_pipe_bm(bm_cal, [c_cal + Vector((-s * (thick * 0.5 + 0.026), 0, 0)), c_cal + Vector((-s * 0.085, -0.02, 0.05))], 0.0055, segs=6, mat_idx=m["stratos_mech_braided_line"])
-            objs.append(finalize_bmesh_obj(f"stratos_mech_caliper_{axle}{suf}", bm_cal, mats, col))
+            objs.append(finalize_bmesh_obj(f"stratos_mech_caliper_{axle}{suf}", bm_cal, mats, col, bevel_w=0.0018))
 
             # 3. Upgraded Smooth-Normal 17x9 Forged Beadlock Wheel + 39x13.5R17 Baja Tire
             c_wh = V([WHEEL_X, y_pos, WHEEL_Z], s)
@@ -1462,27 +1488,27 @@ def build_exhaust(mats: list, m: dict[str, int]) -> list[bpy.types.Object]:
         # 8 header flange bolts per bank
         for dy in np.linspace(-0.24, 0.24, 8):
             add_hex_bolt_bm(bm_hdr, V([fc_l[0] + 0.005, fc_l[1] + float(dy), fc_l[2] + 0.022], s), Vector((s, 0, 0)), head_r=0.005, head_h=0.005, mat_idx=m["stratos_mech_fastener_zinc"])
-        # 4 swept primary runners per V8 bank converging into 4-into-1 collector at Y = 3.095 m!
-        coll_pt = V([0.410, 3.075, 1.150], s)
+        # 4 swept primary runners per V8 bank tucked cleanly inboard of rear frame diagonal -> 4-into-1 collector!
+        coll_pt = V([0.388, 3.065, 1.150], s)
         for idx_p, dy in enumerate((-0.21, -0.07, 0.07, 0.21)):
             p_port = V([fc_l[0] + 0.004, ec[1] + dy, fc_l[2]], s)
-            p_out = V([0.445 + 0.008 * (idx_p % 2), ec[1] + dy + 0.07, 1.158 - 0.014 * (idx_p - 1.5)], s)
-            p_turn = V([0.432, 2.98 + 0.015 * idx_p, 1.152 - 0.008 * (idx_p - 1.5)], s)
+            p_out = V([0.415 + 0.006 * (idx_p % 2), ec[1] + dy + 0.06, 1.156 - 0.012 * (idx_p - 1.5)], s)
+            p_turn = V([0.405, 2.97 + 0.014 * idx_p, 1.152 - 0.007 * (idx_p - 1.5)], s)
             add_swept_pipe_bm(bm_hdr, [p_port, p_out, p_turn, coll_pt], float(ex_sp["primary_radius_m"]), segs=10, mat_idx=m["stratos_mech_exhaust_ti"])
         # 4-into-1 collector cone + stainless V-band clamp + O2 sensor bung
-        add_cylinder_bm(bm_hdr, V([0.415, 3.045, 1.152], s), V([0.410, 3.115, 1.150], s), 0.040, float(ex_sp["collector_radius_m"]), segs=14, mat_idx=m["stratos_mech_exhaust_ti"])
-        add_cylinder_bm(bm_hdr, V([0.410, 3.105, 1.150], s), V([0.410, 3.122, 1.150], s), 0.034, segs=14, mat_idx=m["stratos_mech_chrome"])
-        add_cylinder_bm(bm_hdr, V([0.410, 3.085, 1.175], s), V([0.410, 3.085, 1.212], s), 0.009, segs=8, mat_idx=m["stratos_mech_fastener_zinc"])
+        add_cylinder_bm(bm_hdr, V([0.392, 3.035, 1.152], s), V([0.388, 3.105, 1.150], s), 0.036, float(ex_sp["collector_radius_m"]), segs=14, mat_idx=m["stratos_mech_exhaust_ti"])
+        add_cylinder_bm(bm_hdr, V([0.388, 3.095, 1.150], s), V([0.388, 3.112, 1.150], s), 0.032, segs=14, mat_idx=m["stratos_mech_chrome"])
+        add_cylinder_bm(bm_hdr, V([0.388, 3.078, 1.174], s), V([0.388, 3.078, 1.210], s), 0.009, segs=8, mat_idx=m["stratos_mech_fastener_zinc"])
     objs.append(finalize_bmesh_obj("stratos_mech_exhaust_headers", bm_hdr, mats, col))
 
     # 2. Twin Race Mufflers, Heat-Wrapped Center-Channel Tailpipes, Billet Hangers & Hollow Slashed Tips
     bm_ex = bmesh.new()
     for s in (1, -1):
         # Swept crossover from collector -> center channel -> rear exit (exact packaging_freeze.json path!)
-        path_pts = [V(p, s) for p in ex_cfg["path_L"][2:]]
+        path_pts = [V([0.388, 3.105, 1.150], s)] + [V(p, s) for p in ex_cfg["path_L"][3:]]
         add_swept_pipe_bm(bm_ex, path_pts, float(ex_cfg["pipe_radius_m"]), segs=12, mat_idx=m["stratos_mech_exhaust_ti"])
         # Compact high-flow cylindrical race muffler canister tucked in cross-bay ahead of spares (Y = 3.12 m)
-        p_m0 = V([0.36, 3.112, 1.146], s)
+        p_m0 = V([0.34, 3.112, 1.146], s)
         p_m1 = V([0.16, 3.138, 1.142], s)
         add_cylinder_bm(bm_ex, p_m0, p_m1, float(ex_sp["muffler_radius_m"]), segs=16, mat_idx=m["stratos_mech_exhaust_ti"])
         # Thermal titanium heat-wrap sleeve along straight center-channel section between upright spares!
@@ -1563,8 +1589,8 @@ def build_frame_underside_fasteners(mats: list, m: dict[str, int]) -> list[bpy.t
     # Recessed oil-drain & transfer-case inspection service hatch plates on belly underside
     add_box_bm(bm_sk, V([-0.03, 1.92, zb + 0.001]), (0.34, 0.26, 0.010), mat_idx=m["stratos_mech_anodized_black"])
     add_box_bm(bm_sk, V([0.0, 0.72, zb + 0.001]), (0.28, 0.24, 0.010), mat_idx=m["stratos_mech_anodized_black"])
-    # Front lower diff & chassis bash plate sloping cleanly forward from Y = 0.36 to Y = -0.34 m
-    add_oriented_box_bm(bm_sk, V([0.0, 0.36, zb + 0.006]), V([0.0, -0.34, 0.435]), width=0.58, thickness=0.010, mat_idx=m["stratos_mech_billet_alu"])
+    # Front lower diff bash plate terminating cleanly at Y = +0.140 m behind exterior stratos_skidplate_F (Y_max = +0.116 m)!
+    add_oriented_box_bm(bm_sk, V([0.0, 0.36, zb + 0.006]), V([0.0, 0.140, 0.402]), width=0.56, thickness=0.010, mat_idx=m["stratos_mech_billet_alu"])
     # Rear lower trailing-arm frame-pocket skid guards + transfer-case underside skid guard
     add_oriented_box_bm(bm_sk, V([0.0, 2.06, zb + 0.006]), V([0.0, 2.48, 0.425]), width=0.68, thickness=0.010, mat_idx=m["stratos_mech_billet_alu"])
     for s in (1, -1):
@@ -1576,19 +1602,45 @@ def build_frame_underside_fasteners(mats: list, m: dict[str, int]) -> list[bpy.t
     for sx in (-0.52, -0.18, 0.18, 0.52):
         for sy in (0.44, 0.82, 1.21, 1.60, 1.98):
             add_hex_bolt_bm(bm_sk, V([sx, sy, zb + 0.001]), Vector((0, 0, -1)), head_r=0.006, head_h=0.003, mat_idx=m["stratos_mech_fastener_zinc"])
-    objs.append(finalize_bmesh_obj("stratos_mech_underside_skids", bm_sk, mats, col))
+    objs.append(finalize_bmesh_obj("stratos_mech_underside_skids", bm_sk, mats, col, bevel_w=0.0015))
 
-    # 3. Embossed Thermal/Acoustic Firewall Bulkhead & Center Tunnel Shield
+    # 3. Contoured Tapered Thermal/Acoustic Firewall Bulkhead with lower plumbing grommet corridors (0 overlaps!)
     bm_fw = bmesh.new()
     fw_y = float(HP["firewall_y"])
-    add_box_bm(bm_fw, V([0.0, fw_y, 1.02]), (1.32, 0.022, 0.72), mat_idx=m["stratos_mech_billet_alu"])
-    # Horizontal thermal corrugation ribs + perimeter rivets
-    for fz in np.linspace(0.72, 1.32, 7):
-        add_box_bm(bm_fw, V([0.0, fw_y + 0.013, float(fz)]), (1.24, 0.010, 0.018), mat_idx=m["stratos_mech_cast_alu"])
-    # Center driveshaft/plumbing tunnel top shroud through cabin floor
-    add_box_bm(bm_fw, V([0.0, 1.24, 0.655]), (0.34, 1.38, 0.018), mat_idx=m["stratos_mech_carbon"])
+    # Upper tapered hexagonal firewall above lateral plumbing pass-throughs (Z = 0.605..1.380 m)
+    fw_upper = [
+        (-0.56, 0.605),
+        (0.56, 0.605),
+        (0.61, 0.740),
+        (0.61, 1.180),
+        (0.51, 1.380),
+        (-0.51, 1.380),
+        (-0.61, 1.180),
+        (-0.61, 0.740),
+    ]
+    v_fore = [bm_fw.verts.new(Vector((x, fw_y - 0.010, z))) for x, z in fw_upper]
+    v_aft = [bm_fw.verts.new(Vector((x, fw_y + 0.010, z))) for x, z in fw_upper]
+    n_p = len(fw_upper)
+    f_fore = bm_fw.faces.new(list(reversed(v_fore)))
+    f_fore.material_index = m["stratos_mech_billet_alu"]
+    f_aft = bm_fw.faces.new(v_aft)
+    f_aft.material_index = m["stratos_mech_billet_alu"]
+    for i in range(n_p):
+        i1 = (i + 1) % n_p
+        fs = bm_fw.faces.new((v_fore[i], v_fore[i1], v_aft[i1], v_aft[i]))
+        fs.material_index = m["stratos_mech_billet_alu"]
+    # Lower center bulkhead plate down to belly pan (X ∈ [-0.19, +0.19], leaving clean L/R plumbing grommet bays!)
+    add_box_bm(bm_fw, V([0.0, fw_y, 0.510]), (0.36, 0.020, 0.190), mat_idx=m["stratos_mech_billet_alu"])
+    # Horizontal thermal corrugation ribs strictly inside tapered firewall width
+    for fz, w_rib in ((0.76, 1.12), (0.94, 1.12), (1.12, 1.12), (1.28, 0.96)):
+        add_box_bm(bm_fw, V([0.0, fw_y + 0.014, fz]), (w_rib, 0.008, 0.018), mat_idx=m["stratos_mech_cast_alu"])
+    # Carbon center driveshaft/plumbing tunnel strictly aft of fuel cell (Y ∈ [0.68, 1.88] m) with lower side clearance for lateral plumbing exit!
+    add_box_bm(bm_fw, V([0.0, 1.28, 0.658]), (0.40, 1.20, 0.016), mat_idx=m["stratos_mech_carbon"])
     for s in (1, -1):
-        add_box_bm(bm_fw, V([0.17, 1.24, 0.535], s), (0.016, 1.38, 0.24), mat_idx=m["stratos_mech_carbon"])
+        # Forward tunnel sidewall (Y ∈ [0.68, 1.32] m, clear of fuel cell & coolant/fuel lines inside X ∈ [-0.17, +0.17] m!)
+        add_box_bm(bm_fw, V([0.195, 1.00, 0.545], s), (0.014, 0.64, 0.22), mat_idx=m["stratos_mech_carbon"])
+        # Aft raised tunnel skirt (Y ∈ [1.32, 1.88] m, Z ∈ [0.585, 0.655] m -> leaves 95 mm pass-through notch for lateral plumbing!)
+        add_box_bm(bm_fw, V([0.195, 1.60, 0.620], s), (0.014, 0.56, 0.072), mat_idx=m["stratos_mech_carbon"])
     objs.append(finalize_bmesh_obj("stratos_mech_firewall_shield", bm_fw, mats, col))
 
     # 4. Consolidated High-Visibility Chassis & Suspension Pivot Fasteners Kit
@@ -1851,7 +1903,7 @@ def _min_dist_mm(obj_a: bpy.types.Object, obj_b: bpy.types.Object) -> float:
 
 
 def audit_mechanical_clearances(obj_map: dict[str, bpy.types.Object]) -> dict:
-    # 1. Underside belly clearance across belly skids, transfer case, gearbox, front diff & frame rails
+    # 1. Underside belly clearance across belly skids, transfer case, gearbox & front diff
     belly_parts = ["stratos_mech_underside_skids", "stratos_mech_transfercase", "stratos_mech_transmission", "stratos_mech_diff_F"]
     belly_min_z = {}
     for nm in belly_parts:
@@ -1860,22 +1912,46 @@ def audit_mechanical_clearances(obj_map: dict[str, bpy.types.Object]) -> dict:
         belly_min_z[nm] = round(min((mw @ v.co).z for v in ob.data.vertices), 4)
     overall_belly_z = min(belly_min_z.values())
 
-    # 2. Exhaust clearance to paired upright spares & fabricated rear axle
+    # 2. Exhaust clearances to paired upright spares & fabricated rear axle
     ex_spares_mm = _min_dist_mm(obj_map["stratos_mech_exhaust_system"], obj_map["stratos_mech_spares"])
     ex_axle_mm = _min_dist_mm(obj_map["stratos_mech_exhaust_system"], obj_map["stratos_mech_axle_R"])
 
-    # 3. Brake caliper clearance to wheel barrel (FL & RL) and rotor straddle non-collision
-    cal_fl_wheel_mm = _min_dist_mm(obj_map["stratos_mech_caliper_FL"], obj_map["stratos_mech_wheel_FL"])
-    cal_rl_wheel_mm = _min_dist_mm(obj_map["stratos_mech_caliper_RL"], obj_map["stratos_mech_wheel_RL"])
-    cal_fl_rotor_mm = _min_dist_mm(obj_map["stratos_mech_caliper_FL"], obj_map["stratos_mech_rotor_FL"])
-    cal_rl_rotor_mm = _min_dist_mm(obj_map["stratos_mech_caliper_RL"], obj_map["stratos_mech_rotor_RL"])
+    # 3. Bilateral 4-corner brake caliper-to-wheel-barrel & caliper-to-rotor pad clearances
+    brake_clearances = {}
+    for corner in ("FL", "FR", "RL", "RR"):
+        brake_clearances[f"caliper_{corner}_to_wheel_barrel_mm"] = _min_dist_mm(obj_map[f"stratos_mech_caliper_{corner}"], obj_map[f"stratos_mech_wheel_{corner}"])
+        brake_clearances[f"caliper_{corner}_to_rotor_pad_gap_mm"] = _min_dist_mm(obj_map[f"stratos_mech_caliper_{corner}"], obj_map[f"stratos_mech_rotor_{corner}"])
 
-    # 4. Cross-assembly clearance against Phase 07 Exterior (`stratos_hood`, `stratos_roof`, `stratos_wheeltub_FL`)
+    # 4. Non-mating mechanical subsystem collision screen (0 overlaps required across all pairs!)
+    screen_pairs = [
+        ("swaybar_F_to_coolant", "stratos_mech_swaybar_F", "stratos_mech_coolant_circuit"),
+        ("swaybar_F_to_radiator", "stratos_mech_swaybar_F", "stratos_mech_radiator"),
+        ("swaybar_F_to_diff_F", "stratos_mech_swaybar_F", "stratos_mech_diff_F"),
+        ("swaybar_R_to_engine_block", "stratos_mech_swaybar_R", "stratos_mech_engine_block"),
+        ("swaybar_R_to_exhaust", "stratos_mech_swaybar_R", "stratos_mech_exhaust_system"),
+        ("swaybar_R_to_spares", "stratos_mech_swaybar_R", "stratos_mech_spares"),
+        ("upperarm_FL_to_coilover_FL", "stratos_mech_upperarm_FL", "stratos_mech_coilover_FL"),
+        ("upperarm_FR_to_coilover_FR", "stratos_mech_upperarm_FR", "stratos_mech_coilover_FR"),
+        ("upperarm_FL_to_bypass_FL", "stratos_mech_upperarm_FL", "stratos_mech_bypass_FL"),
+        ("upperarm_FR_to_bypass_FR", "stratos_mech_upperarm_FR", "stratos_mech_bypass_FR"),
+        ("firewall_to_coolant", "stratos_mech_firewall_shield", "stratos_mech_coolant_circuit"),
+        ("firewall_to_charge", "stratos_mech_firewall_shield", "stratos_mech_charge_circuit"),
+        ("firewall_to_fuelcell", "stratos_mech_firewall_shield", "stratos_mech_fuelcell"),
+        ("fan_L_to_radiator", "stratos_mech_fan_L", "stratos_mech_radiator"),
+        ("fan_R_to_radiator", "stratos_mech_fan_R", "stratos_mech_radiator"),
+        ("headers_to_frame", "stratos_mech_exhaust_headers", "stratos_mech_frame"),
+    ]
+    non_mating_mm = {}
+    for label, a_nm, b_nm in screen_pairs:
+        non_mating_mm[label] = _min_dist_mm(obj_map[a_nm], obj_map[b_nm])
+
+    # 5. Cross-assembly clearance against Phase 07 Exterior (`stratos_hood`, `stratos_roof`, `stratos_backlight`, `stratos_skidplate_F`)
     ext_clearances = {}
     if EXTERIOR_BLEND.exists():
         col_tmp = ensure_collection("_TempExteriorCheck")
+        want_ext = ("stratos_hood", "stratos_roof", "stratos_backlight", "stratos_skidplate_F")
         with bpy.data.libraries.load(str(EXTERIOR_BLEND), link=False) as (df, dt):
-            dt.objects = [n for n in ("stratos_hood", "stratos_roof", "stratos_wheeltub_FL") if n in df.objects]
+            dt.objects = [n for n in want_ext if n in df.objects]
         ext_obs = {}
         for ob in dt.objects:
             if ob is not None:
@@ -1883,11 +1959,14 @@ def audit_mechanical_clearances(obj_map: dict[str, bpy.types.Object]) -> dict:
                 ext_obs[ob.name] = ob
         if "stratos_roof" in ext_obs:
             ext_clearances["supercharger_to_roof_mm"] = _min_dist_mm(obj_map["stratos_mech_supercharger"], ext_obs["stratos_roof"])
+            ext_clearances["charge_circuit_to_roof_mm"] = _min_dist_mm(obj_map["stratos_mech_charge_circuit"], ext_obs["stratos_roof"])
+        if "stratos_backlight" in ext_obs:
+            ext_clearances["charge_circuit_to_backlight_mm"] = _min_dist_mm(obj_map["stratos_mech_charge_circuit"], ext_obs["stratos_backlight"])
+        if "stratos_skidplate_F" in ext_obs:
+            ext_clearances["underside_skids_to_skidplate_F_mm"] = _min_dist_mm(obj_map["stratos_mech_underside_skids"], ext_obs["stratos_skidplate_F"])
         if "stratos_hood" in ext_obs:
-            # Check front tower cross-braces & radiator against hood
             ext_clearances["radiator_to_hood_mm"] = _min_dist_mm(obj_map["stratos_mech_radiator"], ext_obs["stratos_hood"])
             ext_clearances["fuelcell_to_hood_mm"] = _min_dist_mm(obj_map["stratos_mech_fuelcell"], ext_obs["stratos_hood"])
-            # Front shock tower tops vs hood
             bvh_h, _ = _build_bvh(ext_obs["stratos_hood"])
             d_tw = min(bvh_h.find_nearest(V(br["start"]))[3] * 1000.0 for br in PF["frame_completion"]["shock_tower_braces"])
             ext_clearances["front_tower_brace_to_hood_mm"] = round(d_tw, 2)
@@ -1895,16 +1974,24 @@ def audit_mechanical_clearances(obj_map: dict[str, bpy.types.Object]) -> dict:
             bpy.data.objects.remove(ob, do_unlink=True)
         bpy.data.collections.remove(col_tmp)
 
+    overlaps = [k for k, v in non_mating_mm.items() if v <= 0.0] + [k for k, v in ext_clearances.items() if v <= 0.0]
+
     return {
         "belly_min_z_m": belly_min_z,
         "overall_belly_min_z_m": overall_belly_z,
         "exhaust_to_spares_mm": ex_spares_mm,
         "exhaust_to_rear_axle_mm": ex_axle_mm,
-        "caliper_FL_to_wheel_barrel_mm": cal_fl_wheel_mm,
-        "caliper_RL_to_wheel_barrel_mm": cal_rl_wheel_mm,
-        "caliper_FL_to_rotor_pad_gap_mm": cal_fl_rotor_mm,
-        "caliper_RL_to_rotor_pad_gap_mm": cal_rl_rotor_mm,
+        "brakes_4corner_mm": brake_clearances,
+        "caliper_FL_to_wheel_barrel_mm": brake_clearances["caliper_FL_to_wheel_barrel_mm"],
+        "caliper_FR_to_wheel_barrel_mm": brake_clearances["caliper_FR_to_wheel_barrel_mm"],
+        "caliper_RL_to_wheel_barrel_mm": brake_clearances["caliper_RL_to_wheel_barrel_mm"],
+        "caliper_RR_to_wheel_barrel_mm": brake_clearances["caliper_RR_to_wheel_barrel_mm"],
+        "caliper_FL_to_rotor_pad_gap_mm": brake_clearances["caliper_FL_to_rotor_pad_gap_mm"],
+        "caliper_RL_to_rotor_pad_gap_mm": brake_clearances["caliper_RL_to_rotor_pad_gap_mm"],
+        "non_mating_clearances_mm": non_mating_mm,
         "exterior_envelope_clearances_mm": ext_clearances,
+        "non_mating_overlaps": overlaps,
+        "non_mating_overlap_count": len(overlaps),
     }
 
 
@@ -2165,7 +2252,7 @@ def render_mechanical_views(obj_map: dict[str, bpy.types.Object]) -> list[str]:
         ("detail_cooling_front.png", (0.48, 0.35, 1.24), (0.0, -0.46, 0.90), 40.0, False, 2.5, 0.0, "studio", ["stratos_mech_wheel_FL", "stratos_mech_tire_FL", "stratos_mech_fuelcell", "stratos_mech_coilover_FL", "stratos_mech_bypass_FL"]),
         ("detail_front_susp_brakes.png", (1.92, -0.95, 0.88), (0.72, 0.02, 0.64), 52.0, False, 2.2, 0.0, "studio", ["stratos_mech_wheel_FL", "stratos_mech_tire_FL"]),
         ("detail_rear_axle_exhaust.png", (2.15, 4.45, 1.18), (0.35, 3.12, 0.78), 46.0, False, 2.6, 0.0, "studio", ["stratos_mech_wheel_RL", "stratos_mech_tire_RL"]),
-        ("detail_transfer_gearbox.png", (-0.95, 1.72, 0.52), (-0.02, 2.28, 0.64), 42.0, False, 2.0, 0.0, "studio", ["stratos_mech_underside_skids", "stratos_mech_firewall_shield", "stratos_mech_frame", "stratos_mech_trailingarm_RR", "stratos_mech_wheel_FR", "stratos_mech_tire_FR", "stratos_mech_wheel_RR", "stratos_mech_tire_RR"]),
+        ("detail_transfer_gearbox.png", (-0.95, 1.72, 0.52), (-0.02, 2.28, 0.64), 42.0, False, 2.0, 0.0, "studio", ["stratos_mech_underside_skids", "stratos_mech_firewall_shield", "stratos_mech_frame", "stratos_mech_fasteners_chassis", "stratos_mech_trailingarm_RR", "stratos_mech_wheel_FR", "stratos_mech_tire_FR", "stratos_mech_wheel_RR", "stratos_mech_tire_RR"]),
         ("raking_mechanical_clothed.png", (4.1, -2.8, 1.85), (0.0, MID_Y, 0.90), 44.0, False, 6.0, 0.0, "clothed_raking", []),
     ]
 
@@ -2230,7 +2317,8 @@ def main() -> None:
         all_objs.extend(build_exhaust(mats, m_idx))
         all_objs.extend(build_frame_underside_fasteners(mats, m_idx))
 
-        # 1. Save editable non-destructive source .blend
+        # 1. Save editable non-destructive source .blend (with live BEVEL modifiers preserved!)
+        source_live_modifiers = sum(len(o.modifiers) for o in all_objs)
         SOURCE_BLEND.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE_BLEND))
 
@@ -2260,6 +2348,7 @@ def main() -> None:
             "phase": "08_mechanical_mesh",
             "blender_version": bpy.app.version_string.split()[0],
             "source_blend": str(SOURCE_BLEND.relative_to(ROOT)).replace("\\", "/") if SOURCE_BLEND.is_relative_to(ROOT) else str(SOURCE_BLEND),
+            "source_live_modifiers_count": source_live_modifiers,
             "production_blend": str(PROD_BLEND.relative_to(ROOT)).replace("\\", "/") if PROD_BLEND.is_relative_to(ROOT) else str(PROD_BLEND),
             "bounds_m": {"min_m": bmin, "max_m": bmax, "extent_m": [round(bmax[i] - bmin[i], 4) for i in range(3)]},
             "topology_and_uv": topo_report,
@@ -2274,6 +2363,7 @@ def main() -> None:
             f"OK {topo_report['mesh_count']} meshes ({topo_report['flexbody_count']} flex + {topo_report['animated_prop_count']} props), "
             f"{topo_report['total_triangles']} tris, {topo_report['total_non_manifold_edges']} non-manifold, "
             f"UV={topo_report['mean_uv_coverage_fraction']*100:.1f}% (L/R asym={topo_report['uv_lr_max_asymmetry_pct']}%), "
+            f"src_mods={source_live_modifiers}, overlaps={clearances['non_mating_overlap_count']}, "
             f"belly_min_z={clearances['overall_belly_min_z_m']}m, ex_spares={clearances['exhaust_to_spares_mm']}mm, "
             f"DAE={dae_info['dae_bytes']}B, renders={len(renders)}"
         )

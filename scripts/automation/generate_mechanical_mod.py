@@ -125,8 +125,8 @@ def build_mechanical_mod_files() -> dict[str, dict]:
         ],
         props=[
             ["rpmspin", "stratos_mech_pulley_crank", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -360, 360, 0, 1.0],
-            ["rpmspin", "stratos_mech_pulley_alt", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -900, 900, 0, 2.5],
-            ["rpmspin", "stratos_mech_pulley_wp", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -540, 540, 0, -1.4],
+            ["rpmspin", "stratos_mech_pulley_alt", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -1080, 1080, 0, 3.0],
+            ["rpmspin", "stratos_mech_pulley_wp", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -720, 720, 0, -2.0],
         ],
     )
 
@@ -140,7 +140,7 @@ def build_mechanical_mod_files() -> dict[str, dict]:
             ["stratos_mech_charge_circuit", ["stratos_frame", "stratos_engine"]],
         ],
         props=[
-            ["rpmspin", "stratos_mech_pulley_sc", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -720, 720, 0, 1.85],
+            ["rpmspin", "stratos_mech_pulley_sc", "e3r", "e3l", "e4r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -720, 720, 0, 2.0],
         ],
     )
 
@@ -218,7 +218,7 @@ def build_mechanical_mod_files() -> dict[str, dict]:
             ["stratos_mech_driveshaft_F", ["stratos_frame"]],
         ],
         props=[
-            ["driveshaft_F", "stratos_mech_driveshaft_F_spin", "f4r", "f4l", "f5r", {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -360, 360, 0, 1.0, {"breakGroup": "driveshaft_F", "optional": True}],
+            ["driveshaft_F", "stratos_mech_driveshaft_F_spin", "f4r", "f4l", "f5r", {"x": -89.44, "y": 0, "z": 2.35}, {"x": 0, "y": 1, "z": 0}, {"x": 0, "y": 0, "z": 0}, -360, 360, 0, 1.0, {"breakGroup": "driveshaft_F", "optional": True}],
         ],
     )
     clone_mech(
@@ -312,8 +312,8 @@ def build_mechanical_mod_files() -> dict[str, dict]:
         "stratos_brake_F_mech",
         "Front 304 mm Vented Rotors & 6-Piston Monobloc Calipers (Phase 08)",
         flexbodies=[
-            ["stratos_mech_rotor_FL", ["wheel_FL", "wheelhub_FL"]],
-            ["stratos_mech_rotor_FR", ["wheel_FR", "wheelhub_FR"]],
+            ["stratos_mech_rotor_FL", ["wheel_FL"]],
+            ["stratos_mech_rotor_FR", ["wheel_FR"]],
             ["stratos_mech_caliper_FL", ["hub_FL"]],
             ["stratos_mech_caliper_FR", ["hub_FR"]],
         ],
@@ -323,8 +323,8 @@ def build_mechanical_mod_files() -> dict[str, dict]:
         "stratos_wheel_F_17x9_mech",
         "Front 17x9 24-Bolt Forged Beadlock Wheels (Phase 08)",
         flexbodies=[
-            ["stratos_mech_wheel_FL", ["wheel_FL", "wheelhub_FL"]],
-            ["stratos_mech_wheel_FR", ["wheel_FR", "wheelhub_FR"]],
+            ["stratos_mech_wheel_FL", ["wheel_FL"]],
+            ["stratos_mech_wheel_FR", ["wheel_FR"]],
         ],
     )
     clone_mech(
@@ -399,8 +399,8 @@ def build_mechanical_mod_files() -> dict[str, dict]:
         "stratos_brake_R_mech",
         "Rear 298 mm Vented Rotors & 6-Piston Monobloc Calipers (Phase 08)",
         flexbodies=[
-            ["stratos_mech_rotor_RL", ["wheel_RL", "wheelhub_RL"]],
-            ["stratos_mech_rotor_RR", ["wheel_RR", "wheelhub_RR"]],
+            ["stratos_mech_rotor_RL", ["wheel_RL"]],
+            ["stratos_mech_rotor_RR", ["wheel_RR"]],
             ["stratos_mech_caliper_RL", ["axle_R"]],
             ["stratos_mech_caliper_RR", ["axle_R"]],
         ],
@@ -410,8 +410,8 @@ def build_mechanical_mod_files() -> dict[str, dict]:
         "stratos_wheel_R_17x9_mech",
         "Rear 17x9 24-Bolt Forged Beadlock Wheels (Phase 08)",
         flexbodies=[
-            ["stratos_mech_wheel_RL", ["wheel_RL", "wheelhub_RL"]],
-            ["stratos_mech_wheel_RR", ["wheel_RR", "wheelhub_RR"]],
+            ["stratos_mech_wheel_RL", ["wheel_RL"]],
+            ["stratos_mech_wheel_RR", ["wheel_RR"]],
         ],
     )
     clone_mech(

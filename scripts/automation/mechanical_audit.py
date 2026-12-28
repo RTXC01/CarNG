@@ -57,6 +57,7 @@ RENDER_FILES = [
     "ingame_mech_chassis_front3q.png",
     "ingame_mech_engine_pulleys.png",
     "ingame_mech_cooling_fans.png",
+    "ingame_mech_driveline_tunnel.png",
     "ingame_mech_underside_rear.png",
     "ingame_mech_clothed_preview.png",
 ]
@@ -115,8 +116,8 @@ LIVE_BEAMNG_EVIDENCE = {
     },
     "mechanical_preview": {
         "config": "mechanical_preview",
-        "load_time_ms": 5.26,
-        "ge_load_time_s": 0.235,
+        "load_time_ms": 5.54,
+        "ge_load_time_s": 0.231,
         "jbeam_warnings": 0,
         "flexbody_errors": 0,
         "prop_errors": 0,
@@ -168,6 +169,7 @@ LIVE_BEAMNG_EVIDENCE = {
             "renders/mechanical/ingame_mech_chassis_front3q.png",
             "renders/mechanical/ingame_mech_engine_pulleys.png",
             "renders/mechanical/ingame_mech_cooling_fans.png",
+            "renders/mechanical/ingame_mech_driveline_tunnel.png",
             "renders/mechanical/ingame_mech_underside_rear.png",
             "renders/mechanical/ingame_mech_clothed_preview.png",
         ],
@@ -266,15 +268,31 @@ def assert_phase08_gates(spec: dict, mesh_rep: dict, live: dict) -> dict:
 
     cl = mesh_rep["clearances"]
     cg = spec["clearance_gates"]
+    assert mesh_rep["source_live_modifiers_count"] >= 10
     assert cl["overall_belly_min_z_m"] >= cg["min_belly_z_m"]
     assert cl["exhaust_to_spares_mm"] >= cg["min_exhaust_to_spares_mm"]
     assert cl["exhaust_to_rear_axle_mm"] >= cg["min_exhaust_to_rear_axle_mm"]
-    assert cl["caliper_FL_to_wheel_barrel_mm"] >= cg["min_caliper_to_wheel_barrel_mm"]
-    assert cl["caliper_RL_to_wheel_barrel_mm"] >= cg["min_caliper_to_wheel_barrel_mm"]
-    assert cl["caliper_FL_to_rotor_pad_gap_mm"] >= 2.0 and cl["caliper_RL_to_rotor_pad_gap_mm"] >= 2.0
+    assert cl["non_mating_overlap_count"] <= cg["max_non_mating_overlaps"]
+    for corner in ("FL", "FR", "RL", "RR"):
+        assert cl["brakes_4corner_mm"][f"caliper_{corner}_to_wheel_barrel_mm"] >= cg["min_caliper_to_wheel_barrel_mm"]
+        assert cl["brakes_4corner_mm"][f"caliper_{corner}_to_rotor_pad_gap_mm"] >= 2.0
+
+    nm = cl["non_mating_clearances_mm"]
+    assert nm["upperarm_FL_to_coilover_FL"] >= cg["min_upperarm_to_shock_mm"]
+    assert nm["upperarm_FR_to_coilover_FR"] >= cg["min_upperarm_to_shock_mm"]
+    assert nm["upperarm_FL_to_bypass_FL"] >= cg["min_upperarm_to_shock_mm"]
+    assert nm["upperarm_FR_to_bypass_FR"] >= cg["min_upperarm_to_shock_mm"]
+    assert nm["fan_L_to_radiator"] >= cg["min_fan_to_radiator_mm"]
+    assert nm["fan_R_to_radiator"] >= cg["min_fan_to_radiator_mm"]
+    assert nm["swaybar_F_to_coolant"] > 20.0 and nm["swaybar_R_to_engine_block"] > 100.0
+    assert nm["firewall_to_coolant"] > 10.0 and nm["firewall_to_charge"] > 10.0 and nm["firewall_to_fuelcell"] > 10.0
+    assert nm["headers_to_frame"] > 10.0
 
     ec = cl["exterior_envelope_clearances_mm"]
     assert ec["supercharger_to_roof_mm"] >= cg["min_supercharger_to_roof_mm"]
+    assert ec["charge_circuit_to_backlight_mm"] >= cg["min_charge_to_backlight_mm"]
+    assert ec["charge_circuit_to_roof_mm"] >= 20.0
+    assert ec["underside_skids_to_skidplate_F_mm"] >= 10.0
     assert ec["front_tower_brace_to_hood_mm"] >= cg["min_front_tower_to_hood_mm"]
     assert ec["radiator_to_hood_mm"] >= 20.0 and ec["fuelcell_to_hood_mm"] >= 100.0
 
@@ -341,6 +359,7 @@ def build_report() -> dict:
         "mod_files_sha256": mod_hashes,
         "dae_audit": dae_info,
         "mechanical_mesh_summary": {
+            "source_live_modifiers_count": mesh_rep["source_live_modifiers_count"],
             "mesh_count": mesh_rep["topology_and_uv"]["mesh_count"],
             "flexbody_count": mesh_rep["topology_and_uv"]["flexbody_count"],
             "animated_prop_count": mesh_rep["topology_and_uv"]["animated_prop_count"],
@@ -359,6 +378,8 @@ def build_report() -> dict:
 
 
 def audit(stage: bool = False, parent: dict | None = None) -> dict[str, str]:
+    """Validate saved Phase 08 mechanical report & assets (`stage` kept for evidence.py hook signature)."""
+    _ = stage
     saved = load_json("tests/validation/mechanical.json")
     recomputed = build_report()
     assert saved == recomputed, "Saved tests/validation/mechanical.json differs from live recomputation"

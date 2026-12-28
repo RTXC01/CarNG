@@ -2,11 +2,11 @@
   "phase": "08_mechanical_geometry",
   "status": "PHASE_08_MECHANICAL_GEOMETRY_COMPLETE_READY_FOR_PHASE_09_INTERIOR",
   "inputs": {
-    "engineering/mechanical/mechanical_spec.json": "fc91c0864dfff4b0e58370d85f6f9a36948df7b97edb922fabd0290cdf9ef690",
-    "scripts/blender/mechanical.py": "7f1a4dbd023670b2a68477b02f71fc132f1b48441d327bdd60847589ea640710",
-    "scripts/automation/generate_mechanical_mod.py": "f78f848f9c18380332dc18f41bedcb4cfe4ae0e77f57a12c306b9a4e36621991",
-    "scripts/automation/mechanical_audit.py": "f98aca3252ae74c90464c1b4516936f0b061d50b30906203a9854507decd72f8",
-    "tests/validation/mechanical_mesh.json": "398536926d49999c06d4d70fc5900610df4f1d213b8deb733bff0d51cfea9498"
+    "engineering/mechanical/mechanical_spec.json": "a422eeddfb1aa64cd8a726c298ed440e35929e569d5a37556bbbf16abd6db7c3",
+    "scripts/blender/mechanical.py": "bee881d42045d30c36a4c50fed3e8c212c493e3967689d5f43be598a8e64b07e",
+    "scripts/automation/generate_mechanical_mod.py": "bb9f17c2e86279660e3dd6bcda81ec9f1be1c9d85c007b443c6cd7527aced5f8",
+    "scripts/automation/mechanical_audit.py": "869bc92165ce63bb6cd6e579931d638e22d4a5e04950c0e9a9ae961d48a54698",
+    "tests/validation/mechanical_mesh.json": "4dfe8af9b1f1a81537a5e990bd80ffb725f4072351c50e321621c360b30835c0"
   },
   "frozen_parents": {
     "vehicle_spec": {
@@ -49,11 +49,11 @@
   "blender_assets": {
     "source_blend": {
       "path": "blender/master/STRATOS_MECHANICAL_SOURCE.blend",
-      "sha256": "7ed12f328692ab43bc09d725b87937c27a7792a3d5f303afdae2551cd863316c"
+      "sha256": "a3eea17f15c31b04f1dad46a9448d0d8bc469ed57cb558056c92010b18873b8d"
     },
     "production_blend": {
       "path": "blender/production/STRATOS_MECHANICAL.blend",
-      "sha256": "08573a8dcbd8209f3a787ec4de12b5469219db11df4fe3633c678e862b888186"
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
     }
   },
   "mod_files_sha256": {
@@ -62,12 +62,12 @@
     "mod/vehicles/stratos/mechanical.materials.json": "dd593fd690bbbe1ca17a6f4e4819a06719c6ab50c5dda1331c42a00d671cc3d8",
     "mod/vehicles/stratos/mechanical_chassis.pc": "2884e6af55853e6ef0b03108ebf5b6f844e129a12fb9abf538f62a4be62ba3b4",
     "mod/vehicles/stratos/mechanical_preview.pc": "0db6ba618474b4ece2735875ad3408cc495e8f8c5f02ff80c40b7b3290eb56e0",
-    "mod/vehicles/stratos/stratos_mechanical.jbeam": "c2bdd6c6f27c9d0eeeb5c52c6b3c9fe084814a50b9a229c84b2345cacdfb3f1d"
+    "mod/vehicles/stratos/stratos_mechanical.jbeam": "53255d95f032e4789600aafbf53c01a4c1bc89ab3863a6e58ec7d0aa530c060a"
   },
   "dae_audit": {
     "dae_path": "mod/vehicles/stratos/stratos_mechanical.dae",
-    "sha256": "746fc59849a4563eee3658836d382f1e12f9cd1ab3f2fe8426a73a6ac51952a3",
-    "bytes": 6275713,
+    "sha256": "6ae2446c133e556e19ad4b2420a21114be616731cb1411a5dac09c442d4facd6",
+    "bytes": 7384928,
     "up_axis": "Z_UP",
     "node_count": 77,
     "flexbody_node_count": 70,
@@ -79,30 +79,31 @@
     "missing_materials": 0
   },
   "mechanical_mesh_summary": {
+    "source_live_modifiers_count": 10,
     "mesh_count": 77,
     "flexbody_count": 70,
     "animated_prop_count": 7,
-    "total_vertices": 45751,
-    "total_triangles": 84168,
+    "total_vertices": 53065,
+    "total_triangles": 98792,
     "total_non_manifold_edges": 0,
     "uv_out_of_bounds": 0,
-    "mean_uv_coverage_fraction": 0.5441,
+    "mean_uv_coverage_fraction": 0.5462,
     "uv_lr_max_asymmetry_pct": 0.0,
     "bounds_m": {
       "min_m": [
         -1.2216,
         -0.7146,
-        0.0029
+        -0.0016
       ],
       "max_m": [
         1.2216,
-        4.1877,
+        4.1921,
         1.8628
       ],
       "extent_m": [
         2.4432,
-        4.9023,
-        1.8599
+        4.9067,
+        1.8644
       ]
     },
     "clearances": {
@@ -115,16 +116,51 @@
       "overall_belly_min_z_m": 0.382,
       "exhaust_to_spares_mm": 31.41,
       "exhaust_to_rear_axle_mm": 442.21,
-      "caliper_FL_to_wheel_barrel_mm": 11.01,
-      "caliper_RL_to_wheel_barrel_mm": 13.55,
+      "brakes_4corner_mm": {
+        "caliper_FL_to_wheel_barrel_mm": 11.19,
+        "caliper_FL_to_rotor_pad_gap_mm": 3.0,
+        "caliper_FR_to_wheel_barrel_mm": 11.19,
+        "caliper_FR_to_rotor_pad_gap_mm": 3.0,
+        "caliper_RL_to_wheel_barrel_mm": 13.74,
+        "caliper_RL_to_rotor_pad_gap_mm": 3.0,
+        "caliper_RR_to_wheel_barrel_mm": 13.74,
+        "caliper_RR_to_rotor_pad_gap_mm": 3.0
+      },
+      "caliper_FL_to_wheel_barrel_mm": 11.19,
+      "caliper_FR_to_wheel_barrel_mm": 11.19,
+      "caliper_RL_to_wheel_barrel_mm": 13.74,
+      "caliper_RR_to_wheel_barrel_mm": 13.74,
       "caliper_FL_to_rotor_pad_gap_mm": 3.0,
       "caliper_RL_to_rotor_pad_gap_mm": 3.0,
+      "non_mating_clearances_mm": {
+        "swaybar_F_to_coolant": 84.58,
+        "swaybar_F_to_radiator": 69.56,
+        "swaybar_F_to_diff_F": 190.93,
+        "swaybar_R_to_engine_block": 449.83,
+        "swaybar_R_to_exhaust": 432.06,
+        "swaybar_R_to_spares": 106.65,
+        "upperarm_FL_to_coilover_FL": 31.86,
+        "upperarm_FR_to_coilover_FR": 31.86,
+        "upperarm_FL_to_bypass_FL": 85.74,
+        "upperarm_FR_to_bypass_FR": 85.74,
+        "firewall_to_coolant": 47.15,
+        "firewall_to_charge": 26.1,
+        "firewall_to_fuelcell": 15.6,
+        "fan_L_to_radiator": 3.46,
+        "fan_R_to_radiator": 3.46,
+        "headers_to_frame": 29.06
+      },
       "exterior_envelope_clearances_mm": {
-        "supercharger_to_roof_mm": 415.39,
+        "supercharger_to_roof_mm": 415.8,
+        "charge_circuit_to_roof_mm": 113.66,
+        "charge_circuit_to_backlight_mm": 126.86,
+        "underside_skids_to_skidplate_F_mm": 24.59,
         "radiator_to_hood_mm": 36.84,
-        "fuelcell_to_hood_mm": 220.04,
+        "fuelcell_to_hood_mm": 220.31,
         "front_tower_brace_to_hood_mm": 141.94
-      }
+      },
+      "non_mating_overlaps": [],
+      "non_mating_overlap_count": 0
     }
   },
   "beamng_live": {
@@ -167,8 +203,8 @@
     },
     "mechanical_preview": {
       "config": "mechanical_preview",
-      "load_time_ms": 5.26,
-      "ge_load_time_s": 0.235,
+      "load_time_ms": 5.54,
+      "ge_load_time_s": 0.231,
       "jbeam_warnings": 0,
       "flexbody_errors": 0,
       "prop_errors": 0,
@@ -220,6 +256,7 @@
         "renders/mechanical/ingame_mech_chassis_front3q.png",
         "renders/mechanical/ingame_mech_engine_pulleys.png",
         "renders/mechanical/ingame_mech_cooling_fans.png",
+        "renders/mechanical/ingame_mech_driveline_tunnel.png",
         "renders/mechanical/ingame_mech_underside_rear.png",
         "renders/mechanical/ingame_mech_clothed_preview.png"
       ]
