@@ -1,6 +1,6 @@
 # Stratos Prerunner
 
-Phase 09 is complete. Select `interior_preview` in BeamNG.drive for the full two-seat Stratos or `interior_cutaway` to inspect the cockpit. [Verification and images](docs/INTERIOR.md) ? [Roadmap](ROADMAP.md) ? [Known issues](docs/KNOWN_ISSUES.md)
+Phase 09 is complete. Select `interior_preview` in BeamNG.drive for the full two-seat Stratos or `interior_cutaway` to inspect the cockpit. [Verification and images](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
 
 ## Reproduce the cockpit
 

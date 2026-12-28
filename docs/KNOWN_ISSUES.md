@@ -1,8 +1,8 @@
-# Open issues ? Phase 10 body physics
+# Open issues · Phase 10 body physics
 
 > **Scope note (BeamNG.drive mod).** All transfer-case real-world manufacturing and micro-FEA items recorded in historical Phase 03 studies (`COVER_RIBS`, `END_CLAMP`, `RETURN`, `COLLAR`, `FLANGE`, `SADDLE`, `BOND`, `HOUSING`, `SUPPORT`, `IDLER`, `TRANSFER` — including 3D solid rib-junction FEA, residual adhesive peel, `±2–5 µm` flatness/waviness, bearing raceway tilt, washer/oil-feed wear, casting draft/fillets, torque release, and ISO bearing-life ratings) are **explicitly closed as out of scope** for the BeamNG.drive vehicle mod per [AGENTS.md](../AGENTS.md) and [ROADMAP.md](../ROADMAP.md). The transfer case is frozen at `59.220 kg` in the reconciled vehicle mass ledger.
 
-## Open vehicle issues (Phases 10?19)
+## Open vehicle issues (Phases 10–19)
 
 1. **Cabin follow-up.** Phase 09 [evidence](INTERIOR.md) covers static packaging, loaded controls and mirror visibility. The rear cage and spares restrict the center mirror (7/15 rearward rays clear). Retain wing coverage when moving the mirror housings, inserts and door cards to deformable doors. Check steering-shaft opening trim, daytime glare on the wheel, harness presentation under deformation and final texture density. The Stratos splash and route card are static until Phase 12.
 2. **Deformable body physics, breakable glazing & aero calibration (Phase 10).** Phase 07/08 bind `stratos_exterior.dae` visually to `stratos_frame` via `stratos_exterior_shell.jbeam` while keeping `stratos_ballast_body` (`485 kg`) for curb mass fidelity. Phase 10 will replace `stratos_ballast_body` with live deformable panel nodes, collision/aero triangles, detachable doors/hood/fenders/bumpers, breakable glazing, and clean up the minor Phase 07 exterior polish items (headlamp bucket lower-left backing lip, front eyebrow-tip/fascia corner seam, and stale `"64"` description count in `info_exterior_preview.json`).
