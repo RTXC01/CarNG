@@ -1,0 +1,11 @@
+{
+  "Configuration": "Phase 09 Interior & Mechanical Cutaway Inspection",
+  "Description": "Unobstructed cockpit and mechanical inspection configuration for the 2026 Stratos Prerunner: pairs the Phase 09 open cockpit (23 interior flexbodies + 7 animated controls) directly with the Phase 08 naked tubular spaceframe and rear-mid 6.2L SC V8 drivetrain.",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 210000,
+  "defaultPaintName1": "Stratos Orange"
+}

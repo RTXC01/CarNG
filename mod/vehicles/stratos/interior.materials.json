@@ -1,0 +1,409 @@
+{
+  "stratos_int_alcantara_dark": {
+    "name": "stratos_int_alcantara_dark",
+    "mapTo": "stratos_int_alcantara_dark",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2029,
+          0.2091,
+          0.2266,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.88
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_alcantara_perf": {
+    "name": "stratos_int_alcantara_perf",
+    "mapTo": "stratos_int_alcantara_perf",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2671,
+          0.2762,
+          0.2934,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.84
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_carbon_matte": {
+    "name": "stratos_int_carbon_matte",
+    "mapTo": "stratos_int_carbon_matte",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2321,
+          0.2427,
+          0.2624,
+          1.0
+        ],
+        "metallicFactor": 0.22,
+        "roughnessFactor": 0.34,
+        "clearCoatFactor": 0.35,
+        "clearCoatRoughnessFactor": 0.22
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_soft_polymer": {
+    "name": "stratos_int_soft_polymer",
+    "mapTo": "stratos_int_soft_polymer",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2828,
+          0.2934,
+          0.3094,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.62
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_billet_gunmetal": {
+    "name": "stratos_int_billet_gunmetal",
+    "mapTo": "stratos_int_billet_gunmetal",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4845,
+          0.5064,
+          0.5371,
+          1.0
+        ],
+        "metallicFactor": 0.86,
+        "roughnessFactor": 0.26
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_billet_silver": {
+    "name": "stratos_int_billet_silver",
+    "mapTo": "stratos_int_billet_silver",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8434,
+          0.8597,
+          0.8808,
+          1.0
+        ],
+        "metallicFactor": 0.94,
+        "roughnessFactor": 0.2
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_anodized_orange": {
+    "name": "stratos_int_anodized_orange",
+    "mapTo": "stratos_int_anodized_orange",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9261,
+          0.4236,
+          0.1284,
+          1.0
+        ],
+        "metallicFactor": 0.72,
+        "roughnessFactor": 0.22,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.1
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_harness_red": {
+    "name": "stratos_int_harness_red",
+    "mapTo": "stratos_int_harness_red",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8095,
+          0.1828,
+          0.1601,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.78
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_stitch_orange": {
+    "name": "stratos_int_stitch_orange",
+    "mapTo": "stratos_int_stitch_orange",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9547,
+          0.5271,
+          0.1517,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.65
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_cage_foam": {
+    "name": "stratos_int_cage_foam",
+    "mapTo": "stratos_int_cage_foam",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2348,
+          0.2401,
+          0.2528,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.92
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_floor_grip": {
+    "name": "stratos_int_floor_grip",
+    "mapTo": "stratos_int_floor_grip",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3656,
+          0.3811,
+          0.403,
+          1.0
+        ],
+        "metallicFactor": 0.58,
+        "roughnessFactor": 0.52
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_fire_red": {
+    "name": "stratos_int_fire_red",
+    "mapTo": "stratos_int_fire_red",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8543,
+          0.168,
+          0.1428,
+          1.0
+        ],
+        "metallicFactor": 0.45,
+        "roughnessFactor": 0.18,
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.08
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_screen_cluster": {
+    "name": "stratos_int_screen_cluster",
+    "mapTo": "stratos_int_screen_cluster",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1897,
+          0.41,
+          0.4845,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.1,
+        "emissiveFactor": [
+          0.18,
+          0.72,
+          0.95
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_screen_gps": {
+    "name": "stratos_int_screen_gps",
+    "mapTo": "stratos_int_screen_gps",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4366,
+          0.3811,
+          0.2209,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.12,
+        "emissiveFactor": [
+          0.85,
+          0.55,
+          0.14
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_dial_face": {
+    "name": "stratos_int_dial_face",
+    "mapTo": "stratos_int_dial_face",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1897,
+          0.206,
+          0.2266,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.16,
+        "emissiveFactor": [
+          0.06,
+          0.08,
+          0.1
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_graphics": {
+    "name": "stratos_int_graphics",
+    "mapTo": "stratos_int_graphics",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.36,
+        "emissiveFactor": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "baseColorMap": "/vehicles/stratos/stratos_instruments.png",
+        "emissiveMap": "/vehicles/stratos/stratos_instruments.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_clear_glass": {
+    "name": "stratos_int_clear_glass",
+    "mapTo": "stratos_int_clear_glass",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.13,
+          0.18,
+          0.21,
+          0.1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.06,
+        "opacityFactor": 0.1
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  }
+}

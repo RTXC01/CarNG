@@ -1,0 +1,11 @@
+{
+  "Configuration": "Phase 09 Complete Stratos Prerunner (Exterior + Mechanical + Interior)",
+  "Description": "Full 2026 Stratos Prerunner combining Phase 07 production exterior (67 meshes), Phase 08 production mechanicals (70 flexbodies + 7 spinning props), and Phase 09 production cockpit & interior (27 flexbodies + 7 animated cockpit control props: FIA carbon bucket seats, 5-point SFI harnesses, Alcantara/carbon dash with HVAC vents and dual telemetry displays, gated PRNDSM shifter, hydraulic rally handbrake, 2WD/4WD selector, billet pedals, analog RPM pod, and dynamic mirrors).",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 228000,
+  "defaultPaintName1": "Stratos Orange"
+}
