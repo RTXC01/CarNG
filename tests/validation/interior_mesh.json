@@ -1,0 +1,876 @@
+{
+  "phase": "09_interior_mesh",
+  "blender_version": "5.3.1",
+  "source_blend": "blender/master/STRATOS_INTERIOR_SOURCE.blend",
+  "source_live_modifiers_count": 11,
+  "production_blend": "blender/production/STRATOS_INTERIOR.blend",
+  "bounds_m": {
+    "min_m": [
+      -1.1486,
+      0.3756,
+      0.659
+    ],
+    "max_m": [
+      1.1524,
+      1.929,
+      1.8783
+    ],
+    "extent_m": [
+      2.301,
+      1.5534,
+      1.2193
+    ]
+  },
+  "topology_and_uv": {
+    "mesh_count": 34,
+    "animated_prop_count": 7,
+    "flexbody_count": 27,
+    "total_vertices": 22653,
+    "total_triangles": 43768,
+    "total_non_manifold_edges": 0,
+    "uv_out_of_bounds": 0,
+    "mean_uv_coverage_fraction": 0.6258,
+    "uv_lr_max_asymmetry_pct": 0.61,
+    "uv_lr_asymmetry_pct": {
+      "stratos_int_seat_L": 0.0,
+      "stratos_int_harness_L": 0.0,
+      "stratos_int_floor_L": 0.51,
+      "stratos_int_doorcard_L": 0.0,
+      "stratos_int_sunvisor_L": 0.0,
+      "stratos_int_mirror_glass_L": 0.61
+    },
+    "meshes": {
+      "stratos_int_seat_L": {
+        "collection": "01_Seats_And_Restraints",
+        "is_animated_prop": false,
+        "vertices": 3630,
+        "triangles": 7100,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.9188,
+        "uv_area": 0.4326,
+        "texel_density_px_per_m_at_2k": 680.5,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_alcantara_perf",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_stitch_orange"
+        ],
+        "geom_sha256": "d1450db070731a2e"
+      },
+      "stratos_int_harness_L": {
+        "collection": "01_Seats_And_Restraints",
+        "is_animated_prop": false,
+        "vertices": 251,
+        "triangles": 432,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3893,
+        "uv_area": 0.3614,
+        "texel_density_px_per_m_at_2k": 1973.3,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_harness_red",
+          "stratos_int_stitch_orange"
+        ],
+        "geom_sha256": "0becff15236ed977"
+      },
+      "stratos_int_seat_R": {
+        "collection": "01_Seats_And_Restraints",
+        "is_animated_prop": false,
+        "vertices": 3630,
+        "triangles": 7100,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.9188,
+        "uv_area": 0.4326,
+        "texel_density_px_per_m_at_2k": 680.5,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_alcantara_perf",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_stitch_orange"
+        ],
+        "geom_sha256": "17d90b857fd3e5d3"
+      },
+      "stratos_int_harness_R": {
+        "collection": "01_Seats_And_Restraints",
+        "is_animated_prop": false,
+        "vertices": 251,
+        "triangles": 432,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3893,
+        "uv_area": 0.3614,
+        "texel_density_px_per_m_at_2k": 1973.3,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_harness_red",
+          "stratos_int_stitch_orange"
+        ],
+        "geom_sha256": "fa3c60747e5d2809"
+      },
+      "stratos_int_harness_bar": {
+        "collection": "01_Seats_And_Restraints",
+        "is_animated_prop": false,
+        "vertices": 294,
+        "triangles": 544,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2444,
+        "uv_area": 0.6429,
+        "texel_density_px_per_m_at_2k": 3321.4,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "90e8287611e0b6e2"
+      },
+      "stratos_int_dashboard": {
+        "collection": "02_Dashboard_Vents_And_Instruments",
+        "is_animated_prop": false,
+        "vertices": 2682,
+        "triangles": 5260,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.8446,
+        "uv_area": 0.6937,
+        "texel_density_px_per_m_at_2k": 1011.4,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "2125e5ea896f115f"
+      },
+      "stratos_int_vents": {
+        "collection": "02_Dashboard_Vents_And_Instruments",
+        "is_animated_prop": false,
+        "vertices": 1144,
+        "triangles": 2140,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3345,
+        "uv_area": 0.2817,
+        "texel_density_px_per_m_at_2k": 1879.4,
+        "materials": [
+          "stratos_int_soft_polymer",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "0bcac3458c306e55"
+      },
+      "stratos_int_dash_displays": {
+        "collection": "02_Dashboard_Vents_And_Instruments",
+        "is_animated_prop": false,
+        "vertices": 96,
+        "triangles": 144,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.373,
+        "uv_area": 1.4153,
+        "texel_density_px_per_m_at_2k": 3989.3,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_anodized_orange",
+          "stratos_int_screen_cluster",
+          "stratos_int_screen_gps",
+          "stratos_int_graphics"
+        ],
+        "geom_sha256": "23c2e1be173bbb33"
+      },
+      "stratos_int_gauge_pod": {
+        "collection": "02_Dashboard_Vents_And_Instruments",
+        "is_animated_prop": false,
+        "vertices": 410,
+        "triangles": 748,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.047,
+        "uv_area": 0.4769,
+        "texel_density_px_per_m_at_2k": 6522.3,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_dial_face",
+          "stratos_int_graphics"
+        ],
+        "geom_sha256": "44c792a0ce654465"
+      },
+      "stratos_int_grab_handle_R": {
+        "collection": "02_Dashboard_Vents_And_Instruments",
+        "is_animated_prop": false,
+        "vertices": 512,
+        "triangles": 1004,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0694,
+        "uv_area": 0.4532,
+        "texel_density_px_per_m_at_2k": 5234.3,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "7dcf097fdf87c47d"
+      },
+      "stratos_int_steering_column": {
+        "collection": "02_Dashboard_Vents_And_Instruments",
+        "is_animated_prop": false,
+        "vertices": 628,
+        "triangles": 1220,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2273,
+        "uv_area": 0.4963,
+        "texel_density_px_per_m_at_2k": 3026.3,
+        "materials": [
+          "stratos_int_soft_polymer",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "13de58a20399348d"
+      },
+      "stratos_int_console": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 1554,
+        "triangles": 3012,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.8452,
+        "uv_area": 0.6072,
+        "texel_density_px_per_m_at_2k": 1174.8,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_carbon_matte",
+          "stratos_int_soft_polymer",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_stitch_orange"
+        ],
+        "geom_sha256": "e89f60fc2c440e7d"
+      },
+      "stratos_int_floor_L": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 64,
+        "triangles": 96,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.9825,
+        "uv_area": 0.6611,
+        "texel_density_px_per_m_at_2k": 1182.7,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_floor_grip"
+        ],
+        "geom_sha256": "5f42ad8bdccdaebc"
+      },
+      "stratos_int_floor_R": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 56,
+        "triangles": 84,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.9792,
+        "uv_area": 0.6577,
+        "texel_density_px_per_m_at_2k": 1180.6,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_floor_grip"
+        ],
+        "geom_sha256": "4f7de34a64f0027a"
+      },
+      "stratos_int_front_bulkhead": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 80,
+        "triangles": 120,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.1993,
+        "uv_area": 0.713,
+        "texel_density_px_per_m_at_2k": 1166.1,
+        "materials": [
+          "stratos_int_carbon_matte",
+          "stratos_int_soft_polymer",
+          "stratos_int_floor_grip"
+        ],
+        "geom_sha256": "dd1cfe0eeea62935"
+      },
+      "stratos_int_pedal_box": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 138,
+        "triangles": 252,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1624,
+        "uv_area": 0.8343,
+        "texel_density_px_per_m_at_2k": 4641.5,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "d0ececb55f97efe4"
+      },
+      "stratos_int_doorcard_L": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 814,
+        "triangles": 1592,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.6945,
+        "uv_area": 0.6705,
+        "texel_density_px_per_m_at_2k": 1288.3,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "895b8336f0fd7b84"
+      },
+      "stratos_int_doorcard_R": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 814,
+        "triangles": 1592,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.6945,
+        "uv_area": 0.6705,
+        "texel_density_px_per_m_at_2k": 1288.3,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "2cc9c1aa76bbb43a"
+      },
+      "stratos_int_rear_bulkhead_trim": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 32,
+        "triangles": 48,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.6992,
+        "uv_area": 0.6161,
+        "texel_density_px_per_m_at_2k": 978.4,
+        "materials": [
+          "stratos_int_alcantara_perf",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal"
+        ],
+        "geom_sha256": "858ae76a1d6c16d3"
+      },
+      "stratos_int_headliner_trim": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 40,
+        "triangles": 60,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1118,
+        "uv_area": 0.7505,
+        "texel_density_px_per_m_at_2k": 1682.6,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_carbon_matte",
+          "stratos_int_screen_cluster"
+        ],
+        "geom_sha256": "788885360b11660f"
+      },
+      "stratos_int_cage_padding": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 896,
+        "triangles": 1792,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1245,
+        "uv_area": 0.4447,
+        "texel_density_px_per_m_at_2k": 1287.9,
+        "materials": [
+          "stratos_int_anodized_orange",
+          "stratos_int_cage_foam"
+        ],
+        "geom_sha256": "31abc52646b208c4"
+      },
+      "stratos_int_sunvisor_L": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 26,
+        "triangles": 44,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.059,
+        "uv_area": 0.9183,
+        "texel_density_px_per_m_at_2k": 8078.4,
+        "materials": [
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal"
+        ],
+        "geom_sha256": "b930f1054ed6e42e"
+      },
+      "stratos_int_sunvisor_R": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 26,
+        "triangles": 44,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.059,
+        "uv_area": 0.9183,
+        "texel_density_px_per_m_at_2k": 8078.4,
+        "materials": [
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal"
+        ],
+        "geom_sha256": "5e55ed6b3250b62d"
+      },
+      "stratos_int_fire_extinguisher": {
+        "collection": "03_Console_Floor_And_Cabin_Trim",
+        "is_animated_prop": false,
+        "vertices": 264,
+        "triangles": 508,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1718,
+        "uv_area": 0.5906,
+        "texel_density_px_per_m_at_2k": 3797.4,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange",
+          "stratos_int_fire_red"
+        ],
+        "geom_sha256": "a116b388844e886f"
+      },
+      "stratos_int_rearview_mirror": {
+        "collection": "04_Mirrors",
+        "is_animated_prop": false,
+        "vertices": 284,
+        "triangles": 552,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0789,
+        "uv_area": 0.7383,
+        "texel_density_px_per_m_at_2k": 6266.0,
+        "materials": [
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "mirror_F"
+        ],
+        "geom_sha256": "6f6e64393bc89ff2"
+      },
+      "stratos_int_mirror_glass_L": {
+        "collection": "04_Mirrors",
+        "is_animated_prop": false,
+        "vertices": 24,
+        "triangles": 40,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0758,
+        "uv_area": 0.6588,
+        "texel_density_px_per_m_at_2k": 6036.3,
+        "materials": [
+          "stratos_int_soft_polymer",
+          "mirror_CX"
+        ],
+        "geom_sha256": "e1bf7a6fd10d20ea"
+      },
+      "stratos_int_mirror_glass_R": {
+        "collection": "04_Mirrors",
+        "is_animated_prop": false,
+        "vertices": 24,
+        "triangles": 40,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0754,
+        "uv_area": 0.6548,
+        "texel_density_px_per_m_at_2k": 6036.3,
+        "materials": [
+          "stratos_int_soft_polymer",
+          "mirror_CX"
+        ],
+        "geom_sha256": "d914a46fadf6df96"
+      },
+      "stratos_int_steering_wheel": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 2872,
+        "triangles": 5648,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2163,
+        "uv_area": 0.3647,
+        "texel_density_px_per_m_at_2k": 2659.5,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_alcantara_perf",
+          "stratos_int_carbon_matte",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "8f9f69cf792ecba0"
+      },
+      "stratos_int_pedal_throttle": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 74,
+        "triangles": 120,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0472,
+        "uv_area": 0.7672,
+        "texel_density_px_per_m_at_2k": 8256.7,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "62ec3f02cf6bd695"
+      },
+      "stratos_int_pedal_brake": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 66,
+        "triangles": 108,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0634,
+        "uv_area": 0.7089,
+        "texel_density_px_per_m_at_2k": 6847.8,
+        "materials": [
+          "stratos_int_soft_polymer",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver"
+        ],
+        "geom_sha256": "21ff62cc106da294"
+      },
+      "stratos_int_shifter_lever": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 498,
+        "triangles": 972,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0349,
+        "uv_area": 0.6697,
+        "texel_density_px_per_m_at_2k": 8972.7,
+        "materials": [
+          "stratos_int_alcantara_dark",
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "22a4c70574b10108"
+      },
+      "stratos_int_handbrake_lever": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 325,
+        "triangles": 636,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0388,
+        "uv_area": 0.8058,
+        "texel_density_px_per_m_at_2k": 9335.0,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "9622041d243b1bdf"
+      },
+      "stratos_int_tcase_lever": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 120,
+        "triangles": 224,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0187,
+        "uv_area": 0.7162,
+        "texel_density_px_per_m_at_2k": 12667.5,
+        "materials": [
+          "stratos_int_billet_gunmetal",
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "e884c531116fee8d"
+      },
+      "stratos_int_tach_needle": {
+        "collection": "05_Animated_Controls",
+        "is_animated_prop": true,
+        "vertices": 34,
+        "triangles": 60,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.001,
+        "uv_area": 0.5082,
+        "texel_density_px_per_m_at_2k": 47016.9,
+        "materials": [
+          "stratos_int_billet_silver",
+          "stratos_int_anodized_orange"
+        ],
+        "geom_sha256": "d8d0c44eebb66b3f"
+      }
+    }
+  },
+  "ergonomics_and_clearances": {
+    "helmet_clearances": {
+      "L": {
+        "helmet_to_roof_mm": 133.21,
+        "helmet_to_cage_mm": 78.93,
+        "helmet_to_cage_padding_mm": 65.16,
+        "helmet_to_headrest_mm": 12.3,
+        "helmet_to_side_glass_mm": 142.79,
+        "helmet_to_headliner_mm": 178.35,
+        "helmet_to_sunvisor_mm": 395.05,
+        "helmet_overlap_count": 0
+      },
+      "R": {
+        "helmet_to_roof_mm": 133.21,
+        "helmet_to_cage_mm": 78.93,
+        "helmet_to_cage_padding_mm": 65.16,
+        "helmet_to_headrest_mm": 12.3,
+        "helmet_to_side_glass_mm": 142.69,
+        "helmet_to_headliner_mm": 178.35,
+        "helmet_to_sunvisor_mm": 395.05,
+        "helmet_overlap_count": 0
+      }
+    },
+    "knee_clearances": {
+      "L": {
+        "knee_pos_m": [
+          0.481,
+          1.1016,
+          1.0686
+        ],
+        "min_knee_gap_mm": 75.61,
+        "limiter": "stratos_int_dashboard"
+      },
+      "R": {
+        "knee_pos_m": [
+          -0.481,
+          1.1016,
+          1.0686
+        ],
+        "min_knee_gap_mm": 75.61,
+        "limiter": "stratos_int_dashboard"
+      }
+    },
+    "eyeline": {
+      "driver_eye_m": [
+        0.455,
+        1.555,
+        1.636
+      ],
+      "horizontal_blocker": null,
+      "first_downward_blocker": "stratos_hood_extractor",
+      "first_downward_deg": 6.5,
+      "ground_intercept_from_front_axle_m": 12.8,
+      "first_upward_blocker": "stratos_int_headliner_trim",
+      "first_upward_clear_deg": 14.3
+    },
+    "mirrors": {
+      "left_wing_mirror": {
+        "clear_sightline": true,
+        "first_hit_mesh": "stratos_int_mirror_glass_L",
+        "distance_m": 0.885,
+        "azimuth_deg": 46.5,
+        "elevation_deg": -12.8
+      },
+      "right_wing_mirror": {
+        "clear_sightline": true,
+        "first_hit_mesh": "stratos_int_mirror_glass_R",
+        "distance_m": 1.658,
+        "azimuth_deg": -68.9,
+        "elevation_deg": -6.8
+      },
+      "interior_rearview_mirror": {
+        "clear_sightline": true,
+        "first_hit_mesh": "stratos_int_rearview_mirror",
+        "distance_m": 0.743,
+        "azimuth_deg": -38.1,
+        "elevation_deg": 6.9
+      },
+      "interior_rearview_rear_channel": {
+        "rear_rays_clear_to_5m": 7,
+        "rear_rays_total": 15,
+        "rear_clear_fraction": 0.467,
+        "note": "Paired upright spares and rear cage cross-brace partially frame the center backlight; only direct optical lanes are tested."
+      }
+    },
+    "non_mating_clearances_mm": {
+      "seat_L_to_console": 59.94,
+      "seat_R_to_console": 64.25,
+      "seat_L_to_doorcard_L": 27.15,
+      "seat_R_to_doorcard_R": 27.25,
+      "seat_L_to_firewall": 73.97,
+      "seat_R_to_firewall": 73.97,
+      "seat_L_to_rear_bulkhead": 74.69,
+      "seat_R_to_rear_bulkhead": 74.69,
+      "console_to_mech_tunnel": 12.0,
+      "floor_L_to_coolant": 126.15,
+      "floor_R_to_coolant": 126.15,
+      "floor_L_to_mech_tunnel": 5.0,
+      "floor_R_to_mech_tunnel": 5.0,
+      "dashboard_to_windshield": 32.24,
+      "dashboard_to_fuelcell": 21.06,
+      "dashboard_to_door_L": 100.45,
+      "dashboard_to_door_R": 100.69,
+      "doorcard_L_to_door_L": 16.47,
+      "doorcard_R_to_door_R": 16.47,
+      "rear_bulkhead_to_firewall": 10.0,
+      "cage_padding_to_frame": 6.09,
+      "pedal_box_to_rack": 130.59,
+      "steering_column_to_rack": 1.23,
+      "front_bulkhead_to_tunnel": 7.5,
+      "front_bulkhead_to_fuelcell": 16.87,
+      "front_bulkhead_to_rack": 6.78,
+      "fire_extinguisher_to_seat_R": 113.15
+    },
+    "non_mating_overlaps": [],
+    "non_mating_overlap_count": 0,
+    "animation_sweeps": {
+      "stratos_int_steering_wheel": {
+        "poses_tested": 24,
+        "angles_deg": [
+          -180,
+          -165,
+          -150,
+          -135,
+          -120,
+          -105,
+          -90,
+          -75,
+          -60,
+          -45,
+          -30,
+          -15,
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165
+        ],
+        "min_clearance_mm": 81.66,
+        "worst_angle_deg": 0,
+        "closest_mesh": "stratos_int_gauge_pod"
+      },
+      "stratos_int_pedal_throttle": {
+        "poses_tested": 4,
+        "angles_deg": [
+          0,
+          -6,
+          -12,
+          -18
+        ],
+        "min_clearance_mm": 12.25,
+        "worst_angle_deg": -18,
+        "closest_mesh": "stratos_int_steering_column"
+      },
+      "stratos_int_pedal_brake": {
+        "poses_tested": 4,
+        "angles_deg": [
+          0,
+          -5,
+          -10,
+          -15
+        ],
+        "min_clearance_mm": 35.0,
+        "worst_angle_deg": -15,
+        "closest_mesh": "stratos_int_floor_L"
+      },
+      "stratos_int_shifter_lever": {
+        "poses_tested": 6,
+        "angles_deg": [
+          14,
+          8.4,
+          2.8,
+          -2.8,
+          -8.4,
+          -14
+        ],
+        "min_clearance_mm": 94.33,
+        "worst_angle_deg": -8.4,
+        "closest_mesh": "stratos_int_handbrake_lever"
+      },
+      "stratos_int_handbrake_lever": {
+        "poses_tested": 4,
+        "angles_deg": [
+          0,
+          -9,
+          -18,
+          -26
+        ],
+        "min_clearance_mm": 98.69,
+        "worst_angle_deg": 0,
+        "closest_mesh": "stratos_int_shifter_lever"
+      },
+      "stratos_int_tcase_lever": {
+        "poses_tested": 4,
+        "angles_deg": [
+          8.4,
+          0.0,
+          -7.8,
+          -15.6
+        ],
+        "min_clearance_mm": 151.71,
+        "worst_angle_deg": 8.4,
+        "closest_mesh": "stratos_int_shifter_lever"
+      },
+      "stratos_int_tach_needle": {
+        "poses_tested": 5,
+        "angles_deg": [
+          0,
+          -60,
+          -120,
+          -180,
+          -240
+        ],
+        "min_clearance_mm": 21.62,
+        "worst_angle_deg": 0,
+        "closest_mesh": "stratos_int_dashboard"
+      }
+    },
+    "animation_sweep_overlaps": [],
+    "animation_sweep_overlap_count": 0
+  },
+  "collada_export": {
+    "dae_path": "mod/vehicles/stratos/stratos_interior.dae",
+    "mesh_count": 34,
+    "animated_prop_nodes": [
+      "stratos_int_handbrake_lever",
+      "stratos_int_pedal_brake",
+      "stratos_int_pedal_throttle",
+      "stratos_int_shifter_lever",
+      "stratos_int_steering_wheel",
+      "stratos_int_tach_needle",
+      "stratos_int_tcase_lever"
+    ],
+    "total_vertices": 22653,
+    "total_triangles": 43768,
+    "dae_bytes": 3825714,
+    "dae_sha256": "1b6f81dfef2060bd145b5acecc57c02bf053358cd81670ba0af8c78babb7074e",
+    "smooth_corner_normals": true
+  },
+  "renders": [
+    "cockpit_3q_driver.png",
+    "cockpit_3q_passenger.png",
+    "driver_pov_eyeline.png",
+    "cockpit_top_cutaway.png",
+    "cockpit_side_section.png",
+    "detail_seats_harnesses.png",
+    "detail_dash_steering_vents.png",
+    "detail_console_shifter_pedals.png",
+    "detail_mirrors_headliner.png",
+    "raking_interior_clothed.png"
+  ]
+}

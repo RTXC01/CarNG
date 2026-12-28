@@ -1,7 +1,21 @@
 # Stratos Prerunner
-Phase 08 complete (Mechanical geometry) • original modular BeamNG.drive 0.41 driveable vehicle mod (`449` live nodes, `2,820` beams, `2` roll-only `torsionbars`, `17` connected powertrain devices, `137` live flexbodies + `7` animated spinning powertrain/cooling props across `stratos_mechanical.dae` + `stratos_exterior.dae`, `44` PBR v1.5 materials), live Gridmap V2 verified rear-mid `6.2 L` Roots SC V8 (`855.8 hp` / `1,052 Nm`, `0–100 km/h` `4.36 s`, `244.5 km/h` peak, selectable `2WD/4WD`) featuring Phase 08 production mechanicals (`77` watertight smooth-normal meshes, `98,792` tris, `0` non-manifold, `54.62%` Smart-UV coverage / `0.0%` L/R asymmetry, `0` non-mating overlaps across 22 BVH pairs, spinning pulleys/fans/front prop shaft/vented rotors + fixed 6-piston calipers, 5-tube bypasses, 16-bolt transfer case, 4-into-1 headers & ribbed underside armor) and Phase 07 production exterior (`67` meshes, `66,584` tris) ready for Phase 09 (Interior).
 
-Open [STRATOS_MECHANICAL_SOURCE.blend](blender/master/STRATOS_MECHANICAL_SOURCE.blend), [STRATOS_MECHANICAL.blend](blender/production/STRATOS_MECHANICAL.blend), [STRATOS_EXTERIOR_SOURCE.blend](blender/master/STRATOS_EXTERIOR_SOURCE.blend), [STRATOS_EXTERIOR.blend](blender/production/STRATOS_EXTERIOR.blend), or [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend) in Blender 5.3.1. Start with [in-game Gridmap V2 clothed mechanical preview](renders/mechanical/ingame_mech_clothed_preview.png), [in-game V8 & spinning pulleys](renders/mechanical/ingame_mech_engine_pulleys.png), [in-game dual spinning electric fans](renders/mechanical/ingame_mech_cooling_fans.png), [in-game rear axle & exhaust](renders/mechanical/ingame_mech_underside_rear.png), [clothed raking cutaway](renders/mechanical/raking_mechanical_clothed.png), [front suspension & 6-piston brakes](renders/mechanical/detail_front_susp_brakes.png), [16-bolt transfer case & gearbox](renders/mechanical/detail_transfer_gearbox.png), or [underside armor orthographic](renders/mechanical/underside_ortho.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
+Phase 09 is complete. Select `interior_preview` in BeamNG.drive for the full two-seat Stratos or `interior_cutaway` to inspect the cockpit. [Verification and images](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+
+## Reproduce the cockpit
+
+Use Blender 5.3.1 and Python with Pillow on Windows. The registered Blender MCP add-on was offline and its CLI could not resolve `blender`, so these runs used the installed launcher. Use `--stage` after the builder's `--` to inspect isolated Blender output first. Preserve any hand edits before overwriting generated files. The deployed destination is restricted to the Stratos unpacked user mod.
+
+```powershell
+py scripts/automation/interior_graphics.py
+blender-launcher.exe -b --factory-startup -t 5 --python-exit-code 1 -P "$PWD/scripts/blender/interior.py" -- --render
+Get-Content builds/interior/run.log
+blender-launcher.exe -b --factory-startup -t 2 --python-exit-code 1 -P "$PWD/scripts/blender/check_interior.py"
+py scripts/automation/interior_overlay.py
+py scripts/automation/generate_interior_mod.py --deploy
+```
+
+For an existing checkout, run `py scripts/automation/interior_audit.py`, `py -m unittest tests/test_interior.py` and `py scripts/automation/evidence.py`. After changes, repeat the [live checks](docs/INTERIOR.md), refresh the captures and `interior_live.json`, then run `py scripts/automation/interior_audit.py --write` and update the evidence manifest. The audit never launches the simulator.
 
 ## Phase 08 Exit · Production Mechanical Geometry (Blender 5.3.1 + BeamNG.drive 0.41)
 

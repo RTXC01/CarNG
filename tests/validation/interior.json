@@ -1,0 +1,1831 @@
+{
+  "phase": "09_interior",
+  "status": "PHASE_09_INTERIOR_COMPLETE_READY_FOR_PHASE_10_BODY_PHYSICS",
+  "inputs": {
+    "engineering/interior/interior_spec.json": "7b84079070a313ea19971e19ba8b1608abedea63777df457fe16e6c46e174e46",
+    "scripts/automation/interior_graphics.py": "433d018546d157d290088e3bfb4b63bd1ad5440864ca0e3a837fd303a28edb37",
+    "scripts/blender/interior.py": "d0f880d14bf56f2f5ad15deaa2a487c0f7e7fb282d68b2588c7972bae1088401",
+    "scripts/automation/generate_interior_mod.py": "d04e6efe8e85d705048212e587af17d5a79b90a028d7367da5e4abb6e7d6e44f",
+    "scripts/automation/interior_audit.py": "1a4709b4557143ecd132c3f796654f8e408bf172541976445e4123c52b8b30de",
+    "tests/validation/interior_mesh.json": "bd61b56d5c84312279b0be3c605b046038e463189b659c49a3ffd565eff67168"
+  },
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "packaging_freeze": {
+      "path": "engineering/chassis/packaging_freeze.json",
+      "sha256": "47763c8a46124e4a107bb749b830d574a8cfe800d096398a061c2b9219cb7461"
+    },
+    "kinematics": {
+      "path": "engineering/suspension/kinematics.json",
+      "sha256": "d92958e867bf89b34687885f8cc45128e3da6483ed091ccfe44f18bf648de7ca"
+    },
+    "rolling_chassis": {
+      "path": "engineering/chassis/rolling_chassis.json",
+      "sha256": "132e0ac530a0cd823c09bc17c168f9141c2b078d89f996dfca81ec29e9d12fa2"
+    },
+    "driveable_prototype": {
+      "path": "engineering/powertrain/driveable_prototype.json",
+      "sha256": "3f45fa1aafb896c989dc49f69febb999b418871b363a6214b1f699b9fcb1067a"
+    },
+    "exterior_spec": {
+      "path": "engineering/exterior/exterior_spec.json",
+      "sha256": "6df504b254184a2093feebe656eb75de2868bb1f610c4f689a0dd95e20bd9e31"
+    },
+    "mechanical_spec": {
+      "path": "engineering/mechanical/mechanical_spec.json",
+      "sha256": "a422eeddfb1aa64cd8a726c298ed440e35929e569d5a37556bbbf16abd6db7c3"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "exterior_blend": {
+      "path": "blender/production/STRATOS_EXTERIOR.blend",
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
+    },
+    "mechanical_blend": {
+      "path": "blender/production/STRATOS_MECHANICAL.blend",
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
+    }
+  },
+  "blender_assets": {
+    "source_blend": {
+      "path": "blender/master/STRATOS_INTERIOR_SOURCE.blend",
+      "sha256": "2e867ae64ac4266f599657d6706874f12bb0bd5be723f10b984f2abeca0c5f9c"
+    },
+    "production_blend": {
+      "path": "blender/production/STRATOS_INTERIOR.blend",
+      "sha256": "a4e48d1a6bd44605767e3705647284649423b9991dd89bc1d901eee71484504b"
+    }
+  },
+  "mod_files_sha256": {
+    "mod/vehicles/stratos/info_interior_cutaway.json": "9b408e13ca415829cab3a28c7864fd022c56f6ccb3575a4ac279f3969f724095",
+    "mod/vehicles/stratos/info_interior_preview.json": "1e6cade7bed984c88f0b190c7b9682afccd7a24dc95276f890b2fed26e4ca912",
+    "mod/vehicles/stratos/interior.materials.json": "d128d1f3f391cbf1bc9df3200450aa55469edf72a84a29808732b1257d4dfcab",
+    "mod/vehicles/stratos/interior_cutaway.pc": "d9c738f5cbf42fa7864613ac71227fd6900a0d7acbe605b8d0995fe6026f7e10",
+    "mod/vehicles/stratos/interior_preview.pc": "31535f31e3e9dc294e9893052f84d26da22203e835d8feec090062f78c53e2dc",
+    "mod/vehicles/stratos/stratos_interior.jbeam": "f08e8226bd79d5de0f3076fcd1d0d83a3813d13a2f78b56585de273d8d3e8dc8"
+  },
+  "dae_audit": {
+    "dae_path": "mod/vehicles/stratos/stratos_interior.dae",
+    "sha256": "1b6f81dfef2060bd145b5acecc57c02bf053358cd81670ba0af8c78babb7074e",
+    "bytes": 3825714,
+    "up_axis": "Z_UP",
+    "node_count": 34,
+    "valid_uv_triangles": 43768,
+    "flexbody_node_count": 27,
+    "animated_prop_node_count": 7,
+    "custom_material_count": 17,
+    "builtin_mirror_material_count": 2,
+    "combined_5dae_node_count": 227,
+    "collision_with_prior_daes": 0,
+    "missing_bindings": 0,
+    "missing_materials": 0
+  },
+  "interior_mesh_summary": {
+    "source_live_modifiers_count": 11,
+    "mesh_count": 34,
+    "flexbody_count": 27,
+    "animated_prop_count": 7,
+    "total_vertices": 22653,
+    "total_triangles": 43768,
+    "total_non_manifold_edges": 0,
+    "uv_out_of_bounds": 0,
+    "mean_uv_coverage_fraction": 0.6258,
+    "uv_lr_max_asymmetry_pct": 0.61,
+    "bounds_m": {
+      "min_m": [
+        -1.1486,
+        0.3756,
+        0.659
+      ],
+      "max_m": [
+        1.1524,
+        1.929,
+        1.8783
+      ],
+      "extent_m": [
+        2.301,
+        1.5534,
+        1.2193
+      ]
+    },
+    "ergonomics_and_clearances": {
+      "helmet_clearances": {
+        "L": {
+          "helmet_to_roof_mm": 133.21,
+          "helmet_to_cage_mm": 78.93,
+          "helmet_to_cage_padding_mm": 65.16,
+          "helmet_to_headrest_mm": 12.3,
+          "helmet_to_side_glass_mm": 142.79,
+          "helmet_to_headliner_mm": 178.35,
+          "helmet_to_sunvisor_mm": 395.05,
+          "helmet_overlap_count": 0
+        },
+        "R": {
+          "helmet_to_roof_mm": 133.21,
+          "helmet_to_cage_mm": 78.93,
+          "helmet_to_cage_padding_mm": 65.16,
+          "helmet_to_headrest_mm": 12.3,
+          "helmet_to_side_glass_mm": 142.69,
+          "helmet_to_headliner_mm": 178.35,
+          "helmet_to_sunvisor_mm": 395.05,
+          "helmet_overlap_count": 0
+        }
+      },
+      "knee_clearances": {
+        "L": {
+          "knee_pos_m": [
+            0.481,
+            1.1016,
+            1.0686
+          ],
+          "min_knee_gap_mm": 75.61,
+          "limiter": "stratos_int_dashboard"
+        },
+        "R": {
+          "knee_pos_m": [
+            -0.481,
+            1.1016,
+            1.0686
+          ],
+          "min_knee_gap_mm": 75.61,
+          "limiter": "stratos_int_dashboard"
+        }
+      },
+      "eyeline": {
+        "driver_eye_m": [
+          0.455,
+          1.555,
+          1.636
+        ],
+        "horizontal_blocker": null,
+        "first_downward_blocker": "stratos_hood_extractor",
+        "first_downward_deg": 6.5,
+        "ground_intercept_from_front_axle_m": 12.8,
+        "first_upward_blocker": "stratos_int_headliner_trim",
+        "first_upward_clear_deg": 14.3
+      },
+      "mirrors": {
+        "left_wing_mirror": {
+          "clear_sightline": true,
+          "first_hit_mesh": "stratos_int_mirror_glass_L",
+          "distance_m": 0.885,
+          "azimuth_deg": 46.5,
+          "elevation_deg": -12.8
+        },
+        "right_wing_mirror": {
+          "clear_sightline": true,
+          "first_hit_mesh": "stratos_int_mirror_glass_R",
+          "distance_m": 1.658,
+          "azimuth_deg": -68.9,
+          "elevation_deg": -6.8
+        },
+        "interior_rearview_mirror": {
+          "clear_sightline": true,
+          "first_hit_mesh": "stratos_int_rearview_mirror",
+          "distance_m": 0.743,
+          "azimuth_deg": -38.1,
+          "elevation_deg": 6.9
+        },
+        "interior_rearview_rear_channel": {
+          "rear_rays_clear_to_5m": 7,
+          "rear_rays_total": 15,
+          "rear_clear_fraction": 0.467,
+          "note": "Paired upright spares and rear cage cross-brace partially frame the center backlight; only direct optical lanes are tested."
+        }
+      },
+      "non_mating_clearances_mm": {
+        "seat_L_to_console": 59.94,
+        "seat_R_to_console": 64.25,
+        "seat_L_to_doorcard_L": 27.15,
+        "seat_R_to_doorcard_R": 27.25,
+        "seat_L_to_firewall": 73.97,
+        "seat_R_to_firewall": 73.97,
+        "seat_L_to_rear_bulkhead": 74.69,
+        "seat_R_to_rear_bulkhead": 74.69,
+        "console_to_mech_tunnel": 12.0,
+        "floor_L_to_coolant": 126.15,
+        "floor_R_to_coolant": 126.15,
+        "floor_L_to_mech_tunnel": 5.0,
+        "floor_R_to_mech_tunnel": 5.0,
+        "dashboard_to_windshield": 32.24,
+        "dashboard_to_fuelcell": 21.06,
+        "dashboard_to_door_L": 100.45,
+        "dashboard_to_door_R": 100.69,
+        "doorcard_L_to_door_L": 16.47,
+        "doorcard_R_to_door_R": 16.47,
+        "rear_bulkhead_to_firewall": 10.0,
+        "cage_padding_to_frame": 6.09,
+        "pedal_box_to_rack": 130.59,
+        "steering_column_to_rack": 1.23,
+        "front_bulkhead_to_tunnel": 7.5,
+        "front_bulkhead_to_fuelcell": 16.87,
+        "front_bulkhead_to_rack": 6.78,
+        "fire_extinguisher_to_seat_R": 113.15
+      },
+      "non_mating_overlaps": [],
+      "non_mating_overlap_count": 0,
+      "animation_sweeps": {
+        "stratos_int_steering_wheel": {
+          "poses_tested": 24,
+          "angles_deg": [
+            -180,
+            -165,
+            -150,
+            -135,
+            -120,
+            -105,
+            -90,
+            -75,
+            -60,
+            -45,
+            -30,
+            -15,
+            0,
+            15,
+            30,
+            45,
+            60,
+            75,
+            90,
+            105,
+            120,
+            135,
+            150,
+            165
+          ],
+          "min_clearance_mm": 81.66,
+          "worst_angle_deg": 0,
+          "closest_mesh": "stratos_int_gauge_pod"
+        },
+        "stratos_int_pedal_throttle": {
+          "poses_tested": 4,
+          "angles_deg": [
+            0,
+            -6,
+            -12,
+            -18
+          ],
+          "min_clearance_mm": 12.25,
+          "worst_angle_deg": -18,
+          "closest_mesh": "stratos_int_steering_column"
+        },
+        "stratos_int_pedal_brake": {
+          "poses_tested": 4,
+          "angles_deg": [
+            0,
+            -5,
+            -10,
+            -15
+          ],
+          "min_clearance_mm": 35.0,
+          "worst_angle_deg": -15,
+          "closest_mesh": "stratos_int_floor_L"
+        },
+        "stratos_int_shifter_lever": {
+          "poses_tested": 6,
+          "angles_deg": [
+            14,
+            8.4,
+            2.8,
+            -2.8,
+            -8.4,
+            -14
+          ],
+          "min_clearance_mm": 94.33,
+          "worst_angle_deg": -8.4,
+          "closest_mesh": "stratos_int_handbrake_lever"
+        },
+        "stratos_int_handbrake_lever": {
+          "poses_tested": 4,
+          "angles_deg": [
+            0,
+            -9,
+            -18,
+            -26
+          ],
+          "min_clearance_mm": 98.69,
+          "worst_angle_deg": 0,
+          "closest_mesh": "stratos_int_shifter_lever"
+        },
+        "stratos_int_tcase_lever": {
+          "poses_tested": 4,
+          "angles_deg": [
+            8.4,
+            0.0,
+            -7.8,
+            -15.6
+          ],
+          "min_clearance_mm": 151.71,
+          "worst_angle_deg": 8.4,
+          "closest_mesh": "stratos_int_shifter_lever"
+        },
+        "stratos_int_tach_needle": {
+          "poses_tested": 5,
+          "angles_deg": [
+            0,
+            -60,
+            -120,
+            -180,
+            -240
+          ],
+          "min_clearance_mm": 21.62,
+          "worst_angle_deg": 0,
+          "closest_mesh": "stratos_int_dashboard"
+        }
+      },
+      "animation_sweep_overlaps": [],
+      "animation_sweep_overlap_count": 0
+    }
+  },
+  "beamng_live": {
+    "date": "2026-12-28",
+    "simulator": "BeamNG.drive 0.41.0.0.332972 Direct3D11",
+    "method": "Native MCP. rotationDeg derived from live v.data.props and electrics, confirmed visually with independent captures.",
+    "vehicle_lua": "local a={} for _,p in pairs(v.data.props) do if p.mesh:find(\"stratos_int_\") then local val=electrics.values[p.func] or 0; a[p.func]={input=val,rotationDeg=math.deg((p.rotation.x+p.rotation.y)*(clamp(val*p.multiplier,p.min,p.max)+p.offset)),hidden=p.hidden,disabled=p.disabled,pid=p.pid} end end local n=0 for k,b in pairs(v.data.beams) do if obj:beamIsBroken(k) then n=n+1 end end return jsonEncode({gear=electrics.values.gear,channels=a,broken=n,flex=tableSize(v.data.flexbodies),props=tableSize(v.data.props),mirrors=tableSize(v.data.mirrors or {}),nodes=tableSize(v.data.nodes),beams=tableSize(v.data.beams),mass=obj:calcBeamStats().total_weight})",
+    "steering_lua": "local r={} for k,n in pairs(v.data.nodes) do if n.name then r[n.name]=obj:getNodePosition(k) end end local a=(r.fw1ll-r.fw1l):normalized();local b=(r.ref_back-r.ref):normalized();return jsonEncode({input=electrics.values.steering_input,electric=electrics.values.steering,FL_positive_left=math.deg(math.asin(a:dot(b)))})",
+    "status": {
+      "mech": {
+        "level": "/levels/gridmap_v2/main.level.json",
+        "sim": {
+          "timeScale": 1,
+          "physicsRunning": true
+        },
+        "vehicle": {
+          "damage": 0,
+          "jbeam": "stratos",
+          "configKey": "mechanical_preview",
+          "pos": {
+            "y": -251.4129486084,
+            "x": -279.05056762695,
+            "z": 100.41955566406
+          },
+          "id": 33207,
+          "speed": 0.0041828933929799
+        },
+        "camera": {
+          "pos": {
+            "y": -246.98411084165,
+            "x": -274.88536610648,
+            "z": 102.68474432219
+          },
+          "mode": "orbit"
+        },
+        "vehicleCount": 1
+      },
+      "cutaway": {
+        "level": "/levels/gridmap_v2/main.level.json",
+        "sim": {
+          "timeScale": 1,
+          "physicsRunning": true
+        },
+        "vehicle": {
+          "damage": 0,
+          "jbeam": "stratos",
+          "configKey": "interior_cutaway",
+          "pos": {
+            "y": -187.9994354248,
+            "x": -122.01230621338,
+            "z": 100.42008972168
+          },
+          "id": 33212,
+          "speed": 0.0012548442140522
+        },
+        "camera": {
+          "pos": {
+            "y": -194.07939318305,
+            "x": -121.98776357252,
+            "z": 102.68475700243
+          },
+          "mode": "orbit"
+        },
+        "vehicleCount": 1
+      },
+      "final": {
+        "level": "/levels/gridmap_v2/main.level.json",
+        "sim": {
+          "timeScale": 1,
+          "physicsRunning": true
+        },
+        "vehicle": {
+          "damage": 0,
+          "jbeam": "stratos",
+          "configKey": "interior_preview",
+          "pos": {
+            "y": -188.00677490234,
+            "x": -122.01274871826,
+            "z": 100.41995239258
+          },
+          "id": 33212,
+          "speed": 0.0015163734808578
+        },
+        "camera": {
+          "pos": {
+            "y": -194.08980533752,
+            "x": -121.99940890571,
+            "z": 102.67446809847
+          },
+          "mode": "orbit"
+        },
+        "vehicleCount": 1
+      },
+      "end": {
+        "level": "/levels/gridmap_v2/main.level.json",
+        "sim": {
+          "timeScale": 1,
+          "physicsRunning": true
+        },
+        "vehicle": {
+          "damage": 0,
+          "jbeam": "stratos",
+          "configKey": "interior_preview",
+          "pos": {
+            "y": -188.00032043457,
+            "x": -122.01280212402,
+            "z": 100.42088317871
+          },
+          "id": 33212,
+          "speed": 0.0026658175391778
+        },
+        "camera": {
+          "pos": {
+            "y": -188.25180244446,
+            "x": -122.46851593256,
+            "z": 101.63253545761
+          },
+          "mode": "driver"
+        },
+        "vehicleCount": 1
+      },
+      "pressed": {
+        "level": "/levels/gridmap_v2/main.level.json",
+        "sim": {
+          "timeScale": 1,
+          "physicsRunning": true
+        },
+        "vehicle": {
+          "damage": 0,
+          "jbeam": "stratos",
+          "configKey": "interior_preview",
+          "pos": {
+            "y": -188.00654602051,
+            "x": -122.01351928711,
+            "z": 100.41948699951
+          },
+          "id": 33212,
+          "speed": 0.022483848809655
+        },
+        "camera": {
+          "pos": {
+            "y": -187.96870980061,
+            "x": -122.47626446519,
+            "z": 100.91160454827
+          },
+          "mode": "free"
+        },
+        "vehicleCount": 1
+      }
+    },
+    "samples": {
+      "mech": {
+        "gear": "N",
+        "broken": 0,
+        "props": 7,
+        "flex": 137,
+        "mirrors": 0,
+        "channels": {},
+        "beams": 2820,
+        "mass": 2324.3432617188,
+        "nodes": 449
+      },
+      "cutaway": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 93,
+        "mirrors": 1,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 7.9999248332514e-09,
+            "hidden": false,
+            "input": -7.9999248332516e-09
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -27.179610485838,
+            "hidden": false,
+            "input": 792.73863917028
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.8000000004784,
+            "hidden": false,
+            "input": 0.19999999999146
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3427734375,
+        "nodes": 449
+      },
+      "final": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": -7.2518275969192e-08,
+            "hidden": false,
+            "input": 7.2518275969194e-08
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -27.162303265616,
+            "hidden": false,
+            "input": 792.23384524716
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.8000000022815,
+            "hidden": false,
+            "input": 0.19999999995926
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3427734375,
+        "nodes": 449
+      },
+      "cockpit_actuated_props": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": -12.06,
+            "hidden": false,
+            "input": 0.67
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": -15.6,
+            "hidden": false,
+            "input": 1
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -13.65,
+            "hidden": false,
+            "input": 0.91
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 187.2,
+            "hidden": false,
+            "input": -187.2
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -230.76092347978,
+            "hidden": false,
+            "input": 6730.526934827
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.8,
+            "hidden": false,
+            "input": 0.2
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3251953125,
+        "nodes": 449
+      },
+      "pedals_actuated": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": -12.06,
+            "hidden": false,
+            "input": 0.67
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": -15.6,
+            "hidden": false,
+            "input": 1
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -13.65,
+            "hidden": false,
+            "input": 0.91
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 187.2,
+            "hidden": false,
+            "input": -187.2
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -231.6658032607,
+            "hidden": false,
+            "input": 6756.9192617706
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.8,
+            "hidden": false,
+            "input": 0.2
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3061523438,
+        "nodes": 449
+      },
+      "levers": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": -15.6,
+            "hidden": false,
+            "input": 1
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.822966735434,
+            "hidden": false,
+            "input": 782.33652978351
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.7999932508602,
+            "hidden": false,
+            "input": 0.20000012052035
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.287109375,
+        "nodes": 449
+      },
+      "end": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 1.3427993894676e-11,
+            "hidden": false,
+            "input": -1.3427993894676e-11
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.875492561216,
+            "hidden": false,
+            "input": 783.86853303549
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.8,
+            "hidden": false,
+            "input": 0.2
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.2719726562,
+        "nodes": 449
+      },
+      "P": {
+        "gear": "P",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -27.002083344624,
+            "hidden": false,
+            "input": 787.56076421821
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 13.999947619781,
+            "hidden": false,
+            "input": 9.3536104789178e-07
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3002929688,
+        "nodes": 449
+      },
+      "R": {
+        "gear": "R",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.720442203872,
+            "hidden": false,
+            "input": 779.34623094629
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 8.4000167616699,
+            "hidden": false,
+            "input": 0.099999700684465
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.2983398438,
+        "nodes": 449
+      },
+      "N": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -27.126904854927,
+            "hidden": false,
+            "input": 791.20139160207
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.80001676167,
+            "hidden": false,
+            "input": 0.19999970068446
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.296875,
+        "nodes": 449
+      },
+      "D": {
+        "gear": "D",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.793523900904,
+            "hidden": false,
+            "input": 781.47778044305
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": -2.7999672623633,
+            "hidden": false,
+            "input": 0.29999941539934
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.294921875,
+        "nodes": 449
+      },
+      "S1": {
+        "gear": "S1",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.79720675921,
+            "hidden": false,
+            "input": 781.58519714363
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": -8.3999738098906,
+            "hidden": false,
+            "input": 0.39999953231948
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.291015625,
+        "nodes": 449
+      },
+      "M1": {
+        "gear": "M1",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.849357575243,
+            "hidden": false,
+            "input": 783.10626261128
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": -13.99998323833,
+            "hidden": false,
+            "input": 0.49999970068446
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.2885742188,
+        "nodes": 449
+      },
+      "pressed": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": -18,
+            "hidden": false,
+            "input": 1
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": -15,
+            "hidden": false,
+            "input": 1
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": 2.9662449571686e-05,
+            "hidden": false,
+            "input": -2.9662449571687e-05
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -224.01048361139,
+            "hidden": false,
+            "input": 6533.6391053325
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.8,
+            "hidden": false,
+            "input": 0.2
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3310546875,
+        "nodes": 449
+      }
+    },
+    "steering": [
+      {
+        "electric": -306,
+        "FL_positive_left": 26.791561620758,
+        "input": 0.85
+      },
+      {
+        "electric": 306,
+        "FL_positive_left": -19.924177078183,
+        "input": -0.85
+      }
+    ],
+    "instability_events": 0,
+    "vehicle_errors": [],
+    "log": [
+      "185.89175|D|libbeamng.loader:33212| Vehicle loading took: 4.5022999999844 ms",
+      "209.62193|D|libbeamng.loader:33212| Vehicle loading took: 7.5503000000197 ms"
+    ],
+    "captures": {
+      "ingame_driver_pov_eyeline.png": "4cc79c81235f68d63d545c0fd3737571953782ea350ea809966691a0c6182f5f",
+      "ingame_cockpit_3q_controls.png": "476690d63bc63c2c85d58d53b5afbaee4cf9cbabc767619661feaf3f085da094",
+      "ingame_cockpit_idle.png": "84f1bdc1bb60a382222d955a4efe28762e1bd746762701192d5cf337b239bbf5",
+      "ingame_cockpit_actuated_props.png": "187fa23254711c9701600d6665cf34339daba20d0994ca5d955124240faa12d8",
+      "ingame_interior_cutaway.png": "f5af2bcb42686beadf5ccc30e0fb4018b4ea94c4cf3f5ea2a72a90afbc057314",
+      "ingame_mirrors.png": "783dd95cd7eadf8a11721083eff479964d1f00819eb5d93612096b14c55662d6",
+      "ingame_levers.png": "7d02fc36204d4d0f6b1b69c0c671429f73381c6a4ee30e0c6f3419000d29050c",
+      "ingame_pedals.png": "d848c25e4eef7433cbde7cde7e0faf270264283e92b88f3046840d04f087a327",
+      "ingame_graphics_low_light.png": "faace4a33c1dbf95ad7a4f3d333eb7cd8c34689ca4383c5951def4bdc8ee5a42"
+    },
+    "sources": {
+      "driver_pov_eyeline": "shot_20261228_232530_4.png",
+      "cutaway": "shot_20261228_232305_1.png",
+      "pedals_idle": "shot_20261228_232329_2.png",
+      "pedals_full": "shot_20261228_232332_3.png"
+    },
+    "deployed": {
+      "interior.materials.json": "d128d1f3f391cbf1bc9df3200450aa55469edf72a84a29808732b1257d4dfcab",
+      "stratos_interior.jbeam": "f08e8226bd79d5de0f3076fcd1d0d83a3813d13a2f78b56585de273d8d3e8dc8",
+      "interior_preview.pc": "31535f31e3e9dc294e9893052f84d26da22203e835d8feec090062f78c53e2dc",
+      "info_interior_preview.json": "1e6cade7bed984c88f0b190c7b9682afccd7a24dc95276f890b2fed26e4ca912",
+      "interior_cutaway.pc": "d9c738f5cbf42fa7864613ac71227fd6900a0d7acbe605b8d0995fe6026f7e10",
+      "info_interior_cutaway.json": "9b408e13ca415829cab3a28c7864fd022c56f6ccb3575a4ac279f3969f724095",
+      "stratos_interior.dae": "1b6f81dfef2060bd145b5acecc57c02bf053358cd81670ba0af8c78babb7074e",
+      "stratos_instruments.png": "940c9a51ee411e65ce06885f899aa77c0f4f6c03879d63dc607dd3145cf97097"
+    },
+    "uv_reimport": {
+      "status": {
+        "level": "/levels/gridmap_v2/main.level.json",
+        "sim": {
+          "timeScale": 1,
+          "physicsRunning": true
+        },
+        "vehicle": {
+          "damage": 0,
+          "jbeam": "stratos",
+          "configKey": "interior_preview",
+          "pos": {
+            "y": -251.40689086914,
+            "x": -279.03723144531,
+            "z": 100.41666412354
+          },
+          "id": 33207,
+          "speed": 0.0052383727971657
+        },
+        "camera": {
+          "pos": {
+            "y": -251.539193362,
+            "x": -278.53346186876,
+            "z": 101.62820053101
+          },
+          "mode": "driver"
+        },
+        "vehicleCount": 1
+      },
+      "sample": {
+        "gear": "N",
+        "broken": 0,
+        "props": 14,
+        "flex": 164,
+        "mirrors": 3,
+        "channels": {
+          "throttle": {
+            "disabled": false,
+            "pid": 7,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "transfercase_state": {
+            "disabled": false,
+            "pid": 11,
+            "rotationDeg": 8.4,
+            "hidden": false,
+            "input": 0
+          },
+          "parkingbrake": {
+            "disabled": false,
+            "pid": 10,
+            "rotationDeg": -26,
+            "hidden": false,
+            "input": 1
+          },
+          "brake": {
+            "disabled": false,
+            "pid": 8,
+            "rotationDeg": 0,
+            "hidden": false,
+            "input": 0
+          },
+          "steering": {
+            "disabled": false,
+            "pid": 13,
+            "rotationDeg": -1.0750688876675e-08,
+            "hidden": false,
+            "input": 1.0750688876676e-08
+          },
+          "rpm": {
+            "disabled": false,
+            "pid": 12,
+            "rotationDeg": -26.941781662305,
+            "hidden": false,
+            "input": 785.80196515058
+          },
+          "gear_A": {
+            "disabled": false,
+            "pid": 9,
+            "rotationDeg": 2.800390263041,
+            "hidden": false,
+            "input": 0.19999303101713
+          }
+        },
+        "beams": 2820,
+        "mass": 2324.3432617188,
+        "nodes": 449
+      },
+      "log": [
+        "89864.45738|I|collada| Shape not imported yet: /vehicles/stratos/stratos_interior.dae\r",
+        "89864.53438|I|collada| Importing COLLADA: stratos_interior.dae ...\r",
+        "89865.41260|D|libbeamng.loader:33207| Vehicle loading took: 4.9255999911111 ms\r"
+      ],
+      "source": "shot_20261228_174238_113.png",
+      "instability_events": 0,
+      "description": "UV precision only. Identical position/normal streams, triangle geometry, material assignments, controls and camera setup. Earlier plates from first deployment, low-light capture after reimport.",
+      "previous_dae": "e3e712ad151a073214226dd0d3ff5b8230887955919e43dbada60ab0371f3ebc"
+    },
+    "mirror_targets": {
+      "L": {
+        "rear": 8.0029433302989,
+        "left": 3.4969097385897,
+        "height": -0.11151123046875,
+        "heading": -0.9999673539697,
+        "camera": "driver",
+        "fov": 55,
+        "target": "pickup",
+        "visible": true,
+        "relativeYaw": -0.285,
+        "relativePitch": 0.12,
+        "driver_frame": "shot_20261228_175524_138.png",
+        "overhead_frame": "shot_20261228_175528_139.png",
+        "driver_crop_px": [
+          940,
+          615,
+          1250,
+          835
+        ]
+      },
+      "C": {
+        "rear": 8.0058619048885,
+        "left": -0.00034662096689564,
+        "height": -0.11109924316406,
+        "heading": -0.99996729540072,
+        "camera": "driver",
+        "fov": 55,
+        "target": "pickup",
+        "visible": false,
+        "relativeYaw": 0.226,
+        "relativePitch": -0.08,
+        "driver_frame": "shot_20261228_175532_140.png",
+        "overhead_frame": "shot_20261228_175537_141.png",
+        "driver_crop_px": [
+          475,
+          432,
+          1115,
+          660
+        ]
+      },
+      "R": {
+        "rear": 8.0059195091384,
+        "left": -3.5000709611146,
+        "height": -0.11116790771484,
+        "heading": -0.99996738939188,
+        "camera": "driver",
+        "fov": 55,
+        "target": "pickup",
+        "visible": true,
+        "relativeYaw": 0.41,
+        "relativePitch": 0.069,
+        "driver_frame": "shot_20261228_175540_142.png",
+        "overhead_frame": "shot_20261228_175545_143.png",
+        "driver_crop_px": [
+          814,
+          548,
+          1094,
+          748
+        ]
+      }
+    },
+    "prior_uv_deployment": {
+      "interior.materials.json": "d128d1f3f391cbf1bc9df3200450aa55469edf72a84a29808732b1257d4dfcab",
+      "stratos_interior.jbeam": "4759697ab50c0cb4fc9f6727b730fac58b6cbd37d66aa37c1919ab9844949585",
+      "interior_preview.pc": "31535f31e3e9dc294e9893052f84d26da22203e835d8feec090062f78c53e2dc",
+      "info_interior_preview.json": "1e6cade7bed984c88f0b190c7b9682afccd7a24dc95276f890b2fed26e4ca912",
+      "interior_cutaway.pc": "d9c738f5cbf42fa7864613ac71227fd6900a0d7acbe605b8d0995fe6026f7e10",
+      "info_interior_cutaway.json": "9b408e13ca415829cab3a28c7864fd022c56f6ccb3575a4ac279f3969f724095",
+      "stratos_interior.dae": "0215f3c504dcbc2e97dd5f166dbaffe7f7291351fd1a35ee9542b6f50ed2156f",
+      "stratos_instruments.png": "940c9a51ee411e65ce06885f899aa77c0f4f6c03879d63dc607dd3145cf97097"
+    },
+    "original_run": {
+      "samples": {
+        "cutaway": {
+          "gear": "N",
+          "broken": 0,
+          "props": 14,
+          "flex": 93,
+          "mirrors": 1,
+          "channels": {
+            "throttle": {
+              "disabled": false,
+              "pid": 7,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "transfercase_state": {
+              "disabled": false,
+              "pid": 11,
+              "rotationDeg": 8.4,
+              "hidden": false,
+              "input": 0
+            },
+            "parkingbrake": {
+              "disabled": false,
+              "pid": 10,
+              "rotationDeg": -26,
+              "hidden": false,
+              "input": 1
+            },
+            "brake": {
+              "disabled": false,
+              "pid": 8,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "steering": {
+              "disabled": false,
+              "pid": 13,
+              "rotationDeg": -9.7139687598071e-09,
+              "hidden": false,
+              "input": 9.7139687598073e-09
+            },
+            "rpm": {
+              "disabled": false,
+              "pid": 12,
+              "rotationDeg": -26.939955706334,
+              "hidden": false,
+              "input": 785.74870810143
+            },
+            "gear_A": {
+              "disabled": false,
+              "pid": 9,
+              "rotationDeg": 2.8003122104328,
+              "hidden": false,
+              "input": 0.1999944248137
+            }
+          },
+          "beams": 2820,
+          "mass": 2324.3427734375,
+          "nodes": 449
+        },
+        "final": {
+          "gear": "N",
+          "broken": 0,
+          "props": 14,
+          "flex": 164,
+          "mirrors": 3,
+          "channels": {
+            "throttle": {
+              "disabled": false,
+              "pid": 7,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "transfercase_state": {
+              "disabled": false,
+              "pid": 11,
+              "rotationDeg": 8.4,
+              "hidden": false,
+              "input": 0
+            },
+            "parkingbrake": {
+              "disabled": false,
+              "pid": 10,
+              "rotationDeg": -26,
+              "hidden": false,
+              "input": 1
+            },
+            "brake": {
+              "disabled": false,
+              "pid": 8,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "steering": {
+              "disabled": false,
+              "pid": 13,
+              "rotationDeg": 1.1599654043616e-07,
+              "hidden": false,
+              "input": -1.1599654043617e-07
+            },
+            "rpm": {
+              "disabled": false,
+              "pid": 12,
+              "rotationDeg": -27.061843719682,
+              "hidden": false,
+              "input": 789.30377515742
+            },
+            "gear_A": {
+              "disabled": false,
+              "pid": 9,
+              "rotationDeg": 2.800002879633,
+              "hidden": false,
+              "input": 0.19999994857798
+            }
+          },
+          "beams": 2820,
+          "mass": 2324.3432617188,
+          "nodes": 449
+        },
+        "end": {
+          "gear": "N",
+          "broken": 0,
+          "props": 14,
+          "flex": 164,
+          "mirrors": 3,
+          "channels": {
+            "throttle": {
+              "disabled": false,
+              "pid": 7,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "transfercase_state": {
+              "disabled": false,
+              "pid": 11,
+              "rotationDeg": 8.4,
+              "hidden": false,
+              "input": 0
+            },
+            "parkingbrake": {
+              "disabled": false,
+              "pid": 10,
+              "rotationDeg": -26,
+              "hidden": false,
+              "input": 1
+            },
+            "brake": {
+              "disabled": false,
+              "pid": 8,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "steering": {
+              "disabled": false,
+              "pid": 13,
+              "rotationDeg": 0,
+              "hidden": false,
+              "input": 0
+            },
+            "rpm": {
+              "disabled": false,
+              "pid": 12,
+              "rotationDeg": -27.160031322073,
+              "hidden": false,
+              "input": 792.16758022714
+            },
+            "gear_A": {
+              "disabled": false,
+              "pid": 9,
+              "rotationDeg": 2.8,
+              "hidden": false,
+              "input": 0.2
+            }
+          },
+          "beams": 2820,
+          "mass": 2324.283203125,
+          "nodes": 449
+        }
+      },
+      "status": {
+        "cutaway": {
+          "level": "/levels/gridmap_v2/main.level.json",
+          "sim": {
+            "timeScale": 1,
+            "physicsRunning": true
+          },
+          "vehicle": {
+            "damage": 0,
+            "jbeam": "stratos",
+            "configKey": "interior_cutaway",
+            "pos": {
+              "y": -251.41796875,
+              "x": -279.05578613281,
+              "z": 100.4196395874
+            },
+            "id": 33207,
+            "speed": 0.0037683748109931
+          },
+          "camera": {
+            "pos": {
+              "y": -246.98958236741,
+              "x": -274.88678913386,
+              "z": 102.67813880243
+            },
+            "mode": "orbit"
+          },
+          "vehicleCount": 1
+        },
+        "final": {
+          "level": "/levels/gridmap_v2/main.level.json",
+          "sim": {
+            "timeScale": 1,
+            "physicsRunning": true
+          },
+          "vehicle": {
+            "damage": 0,
+            "jbeam": "stratos",
+            "configKey": "interior_preview",
+            "pos": {
+              "y": -251.40742492676,
+              "x": -279.04449462891,
+              "z": 100.41986083984
+            },
+            "id": 33207,
+            "speed": 0.0041936012392428
+          },
+          "camera": {
+            "pos": {
+              "y": -246.98408436063,
+              "x": -274.8708873016,
+              "z": 102.67946790356
+            },
+            "mode": "orbit"
+          },
+          "vehicleCount": 1
+        },
+        "end": {
+          "level": "/levels/gridmap_v2/main.level.json",
+          "sim": {
+            "timeScale": 1,
+            "physicsRunning": true
+          },
+          "vehicle": {
+            "damage": 0,
+            "jbeam": "stratos",
+            "configKey": "interior_preview",
+            "pos": {
+              "y": -251.40858459473,
+              "x": -279.0393371582,
+              "z": 100.41443634033
+            },
+            "id": 33207,
+            "speed": 0.0059316844966699
+          },
+          "camera": {
+            "pos": {
+              "y": -251.69639890871,
+              "x": -278.82136959629,
+              "z": 101.03698878859
+            },
+            "mode": "free"
+          },
+          "vehicleCount": 1
+        }
+      },
+      "log": [
+        "89118.51430|I|GELua.util_materialHotReload.materialHotReload| reloaded 17 material(s) from /mods/unpacked/stratos/vehicles/stratos/interior.materials.json",
+        "89118.53688|I|GELua.util_materialHotReload.materialHotReload| reloaded 17 material(s) from /vehicles/stratos/interior.materials.json",
+        "89120.49749|D|libbeamng.loader:33207| Vehicle loading took: 4.7780000022613 ms",
+        "89121.12817|D|libbeamng.loader:33207| Vehicle loading took: 5.8183000073768 ms",
+        "89150.25302|D|libbeamng.loader:33207| Vehicle loading took: 5.5527000076836 ms",
+        "89153.64526|D|libbeamng.loader:33207| Vehicle loading took: 4.7545999987051 ms"
+      ],
+      "sources": {
+        "driver_pov_eyeline": "shot_20261228_172938_95.png",
+        "cockpit_3q_controls": "shot_20261228_172947_99.png",
+        "cockpit_idle": "shot_20261228_172948_100.png",
+        "cockpit_actuated_props": "shot_20261228_172952_101.png",
+        "cut2": "shot_20261228_172930_94.png",
+        "wing1": "shot_20261228_172940_96.png",
+        "wing-1": "shot_20261228_172941_97.png",
+        "rearview": "shot_20261228_172945_98.png",
+        "pedals_idle": "shot_20261228_172956_102.png",
+        "pedals_actuated": "shot_20261228_172959_103.png",
+        "gear1": "shot_20261228_173003_104.png",
+        "gear-1": "shot_20261228_173006_105.png",
+        "gear0": "shot_20261228_173009_106.png",
+        "gear2": "shot_20261228_173013_107.png",
+        "gear3": "shot_20261228_173016_108.png",
+        "gear6": "shot_20261228_173018_109.png",
+        "levers": "shot_20261228_173021_110.png"
+      }
+    },
+    "provenance": "Original run supplied mechanical baseline, steering, detents, levers, cockpit idle, actuated, 3q and partial pedal telemetry. UV-only revision supplied low-light image. Target views use revised wing aim. Final deployment rechecked cutaway, preview, full pedals and parked driver view. All seven prop definitions are unchanged."
+  },
+  "gate_results": {
+    "lod0_topology_and_uv_pass": true,
+    "helmet_and_knee_clearances_pass": true,
+    "eyeline_and_mirror_sightlines_pass": true,
+    "cross_assembly_and_animation_sweeps_pass": true,
+    "beamng_live_interior_preview_pass": true,
+    "beamng_live_interior_cutaway_pass": true,
+    "mechanical_preview_backward_compat_pass": true
+  }
+}
