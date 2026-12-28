@@ -1,0 +1,11 @@
+{
+  "Configuration": "Phase 08 Complete Mechanical + Exterior Preview",
+  "Description": "Full 2026 Stratos Prerunner combining the Phase 08 production mechanical geometry (70 smooth-normal mechanical flexbodies + 7 animated spinning powertrain/cooling props) with the Phase 07 production exterior visual shell (67 smooth-normal body panels & glazing).",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 212000,
+  "defaultPaintName1": "Stratos Orange"
+}

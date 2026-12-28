@@ -1,0 +1,11 @@
+{
+  "Configuration": "Phase 08 Mechanical Chassis (Naked Inspection)",
+  "Description": "Unobstructed Phase 08 mechanical geometry showcase for the 2026 Stratos Prerunner: rear-mid 6.2L Roots SC V8 with spinning crank/SC/alternator/water-pump pulleys, charge-air & cooling circuits with dual spinning electric fans, 6A gearbox & primary drop box, 16-bolt split-case 2WD/4WD transfer case, spinning front prop shaft & articulating rear CV shaft, dual-rate coilovers, 5-tube bypasses, 2.5\" air-bumps, quad-wrap limit straps, spinning vented brake rotors with fixed 6-piston calipers, 4-into-1 tubular headers, and ribbed underside armor.",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 195000,
+  "defaultPaintName1": "Stratos Orange"
+}

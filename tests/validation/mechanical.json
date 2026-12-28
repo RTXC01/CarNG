@@ -1,0 +1,275 @@
+{
+  "phase": "08_mechanical_geometry",
+  "status": "PHASE_08_MECHANICAL_GEOMETRY_COMPLETE_READY_FOR_PHASE_09_INTERIOR",
+  "inputs": {
+    "engineering/mechanical/mechanical_spec.json": "a422eeddfb1aa64cd8a726c298ed440e35929e569d5a37556bbbf16abd6db7c3",
+    "scripts/blender/mechanical.py": "bee881d42045d30c36a4c50fed3e8c212c493e3967689d5f43be598a8e64b07e",
+    "scripts/automation/generate_mechanical_mod.py": "5d3e5b163402ad00d88e0bdfe1deea72400247ff0f6eb15fd4591ef2b55936c6",
+    "scripts/automation/mechanical_audit.py": "63d9d950fe71640cbeb8c152b8014bd445c2c520d3915de0494e6305e076aecc",
+    "tests/validation/mechanical_mesh.json": "4dfe8af9b1f1a81537a5e990bd80ffb725f4072351c50e321621c360b30835c0"
+  },
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "packaging_freeze": {
+      "path": "engineering/chassis/packaging_freeze.json",
+      "sha256": "47763c8a46124e4a107bb749b830d574a8cfe800d096398a061c2b9219cb7461"
+    },
+    "kinematics": {
+      "path": "engineering/suspension/kinematics.json",
+      "sha256": "d92958e867bf89b34687885f8cc45128e3da6483ed091ccfe44f18bf648de7ca"
+    },
+    "rolling_chassis": {
+      "path": "engineering/chassis/rolling_chassis.json",
+      "sha256": "132e0ac530a0cd823c09bc17c168f9141c2b078d89f996dfca81ec29e9d12fa2"
+    },
+    "driveable_prototype": {
+      "path": "engineering/powertrain/driveable_prototype.json",
+      "sha256": "3f45fa1aafb896c989dc49f69febb999b418871b363a6214b1f699b9fcb1067a"
+    },
+    "exterior_spec": {
+      "path": "engineering/exterior/exterior_spec.json",
+      "sha256": "6df504b254184a2093feebe656eb75de2868bb1f610c4f689a0dd95e20bd9e31"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "exterior_blend": {
+      "path": "blender/production/STRATOS_EXTERIOR.blend",
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
+    }
+  },
+  "blender_assets": {
+    "source_blend": {
+      "path": "blender/master/STRATOS_MECHANICAL_SOURCE.blend",
+      "sha256": "a3eea17f15c31b04f1dad46a9448d0d8bc469ed57cb558056c92010b18873b8d"
+    },
+    "production_blend": {
+      "path": "blender/production/STRATOS_MECHANICAL.blend",
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
+    }
+  },
+  "mod_files_sha256": {
+    "mod/vehicles/stratos/info_mechanical_chassis.json": "e7980781a89a53b25647a31fcab609b13cc964a60010bd4284b8ec59300f23ea",
+    "mod/vehicles/stratos/info_mechanical_preview.json": "01ad54929ed8e5e46ad55ffe7352f7b0b2b6b2c2efed84542d9647b956306f6c",
+    "mod/vehicles/stratos/mechanical.materials.json": "dd593fd690bbbe1ca17a6f4e4819a06719c6ab50c5dda1331c42a00d671cc3d8",
+    "mod/vehicles/stratos/mechanical_chassis.pc": "2884e6af55853e6ef0b03108ebf5b6f844e129a12fb9abf538f62a4be62ba3b4",
+    "mod/vehicles/stratos/mechanical_preview.pc": "0db6ba618474b4ece2735875ad3408cc495e8f8c5f02ff80c40b7b3290eb56e0",
+    "mod/vehicles/stratos/stratos_mechanical.jbeam": "53255d95f032e4789600aafbf53c01a4c1bc89ab3863a6e58ec7d0aa530c060a"
+  },
+  "dae_audit": {
+    "dae_path": "mod/vehicles/stratos/stratos_mechanical.dae",
+    "sha256": "6ae2446c133e556e19ad4b2420a21114be616731cb1411a5dac09c442d4facd6",
+    "bytes": 7384928,
+    "up_axis": "Z_UP",
+    "node_count": 77,
+    "flexbody_node_count": 70,
+    "animated_prop_node_count": 7,
+    "material_count": 18,
+    "combined_4dae_node_count": 193,
+    "collision_with_prior_daes": 0,
+    "missing_bindings": 0,
+    "missing_materials": 0
+  },
+  "mechanical_mesh_summary": {
+    "source_live_modifiers_count": 10,
+    "mesh_count": 77,
+    "flexbody_count": 70,
+    "animated_prop_count": 7,
+    "total_vertices": 53065,
+    "total_triangles": 98792,
+    "total_non_manifold_edges": 0,
+    "uv_out_of_bounds": 0,
+    "mean_uv_coverage_fraction": 0.5462,
+    "uv_lr_max_asymmetry_pct": 0.0,
+    "bounds_m": {
+      "min_m": [
+        -1.2216,
+        -0.7146,
+        -0.0016
+      ],
+      "max_m": [
+        1.2216,
+        4.1921,
+        1.8628
+      ],
+      "extent_m": [
+        2.4432,
+        4.9067,
+        1.8644
+      ]
+    },
+    "clearances": {
+      "belly_min_z_m": {
+        "stratos_mech_underside_skids": 0.382,
+        "stratos_mech_transfercase": 0.4315,
+        "stratos_mech_transmission": 0.4402,
+        "stratos_mech_diff_F": 0.449
+      },
+      "overall_belly_min_z_m": 0.382,
+      "exhaust_to_spares_mm": 31.41,
+      "exhaust_to_rear_axle_mm": 442.21,
+      "brakes_4corner_mm": {
+        "caliper_FL_to_wheel_barrel_mm": 11.19,
+        "caliper_FL_to_rotor_pad_gap_mm": 3.0,
+        "caliper_FR_to_wheel_barrel_mm": 11.19,
+        "caliper_FR_to_rotor_pad_gap_mm": 3.0,
+        "caliper_RL_to_wheel_barrel_mm": 13.74,
+        "caliper_RL_to_rotor_pad_gap_mm": 3.0,
+        "caliper_RR_to_wheel_barrel_mm": 13.74,
+        "caliper_RR_to_rotor_pad_gap_mm": 3.0
+      },
+      "caliper_FL_to_wheel_barrel_mm": 11.19,
+      "caliper_FR_to_wheel_barrel_mm": 11.19,
+      "caliper_RL_to_wheel_barrel_mm": 13.74,
+      "caliper_RR_to_wheel_barrel_mm": 13.74,
+      "caliper_FL_to_rotor_pad_gap_mm": 3.0,
+      "caliper_RL_to_rotor_pad_gap_mm": 3.0,
+      "non_mating_clearances_mm": {
+        "swaybar_F_to_coolant": 84.58,
+        "swaybar_F_to_radiator": 69.56,
+        "swaybar_F_to_diff_F": 190.93,
+        "swaybar_R_to_engine_block": 449.83,
+        "swaybar_R_to_exhaust": 432.06,
+        "swaybar_R_to_spares": 106.65,
+        "upperarm_FL_to_coilover_FL": 31.86,
+        "upperarm_FR_to_coilover_FR": 31.86,
+        "upperarm_FL_to_bypass_FL": 85.74,
+        "upperarm_FR_to_bypass_FR": 85.74,
+        "firewall_to_coolant": 47.15,
+        "firewall_to_charge": 26.1,
+        "firewall_to_fuelcell": 15.6,
+        "fan_L_to_radiator": 3.46,
+        "fan_R_to_radiator": 3.46,
+        "headers_to_frame": 29.06
+      },
+      "exterior_envelope_clearances_mm": {
+        "supercharger_to_roof_mm": 415.8,
+        "charge_circuit_to_roof_mm": 113.66,
+        "charge_circuit_to_backlight_mm": 126.86,
+        "underside_skids_to_skidplate_F_mm": 24.59,
+        "radiator_to_hood_mm": 36.84,
+        "fuelcell_to_hood_mm": 220.31,
+        "front_tower_brace_to_hood_mm": 141.94
+      },
+      "non_mating_overlaps": [],
+      "non_mating_overlap_count": 0
+    }
+  },
+  "beamng_live": {
+    "simulator": "BeamNG.drive 0.41 (native MCP)",
+    "level": "/levels/gridmap_v2/main.level.json",
+    "vehicle_model": "stratos",
+    "deploy_path": "mods/unpacked/stratos/vehicles/stratos",
+    "materials_hot_reloaded": 18,
+    "mechanical_chassis": {
+      "config": "mechanical_chassis",
+      "load_time_ms": 4.25,
+      "ge_load_time_s": 0.17,
+      "dae_meshes_loaded": 77,
+      "jbeam_warnings": 0,
+      "flexbody_errors": 0,
+      "prop_errors": 0,
+      "missing_materials": 0,
+      "lua_errors": 0,
+      "instability_events": 0,
+      "live_counts": {
+        "nodes": 449,
+        "beams": 2820,
+        "flexbodies": 70,
+        "props": 7,
+        "broken_beams": 0,
+        "damage": 0.0,
+        "live_mass_kg": 2324.34
+      },
+      "neutral_rev_prop_check": {
+        "rpm_start": 792.86,
+        "rpm_peak": 6727.41,
+        "rpmspin_start_deg": 183.45,
+        "rpmspin_end_deg": 246.3,
+        "radiator_fan_spin_start_deg": 82.94,
+        "radiator_fan_spin_end_deg": 92.94,
+        "broken_beams": 0,
+        "damage": 0.0,
+        "instability_events": 0
+      }
+    },
+    "mechanical_preview": {
+      "config": "mechanical_preview",
+      "load_time_ms": 5.54,
+      "ge_load_time_s": 0.231,
+      "jbeam_warnings": 0,
+      "flexbody_errors": 0,
+      "prop_errors": 0,
+      "missing_materials": 0,
+      "lua_errors": 0,
+      "instability_events": 0,
+      "live_counts": {
+        "nodes": 449,
+        "beams": 2820,
+        "flexbodies": 137,
+        "mechanical_flexbodies": 70,
+        "exterior_flexbodies": 67,
+        "props": 7,
+        "broken_beams": 0,
+        "damage": 0.0,
+        "live_mass_kg": 2324.34
+      },
+      "rolling_4wd_drive_check": {
+        "speed_start_kmh": 0.01,
+        "speed_peak_kmh": 119.71,
+        "gear_reached": 2,
+        "rpm_peak": 6688.5,
+        "rpmspin_start_deg": 259.92,
+        "rpmspin_end_deg": 28.05,
+        "driveshaft_F_start_deg": 357.92,
+        "driveshaft_F_end_deg": 178.96,
+        "driveshaft_R_start_deg": 11.26,
+        "driveshaft_R_end_deg": 123.61,
+        "radiator_fan_spin_start_deg": 129.33,
+        "radiator_fan_spin_end_deg": 225.58,
+        "broken_beams": 0,
+        "instability_events": 0
+      }
+    },
+    "exterior_preview_backward_compat": {
+      "config": "exterior_preview",
+      "load_time_ms": 4.36,
+      "jbeam_warnings": 0,
+      "flexbody_errors": 0,
+      "instability_events": 0
+    },
+    "visual_checks": {
+      "all_7_spinning_props_axis_verified_in_game": true,
+      "dual_electric_fans_concentric_in_shrouds": true,
+      "engine_and_supercharger_pulleys_aligned_to_belt": true,
+      "front_prop_shaft_horizontal_in_tunnel": true,
+      "full_lock_left_steering_clearance_verified": true,
+      "screenshots": [
+        "renders/mechanical/ingame_mech_chassis_front3q.png",
+        "renders/mechanical/ingame_mech_engine_pulleys.png",
+        "renders/mechanical/ingame_mech_cooling_fans.png",
+        "renders/mechanical/ingame_mech_driveline_tunnel.png",
+        "renders/mechanical/ingame_mech_underside_rear.png",
+        "renders/mechanical/ingame_mech_clothed_preview.png"
+      ]
+    }
+  },
+  "gate_results": {
+    "lod0_topology_and_uv_pass": true,
+    "underside_belly_clearance_pass": true,
+    "exhaust_clearances_pass": true,
+    "brake_caliper_and_rotor_clearances_pass": true,
+    "exterior_envelope_clearances_pass": true,
+    "beamng_live_mechanical_chassis_pass": true,
+    "beamng_live_mechanical_preview_and_props_pass": true,
+    "exterior_preview_backward_compat_pass": true
+  }
+}
