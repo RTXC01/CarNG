@@ -280,7 +280,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     outputs = files()
     for name,obj in outputs.items():
-        (MOD/name).write_text(json.dumps(obj,indent=2)+'\n',encoding='utf-8',newline='\n')
+        nl = '\r\n' if name.endswith('.json') else '\n'
+        (MOD/name).write_text(json.dumps(obj,indent=2)+'\n',encoding='utf-8',newline=nl)
     art = fracture()
     art.getchannel('A').convert('RGB').save(MOD/'stratos_fracture_mask.png')
     art.convert('RGB').save(MOD/'stratos_fracture.png')

@@ -75,7 +75,7 @@ for key,p in parts.items():
         spline.use_cyclic_u = True
         for v,name in zip(spline.points,tri):
             v.co = (*pts[name],1)
-(root/'tests/validation/body_fit.json').write_text(json.dumps(report,indent=2)+'\n')
+(root/'tests/validation/body_fit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\r\n')
 
 def render(name,offset,width):
     camera.location = aim + Vector(offset)

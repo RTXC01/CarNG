@@ -236,9 +236,9 @@
   "deployed": {
     "stratos_body.dae": "710b1951dc46e9be54785c207ea00f3dd32ec21ba5ae6de1afaa729591b3bfc2",
     "stratos_body.jbeam": "5cd8a6b804488afeaa236fa36525702ebf210a65cc1e1b77b5430e4907933bb0",
-    "body.materials.json": "10c42a3fd275a94ccc98311eeeea534651bd609b001870f768d25463e27a8af1",
+    "body.materials.json": "56f5958b8dc55ef91aa7e060bdeab89940dc1d566b2d73adbe3e74848d98006c",
     "body_physics.pc": "40244c2299c279012ed9fcbac8e226e39a02637785b6b56ce1599801dc42bc06",
-    "info_body_physics.json": "475e694cfdadbe264acda439c8378cfc0171884e4fb480a47f9ef6f97ef61d31",
+    "info_body_physics.json": "7bf92100f4b41d304271a81590ce6167d33c878f42d56de04275b4c7616f416b",
     "stratos_fracture.png": "4278f0cd2cbec52303b82850ee66e07ae5544ca6ba3272273fe9ada7d09eade8",
     "stratos_fracture_mask.png": "77adfebdc319f98877dcdd756d4fdf725ac73958d424754c208911f4e1ad7985"
   },

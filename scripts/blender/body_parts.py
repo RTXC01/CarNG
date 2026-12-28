@@ -195,7 +195,7 @@ mesh_report = {
     'meshes': mesh_summary,
 }
 (ex.ROOT / 'tests/validation/body_mesh.json').write_text(
-    json.dumps(mesh_report, indent=2) + '\n', encoding='utf-8', newline='\n'
+    json.dumps(mesh_report, indent=2) + '\n', encoding='utf-8', newline='\r\n'
 )
 
 for obj in out:
