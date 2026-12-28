@@ -1,0 +1,404 @@
+{
+  "stratos_mech_frame_coat": {
+    "name": "stratos_mech_frame_coat",
+    "mapTo": "stratos_mech_frame_coat",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3406,
+          0.3575,
+          0.3811,
+          1.0
+        ],
+        "metallicFactor": 0.55,
+        "roughnessFactor": 0.4
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_cast_alu": {
+    "name": "stratos_mech_cast_alu",
+    "mapTo": "stratos_mech_cast_alu",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.7084,
+          0.7287,
+          0.7484,
+          1.0
+        ],
+        "metallicFactor": 0.82,
+        "roughnessFactor": 0.42
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_billet_alu": {
+    "name": "stratos_mech_billet_alu",
+    "mapTo": "stratos_mech_billet_alu",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8756,
+          0.8911,
+          0.9063,
+          1.0
+        ],
+        "metallicFactor": 0.94,
+        "roughnessFactor": 0.2
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_chrome": {
+    "name": "stratos_mech_chrome",
+    "mapTo": "stratos_mech_chrome",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9453,
+          0.9547,
+          0.9686,
+          1.0
+        ],
+        "metallicFactor": 0.98,
+        "roughnessFactor": 0.08
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_orange": {
+    "name": "stratos_mech_anodized_orange",
+    "mapTo": "stratos_mech_anodized_orange",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.9163,
+          0.4169,
+          0.1232,
+          1.0
+        ],
+        "metallicFactor": 0.72,
+        "roughnessFactor": 0.22,
+        "clearCoatFactor": 0.65,
+        "clearCoatRoughnessFactor": 0.1
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_red": {
+    "name": "stratos_mech_anodized_red",
+    "mapTo": "stratos_mech_anodized_red",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8434,
+          0.206,
+          0.1718,
+          1.0
+        ],
+        "metallicFactor": 0.76,
+        "roughnessFactor": 0.22,
+        "clearCoatFactor": 0.55,
+        "clearCoatRoughnessFactor": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_black": {
+    "name": "stratos_mech_anodized_black",
+    "mapTo": "stratos_mech_anodized_black",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2348,
+          0.2478,
+          0.2671,
+          1.0
+        ],
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.26
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_steel_dark": {
+    "name": "stratos_mech_steel_dark",
+    "mapTo": "stratos_mech_steel_dark",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5064,
+          0.5271,
+          0.5564,
+          1.0
+        ],
+        "metallicFactor": 0.86,
+        "roughnessFactor": 0.36
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_rotor_iron": {
+    "name": "stratos_mech_rotor_iron",
+    "mapTo": "stratos_mech_rotor_iron",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.722,
+          0.7354,
+          0.7548,
+          1.0
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_exhaust_ti": {
+    "name": "stratos_mech_exhaust_ti",
+    "mapTo": "stratos_mech_exhaust_ti",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.7977,
+          0.7484,
+          0.6944,
+          1.0
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.26
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_heat_wrap": {
+    "name": "stratos_mech_heat_wrap",
+    "mapTo": "stratos_mech_heat_wrap",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.6343,
+          0.6012,
+          0.5371,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.8
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_rubber": {
+    "name": "stratos_mech_rubber",
+    "mapTo": "stratos_mech_rubber",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1828,
+          0.1897,
+          0.2029,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.8
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_silicone_blue": {
+    "name": "stratos_mech_silicone_blue",
+    "mapTo": "stratos_mech_silicone_blue",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.206,
+          0.4366,
+          0.722,
+          1.0
+        ],
+        "metallicFactor": 0.06,
+        "roughnessFactor": 0.34
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_braided_line": {
+    "name": "stratos_mech_braided_line",
+    "mapTo": "stratos_mech_braided_line",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.7354,
+          0.7548,
+          0.7736,
+          1.0
+        ],
+        "metallicFactor": 0.85,
+        "roughnessFactor": 0.38
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_carbon": {
+    "name": "stratos_mech_carbon",
+    "mapTo": "stratos_mech_carbon",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2209,
+          0.2348,
+          0.2577,
+          1.0
+        ],
+        "metallicFactor": 0.24,
+        "roughnessFactor": 0.28,
+        "clearCoatFactor": 0.45,
+        "clearCoatRoughnessFactor": 0.16
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_webbing": {
+    "name": "stratos_mech_webbing",
+    "mapTo": "stratos_mech_webbing",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3133,
+          0.3318,
+          0.3656,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.85
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_fastener_zinc": {
+    "name": "stratos_mech_fastener_zinc",
+    "mapTo": "stratos_mech_fastener_zinc",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.886,
+          0.865,
+          0.7611,
+          1.0
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.24
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_radiator_core": {
+    "name": "stratos_mech_radiator_core",
+    "mapTo": "stratos_mech_radiator_core",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3811,
+          0.41,
+          0.4366,
+          1.0
+        ],
+        "metallicFactor": 0.75,
+        "roughnessFactor": 0.46
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  }
+}
