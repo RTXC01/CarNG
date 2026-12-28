@@ -31,6 +31,12 @@
         ]
       ],
       [
+        "stratos_cowl_panel",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
         "stratos_hood_extractor",
         [
           "stratos_frame"
@@ -247,7 +253,13 @@
         ]
       ],
       [
-        "stratos_door_latch_L",
+        "stratos_door_striker_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_handle_L",
         [
           "stratos_frame"
         ]
@@ -265,7 +277,13 @@
         ]
       ],
       [
-        "stratos_door_latch_R",
+        "stratos_door_striker_R",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_handle_R",
         [
           "stratos_frame"
         ]

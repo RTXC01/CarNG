@@ -2,12 +2,12 @@
   "phase": "07_exterior",
   "status": "PHASE_07_EXTERIOR_COMPLETE_READY_FOR_PHASE_08_MECHANICAL_GEOMETRY",
   "inputs": {
-    "engineering/exterior/exterior_spec.json": "65cadf510c7c3aec806a35d38aee2394c4f5ade97af8e7052dc76a054a7dd776",
-    "scripts/blender/exterior.py": "62924e695f989e983331f5dcd55028f31ce82779ddb3625c316426a48441db89",
+    "engineering/exterior/exterior_spec.json": "6df504b254184a2093feebe656eb75de2868bb1f610c4f689a0dd95e20bd9e31",
+    "scripts/blender/exterior.py": "50cf8d4ffa39e39b4b86d11714d5af71e6d6ca9660b2e833c607d0a9c91354f3",
     "scripts/automation/exterior_overlay.py": "eade312c52295a1b1c2b8eddf6f4e6b2cd1113e575f0da9d6acaaace6ff6a80f",
-    "scripts/automation/generate_exterior_preview.py": "3c7b57f1f6c1e290ca6e2283ffaad934d251f33141bba8d500a52d4fce071727",
-    "scripts/automation/exterior_audit.py": "1818deb4c976f144070d24be5e3eebfe82b80ac80eb222a2f416e774e2314451",
-    "tests/validation/exterior_mesh.json": "a5043ce360ac77dab8eadc1627286b6355c3501b5bca030bbdfddb7afcb0cb07",
+    "scripts/automation/generate_exterior_preview.py": "d2ac8e9aed87b549ffb2446f2e09f654692dd26f296d8b0d206a4c53821fcd73",
+    "scripts/automation/exterior_audit.py": "753a4e7514be8da856cf6110f4e9c8468bc4ad274dab872e79b56e9fca8ae0bb",
+    "tests/validation/exterior_mesh.json": "0ab0ec1346c0727d9400656739152e4a2c1cd72a6a6e236260dd68d5b3e43995",
     "tests/validation/exterior_plan.json": "d84dd094d6448a325aaca9b1411aee2ff471120534e8b7e9fbfffe6fada9e93c"
   },
   "frozen_parents": {
@@ -43,85 +43,208 @@
   "blender_assets": {
     "source_blend": {
       "path": "blender/master/STRATOS_EXTERIOR_SOURCE.blend",
-      "sha256": "a135a100d54b654b7e54ace4b5c1142fac3768362c69d890628d80c58f810cd5"
+      "sha256": "0391d08b7284000805ee3a1bb9febee878b99fcb60ae8eb4701e9560b2b92181"
     },
     "production_blend": {
       "path": "blender/production/STRATOS_EXTERIOR.blend",
-      "sha256": "fae87cf76eabd63dc133969c78dd377a8915f2982569e9928ce4f362ceaf9c92"
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
     }
   },
   "mod_files_sha256": {
     "mod/vehicles/stratos/exterior.materials.json": "8d6f9f8608482940234e1cde52fb4027265f35b35d048423b0227fc851433a0c",
     "mod/vehicles/stratos/exterior_preview.pc": "4cc0817cc0861b1b55552ac982a7474c0c55ebd3ecb88c7440e40a53db8be979",
     "mod/vehicles/stratos/info_exterior_preview.json": "67292f72b8026ac2a4f57e3d4c868848b074cb0f1aa5c271ac3ace93f02b83e8",
-    "mod/vehicles/stratos/stratos_exterior_shell.jbeam": "201a1ba910129e9ff1f41b9e69b45b5f84699285b2f89e4283d8555f8302b921"
+    "mod/vehicles/stratos/stratos_exterior_shell.jbeam": "f77feec428333adbf11422c908e9fde768f08064fdb1258eb53f3889a30f07e2"
   },
   "dae_audit": {
     "dae_path": "mod/vehicles/stratos/stratos_exterior.dae",
-    "sha256": "eac5f60c01eae4c06e08e0ceeb7bc2ed51979d0d63330aa2a178da88af8038c5",
-    "bytes": 4311809,
+    "sha256": "2e56c41e643a8ba773d730da7e6ac4c5587ef9ea617a39709fe821b3c14e6f41",
+    "bytes": 4903950,
     "up_axis": "Z_UP",
-    "node_count": 64,
+    "node_count": 67,
     "material_count": 14,
-    "combined_3dae_node_count": 113,
+    "combined_3dae_node_count": 116,
     "collision_with_prior_daes": 0,
     "missing_flexbodies": 0,
     "missing_materials": 0
   },
   "exterior_mesh_summary": {
-    "mesh_count": 64,
-    "total_vertices": 30920,
-    "total_triangles": 60500,
+    "mesh_count": 67,
+    "total_vertices": 33964,
+    "total_triangles": 66584,
     "total_non_manifold_edges": 0,
     "uv_out_of_bounds": 0,
-    "mean_uv_coverage_fraction": 0.2046,
+    "mean_uv_coverage_fraction": 0.4458,
+    "uv_lr_max_asymmetry_pct": 0.0,
     "bounds_m": {
       "min_m": [
-        -1.1586,
+        -1.159,
         -0.899,
         0.396
       ],
       "max_m": [
-        1.1586,
+        1.159,
         4.2485,
         2.05
       ],
       "extent_m": [
-        2.3171,
+        2.318,
         5.1475,
         1.654
       ]
     },
     "panel_gaps_mm": {
-      "hood_to_fender_L": 3.39,
+      "hood_to_fender_L": 3.47,
       "fender_to_door_L": 4.5,
-      "door_to_bedside_L": 4.36,
-      "hood_to_fascia_L": 3.22,
-      "door_to_rocker_L": 4.88,
-      "roof_to_cant_rail_L": 4.9
+      "door_to_bedside_L": 3.61,
+      "hood_to_fascia_L": 3.72,
+      "door_to_rocker_L": 5.2,
+      "roof_to_cant_rail_L": 3.2,
+      "hood_to_fender_R": 3.47,
+      "fender_to_door_R": 4.5,
+      "door_to_bedside_R": 3.61,
+      "hood_to_fascia_R": 3.72,
+      "door_to_rocker_R": 5.2,
+      "roof_to_cant_rail_R": 3.21
+    },
+    "panel_gap_seam_stats": {
+      "hood_to_fender_L": {
+        "min_mm": 3.47,
+        "median_mm": 5.83,
+        "p95_mm": 5.88,
+        "stations_sampled": 12
+      },
+      "fender_to_door_L": {
+        "min_mm": 4.5,
+        "median_mm": 4.5,
+        "p95_mm": 4.5,
+        "stations_sampled": 3
+      },
+      "door_to_bedside_L": {
+        "min_mm": 3.61,
+        "median_mm": 4.31,
+        "p95_mm": 4.55,
+        "stations_sampled": 23
+      },
+      "hood_to_fascia_L": {
+        "min_mm": 3.72,
+        "median_mm": 15.31,
+        "p95_mm": 21.32,
+        "stations_sampled": 17
+      },
+      "door_to_rocker_L": {
+        "min_mm": 5.2,
+        "median_mm": 5.3,
+        "p95_mm": 6.95,
+        "stations_sampled": 10
+      },
+      "roof_to_cant_rail_L": {
+        "min_mm": 3.2,
+        "median_mm": 3.98,
+        "p95_mm": 4.28,
+        "stations_sampled": 8
+      },
+      "hood_to_fender_R": {
+        "min_mm": 3.47,
+        "median_mm": 5.83,
+        "p95_mm": 5.88,
+        "stations_sampled": 12
+      },
+      "fender_to_door_R": {
+        "min_mm": 4.5,
+        "median_mm": 4.5,
+        "p95_mm": 4.5,
+        "stations_sampled": 3
+      },
+      "door_to_bedside_R": {
+        "min_mm": 3.61,
+        "median_mm": 4.31,
+        "p95_mm": 4.55,
+        "stations_sampled": 23
+      },
+      "hood_to_fascia_R": {
+        "min_mm": 3.72,
+        "median_mm": 15.31,
+        "p95_mm": 21.32,
+        "stations_sampled": 17
+      },
+      "door_to_rocker_R": {
+        "min_mm": 5.2,
+        "median_mm": 5.3,
+        "p95_mm": 6.95,
+        "stations_sampled": 10
+      },
+      "roof_to_cant_rail_R": {
+        "min_mm": 3.21,
+        "median_mm": 3.98,
+        "p95_mm": 4.28,
+        "stations_sampled": 8
+      }
     },
     "panel_thickness_mm": {
-      "stratos_hood": 3.58,
+      "stratos_hood": 3.53,
       "stratos_fender_FL": 3.5,
-      "stratos_door_L": 3.54,
-      "stratos_bedside_L": 3.66,
+      "stratos_fender_FR": 3.5,
+      "stratos_door_L": 3.52,
+      "stratos_door_R": 3.51,
+      "stratos_bedside_L": 3.51,
+      "stratos_bedside_R": 3.5,
       "stratos_sail_L": 3.61,
+      "stratos_sail_R": 3.4,
       "stratos_roof": 4.0,
       "stratos_eyebrow_FL": 4.02,
+      "stratos_eyebrow_FR": 4.03,
       "stratos_wheeltub_FL": 2.98,
+      "stratos_wheeltub_FR": 3.0,
       "stratos_windshield": 5.5,
       "stratos_doorglass_L": 5.49,
+      "stratos_doorglass_R": 5.48,
       "stratos_backlight": 5.5,
-      "stratos_headlight_glass_L": 3.0
+      "stratos_headlight_glass_L": 3.0,
+      "stratos_headlight_glass_R": 3.0
     },
     "closure_swings": {
       "door_swing_0_to_62_deg": {
-        "fender_overlaps": 0,
-        "min_clearance_mm": 5.99
+        "moving_parts": [
+          "stratos_door_L",
+          "stratos_doorglass_L",
+          "stratos_mirror_L",
+          "stratos_door_handle_L"
+        ],
+        "total_overlaps": 0,
+        "overlaps_by_target": {
+          "stratos_fender_FL": 0,
+          "stratos_eyebrow_FL": 0,
+          "stratos_rocker_L": 0
+        },
+        "min_clearances_mm": {
+          "stratos_fender_FL": 6.14,
+          "stratos_eyebrow_FL": 48.18,
+          "stratos_rocker_L": 0.96
+        },
+        "min_clearance_mm": 0.96
       },
       "hood_swing_0_to_50_deg": {
-        "windshield_overlaps": 0,
-        "min_clearance_mm": 33.52
+        "moving_parts": [
+          "stratos_hood",
+          "stratos_hood_extractor"
+        ],
+        "total_overlaps": 0,
+        "overlaps_by_target": {
+          "stratos_windshield": 0,
+          "stratos_windshield_seal": 0,
+          "stratos_cowl_panel": 0,
+          "stratos_fender_FL": 0,
+          "stratos_fender_FR": 0
+        },
+        "min_clearances_mm": {
+          "stratos_windshield": 50.94,
+          "stratos_windshield_seal": 33.23,
+          "stratos_cowl_panel": 9.4,
+          "stratos_fender_FL": 7.37,
+          "stratos_fender_FR": 5.44
+        },
+        "min_clearance_mm": 5.44
       }
     },
     "front_468_min_mm": 19.16,
@@ -182,8 +305,8 @@
     "vehicle_model": "stratos",
     "config": "exterior_preview",
     "deploy_path": "mods/unpacked/stratos/vehicles/stratos",
-    "cold_load_time_ms": 6.35,
-    "hot_reload_time_ms": 4.61,
+    "cold_load_time_ms": 4.26,
+    "hot_reload_time_ms": 3.97,
     "materials_hot_reloaded": 14,
     "jbeam_warnings": 0,
     "flexbody_errors": 0,
@@ -193,12 +316,12 @@
     "live_counts": {
       "nodes": 449,
       "beams": 2820,
-      "flexbodies": 112,
-      "exterior_flexbodies": 64,
+      "flexbodies": 115,
+      "exterior_flexbodies": 67,
       "chassis_and_powertrain_flexbodies": 48,
       "broken_beams": 0,
       "damage": 0.0,
-      "live_mass_kg": 2324.37
+      "live_mass_kg": 2324.35
     },
     "visual_checks": {
       "srgb_paint_calibration_verified": true,

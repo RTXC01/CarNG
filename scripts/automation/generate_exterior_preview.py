@@ -67,12 +67,11 @@ def build_exterior_preview_files() -> dict[str, dict]:
             "translucentBlendOp": "None",
         }
         if cfg.get("translucent"):
-            if "lens" in mname:
-                # BeamNG PBR v1.5 clear polycarbonate lens: dark low-alpha tint preserves crisp specular highlights
-                # without milky white washout over internal reflector bezels & glowing LED blades!
-                stage0["baseColorFactor"] = [0.10, 0.12, 0.15, 0.14]
-                stage0["opacityFactor"] = 0.14
-                stage0["roughnessFactor"] = 0.04
+            b_ovr = cfg.get("beamng_override", {})
+            if b_ovr:
+                stage0["baseColorFactor"] = b_ovr["baseColorFactor"]
+                stage0["opacityFactor"] = float(b_ovr["opacityFactor"])
+                stage0["roughnessFactor"] = float(b_ovr["roughnessFactor"])
             else:
                 stage0["opacityFactor"] = float(lin_rgba[3])
             mat_def["translucent"] = True

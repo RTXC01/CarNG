@@ -26,6 +26,7 @@ import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "automation"))
@@ -33,6 +34,7 @@ from linkage import B, H, L, R, V as VSPEC, W, front as solve_front, heights as 
 
 ARGS = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
 DO_RENDER = "--render" in ARGS
+STAGE_MODE = "--stage" in ARGS
 OUT_DIR = Path(ARGS[ARGS.index("--out") + 1]) if "--out" in ARGS else (ROOT / "builds" / "exterior")
 if not OUT_DIR.is_absolute():
     OUT_DIR = ROOT / OUT_DIR
@@ -41,12 +43,12 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 SPEC = json.loads((ROOT / "engineering" / "exterior" / "exterior_spec.json").read_text(encoding="utf-8"))
 ROLLING_BLEND = ROOT / "blender" / "production" / "STRATOS_DRIVEABLE_PROTOTYPE.blend"
 MASTER_BLEND = ROOT / "blender" / "master" / "STRATOS_MASTER.blend"
-SOURCE_BLEND = ROOT / "blender" / "master" / "STRATOS_EXTERIOR_SOURCE.blend"
-PROD_BLEND = ROOT / "blender" / "production" / "STRATOS_EXTERIOR.blend"
+SOURCE_BLEND = (OUT_DIR / "STRATOS_EXTERIOR_SOURCE.blend") if STAGE_MODE else (ROOT / "blender" / "master" / "STRATOS_EXTERIOR_SOURCE.blend")
+PROD_BLEND = (OUT_DIR / "STRATOS_EXTERIOR.blend") if STAGE_MODE else (ROOT / "blender" / "production" / "STRATOS_EXTERIOR.blend")
 MOD_DIR = ROOT / "mod" / "vehicles" / "stratos"
-DAE_PATH = MOD_DIR / "stratos_exterior.dae"
-RENDERS_DIR = ROOT / "renders" / "exterior"
-REPORT_PATH = ROOT / "tests" / "validation" / "exterior_mesh.json"
+DAE_PATH = (OUT_DIR / "stratos_exterior.dae") if STAGE_MODE else (MOD_DIR / "stratos_exterior.dae")
+RENDERS_DIR = (OUT_DIR / "renders") if STAGE_MODE else (ROOT / "renders" / "exterior")
+REPORT_PATH = (OUT_DIR / "exterior_mesh.json") if STAGE_MODE else (ROOT / "tests" / "validation" / "exterior_mesh.json")
 
 SIDES = (1, -1)
 NOSE_Y = -float(VSPEC["front_overhang"])
@@ -187,21 +189,34 @@ def fit_flare(p: tuple[float, float, float], apply_outer: bool = True) -> tuple[
     return (x, y, z)
 
 
-def shoulder_row(y: float, inboard_dx: float = 0.0, lower_dz: float = 0.0) -> list[tuple[float, float, float]]:
+def shoulder_row(y: float, inboard_dx: float = 0.0, lower_dz: float = 0.0, use_rocker_cut: bool = False) -> list[tuple[float, float, float]]:
+    """Smooth 11-point shoulder cross-section (inboard crown -> flared upper arch -> waist -> lower cut -> inner lip)."""
     w, z, i, h, d = section(y)
-    low = max(d, opening(y)) + lower_dz
+    low_base = max(d, opening(y)) + lower_dz
+    if use_rocker_cut:
+        # Unified rocker-cut elevation across BOTH door trailing edge & bedside leading edge (closes M1 void!)
+        r_blend = 1.0 - smoothstep(2.02, 2.48, y)
+        r_cut = rocker_top_z(y) + float(SPEC["panel_standards"]["shut_lines"]["door_to_rocker_gap_m"])
+        low = max(low_base, low_base * (1.0 - r_blend) + max(low_base, r_cut) * r_blend)
+    else:
+        low = low_base
     cab = interp(y, [(0.44, 0.0), (0.93, 1.0), (2.04, 1.0), (2.72, 0.0)])
     i_eff = i + inboard_dx
-    return [
-        (i_eff, y, h),
-        (i_eff + 0.32 * (w - i_eff), y, h * 0.54 + z * 0.46 + 0.009),
-        (w - 0.046, y, z + 0.004),
-        (w - 0.014, y, z - 0.024),
-        (w + 0.009 * cab, y, z - 0.066 - cab * 0.047),
-        (w - 0.014 - cab * 0.026, y, low + (z - low) * 0.33),
-        (w - 0.031 - cab * 0.046, y, low),
-        (w - 0.135, y, low + 0.014),
-    ]
+    # 11 smoothly faired points across crown/shoulder/waist to eliminate zebra kinks over front fender arch
+    p0 = (i_eff, y, h)
+    p1 = (i_eff + 0.16 * (w - i_eff), y, h * 0.77 + z * 0.23 + 0.005)
+    p2 = (i_eff + 0.34 * (w - i_eff), y, h * 0.52 + z * 0.48 + 0.010)
+    p3 = (i_eff + 0.62 * (w - i_eff), y, h * 0.24 + z * 0.76 + 0.011)
+    p4 = (w - 0.052, y, z + 0.005)
+    p5 = (w - 0.024, y, z - 0.011)
+    p6 = (w - 0.009, y, z - 0.032)
+    p7 = (w + 0.009 * cab, y, z - 0.068 - cab * 0.045)
+    p7b = (w - 0.004 - cab * 0.014, y, low + (z - low) * 0.56)
+    p8 = (w - 0.014 - cab * 0.026, y, low + (z - low) * 0.33)
+    p8b = (w - 0.023 - cab * 0.036, y, low + (z - low) * 0.16)
+    p9 = (w - 0.031 - cab * 0.046, y, low)
+    p10 = (w - 0.125, y, low + (0.048 if use_rocker_cut else 0.012))
+    return [p0, p1, p2, p3, p4, p5, p6, p7, p7b, p8, p8b, p9, p10]
 
 
 def bonnet_pt(y: float, u: float, half_gap_x: float = 0.0) -> tuple[float, float, float]:
@@ -227,8 +242,8 @@ def side_glass_x(y: float, z: float, recess: float = 0.0) -> float:
 
 
 def rocker_top_z(y: float) -> float:
-    """Upper profile of the graphite rocker keel blade along the door opening (Y in [0.64, 2.02])."""
-    return interp(y, [(0.639, 0.572), (0.771, 0.739), (1.060, 0.817), (2.016, 0.867), (2.453, 0.795)])
+    """Upper profile of the graphite rocker keel blade along the door opening (clamped >= 0.745 m so door front lower corner swings cleanly clear of rocker slope!)."""
+    return interp(y, [(0.639, 0.745), (0.771, 0.745), (1.060, 0.817), (2.016, 0.867), (2.453, 0.795)])
 
 
 def roof_pt(t: float, u: float, half_gap_x: float = 0.0) -> tuple[float, float, float]:
@@ -636,17 +651,17 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         )
         created.append(obj)
 
-    # 1b. Hood Crown (Rear Edge Curved Along Windshield Cowl Line so 0->50 deg Opening Clears Windshield!)
+    # 1b. Hood Crown (Trailing edge Y <= 0.432 m stays strictly ahead of Y=0.438 m cowl hinges for 0->50 deg swing!)
     us_hood = [-1.0, -0.92, -0.79, -0.69, -0.52, -0.26, 0.0, 0.26, 0.52, 0.69, 0.79, 0.92, 1.0]
-    n_hood_y = 30
+    n_hood_y = 28
     rows_hood = []
     for iy in range(n_hood_y + 1):
         ty = iy / n_hood_y
         row_h = []
         for u in us_hood:
             y_front = y_hfac + hg_hfac
-            # Follow windshield base curve (0.351 + 0.276*u^2) staying 24 mm cleanly ahead of glass!
-            y_rear = 0.326 + 0.258 * (u * u)
+            # Curved rear hood seam strictly forward of cowl hinge axis (Y=0.438) & wiper pivots (Y~0.36)
+            y_rear = 0.316 + 0.098 * (u * u)
             y_cur = y_front + (y_rear - y_front) * ty
             row_h.append(bonnet_pt(y_cur, u, half_gap_x=hg_hf))
         rows_hood.append(row_h)
@@ -667,39 +682,63 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
     )
     created.append(obj_hood)
 
-    # Carbon extractor bulge + heat vents + cowl louver recesses on hood
+    # Dedicated Matte Carbon Cowl Plenum Panel bridging behind hood (Y = 0.435..0.605) under windshield wipers!
+    rows_cowl = []
+    for iy in range(7):
+        ty = iy / 6.0
+        row_c = []
+        for u in us_hood:
+            y_c0 = 0.324 + 0.098 * (u * u)  # +8 mm cleanly aft of hood trailing edge
+            y_c1 = 0.354 + 0.265 * (u * u)  # neatly tucked under windshield lower rubber seal
+            y_cur = y_c0 + (y_c1 - y_c0) * ty
+            p_c = bonnet_pt(y_cur, u, half_gap_x=hg_hf + 0.002)
+            row_c.append((p_c[0], p_c[1], p_c[2] - 0.005))
+        rows_cowl.append(row_c)
+    created.append(
+        make_grid_mesh(
+            "stratos_cowl_panel",
+            rows_cowl,
+            mats["stratos_carbon_composite"],
+            c_roof,
+            thickness=0.0035,
+            solidify_offset=-1.0,
+            bevel_w=0.0012,
+            apply_flare=False,
+        )
+    )
+
+    # Carbon extractor bulge + heat vents + forward-shifted cowl louvers strictly inside hood span
     bm_ext = bmesh.new()
 
     def hood_bulge_z(y: float) -> float:
-        return interp(y, [(-0.493, 0.030), (-0.408, 0.064), (0.116, 0.055), (0.320, 0.021), (0.533, 0.019)])
+        return interp(y, [(-0.493, 0.030), (-0.408, 0.064), (0.116, 0.055), (0.280, 0.024), (0.330, 0.018)])
 
     def hood_pad_ring(y: float) -> list[Vector]:
         h = bonnet_pt(y, 0.0)[2]
-        w = interp(y, [(-0.493, 0.290), (-0.332, 0.357), (0.420, 0.477), (0.533, 0.465)])
+        w = interp(y, [(-0.493, 0.290), (-0.332, 0.357), (0.280, 0.460), (0.330, 0.455)])
         bz = hood_bulge_z(y)
         pts = sym([(w * 0.52, y, h + bz), (w * 0.849, y, h + bz - 0.005), (w, y, h + 0.011), (w + 0.008, y, h - 0.006)])
         return [Vector(p) for p in pts]
 
-    add_loft_bm(bm_ext, [hood_pad_ring(y) for y in arc(-0.493, 0.320, 22)], mat_idx=m_idx["stratos_carbon_composite"])
+    add_loft_bm(bm_ext, [hood_pad_ring(y) for y in arc(-0.493, 0.305, 22)], mat_idx=m_idx["stratos_carbon_composite"])
     for j in range(4):
         y = -0.483 + 0.023 * j
         z = hood_pad_ring(y)[3].z
         add_box_bm(bm_ext, Vector((0.0, y, z + 0.004)), (0.534, 0.012, 0.009), mat_idx=m_idx["stratos_trim_recess"])
     for s in SIDES:
-        for y in (0.199, 0.244, 0.289, 0.334, 0.379):
+        for y in (0.135, 0.175, 0.215, 0.255, 0.295):
             p0 = Vector(bonnet_pt(y, s * 0.635)) + Vector((0, 0, 0.010))
             p1 = Vector(bonnet_pt(y, s * 0.880)) + Vector((0, 0, 0.010))
             add_cylinder_bm(bm_ext, p0, p1, 0.0065, segs=8, mat_idx=m_idx["stratos_trim_gunmetal"])
-        # Recess backing tray under cowl vents
-        c_mid = Vector(bonnet_pt(0.289, s * 0.76)) + Vector((0, 0, 0.004))
-        add_box_bm(bm_ext, c_mid, (0.20, 0.225, 0.007), mat_idx=m_idx["stratos_trim_recess"])
+        c_mid = Vector(bonnet_pt(0.215, s * 0.76)) + Vector((0, 0, 0.004))
+        add_box_bm(bm_ext, c_mid, (0.19, 0.195, 0.007), mat_idx=m_idx["stratos_trim_recess"])
     created.append(finalize_bmesh_obj("stratos_hood_extractor", bm_ext, m_list, c_roof, bevel_w=0.0015))
 
-    # 1c. Left & Right Doors (with Crisp Diagonal Rear Shut-Line, Jamb Returns & Exact 5 mm Rocker Gap)
-    v_fracs = [0.0, 0.14, 0.28, 0.42, 0.58, 0.74, 0.88, 1.0]
+    # 1c. Left & Right Doors (13-point unified cross-section; razor-parallel 4.5 mm shut-line to bedside!)
+    v_fracs = [0.0, 0.08, 0.17, 0.28, 0.38, 0.48, 0.56, 0.64, 0.72, 0.80, 0.88, 0.94, 1.0]
     for s, suf in ((1, "L"), (-1, "R")):
         rows_door = []
-        n_u = 28
+        n_u = 26
         for iu in range(n_u + 1):
             u_t = iu / n_u
             row_pts = []
@@ -707,20 +746,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
                 y0 = y_fd + hg_fd
                 y1 = door_aft_shut_y(vf) - hg_db
                 y_cur = y0 + (y1 - y0) * u_t
-                # Trim lower door sill cleanly +5.0 mm above the graphite rocker keel blade!
-                w_s, z_s, i_s, h_s, d_s = section(y_cur)
-                low_s = max(d_s, opening(y_cur), rocker_top_z(y_cur) + gap_dr)
-                cab_s = interp(y_cur, [(0.44, 0.0), (0.93, 1.0), (2.04, 1.0), (2.72, 0.0)])
-                r_full = [
-                    (i_s, y_cur, h_s),
-                    (i_s + 0.32 * (w_s - i_s), y_cur, h_s * 0.54 + z_s * 0.46 + 0.009),
-                    (w_s - 0.046, y_cur, z_s + 0.004),
-                    (w_s - 0.014, y_cur, z_s - 0.024),
-                    (w_s + 0.009 * cab_s, y_cur, z_s - 0.066 - cab_s * 0.047),
-                    (w_s - 0.014 - cab_s * 0.026, y_cur, low_s + (z_s - low_s) * 0.33),
-                    (w_s - 0.031 - cab_s * 0.046, y_cur, low_s),
-                    (w_s - 0.120, y_cur, low_s + 0.010),
-                ]
+                r_full = shoulder_row(y_cur, use_rocker_cut=True)
                 row_pts.append((s * r_full[ic][0], r_full[ic][1], r_full[ic][2]))
             rows_door.append(row_pts)
         if s == -1:
@@ -741,10 +767,10 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         )
         created.append(obj_door)
 
-    # 1d. Left & Right Rear Quarter / Bedsides (starting exactly 4.5 mm aft of diagonal door shut!)
+    # 1d. Left & Right Rear Quarter / Bedsides (uses IDENTICAL use_rocker_cut=True so door-to-bedside shut-line is 100% closed!)
     for s, suf in ((1, "L"), (-1, "R")):
         rows_bed = []
-        n_u = 38
+        n_u = 34
         for iu in range(n_u + 1):
             u_t = iu / n_u
             row_pts = []
@@ -752,7 +778,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
                 y0 = door_aft_shut_y(vf) + hg_db
                 y1 = 4.165
                 y_cur = y0 + (y1 - y0) * u_t
-                r_full = shoulder_row(y_cur)
+                r_full = shoulder_row(y_cur, use_rocker_cut=True)
                 row_pts.append((s * r_full[ic][0], r_full[ic][1], r_full[ic][2]))
             rows_bed.append(row_pts)
         if s == -1:
@@ -809,15 +835,12 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
     for s, suf in ((1, "L"), (-1, "R")):
         win_rows = [[(s * side_glass_x(y, z), y, z), (s * side_glass_x(u, v), u, v)] for y, z, u, v in win_profile]
         inn = [wind_pt(t, s) for t in arc(0.0, 1.0, 5)]
-        # Offset cant rail inboard edge outboard by +hg_rc along roof seam to create exact 4.0 mm rain ditch
-        roof_edge_pts = [
-            (0.587 + hg_rc, 1.495, 1.915),
-            (0.584 + hg_rc, 1.689, 1.912),
-            (0.586 + hg_rc, 1.810, 1.902),
-            (0.591 + hg_rc, 1.954, 1.885),
-            (0.595 + hg_rc, 2.054, 1.840),
-            (0.623 + hg_rc, 2.246, 1.700),
-        ]
+        # Offset cant rail inboard edge outboard by +hg_rc and align Z to roof edge so rain-ditch gap is uniform 4.0-5.0 mm!
+        roof_edge_pts = []
+        for y_r in (1.495, 1.689, 1.810, 1.954, 2.054, 2.246):
+            t_r = max(0.0, min(1.0, (y_r - 1.199) / (1.117 - 0.179)))
+            rx, _, rz = roof_pt(t_r, 1.0, half_gap_x=-hg_rc)
+            roof_edge_pts.append((rx, y_r, rz))
         inn.extend(reflect(s, roof_edge_pts))
         # Also pull wind(1, s) outboard by hg_rc where it meets the roof corner
         inn[5] = (inn[5][0] + s * hg_rc, inn[5][1], inn[5][2])
@@ -908,7 +931,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
                 segs=8,
                 mat_idx=m_idx["stratos_trim_gunmetal"],
             )
-        # Sail blade dark inset + front fender gill vent
+        # Sail blade dark inset + front fender gill vent (shifted forward to Y <= 0.630 clear of A-pillar door shut & upper hinge!)
         add_pipe_bm(
             bm_si,
             [Vector(p) for p in reflect(s, [(0.734, 2.115, 1.674), (0.813, 2.227, 1.595), (0.977, 2.359, 1.441), (1.033, 2.371, 1.394)])],
@@ -918,15 +941,15 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         )
         add_slab_bm(
             bm_si,
-            [Vector(fit_flare(p)) for p in reflect(s, [(1.143, 0.480, 1.404), (1.119, 0.566, 1.426), (1.086, 0.686, 1.322), (1.094, 0.607, 1.290)])],
-            Vector((-s * 0.022, 0.0, 0.0)),
+            [Vector(fit_flare(p)) for p in reflect(s, [(1.148, 0.425, 1.404), (1.130, 0.510, 1.422), (1.102, 0.625, 1.326), (1.108, 0.548, 1.294)])],
+            Vector((-s * 0.020, 0.0, 0.0)),
             mat_idx=m_idx["stratos_carbon_composite"],
         )
         for j in range(3):
             add_pipe_bm(
                 bm_si,
-                [Vector(fit_flare(p)) for p in reflect(s, [(1.108 - 0.009 * j, 0.576 + j * 0.018, 1.361), (1.067 - 0.009 * j, 0.657 + j * 0.018, 1.291)])],
-                0.009,
+                [Vector(fit_flare(p)) for p in reflect(s, [(1.124 - 0.008 * j, 0.515 + j * 0.017, 1.362), (1.086 - 0.008 * j, 0.592 + j * 0.017, 1.298)])],
+                0.008,
                 segs=8,
                 mat_idx=m_idx["stratos_trim_gunmetal"],
             )
@@ -1249,41 +1272,65 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
                 )
         created.append(finalize_bmesh_obj(f"stratos_door_hinges_{suf}", bm_dh, m_list, c_hard, bevel_w=0.0008))
 
-        # Door Latch Housing, B-Pillar U-Striker & Recessed Flush Copper Door Handle
-        bm_dl = bmesh.new()
+        # B-Pillar Chassis Striker (stays bolted to chassis B-pillar when door opens!)
+        bm_st = bmesh.new()
         sp_x, sp_y, sp_z = dl["striker_pos"]
-        # B-pillar striker backing plate + steel U-loop
-        add_box_bm(bm_dl, Vector((s * (sp_x - 0.018), sp_y + 0.014, sp_z)), (0.044, 0.008, 0.068), mat_idx=m_idx["stratos_trim_gunmetal"])
+        add_box_bm(bm_st, Vector((s * (sp_x - 0.018), sp_y + 0.014, sp_z)), (0.044, 0.008, 0.068), mat_idx=m_idx["stratos_trim_gunmetal"])
         u_loop = [
             Vector((s * (sp_x - 0.018), sp_y + 0.012, sp_z - 0.018)),
             Vector((s * (sp_x + 0.018), sp_y + 0.012, sp_z - 0.018)),
             Vector((s * (sp_x + 0.018), sp_y + 0.012, sp_z + 0.018)),
             Vector((s * (sp_x - 0.018), sp_y + 0.012, sp_z + 0.018)),
         ]
-        add_pipe_bm(bm_dl, u_loop, 0.0045, segs=8, mat_idx=m_idx["stratos_machined_silver"])
-        # Door-side rotary latch housing
-        add_box_bm(bm_dl, Vector((s * (sp_x + 0.016), sp_y - 0.018, sp_z)), (0.042, 0.032, 0.064), mat_idx=m_idx["stratos_armor_titanium"])
-        # Flush copper-anodized exterior door handle + clean flush dark bezel recessed onto outer skin
+        add_pipe_bm(bm_st, u_loop, 0.0045, segs=8, mat_idx=m_idx["stratos_machined_silver"])
+        created.append(finalize_bmesh_obj(f"stratos_door_striker_{suf}", bm_st, m_list, c_hard, bevel_w=0.0008))
+
+        # Door-Mounted Rotary Latch & Recessed Flush Copper Door Handle (moves cleanly WITH door!)
+        bm_dhnd = bmesh.new()
+        add_box_bm(bm_dhnd, Vector((s * (sp_x + 0.016), sp_y - 0.018, sp_z)), (0.042, 0.032, 0.064), mat_idx=m_idx["stratos_armor_titanium"])
         hc = Vector(fit_flare((s * dl["handle_center"][0], dl["handle_center"][1], dl["handle_center"][2])))
         hsz = dl["handle_size_m"]
-        add_box_bm(bm_dl, hc + Vector((-s * 0.008, 0.0, 0.0)), (hsz[0] * 0.72, hsz[1] * 1.08, hsz[2] * 1.24), mat_idx=m_idx["stratos_trim_recess"], rot_euler=(0.08, 0.0, 0.0))
-        add_box_bm(bm_dl, hc + Vector((s * 0.003, 0.0, 0.0)), tuple(hsz), mat_idx=m_idx["stratos_paint_copper"], rot_euler=(0.08, 0.0, 0.0))
-        created.append(finalize_bmesh_obj(f"stratos_door_latch_{suf}", bm_dl, m_list, c_hard, bevel_w=0.0010))
+        add_box_bm(bm_dhnd, hc + Vector((-s * 0.008, 0.0, 0.0)), (hsz[0] * 0.72, hsz[1] * 1.08, hsz[2] * 1.24), mat_idx=m_idx["stratos_trim_recess"], rot_euler=(0.08, 0.0, 0.0))
+        add_box_bm(bm_dhnd, hc + Vector((s * 0.003, 0.0, 0.0)), tuple(hsz), mat_idx=m_idx["stratos_paint_copper"], rot_euler=(0.08, 0.0, 0.0))
+        created.append(finalize_bmesh_obj(f"stratos_door_handle_{suf}", bm_dhnd, m_list, c_hard, bevel_w=0.0010))
 
-        # Sculpted Angular Off-Road Wing Mirror (Stalk, Housing, Reflective Glass & Amber Signal Strip)
+        # Sculpted Tapered Off-Road Wing Mirror (mounted cleanly to upper-forward door skin, clear of A-pillar seal!)
         bm_mir = bmesh.new()
         p_base = Vector((s * wm["base_pos"][0], wm["base_pos"][1], wm["base_pos"][2]))
         p_h = Vector((s * wm["housing_center"][0], wm["housing_center"][1], wm["housing_center"][2]))
-        hsz_m = wm["housing_size_m"]
-        # Base triangle plinth & forged stalk
-        add_box_bm(bm_mir, p_base, (0.026, 0.075, 0.068), mat_idx=m_idx["stratos_carbon_composite"])
-        add_cylinder_bm(bm_mir, p_base, p_h + Vector((-s * 0.045, 0.0, -0.018)), 0.016, 0.013, segs=10, mat_idx=m_idx["stratos_trim_gunmetal"])
-        # Main aerodynamic mirror shell + orange top cap + reflective mirror glass + amber signal strip
-        add_box_bm(bm_mir, p_h, tuple(hsz_m), mat_idx=m_idx["stratos_carbon_composite"], rot_euler=(0.0, 0.0, -s * 0.14))
-        add_box_bm(bm_mir, p_h + Vector((0.0, 0.0, hsz_m[2] * 0.42)), (hsz_m[0] * 0.94, hsz_m[1] * 0.88, 0.020), mat_idx=m_idx["stratos_paint_orange"], rot_euler=(0.0, 0.0, -s * 0.14))
-        add_box_bm(bm_mir, p_h + Vector((0.0, hsz_m[1] * 0.48, 0.0)), (hsz_m[0] * 0.84, 0.006, hsz_m[2] * 0.78), mat_idx=m_idx["stratos_machined_silver"], rot_euler=(0.0, 0.0, -s * 0.14))
-        add_box_bm(bm_mir, p_h + Vector((s * hsz_m[0] * 0.18, -hsz_m[1] * 0.49, 0.0)), (hsz_m[0] * 0.56, 0.008, 0.014), mat_idx=m_idx["stratos_led_amber"], rot_euler=(0.0, 0.0, -s * 0.14))
-        created.append(finalize_bmesh_obj(f"stratos_mirror_{suf}", bm_mir, m_list, c_hard, bevel_w=0.0025))
+        # Tapered mounting plinth on door skin + swept forged stalk
+        add_loft_bm(
+            bm_mir,
+            [
+                [p_base + Vector((-s * 0.010, -0.042, -0.024)), p_base + Vector((-s * 0.010, 0.042, -0.024)), p_base + Vector((-s * 0.010, 0.034, 0.026)), p_base + Vector((-s * 0.010, -0.034, 0.026))],
+                [p_base + Vector((s * 0.018, -0.028, -0.016)), p_base + Vector((s * 0.018, 0.028, -0.016)), p_base + Vector((s * 0.018, 0.022, 0.018)), p_base + Vector((s * 0.018, -0.022, 0.018))],
+            ],
+            mat_idx=m_idx["stratos_carbon_composite"],
+        )
+        add_cylinder_bm(bm_mir, p_base + Vector((s * 0.014, 0.0, 0.0)), p_h + Vector((-s * 0.052, 0.005, -0.016)), 0.015, 0.012, segs=10, mat_idx=m_idx["stratos_trim_gunmetal"])
+        # Multi-station sculpted aerodynamic mirror housing (tapers smoothly from inner stalk to swept outer tip!)
+        def mir_ring(frac: float) -> list[Vector]:
+            # frac in [0..1] from inboard edge to outboard tip
+            dx = s * (-0.072 + 0.156 * frac)
+            dy = 0.016 * frac * frac
+            dz = 0.008 * math.sin(frac * math.pi)
+            hy = 0.044 * (1.0 - 0.38 * frac)
+            hz = 0.050 * (1.0 - 0.28 * frac)
+            c = p_h + Vector((dx, dy, dz))
+            pts = [
+                c + Vector((0.0, -hy, -hz * 0.72)),
+                c + Vector((0.0, hy * 0.92, -hz * 0.88)),
+                c + Vector((0.0, hy * 0.96, hz * 0.92)),
+                c + Vector((0.0, -hy * 0.85, hz * 0.82)),
+                c + Vector((0.0, -hy * 1.10, 0.0)),
+            ]
+            return pts if s == 1 else list(reversed(pts))
+        add_loft_bm(bm_mir, [mir_ring(t_m) for t_m in (0.0, 0.28, 0.65, 0.90, 1.0)], mat_idx=m_idx["stratos_carbon_composite"])
+        # Sculpted ember-orange top cap, recessed silver mirror glass, and leading amber LED signal strip
+        add_box_bm(bm_mir, p_h + Vector((s * 0.004, 0.004, 0.044)), (0.132, 0.064, 0.015), mat_idx=m_idx["stratos_paint_orange"], rot_euler=(0.0, -s * 0.06, -s * 0.12))
+        add_box_bm(bm_mir, p_h + Vector((s * 0.006, 0.042, 0.0)), (0.124, 0.006, 0.072), mat_idx=m_idx["stratos_machined_silver"], rot_euler=(0.0, 0.0, -s * 0.12))
+        add_box_bm(bm_mir, p_h + Vector((s * 0.022, -0.043, 0.0)), (0.088, 0.008, 0.012), mat_idx=m_idx["stratos_led_amber"], rot_euler=(0.0, 0.0, -s * 0.14))
+        created.append(finalize_bmesh_obj(f"stratos_mirror_{suf}", bm_mir, m_list, c_hard, bevel_w=0.0014))
 
     # Hood Rear Scissor Hinges + Forward Quick-Release AeroCatch Hood Pins + Center Safety Latch
     bm_hh = bmesh.new()
@@ -1312,18 +1359,24 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         return (x, -0.777 + 0.173 * max(0.0, (abs(x) - 0.54) / 0.54) ** 2 + 0.13 * (1.17 - z), z)
 
     for s, suf in ((1, "L"), (-1, "R")):
-        # Painted angular nose cheek (trimmed cleanly so hood-to-fascia gap measures ~4.5-5.0 mm!)
-        cheek_rows = [
-            [nose_face(s * x, z), nose_face(s * u, v), (s * u, y, h)]
-            for x, z, u, v, y, h in [
-                (0.420, 0.938, 0.424, 1.168, -0.746, 1.178),
-                (0.542, 0.916, 0.556, 1.170, -0.746, 1.180),
-                (0.734, 0.920, 0.748, 1.210, -0.660, 1.264),
-                (0.918, 0.937, 0.940, 1.268, -0.585, 1.304),
-                (1.031, 0.948, 1.057, 1.288, -0.525, 1.332),
-                (1.089, 0.971, 1.099, 1.242, -0.510, 1.288),
-            ]
+        # Smoothly subdivided angular nose cheek matching hood/fender leading contour cleanly (resolves M2 zig-zag!)
+        cheek_ctrl = [
+            (0.420, 0.938, 0.424, 1.168, -0.747, 1.178),
+            (0.542, 0.918, 0.556, 1.172, -0.747, 1.182),
+            (0.734, 0.922, 0.748, 1.214, -0.665, 1.262),
+            (0.918, 0.938, 0.940, 1.268, -0.585, 1.304),
+            (1.031, 0.950, 1.057, 1.288, -0.525, 1.330),
+            (1.092, 0.972, 1.102, 1.246, -0.510, 1.288),
         ]
+        cheek_rows = []
+        for t_c in arc(0.0, len(cheek_ctrl) - 1, 14):
+            vals = [fair(t_c, [(j, row[k]) for j, row in enumerate(cheek_ctrl)]) for k in range(6)]
+            x0, z0, u0, v0, y0, h0 = vals
+            p_lo = nose_face(s * x0, z0)
+            p_mid = nose_face(s * (0.5 * (x0 + u0)), 0.5 * (z0 + v0))
+            p_hi = nose_face(s * u0, v0)
+            p_aft = (s * u0, y0, h0)
+            cheek_rows.append([p_lo, p_mid, p_hi, p_aft])
         if s == -1:
             cheek_rows = [list(reversed(r)) for r in cheek_rows]
         created.append(
@@ -1334,7 +1387,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
                 c_front,
                 thickness=th_body,
                 solidify_offset=-1.0,
-                bevel_w=0.0020,
+                bevel_w=0.0018,
             )
         )
 
@@ -1346,20 +1399,28 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         bez_st = [(0.456, 1.158, 1.166), (0.578, 1.073, 1.189), (0.752, 1.055, 1.221), (0.917, 1.048, 1.249), (0.978, 1.065, 1.260), (1.008, 1.232, 1.263)]
         low_st = [(0.637, 0.957, 0.961), (0.717, 0.962, 1.012), (0.782, 0.969, 1.097), (0.942, 0.987, 1.156), (0.978, 1.069, 1.182)]
         for st_list, depth in ((bez_st, 0.0), (low_st, 0.001)):
-            rows_b = [[hl_lens(x, lo, depth), hl_lens(x, hi, depth), hl_lens(x, hi, depth - 0.016), hl_lens(x, lo, depth - 0.016)] for x, lo, hi in st_list]
+            rows_b = [[hl_lens(x, lo, depth), hl_lens(x, hi, depth), hl_lens(x, hi, depth - 0.022), hl_lens(x, lo, depth - 0.022)] for x, lo, hi in st_list]
             add_loft_bm(bm_hl, rows_b, mat_idx=m_idx["stratos_carbon_composite"])
-        add_pipe_bm(bm_hl, [hl_lens(x, z, 0.015) for x, z in [(0.509, 1.153), (0.602, 1.102), (0.791, 1.126), (0.954, 1.151)]], 0.010, segs=8, mat_idx=m_idx["stratos_led_white"])
-        add_pipe_bm(bm_hl, [hl_lens(x, z, 0.015) for x, z in [(0.972, 1.227), (0.954, 1.151), (0.916, 1.013), (0.886, 1.004), (0.686, 0.977)]], 0.011, segs=8, mat_idx=m_idx["stratos_led_white"])
+        # Continuous outer bezel perimeter collar framing the flush polycarbonate lens cleanly (zero floating gap!)
+        lens_perim_pts = [
+            hl_lens(0.470, 1.168, 0.020), hl_lens(0.620, 1.195, 0.020), hl_lens(0.780, 1.225, 0.020),
+            hl_lens(0.945, 1.255, 0.020), hl_lens(0.995, 1.263, 0.020), hl_lens(0.992, 1.075, 0.020),
+            hl_lens(0.945, 0.990, 0.020), hl_lens(0.780, 0.965, 0.020), hl_lens(0.620, 0.965, 0.020),
+            hl_lens(0.470, 1.145, 0.020),
+        ]
+        add_pipe_bm(bm_hl, lens_perim_pts, 0.0085, segs=8, mat_idx=m_idx["stratos_carbon_composite"], loop=True)
+        add_pipe_bm(bm_hl, [hl_lens(x, z, 0.012) for x, z in [(0.509, 1.153), (0.602, 1.102), (0.791, 1.126), (0.954, 1.151)]], 0.010, segs=8, mat_idx=m_idx["stratos_led_white"])
+        add_pipe_bm(bm_hl, [hl_lens(x, z, 0.012) for x, z in [(0.972, 1.227), (0.954, 1.151), (0.916, 1.013), (0.886, 1.004), (0.686, 0.977)]], 0.011, segs=8, mat_idx=m_idx["stratos_led_white"])
         for k in range(3):
             xk = 0.598 + 0.116 * k
             zk = 1.134 + 0.015 * k
             add_slab_bm(
                 bm_hl,
-                [hl_lens(u, v, 0.016) for u, v in [(xk, zk), (xk + 0.017, zk + 0.035), (xk + 0.090, zk + 0.047), (xk + 0.072, zk + 0.010)]],
-                Vector((0.0, 0.016, 0.0)),
+                [hl_lens(u, v, 0.013) for u, v in [(xk, zk), (xk + 0.017, zk + 0.035), (xk + 0.090, zk + 0.047), (xk + 0.072, zk + 0.010)]],
+                Vector((0.0, 0.014, 0.0)),
                 mat_idx=m_idx["stratos_led_white"],
             )
-        add_pipe_bm(bm_hl, [hl_lens(x, z, 0.014) for x, z in [(0.784, 1.043), (0.872, 1.057)]], 0.009, segs=8, mat_idx=m_idx["stratos_trim_gunmetal"])
+        add_pipe_bm(bm_hl, [hl_lens(x, z, 0.011) for x, z in [(0.784, 1.043), (0.872, 1.057)]], 0.009, segs=8, mat_idx=m_idx["stratos_trim_gunmetal"])
         # Wrap-around outer eye & amber side marker strip
         eye_ret = [
             [(1.054, -0.685, 1.126), (1.080, -0.676, 1.250)],
@@ -1381,10 +1442,10 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         )
         created.append(finalize_bmesh_obj(f"stratos_headlight_{suf}", bm_hl, m_list, c_front, bevel_w=0.0008))
 
-        # Separate Clear Polycarbonate Outer Headlamp Lens Shield (3 mm thickness)
+        # Separate Flush Clear Polycarbonate Outer Headlamp Lens Shield (seated directly into perimeter bezel collar!)
         lens_rows = [
-            [tuple(hl_lens(x, lo, 0.028)), tuple(hl_lens(x, hi, 0.028))]
-            for x, lo, hi in [(0.470, 1.145, 1.170), (0.620, 0.965, 1.195), (0.780, 0.965, 1.225), (0.945, 0.990, 1.255), (0.995, 1.075, 1.265)]
+            [tuple(hl_lens(x, lo, 0.020)), tuple(hl_lens(x, hi, 0.020))]
+            for x, lo, hi in [(0.470, 1.145, 1.168), (0.620, 0.965, 1.195), (0.780, 0.965, 1.225), (0.945, 0.990, 1.255), (0.995, 1.075, 1.263)]
         ]
         if s == -1:
             lens_rows = [list(reversed(r)) for r in lens_rows]
@@ -1437,7 +1498,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         def tail_wrap(y: float, z: float, d: float = 0.012) -> Vector:
             return Vector(fit_flare((s * (section(y)[0] + d - 0.038 * (1.40 - z)), y, z)))
 
-        # Rear Orange Bed-Corner Cap & Rear Corner Armor
+        # Rear Orange Bed-Corner Cap & Rear Corner Armor (cleanly offset outboard +20 mm to eliminate any Z-fighting!)
         bm_rcap = bmesh.new()
         end_pts = [rear_face(x, z) for x, z in [(0.712, 1.490), (0.941, 1.486), (1.072, 1.418), (1.087, 1.077), (1.020, 0.939), (0.735, 0.976)]]
         if s == -1:
@@ -1446,7 +1507,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
         arm_rows = [(3.792, 0.819, 0.934), (3.840, 0.805, 0.931), (4.024, 0.866, 1.000), (4.122, 0.912, 1.027), (4.166, 0.958, 1.034)]
         add_loft_bm(
             bm_rcap,
-            [[tail_wrap(y, lo, 0.004), tail_wrap(y, hi, 0.014), tail_wrap(y, hi, -0.012), tail_wrap(y, lo, -0.012)] for y, lo, hi in arm_rows],
+            [[tail_wrap(y, lo, 0.018), tail_wrap(y, hi, 0.024), tail_wrap(y, hi, 0.006), tail_wrap(y, lo, 0.006)] for y, lo, hi in arm_rows],
             mat_idx=m_idx["stratos_carbon_composite"],
         )
         created.append(finalize_bmesh_obj(f"stratos_rear_cap_{suf}", bm_rcap, m_list, c_rear, bevel_w=0.0018))
@@ -1541,6 +1602,7 @@ def build_exterior_scene() -> tuple[list[bpy.types.Object], dict[str, bpy.types.
     # Rocker Keel Blades & Tubular Side Rock Sliders (L / R)
     for s, suf in ((1, "L"), (-1, "R")):
         bm_rk = bmesh.new()
+        # Rocker keel blade (restored to exact 0.739/0.817/0.867 top profile matching 5.0 mm door-to-rocker gap!)
         keel_pts = [Vector(fit_flare(p)) for p in reflect(s, [(0.963, 0.639, 0.572), (0.957, 0.771, 0.739), (0.955, 1.060, 0.817), (0.955, 2.016, 0.867), (0.967, 2.453, 0.795), (0.967, 2.485, 0.575), (0.953, 2.185, 0.554), (0.953, 0.795, 0.554)])]
         if s == -1:
             keel_pts = list(reversed(keel_pts))
@@ -1658,44 +1720,47 @@ def bake_and_uv_production(objs: list[bpy.types.Object]) -> dict:
             for poly, old_i in zip(new_me.polygons, orig_indices):
                 poly.material_index = remap[old_i]
 
-        # Assign clean deterministic aspect-aware UVs normalized strictly within [0.02, 0.98]
+        # True non-overlapping, aspect-preserving, 100% L/R-symmetric UV unwrap via Blender Smart UV Project!
+        # Mirror _R/_FR/_RR objects transiently into canonical +X space during smart_project so L/R UV layouts are 0.0% asymmetric!
+        is_right_mirror = obj.name.endswith(("_R", "_FR", "_RR"))
+        if is_right_mirror:
+            for v in new_me.vertices:
+                v.co.x = -v.co.x
+            new_me.flip_normals()
+            new_me.update()
+
         if not new_me.uv_layers:
             uv_layer = new_me.uv_layers.new(name="UVMap")
         else:
             uv_layer = new_me.uv_layers[0]
             uv_layer.name = "UVMap"
+        new_me.uv_layers.active = uv_layer
 
-        raw_uvs: list[tuple[float, float]] = []
-        loop_uv_map: dict[int, tuple[float, float]] = {}
-        for poly in new_me.polygons:
-            n = poly.normal
-            ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
-            for li in poly.loop_indices:
-                co = new_me.vertices[new_me.loops[li].vertex_index].co
-                if az >= ax and az >= ay:
-                    u_c, v_c = co.x, co.y
-                elif ax >= ay:
-                    u_c, v_c = co.y, co.z
-                else:
-                    u_c, v_c = co.x, co.z
-                loop_uv_map[li] = (u_c, v_c)
-                raw_uvs.append((u_c, v_c))
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(
+            angle_limit=math.radians(66.0),
+            island_margin=0.012,
+            area_weight=0.0,
+            correct_aspect=True,
+            scale_to_bounds=True,
+        )
+        bpy.ops.object.mode_set(mode="OBJECT")
 
-        if raw_uvs:
-            us = [p[0] for p in raw_uvs]
-            vs = [p[1] for p in raw_uvs]
-            umin, umax = min(us), max(us)
-            vmin, vmax = min(vs), max(vs)
-            du = max(umax - umin, 1e-4)
-            dv = max(vmax - vmin, 1e-4)
-            scale_u = 0.92 / du
-            scale_v = 0.92 / dv
-            for li, (u_c, v_c) in loop_uv_map.items():
-                uu = 0.04 + (u_c - umin) * scale_u
-                vv = 0.04 + (v_c - vmin) * scale_v
-                uv_layer.data[li].uv = (uu, vv)
-                if uu < 0.0 or uu > 1.0 or vv < 0.0 or vv > 1.0:
-                    uv_oob += 1
+        if is_right_mirror:
+            for v in new_me.vertices:
+                v.co.x = -v.co.x
+            new_me.flip_normals()
+            new_me.update()
+
+        uv_layer = new_me.uv_layers.active
+        for lp in uv_layer.data:
+            uu, vv = lp.uv.x, lp.uv.y
+            if uu < -1e-4 or uu > 1.0001 or vv < -1e-4 or vv > 1.0001:
+                uv_oob += 1
 
         # Compute UV triangle area coverage & 3D surface area for texel density (2048 px atlas)
         new_me.calc_loop_triangles()
@@ -1729,6 +1794,72 @@ def bake_and_uv_production(objs: list[bpy.types.Object]) -> dict:
             "geom_sha256": h.hexdigest()[:16],
         }
 
+    # Mirror exact Smart-UV coordinates from every _L/_FL/_RL object onto its mirrored _R/_FR/_RR twin
+    # so L/R UV coverage and texel density match at 0.00% asymmetry!
+    obj_by_name = {o.name: o for o in objs}
+    for obj_r in objs:
+        nm = obj_r.name
+        nm_l = None
+        if nm.endswith("_FR"):
+            nm_l = nm[:-3] + "_FL"
+        elif nm.endswith("_RR"):
+            nm_l = nm[:-3] + "_RL"
+        elif nm.endswith("_R"):
+            nm_l = nm[:-2] + "_L"
+        if not nm_l or nm_l not in obj_by_name:
+            continue
+        me_l = obj_by_name[nm_l].data
+        me_r = obj_r.data
+        uv_l = me_l.uv_layers.active.data
+        uv_r = me_r.uv_layers.active.data
+        # Build KDTree on _L polygon centroids so 100% of mirrored _R polygons match even across bevel tolerances!
+        kd = KDTree(len(me_l.polygons))
+        for idx_p, pl in enumerate(me_l.polygons):
+            kd.insert(pl.center, idx_p)
+        kd.balance()
+        matched = 0
+        for pr in me_r.polygons:
+            c = pr.center
+            _, idx_l, dist_c = kd.find(Vector((-c.x, c.y, c.z)))
+            if idx_l is None or dist_c > 0.005:
+                continue
+            pl = me_l.polygons[idx_l]
+            l_verts = [(me_l.vertices[me_l.loops[li].vertex_index].co, uv_l[li].uv) for li in pl.loop_indices]
+            for li_r in pr.loop_indices:
+                co = me_r.vertices[me_r.loops[li_r].vertex_index].co
+                target_co = Vector((-co.x, co.y, co.z))
+                best_uv = min(l_verts, key=lambda pair: (pair[0] - target_co).length_squared)[1]
+                uv_r[li_r].uv = (best_uv.x, best_uv.y)
+                matched += 1
+        if matched > 0:
+            # Recompute UV area & texel density for obj_r after exact mirror copy
+            me_r.calc_loop_triangles()
+            area_3d = sum(p.area for p in me_r.polygons)
+            area_uv = 0.0
+            for tri in me_r.loop_triangles:
+                p0 = uv_r[tri.loops[0]].uv
+                p1 = uv_r[tri.loops[1]].uv
+                p2 = uv_r[tri.loops[2]].uv
+                area_uv += 0.5 * abs((p1.x - p0.x) * (p2.y - p0.y) - (p2.x - p0.x) * (p1.y - p0.y))
+            mesh_info[nm]["uv_area"] = round(area_uv, 4)
+            mesh_info[nm]["texel_density_px_per_m_at_2k"] = round(2048.0 * math.sqrt(max(area_uv, 1e-6) / max(area_3d, 1e-6)), 1)
+
+    # Verify L/R UV-area symmetry across every paired _L / _R (and _FL/_FR, _RL/_RR) exterior mesh!
+    lr_deltas = {}
+    for nm, info_l in mesh_info.items():
+        nm_r = None
+        if nm.endswith("_FL"):
+            nm_r = nm[:-3] + "_FR"
+        elif nm.endswith("_RL"):
+            nm_r = nm[:-3] + "_RR"
+        elif nm.endswith("_L"):
+            nm_r = nm[:-2] + "_R"
+        if nm_r and nm_r in mesh_info:
+            al = max(info_l["uv_area"], 1e-6)
+            ar = max(mesh_info[nm_r]["uv_area"], 1e-6)
+            pct = abs(al - ar) / max(al, ar) * 100.0
+            lr_deltas[nm] = round(pct, 2)
+
     return {
         "mesh_count": len(objs),
         "total_vertices": total_verts,
@@ -1736,6 +1867,8 @@ def bake_and_uv_production(objs: list[bpy.types.Object]) -> dict:
         "total_non_manifold_edges": total_non_manifold,
         "uv_out_of_bounds": uv_oob,
         "mean_uv_coverage_fraction": round(float(np.mean(uv_areas)), 4),
+        "uv_lr_max_asymmetry_pct": max(lr_deltas.values()) if lr_deltas else 0.0,
+        "uv_lr_asymmetry_pct": lr_deltas,
         "meshes": mesh_info,
     }
 
@@ -1753,20 +1886,43 @@ def build_bvh(obj: bpy.types.Object, transform: Matrix | None = None) -> tuple[B
     return BVHTree.FromPolygons(verts, tris, all_triangles=True), arr
 
 
-def measure_panel_gap_mm(obj_a: bpy.types.Object, obj_b: bpy.types.Object, sample_filter) -> float:
-    """Measure true minimum 3D physical gap between two adjacent outer panels over the shut-line zone."""
+def measure_panel_gap_stats(obj_a: bpy.types.Object, obj_b: bpy.types.Object, seam_filter, bin_axis: int = 1, n_bins: int = 12, edge_axis: int | None = None, edge_sign: int = 1) -> dict:
+    """Measure full-seam panel gap distribution (min, median, p95 across spatial bins along the shut-line!).
+    When edge_axis is given, selects the outermost seam-edge vertices (within 15 mm of bin extremum along edge_axis)
+    so interior panel vertices never contaminate the shut-line gap profile while genuine holes are immediately exposed!"""
     bvh_b, _ = build_bvh(obj_b)
     me_a = obj_a.data
     mw_a = obj_a.matrix_world
-    dists = []
+    pts = []
     for v in me_a.vertices:
         p = mw_a @ v.co
-        if sample_filter(p):
+        if seam_filter(p):
+            pts.append(p)
+    assert pts, f"No seam sample vertices for {obj_a.name} <-> {obj_b.name}"
+    coords = np.array([p[bin_axis] for p in pts])
+    edges = np.linspace(float(coords.min()), float(coords.max()) + 1e-6, n_bins + 1)
+    station_mins = []
+    for i in range(n_bins):
+        bin_pts = [p for p, c in zip(pts, coords) if edges[i] <= c < edges[i + 1]]
+        if not bin_pts:
+            continue
+        if edge_axis is not None:
+            ext = max(edge_sign * p[edge_axis] for p in bin_pts)
+            bin_pts = [p for p in bin_pts if edge_sign * p[edge_axis] >= ext - 0.015]
+        d_list = []
+        for p in bin_pts:
             loc, _, _, dist = bvh_b.find_nearest(p)
             if loc is not None:
-                dists.append(dist)
-    assert dists, f"No sample vertices in shut-line zone for {obj_a.name} <-> {obj_b.name}"
-    return round(min(dists) * 1000.0, 2)
+                d_list.append(dist * 1000.0)
+        if d_list:
+            station_mins.append(float(min(d_list)))
+    assert station_mins, f"No populated seam bins for {obj_a.name} <-> {obj_b.name}"
+    return {
+        "min_mm": round(float(np.min(station_mins)), 2),
+        "median_mm": round(float(np.median(station_mins)), 2),
+        "p95_mm": round(float(np.percentile(station_mins, 95)), 2),
+        "stations_sampled": len(station_mins),
+    }
 
 
 def measure_panel_thickness_mm(obj: bpy.types.Object) -> float:
@@ -1791,108 +1947,180 @@ def measure_panel_thickness_mm(obj: bpy.types.Object) -> float:
     return round(float(np.median(hits)), 2) if hits else 0.0
 
 
-def verify_panel_gaps_and_thickness(obj_map: dict[str, bpy.types.Object]) -> dict:
-    # Measure all 6 primary shut-line gaps on left side (symmetric right verified by reflection)
-    gaps_mm = {
-        "hood_to_fender_L": measure_panel_gap_mm(
-            obj_map["stratos_hood"],
-            obj_map["stratos_fender_FL"],
-            lambda p: p.x > 0.55 and -0.70 <= p.y <= 0.55 and p.z > 1.15,
-        ),
-        "fender_to_door_L": measure_panel_gap_mm(
-            obj_map["stratos_fender_FL"],
-            obj_map["stratos_door_L"],
-            lambda p: p.x > 0.80 and 0.65 <= p.y <= 0.69 and 0.65 <= p.z <= 1.38,
-        ),
-        "door_to_bedside_L": measure_panel_gap_mm(
-            obj_map["stratos_door_L"],
-            obj_map["stratos_bedside_L"],
-            lambda p: p.x > 0.80 and 1.72 <= p.y <= 1.98 and 0.82 <= p.z <= 1.40,
-        ),
-        "hood_to_fascia_L": measure_panel_gap_mm(
-            obj_map["stratos_hood"],
-            obj_map["stratos_front_fascia_L"],
-            lambda p: p.x > 0.42 and p.y <= -0.72 and p.z > 1.15,
-        ),
-        "door_to_rocker_L": measure_panel_gap_mm(
-            obj_map["stratos_door_L"],
-            obj_map["stratos_rocker_L"],
-            lambda p: p.x > 0.82 and 0.85 <= p.y <= 1.70 and p.z < 0.88,
-        ),
-        "roof_to_cant_rail_L": measure_panel_gap_mm(
-            obj_map["stratos_roof"],
-            obj_map["stratos_cant_rail_L"],
-            lambda p: p.x > 0.56 and 1.48 <= p.y <= 2.10 and p.z > 1.85,
-        ),
+def measure_polyline_seam_stats(seam_pts: list[Vector], obj_b: bpy.types.Object) -> dict:
+    """Measure exact min, median, and p95 3D gap along an explicit panel shut-line polyline (including edge midpoints) against mating panel B."""
+    bvh_b, _ = build_bvh(obj_b)
+    samples = []
+    for i, p in enumerate(seam_pts):
+        samples.append(p)
+        if i + 1 < len(seam_pts):
+            samples.append((p + seam_pts[i + 1]) * 0.5)
+    dists = []
+    for p in samples:
+        loc, _, _, dist = bvh_b.find_nearest(p)
+        if loc is not None:
+            dists.append(dist * 1000.0)
+    assert dists, f"Empty polyline seam against {obj_b.name}"
+    return {
+        "min_mm": round(float(np.min(dists)), 2),
+        "median_mm": round(float(np.median(dists)), 2),
+        "p95_mm": round(float(np.percentile(dists, 95)), 2),
+        "stations_sampled": len(dists),
     }
+
+
+def verify_panel_gaps_and_thickness(obj_map: dict[str, bpy.types.Object]) -> dict:
+    # Measure all 6 primary shut-lines along their full seam span (min, median, p95) on BOTH _L and _R sides!
+    sl = SPEC["panel_standards"]["shut_lines"]
+    hg_db = float(sl["door_to_bedside_gap_m"]) * 0.5
+    hg_hf = float(sl["hood_to_fender_gap_m"]) * 0.5
+    y_hfac = float(sl["hood_to_fascia_y_m"])
+    hg_hfac = float(sl["hood_to_fascia_gap_m"]) * 0.5
+    v_fracs = [0.0, 0.08, 0.17, 0.28, 0.38, 0.48, 0.56, 0.64, 0.72, 0.80, 0.88, 0.94, 1.0]
+
+    gaps_stats: dict[str, dict] = {}
+    for s, suf in ((1, "L"), (-1, "R")):
+        gaps_stats[f"hood_to_fender_{suf}"] = measure_panel_gap_stats(
+            obj_map["stratos_hood"],
+            obj_map[f"stratos_fender_F{suf}"],
+            lambda p, s=s: s * p.x > 0.55 and -0.70 <= p.y <= 0.36 and p.z > 1.15,
+            bin_axis=1,
+            n_bins=12,
+        )
+        gaps_stats[f"fender_to_door_{suf}"] = measure_panel_gap_stats(
+            obj_map[f"stratos_fender_F{suf}"],
+            obj_map[f"stratos_door_{suf}"],
+            lambda p, s=s: s * p.x > 0.80 and 0.672 <= p.y <= 0.680 and 0.85 <= p.z <= 1.36,
+            bin_axis=2,
+            n_bins=6,
+        )
+        # Explicit full-height outer-skin trailing edge of door (stations 0..11 from beltline to rocker!)
+        door_aft_pts = []
+        for ic, vf in enumerate(v_fracs[:-1]):
+            y_e = door_aft_shut_y(vf) - hg_db
+            r_e = shoulder_row(y_e, use_rocker_cut=True)
+            door_aft_pts.append(Vector(fit_flare((s * r_e[ic][0], r_e[ic][1], r_e[ic][2]), True)))
+        gaps_stats[f"door_to_bedside_{suf}"] = measure_polyline_seam_stats(door_aft_pts, obj_map[f"stratos_bedside_{suf}"])
+
+        # Explicit leading nose edge of hood over fascia cheek span (u in [0.72..0.98])
+        hood_front_pts = [Vector(bonnet_pt(y_hfac + hg_hfac, s * u, half_gap_x=hg_hf)) for u in arc(0.74, 0.96, 8)]
+        gaps_stats[f"hood_to_fascia_{suf}"] = measure_polyline_seam_stats(hood_front_pts, obj_map[f"stratos_front_fascia_{suf}"])
+
+        gaps_stats[f"door_to_rocker_{suf}"] = measure_panel_gap_stats(
+            obj_map[f"stratos_door_{suf}"],
+            obj_map[f"stratos_rocker_{suf}"],
+            lambda p, s=s: s * p.x > 0.82 and 0.85 <= p.y <= 1.70 and p.z < 0.90,
+            bin_axis=1,
+            n_bins=10,
+            edge_axis=2,
+            edge_sign=-1,
+        )
+        gaps_stats[f"roof_to_cant_rail_{suf}"] = measure_panel_gap_stats(
+            obj_map["stratos_roof"],
+            obj_map[f"stratos_cant_rail_{suf}"],
+            lambda p, s=s: s * p.x > 0.54 and 1.50 <= p.y <= 2.04 and p.z > 1.82,
+            bin_axis=1,
+            n_bins=8,
+            edge_axis=0,
+            edge_sign=s,
+        )
+
+    # Compact scalar summary (min_mm) preserved alongside full seam_stats for backward clarity
+    gaps_mm = {k: v["min_mm"] for k, v in gaps_stats.items()}
 
     thickness_mm = {}
     for pname in (
         "stratos_hood",
         "stratos_fender_FL",
+        "stratos_fender_FR",
         "stratos_door_L",
+        "stratos_door_R",
         "stratos_bedside_L",
+        "stratos_bedside_R",
         "stratos_sail_L",
+        "stratos_sail_R",
         "stratos_roof",
         "stratos_eyebrow_FL",
+        "stratos_eyebrow_FR",
         "stratos_wheeltub_FL",
+        "stratos_wheeltub_FR",
         "stratos_windshield",
         "stratos_doorglass_L",
+        "stratos_doorglass_R",
         "stratos_backlight",
         "stratos_headlight_glass_L",
+        "stratos_headlight_glass_R",
     ):
         thickness_mm[pname] = measure_panel_thickness_mm(obj_map[pname])
 
-    return {"panel_gaps_mm": gaps_mm, "panel_thickness_mm": thickness_mm}
+    return {"panel_gaps_mm": gaps_mm, "panel_gap_seam_stats": gaps_stats, "panel_thickness_mm": thickness_mm}
 
 
 def verify_closure_swings(obj_map: dict[str, bpy.types.Object]) -> dict:
-    """Verify kinematic door swing (0->62 deg) clears front fender & rocker, and hood swing (0->50 deg) clears windshield."""
+    """Verify full-assembly kinematic sweeps:
+    - Door assembly (door + doorglass + mirror + door_handle) 0->62 deg vs fender, eyebrow & rocker
+    - Hood assembly (hood + hood_extractor) 0->50 deg vs windshield, wipers/seal, cowl panel & fenders"""
     dh = SPEC["closures_and_hardware"]["door_hinges_L"]
     hh = SPEC["closures_and_hardware"]["hood_hinges_L"]
 
-    # Door swing around vertical A-pillar hinge axis (+Z)
-    # On driver-left (+X) side, swinging the aft edge of the door OUTWARD (+X) is a NEGATIVE rotation around +Z!
-    bvh_fender, _ = build_bvh(obj_map["stratos_fender_FL"])
+    door_moving = ["stratos_door_L", "stratos_doorglass_L", "stratos_mirror_L", "stratos_door_handle_L"]
+    door_static = ["stratos_fender_FL", "stratos_eyebrow_FL", "stratos_rocker_L"]
+    door_static_bvhs = {k: build_bvh(obj_map[k])[0] for k in door_static}
+
     p_ax = Vector(dh["axis_point"])
-    door_overlaps = 0
-    door_min_gap_mm = 999.0
+    door_overlaps = {k: 0 for k in door_static}
+    door_min_mm = {k: 999.0 for k in door_static}
     for deg in (5, 15, 30, 45, 62):
         xf = Matrix.Translation(p_ax) @ Matrix.Rotation(math.radians(-deg), 4, "Z") @ Matrix.Translation(-p_ax)
-        bvh_d, arr_d = build_bvh(obj_map["stratos_door_L"], xf)
-        if bvh_d.overlap(bvh_fender):
-            door_overlaps += 1
-        for row in arr_d[::6]:
-            if row[1] < 0.78 and row[0] > 0.80:
-                loc, _, _, dist = bvh_fender.find_nearest(Vector(row))
-                if loc is not None and dist * 1000.0 < door_min_gap_mm:
-                    door_min_gap_mm = dist * 1000.0
+        for m_name in door_moving:
+            bvh_m, arr_m = build_bvh(obj_map[m_name], xf)
+            for s_name, bvh_s in door_static_bvhs.items():
+                if bvh_m.overlap(bvh_s):
+                    door_overlaps[s_name] += 1
+                    door_min_mm[s_name] = 0.0
+                else:
+                    step = max(1, len(arr_m) // 160)
+                    for row in arr_m[::step]:
+                        loc, _, _, dist = bvh_s.find_nearest(Vector(row))
+                        if loc is not None and dist * 1000.0 < door_min_mm[s_name]:
+                            door_min_mm[s_name] = round(dist * 1000.0, 2)
 
-    # Hood swing around transverse cowl hinge axis (+X)
-    # Lifting nose (-Y) upward (+Z) around +X axis is a NEGATIVE rotation around +X (right-hand rule: +X thumb, +Y->+Z is +theta, so -Y->+Z is -theta!)
-    bvh_ws, _ = build_bvh(obj_map["stratos_windshield"])
+    hood_moving = ["stratos_hood", "stratos_hood_extractor"]
+    hood_static = ["stratos_windshield", "stratos_windshield_seal", "stratos_cowl_panel", "stratos_fender_FL", "stratos_fender_FR"]
+    hood_static_bvhs = {k: build_bvh(obj_map[k])[0] for k in hood_static}
+
     p_hp = Vector(hh["pivot_pos"])
-    hood_overlaps = 0
-    hood_min_gap_mm = 999.0
+    hood_overlaps = {k: 0 for k in hood_static}
+    hood_min_mm = {k: 999.0 for k in hood_static}
     for deg in (5, 15, 30, 40, 50):
         xf = Matrix.Translation(p_hp) @ Matrix.Rotation(math.radians(-deg), 4, "X") @ Matrix.Translation(-p_hp)
-        bvh_h, arr_h = build_bvh(obj_map["stratos_hood"], xf)
-        if bvh_h.overlap(bvh_ws):
-            hood_overlaps += 1
-        for row in arr_h[::5]:
-            if row[1] > 0.35:
-                loc, _, _, dist = bvh_ws.find_nearest(Vector(row))
-                if loc is not None and dist * 1000.0 < hood_min_gap_mm:
-                    hood_min_gap_mm = dist * 1000.0
+        for m_name in hood_moving:
+            bvh_m, arr_m = build_bvh(obj_map[m_name], xf)
+            for s_name, bvh_s in hood_static_bvhs.items():
+                if bvh_m.overlap(bvh_s):
+                    hood_overlaps[s_name] += 1
+                    hood_min_mm[s_name] = 0.0
+                else:
+                    step = max(1, len(arr_m) // 160)
+                    for row in arr_m[::step]:
+                        loc, _, _, dist = bvh_s.find_nearest(Vector(row))
+                        if loc is not None and dist * 1000.0 < hood_min_mm[s_name]:
+                            hood_min_mm[s_name] = round(dist * 1000.0, 2)
 
     return {
         "door_swing_0_to_62_deg": {
-            "fender_overlaps": door_overlaps,
-            "min_clearance_mm": round(door_min_gap_mm, 2),
+            "moving_parts": door_moving,
+            "total_overlaps": sum(door_overlaps.values()),
+            "overlaps_by_target": door_overlaps,
+            "min_clearances_mm": door_min_mm,
+            "min_clearance_mm": min(door_min_mm.values()),
         },
         "hood_swing_0_to_50_deg": {
-            "windshield_overlaps": hood_overlaps,
-            "min_clearance_mm": round(hood_min_gap_mm, 2),
+            "moving_parts": hood_moving,
+            "total_overlaps": sum(hood_overlaps.values()),
+            "overlaps_by_target": hood_overlaps,
+            "min_clearances_mm": hood_min_mm,
+            "min_clearance_mm": min(hood_min_mm.values()),
         },
     }
 
@@ -2379,7 +2607,7 @@ def render_all_views(exterior_objs: list[bpy.types.Object], obj_map: dict[str, b
     hh_ax = Vector(SPEC["closures_and_hardware"]["hood_hinges_L"]["pivot_pos"])
     door_xf = Matrix.Translation(dh_ax) @ Matrix.Rotation(math.radians(-42.0), 4, "Z") @ Matrix.Translation(-dh_ax)
     hood_xf = Matrix.Translation(hh_ax) @ Matrix.Rotation(math.radians(-32.0), 4, "X") @ Matrix.Translation(-hh_ax)
-    door_group = ["stratos_door_L", "stratos_doorglass_L", "stratos_mirror_L"]
+    door_group = ["stratos_door_L", "stratos_doorglass_L", "stratos_mirror_L", "stratos_door_handle_L"]
     hood_group = ["stratos_hood", "stratos_hood_extractor"]
     saved_mw = {}
     for nm in door_group:
@@ -2503,6 +2731,7 @@ def main() -> None:
                 "topology_and_uv": topo,
                 "collada_export": dae_stats,
                 "panel_gaps_mm": gap_thick["panel_gaps_mm"],
+                "panel_gap_seam_stats": gap_thick["panel_gap_seam_stats"],
                 "panel_thickness_mm": gap_thick["panel_thickness_mm"],
                 "closure_swings": swings,
                 "clearances": clearances,

@@ -37,19 +37,20 @@ class TestExterior(unittest.TestCase):
 
     def test_lod0_topology_uvs_and_smooth_collada_dae(self) -> None:
         topo = self.mesh["topology_and_uv"]
-        self.assertEqual(topo["mesh_count"], 64)
+        self.assertEqual(topo["mesh_count"], 67)
         self.assertGreaterEqual(topo["total_triangles"], 15000)
         self.assertLessEqual(topo["total_triangles"], 85000)
         self.assertEqual(topo["total_non_manifold_edges"], 0)
         self.assertEqual(topo["uv_out_of_bounds"], 0)
-        self.assertGreaterEqual(topo["mean_uv_coverage_fraction"], 0.15)
+        self.assertGreaterEqual(topo["mean_uv_coverage_fraction"], 0.35)
+        self.assertLessEqual(topo["uv_lr_max_asymmetry_pct"], 2.0)
         self.assertTrue(self.mesh["collada_export"]["smooth_corner_normals"])
 
         dae = self.ea.verify_exterior_dae_integrity()
         self.assertEqual(dae["up_axis"], "Z_UP")
-        self.assertEqual(dae["node_count"], 64)
+        self.assertEqual(dae["node_count"], 67)
         self.assertEqual(dae["material_count"], 14)
-        self.assertEqual(dae["combined_3dae_node_count"], 113)
+        self.assertEqual(dae["combined_3dae_node_count"], 116)
         self.assertEqual(dae["collision_with_prior_daes"], 0)
         self.assertEqual(dae["missing_flexbodies"], 0)
         self.assertEqual(dae["missing_materials"], 0)
@@ -62,27 +63,57 @@ class TestExterior(unittest.TestCase):
 
     def test_panel_gaps_within_production_tolerance(self) -> None:
         gaps = self.mesh["panel_gaps_mm"]
-        self.assertEqual(len(gaps), 6)
+        stats = self.mesh["panel_gap_seam_stats"]
+        self.assertEqual(len(gaps), 12)
+        self.assertEqual(len(stats), 12)
         for name, val in gaps.items():
             self.assertTrue(3.0 <= val <= 6.5, f"{name} gap {val} mm out of [3.0, 6.5] mm")
+        for suf in ("L", "R"):
+            for seam in ("hood_to_fender", "fender_to_door", "door_to_bedside", "roof_to_cant_rail"):
+                self.assertLessEqual(stats[f"{seam}_{suf}"]["p95_mm"], 6.5)
+            self.assertLessEqual(stats[f"door_to_rocker_{suf}"]["p95_mm"], 7.5)
+            self.assertGreaterEqual(stats[f"door_to_bedside_{suf}"]["stations_sampled"], 20)
 
     def test_panel_wall_thicknesses_match_spec(self) -> None:
         th = self.mesh["panel_thickness_mm"]
-        for nm in ("stratos_hood", "stratos_fender_FL", "stratos_door_L", "stratos_bedside_L", "stratos_sail_L"):
+        self.assertEqual(len(th), 20)
+        for nm in (
+            "stratos_hood",
+            "stratos_fender_FL",
+            "stratos_fender_FR",
+            "stratos_door_L",
+            "stratos_door_R",
+            "stratos_bedside_L",
+            "stratos_bedside_R",
+            "stratos_sail_L",
+            "stratos_sail_R",
+        ):
             self.assertAlmostEqual(th[nm], 3.5, delta=0.35)
-        for nm in ("stratos_roof", "stratos_eyebrow_FL"):
+        for nm in ("stratos_roof", "stratos_eyebrow_FL", "stratos_eyebrow_FR"):
             self.assertAlmostEqual(th[nm], 4.0, delta=0.25)
-        self.assertAlmostEqual(th["stratos_wheeltub_FL"], 3.0, delta=0.25)
-        for nm in ("stratos_windshield", "stratos_doorglass_L", "stratos_backlight"):
+        for nm in ("stratos_wheeltub_FL", "stratos_wheeltub_FR"):
+            self.assertAlmostEqual(th[nm], 3.0, delta=0.25)
+        for nm in ("stratos_windshield", "stratos_doorglass_L", "stratos_doorglass_R", "stratos_backlight"):
             self.assertAlmostEqual(th[nm], 5.5, delta=0.25)
-        self.assertAlmostEqual(th["stratos_headlight_glass_L"], 3.0, delta=0.25)
+        for nm in ("stratos_headlight_glass_L", "stratos_headlight_glass_R"):
+            self.assertAlmostEqual(th[nm], 3.0, delta=0.25)
 
     def test_door_and_hood_hinge_swings_collision_free(self) -> None:
         sw = self.mesh["closure_swings"]
-        self.assertEqual(sw["door_swing_0_to_62_deg"]["fender_overlaps"], 0)
-        self.assertGreaterEqual(sw["door_swing_0_to_62_deg"]["min_clearance_mm"], 4.0)
-        self.assertEqual(sw["hood_swing_0_to_50_deg"]["windshield_overlaps"], 0)
-        self.assertGreaterEqual(sw["hood_swing_0_to_50_deg"]["min_clearance_mm"], 20.0)
+        dsw = sw["door_swing_0_to_62_deg"]
+        hsw = sw["hood_swing_0_to_50_deg"]
+        self.assertIn("stratos_door_handle_L", dsw["moving_parts"])
+        self.assertIn("stratos_mirror_L", dsw["moving_parts"])
+        self.assertEqual(dsw["total_overlaps"], 0)
+        self.assertGreaterEqual(dsw["min_clearances_mm"]["stratos_fender_FL"], 4.0)
+        self.assertGreaterEqual(dsw["min_clearances_mm"]["stratos_eyebrow_FL"], 20.0)
+        self.assertGreaterEqual(dsw["min_clearances_mm"]["stratos_rocker_L"], 0.5)
+        self.assertEqual(hsw["total_overlaps"], 0)
+        self.assertGreaterEqual(hsw["min_clearances_mm"]["stratos_windshield"], 30.0)
+        self.assertGreaterEqual(hsw["min_clearances_mm"]["stratos_windshield_seal"], 20.0)
+        self.assertGreaterEqual(hsw["min_clearances_mm"]["stratos_cowl_panel"], 5.0)
+        self.assertGreaterEqual(hsw["min_clearances_mm"]["stratos_fender_FL"], 3.0)
+        self.assertGreaterEqual(hsw["min_clearances_mm"]["stratos_fender_FR"], 3.0)
 
     def test_wheel_860_pose_clearances_and_front_tub_relief(self) -> None:
         f468 = self.mesh["clearances"]["front_468_poses"]
@@ -112,7 +143,7 @@ class TestExterior(unittest.TestCase):
         self.assertEqual(live["missing_materials"], 0)
         self.assertEqual(live["lua_errors"], 0)
         self.assertEqual(live["instability_events"], 0)
-        self.assertEqual(live["live_counts"]["flexbodies"], 112)
+        self.assertEqual(live["live_counts"]["flexbodies"], 115)
         self.assertEqual(live["live_counts"]["broken_beams"], 0)
         self.assertEqual(live["driveable_prototype_backward_compat"]["jbeam_warnings"], 0)
 

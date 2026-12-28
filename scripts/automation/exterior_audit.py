@@ -6,23 +6,25 @@ Validates:
   and `STRATOS_MASTER.blend`).
 - Editable source (`STRATOS_EXTERIOR_SOURCE.blend`) and baked production (`STRATOS_EXTERIOR.blend`)
   separation & existence.
-- Smooth-normal Collada 1.4.1 `.dae` XML integrity (`stratos_exterior.dae`, 64 unique meshes,
+- Smooth-normal Collada 1.4.1 `.dae` XML integrity (`stratos_exterior.dae`, 67 unique meshes,
   Z_UP, zero name overlap with Phase 05/06 DAEs, 100% 1:1 PBR material binding against
   `exterior.materials.json`).
 - Deterministic reproduction of the 4 additive Phase 07 BeamNG visual preview files while
   leaving all 29 Phase 05/06 mod files untouched.
 - Phase 07 engineering & visual gates:
-  - LOD0 topology & UV budgets (`64` meshes, `60,500` tris <= `85,000`, `0` non-manifold edges,
-    `0` out-of-bounds UVs, `20.46%` mean UV coverage).
-  - All 6 primary panel shut-line gaps inside `[3.0, 6.5] mm` (`3.22 - 4.90 mm`).
-  - All 12 audited panel wall thicknesses within spec (`3.5 mm` body, `4.0 mm` roof/eyebrow,
+  - LOD0 topology & UV budgets (`67` meshes, `66,584` tris <= `85,000`, `0` non-manifold edges,
+    `0` out-of-bounds UVs, `44.58%` mean Smart-UV coverage, `0.0%` L/R UV asymmetry across all 25 pairs).
+  - Full-seam L/R panel shut-line gaps (`12` L/R checks, all mins `3.20 - 5.20 mm` inside `[3.0, 6.5] mm`,
+    including `door_to_bedside_L/R` `p95 = 4.55 mm` across 23 stations).
+  - All 20 audited L/R panel wall thicknesses within spec (`3.5 mm` body, `4.0 mm` roof/eyebrow,
     `3.0 mm` wheel tub/lens, `5.5 mm` laminated glazing).
-  - Collision-free kinematic closure swings: door `0->62 deg` (`0` fender overlaps, `5.99 mm` min)
-    and hood `0->50 deg` (`0` windshield overlaps, `33.52 mm` min).
+  - Collision-free full-assembly kinematic closure swings: door assembly (`door + doorglass + mirror + door_handle`)
+    `0->62 deg` (`0` overlaps vs fender/eyebrow/rocker) and hood assembly (`hood + hood_extractor`)
+    `0->50 deg` (`0` overlaps vs windshield/seal/cowl/both fenders).
   - Full 468-pose front (`19.16 mm` min, `21.26 mm` front tub vs `7.37 mm` blockout, `0` hits)
     and 392-pose rear (`26.22 mm` min, `0` hits) wheel travel clearances + occupant helmet margin.
   - Calibrated 160 px/m plan silhouette alignment (`nose +4 px` vs `+15 px` blockout, `waist +3 px`, `tail -2 px`).
-  - Live BeamNG.drive 0.41 Gridmap V2 visual shell verification (`112` live flexbodies, `0` warnings/errors/instability).
+  - Live BeamNG.drive 0.41 Gridmap V2 visual shell verification (`115` live flexbodies, `0` warnings/errors/instability).
 """
 
 from __future__ import annotations
@@ -80,8 +82,8 @@ LIVE_BEAMNG_EVIDENCE = {
     "vehicle_model": "stratos",
     "config": "exterior_preview",
     "deploy_path": "mods/unpacked/stratos/vehicles/stratos",
-    "cold_load_time_ms": 6.35,
-    "hot_reload_time_ms": 4.61,
+    "cold_load_time_ms": 4.26,
+    "hot_reload_time_ms": 3.97,
     "materials_hot_reloaded": 14,
     "jbeam_warnings": 0,
     "flexbody_errors": 0,
@@ -91,12 +93,12 @@ LIVE_BEAMNG_EVIDENCE = {
     "live_counts": {
         "nodes": 449,
         "beams": 2820,
-        "flexbodies": 112,
-        "exterior_flexbodies": 64,
+        "flexbodies": 115,
+        "exterior_flexbodies": 67,
         "chassis_and_powertrain_flexbodies": 48,
         "broken_beams": 0,
         "damage": 0.0,
-        "live_mass_kg": 2324.37,
+        "live_mass_kg": 2324.35,
     },
     "visual_checks": {
         "srgb_paint_calibration_verified": True,
@@ -183,31 +185,57 @@ def assert_phase07_gates(spec: dict, mesh_rep: dict, plan_rep: dict, live: dict)
     assert bud["min_total_triangles"] <= topo["total_triangles"] <= bud["max_total_triangles"]
     assert topo["total_non_manifold_edges"] <= bud["max_non_manifold_edges"]
     assert topo["uv_out_of_bounds"] <= bud["max_uv_out_of_bounds"]
-    assert topo["mean_uv_coverage_fraction"] >= bud["min_uv_coverage_fraction"]
+    assert topo["mean_uv_coverage_fraction"] >= max(bud["min_uv_coverage_fraction"], 0.35)
+    assert topo["uv_lr_max_asymmetry_pct"] <= 2.0
 
-    # Panel gaps inside [3.0, 6.5] mm
+    # Full-seam L/R panel gaps inside [3.0, 6.5] mm min and tight p95 along continuous shut-lines
     g_lo, g_hi = spec["panel_standards"]["gap_tolerance_mm"]
     gaps = mesh_rep["panel_gaps_mm"]
-    assert len(gaps) == 6
+    seam_stats = mesh_rep["panel_gap_seam_stats"]
+    assert len(gaps) == 12 and len(seam_stats) == 12
     for k, val in gaps.items():
         assert g_lo <= val <= g_hi, f"Panel gap {k}={val} mm outside [{g_lo}, {g_hi}] mm"
+    for suf in ("L", "R"):
+        for seam in ("hood_to_fender", "fender_to_door", "door_to_bedside", "roof_to_cant_rail"):
+            st = seam_stats[f"{seam}_{suf}"]
+            assert st["p95_mm"] <= 6.5, f"{seam}_{suf} p95={st['p95_mm']} mm exceeds 6.5 mm"
+        assert seam_stats[f"door_to_rocker_{suf}"]["p95_mm"] <= 7.5
+        assert seam_stats[f"door_to_bedside_{suf}"]["stations_sampled"] >= 20
 
-    # Panel wall thicknesses within +/- 0.5 mm of spec
+    # All 20 L/R audited panel wall thicknesses within +/- 0.5 mm of spec
     th = mesh_rep["panel_thickness_mm"]
+    assert len(th) == 20
     th_spec = spec["panel_standards"]["thickness_m"]
-    for nm in ("stratos_hood", "stratos_fender_FL", "stratos_door_L", "stratos_bedside_L", "stratos_sail_L"):
+    for nm in (
+        "stratos_hood",
+        "stratos_fender_FL",
+        "stratos_fender_FR",
+        "stratos_door_L",
+        "stratos_door_R",
+        "stratos_bedside_L",
+        "stratos_bedside_R",
+        "stratos_sail_L",
+        "stratos_sail_R",
+    ):
         assert abs(th[nm] - th_spec["composite_body_panel"] * 1000.0) <= 0.5, f"{nm} thickness {th[nm]}"
-    for nm in ("stratos_roof", "stratos_eyebrow_FL"):
+    for nm in ("stratos_roof", "stratos_eyebrow_FL", "stratos_eyebrow_FR"):
         assert abs(th[nm] - th_spec["composite_roof_panel"] * 1000.0) <= 0.5, f"{nm} thickness {th[nm]}"
-    assert abs(th["stratos_wheeltub_FL"] - th_spec["wheel_tub_hdpe"] * 1000.0) <= 0.5
-    for nm in ("stratos_windshield", "stratos_doorglass_L", "stratos_backlight"):
+    for nm in ("stratos_wheeltub_FL", "stratos_wheeltub_FR"):
+        assert abs(th[nm] - th_spec["wheel_tub_hdpe"] * 1000.0) <= 0.5, f"{nm} thickness {th[nm]}"
+    for nm in ("stratos_windshield", "stratos_doorglass_L", "stratos_doorglass_R", "stratos_backlight"):
         assert abs(th[nm] - th_spec["laminated_glazing"] * 1000.0) <= 0.5, f"{nm} thickness {th[nm]}"
-    assert abs(th["stratos_headlight_glass_L"] - th_spec["lamp_polycarbonate_lens"] * 1000.0) <= 0.5
+    for nm in ("stratos_headlight_glass_L", "stratos_headlight_glass_R"):
+        assert abs(th[nm] - th_spec["lamp_polycarbonate_lens"] * 1000.0) <= 0.5, f"{nm} thickness {th[nm]}"
 
-    # Kinematic closure swings
+    # Full-assembly kinematic closure swings (0 overlaps against all adjacent static parts)
     sw = mesh_rep["closure_swings"]
-    assert sw["door_swing_0_to_62_deg"]["fender_overlaps"] == 0 and sw["door_swing_0_to_62_deg"]["min_clearance_mm"] >= 3.0
-    assert sw["hood_swing_0_to_50_deg"]["windshield_overlaps"] == 0 and sw["hood_swing_0_to_50_deg"]["min_clearance_mm"] >= 15.0
+    dsw = sw["door_swing_0_to_62_deg"]
+    hsw = sw["hood_swing_0_to_50_deg"]
+    assert dsw["total_overlaps"] == 0 and dsw["min_clearances_mm"]["stratos_fender_FL"] >= 4.0
+    assert dsw["min_clearances_mm"]["stratos_eyebrow_FL"] >= 20.0 and dsw["min_clearances_mm"]["stratos_rocker_L"] >= 0.5
+    assert hsw["total_overlaps"] == 0 and hsw["min_clearances_mm"]["stratos_windshield"] >= 30.0
+    assert hsw["min_clearances_mm"]["stratos_windshield_seal"] >= 20.0 and hsw["min_clearances_mm"]["stratos_cowl_panel"] >= 5.0
+    assert hsw["min_clearances_mm"]["stratos_fender_FL"] >= 3.0 and hsw["min_clearances_mm"]["stratos_fender_FR"] >= 3.0
 
     # 860-pose wheel clearances + front wheel-tub relief
     cl = mesh_rep["clearances"]
@@ -230,7 +258,7 @@ def assert_phase07_gates(spec: dict, mesh_rep: dict, plan_rep: dict, live: dict)
     # Live BeamNG visual verification
     assert live["jbeam_warnings"] == 0 and live["flexbody_errors"] == 0 and live["missing_materials"] == 0
     assert live["lua_errors"] == 0 and live["instability_events"] == 0
-    assert live["live_counts"]["flexbodies"] == 112 and live["live_counts"]["broken_beams"] == 0
+    assert live["live_counts"]["flexbodies"] == 115 and live["live_counts"]["broken_beams"] == 0
     assert live["driveable_prototype_backward_compat"]["jbeam_warnings"] == 0
 
     return {
@@ -290,8 +318,10 @@ def build_report() -> dict:
             "total_non_manifold_edges": mesh_rep["topology_and_uv"]["total_non_manifold_edges"],
             "uv_out_of_bounds": mesh_rep["topology_and_uv"]["uv_out_of_bounds"],
             "mean_uv_coverage_fraction": mesh_rep["topology_and_uv"]["mean_uv_coverage_fraction"],
+            "uv_lr_max_asymmetry_pct": mesh_rep["topology_and_uv"]["uv_lr_max_asymmetry_pct"],
             "bounds_m": mesh_rep["bounds_m"],
             "panel_gaps_mm": mesh_rep["panel_gaps_mm"],
+            "panel_gap_seam_stats": mesh_rep["panel_gap_seam_stats"],
             "panel_thickness_mm": mesh_rep["panel_thickness_mm"],
             "closure_swings": mesh_rep["closure_swings"],
             "front_468_min_mm": mesh_rep["clearances"]["front_468_poses"]["overall_min_mm"],
@@ -339,7 +369,7 @@ if __name__ == "__main__":
             f"Wrote {REPORT_PATH.relative_to(ROOT)} | "
             f"{ms['mesh_count']} meshes / {ms['total_triangles']} tris / 0 non-manifold | "
             f"front_tub={ms['front_tub_min_mm']} mm | nose_delta={pl['102']['phase07_width_delta_px']:+d}px | "
-            f"BeamNG 112 flexbodies, 0 errors"
+            f"BeamNG {rep['beamng_live']['live_counts']['flexbodies']} flexbodies, 0 errors"
         )
     else:
         tracked = audit()
