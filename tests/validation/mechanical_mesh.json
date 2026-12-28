@@ -1,0 +1,1421 @@
+{
+  "phase": "08_mechanical_mesh",
+  "blender_version": "5.3.1",
+  "source_blend": "blender/master/STRATOS_MECHANICAL_SOURCE.blend",
+  "production_blend": "blender/production/STRATOS_MECHANICAL.blend",
+  "bounds_m": {
+    "min_m": [
+      -1.2216,
+      -0.7146,
+      0.0029
+    ],
+    "max_m": [
+      1.2216,
+      4.1877,
+      1.8628
+    ],
+    "extent_m": [
+      2.4432,
+      4.9023,
+      1.8599
+    ]
+  },
+  "topology_and_uv": {
+    "mesh_count": 77,
+    "animated_prop_count": 7,
+    "flexbody_count": 70,
+    "total_vertices": 45751,
+    "total_triangles": 84168,
+    "total_non_manifold_edges": 0,
+    "uv_out_of_bounds": 0,
+    "mean_uv_coverage_fraction": 0.5441,
+    "uv_lr_max_asymmetry_pct": 0.0,
+    "uv_lr_asymmetry_pct": {
+      "stratos_mech_fan_L": 0.0,
+      "stratos_mech_halfshaft_FL": 0.0,
+      "stratos_mech_lowerarm_FL": 0.0,
+      "stratos_mech_upperarm_FL": 0.0,
+      "stratos_mech_hub_FL": 0.0,
+      "stratos_mech_tierod_FL": 0.0,
+      "stratos_mech_coilover_FL": 0.0,
+      "stratos_mech_bypass_FL": 0.0,
+      "stratos_mech_airbump_FL": 0.0,
+      "stratos_mech_limitstrap_FL": 0.0,
+      "stratos_mech_trailingarm_RL": 0.0,
+      "stratos_mech_upperlink_RL": 0.0,
+      "stratos_mech_coilover_RL": 0.0,
+      "stratos_mech_bypass_RL": 0.0,
+      "stratos_mech_airbump_RL": 0.0,
+      "stratos_mech_limitstrap_RL": 0.0,
+      "stratos_mech_rotor_FL": 0.0,
+      "stratos_mech_caliper_FL": 0.0,
+      "stratos_mech_wheel_FL": 0.0,
+      "stratos_mech_tire_FL": 0.0,
+      "stratos_mech_rotor_RL": 0.0,
+      "stratos_mech_caliper_RL": 0.0,
+      "stratos_mech_wheel_RL": 0.0,
+      "stratos_mech_tire_RL": 0.0
+    },
+    "meshes": {
+      "stratos_mech_engine_block": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": false,
+        "vertices": 1147,
+        "triangles": 2052,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.2556,
+        "uv_area": 0.4632,
+        "texel_density_px_per_m_at_2k": 772.5,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_rubber",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "78a683462317dc24"
+      },
+      "stratos_mech_engine_heads": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": false,
+        "vertices": 846,
+        "triangles": 1488,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.3197,
+        "uv_area": 0.5536,
+        "texel_density_px_per_m_at_2k": 1000.5,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_rubber",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "d6a92309ad6364bd"
+      },
+      "stratos_mech_supercharger": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": false,
+        "vertices": 628,
+        "triangles": 1124,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.7348,
+        "uv_area": 0.6368,
+        "texel_density_px_per_m_at_2k": 1240.8,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "ce3a6879f46c7c99"
+      },
+      "stratos_mech_charge_circuit": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": false,
+        "vertices": 702,
+        "triangles": 1336,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.4614,
+        "uv_area": 0.0774,
+        "texel_density_px_per_m_at_2k": 471.2,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_silicone_blue",
+          "stratos_mech_braided_line",
+          "stratos_mech_carbon",
+          "stratos_mech_fastener_zinc",
+          "stratos_mech_radiator_core"
+        ],
+        "geom_sha256": "646d79b44d554506"
+      },
+      "stratos_mech_pulley_crank": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": true,
+        "vertices": 370,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1997,
+        "uv_area": 0.6879,
+        "texel_density_px_per_m_at_2k": 3801.3,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "bfce32672d331c0c"
+      },
+      "stratos_mech_pulley_sc": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": true,
+        "vertices": 370,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0849,
+        "uv_area": 0.6808,
+        "texel_density_px_per_m_at_2k": 5801.2,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "aed1d5d865e29dda"
+      },
+      "stratos_mech_pulley_alt": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": true,
+        "vertices": 370,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0623,
+        "uv_area": 0.6801,
+        "texel_density_px_per_m_at_2k": 6767.1,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_red",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "b62756e91340d715"
+      },
+      "stratos_mech_pulley_wp": {
+        "collection": "01_Engine_Charge",
+        "is_animated_prop": true,
+        "vertices": 370,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1132,
+        "uv_area": 0.6656,
+        "texel_density_px_per_m_at_2k": 4966.3,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "73a37367c9c12dc1"
+      },
+      "stratos_mech_radiator": {
+        "collection": "02_Cooling_Fuel",
+        "is_animated_prop": false,
+        "vertices": 571,
+        "triangles": 1040,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.1505,
+        "uv_area": 0.4942,
+        "texel_density_px_per_m_at_2k": 981.7,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_rubber",
+          "stratos_mech_radiator_core"
+        ],
+        "geom_sha256": "5513b1f948829fc5"
+      },
+      "stratos_mech_fan_L": {
+        "collection": "02_Cooling_Fuel",
+        "is_animated_prop": true,
+        "vertices": 211,
+        "triangles": 388,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1567,
+        "uv_area": 0.2991,
+        "texel_density_px_per_m_at_2k": 2829.1,
+        "materials": [
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "4661ca7fcf917be0"
+      },
+      "stratos_mech_fan_R": {
+        "collection": "02_Cooling_Fuel",
+        "is_animated_prop": true,
+        "vertices": 211,
+        "triangles": 388,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1567,
+        "uv_area": 0.2991,
+        "texel_density_px_per_m_at_2k": 2829.1,
+        "materials": [
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "4661ca7fcf917be0"
+      },
+      "stratos_mech_coolant_circuit": {
+        "collection": "02_Cooling_Fuel",
+        "is_animated_prop": false,
+        "vertices": 1216,
+        "triangles": 2344,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.0665,
+        "uv_area": 0.1518,
+        "texel_density_px_per_m_at_2k": 772.7,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_silicone_blue",
+          "stratos_mech_braided_line"
+        ],
+        "geom_sha256": "a8e6d35a01f4ab78"
+      },
+      "stratos_mech_fuelcell": {
+        "collection": "02_Cooling_Fuel",
+        "is_animated_prop": false,
+        "vertices": 774,
+        "triangles": 1440,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.9951,
+        "uv_area": 0.3149,
+        "texel_density_px_per_m_at_2k": 813.6,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_braided_line",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "6fb56a7a0d5e9da0"
+      },
+      "stratos_mech_transmission": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 562,
+        "triangles": 984,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.5864,
+        "uv_area": 0.6148,
+        "texel_density_px_per_m_at_2k": 998.5,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "8bee02d820f5daa2"
+      },
+      "stratos_mech_primary_drop": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 428,
+        "triangles": 756,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.5451,
+        "uv_area": 0.7776,
+        "texel_density_px_per_m_at_2k": 1452.9,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "365327c5810b6a9f"
+      },
+      "stratos_mech_transfercase": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 770,
+        "triangles": 1396,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.1238,
+        "uv_area": 0.6077,
+        "texel_density_px_per_m_at_2k": 1506.0,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "534570dbd87b504e"
+      },
+      "stratos_mech_diff_F": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 416,
+        "triangles": 764,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.6162,
+        "uv_area": 0.7408,
+        "texel_density_px_per_m_at_2k": 2245.5,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "e6ab8ae6672a3e26"
+      },
+      "stratos_mech_driveshaft_F": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 134,
+        "triangles": 252,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0655,
+        "uv_area": 0.683,
+        "texel_density_px_per_m_at_2k": 6613.5,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "1052c3157af6bb44"
+      },
+      "stratos_mech_driveshaft_F_spin": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": true,
+        "vertices": 354,
+        "triangles": 640,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4738,
+        "uv_area": 0.6682,
+        "texel_density_px_per_m_at_2k": 2432.1,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "e5169ed2201db54c"
+      },
+      "stratos_mech_driveshaft_R": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 560,
+        "triangles": 1088,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5017,
+        "uv_area": 0.6039,
+        "texel_density_px_per_m_at_2k": 2246.9,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "5ac11c832cd938ac"
+      },
+      "stratos_mech_halfshaft_FL": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 526,
+        "triangles": 1024,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2733,
+        "uv_area": 0.5661,
+        "texel_density_px_per_m_at_2k": 2947.5,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "6225441fe5410fcc"
+      },
+      "stratos_mech_halfshaft_FR": {
+        "collection": "03_Gearbox_Driveline",
+        "is_animated_prop": false,
+        "vertices": 526,
+        "triangles": 1024,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2733,
+        "uv_area": 0.5661,
+        "texel_density_px_per_m_at_2k": 2947.5,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "dc1c1f0719a4f065"
+      },
+      "stratos_mech_lowerarm_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 305,
+        "triangles": 552,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.7059,
+        "uv_area": 0.4484,
+        "texel_density_px_per_m_at_2k": 1632.2,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "ff5b95136ec087cf"
+      },
+      "stratos_mech_upperarm_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 160,
+        "triangles": 296,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2547,
+        "uv_area": 0.3381,
+        "texel_density_px_per_m_at_2k": 2359.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark"
+        ],
+        "geom_sha256": "e235c3511f50e385"
+      },
+      "stratos_mech_hub_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 152,
+        "triangles": 284,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1818,
+        "uv_area": 0.6622,
+        "texel_density_px_per_m_at_2k": 3908.8,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "7f5b53d3c834af8a"
+      },
+      "stratos_mech_tierod_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 58,
+        "triangles": 104,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0704,
+        "uv_area": 0.7365,
+        "texel_density_px_per_m_at_2k": 6626.1,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange"
+        ],
+        "geom_sha256": "1db0ce4e1c2ea3ce"
+      },
+      "stratos_mech_coilover_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 859,
+        "triangles": 1672,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5923,
+        "uv_area": 0.4899,
+        "texel_density_px_per_m_at_2k": 1862.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_braided_line"
+        ],
+        "geom_sha256": "5a776ea4ee006666"
+      },
+      "stratos_mech_bypass_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 372,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3327,
+        "uv_area": 0.5666,
+        "texel_density_px_per_m_at_2k": 2672.5,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_red"
+        ],
+        "geom_sha256": "aa9545a16607bf3a"
+      },
+      "stratos_mech_airbump_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 187,
+        "triangles": 348,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0942,
+        "uv_area": 0.7247,
+        "texel_density_px_per_m_at_2k": 5679.3,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "a7cc50bf5b2e8f15"
+      },
+      "stratos_mech_limitstrap_FL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 60,
+        "triangles": 108,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.073,
+        "uv_area": 0.8206,
+        "texel_density_px_per_m_at_2k": 6864.9,
+        "materials": [
+          "stratos_mech_steel_dark",
+          "stratos_mech_webbing"
+        ],
+        "geom_sha256": "1d8974d610db6c58"
+      },
+      "stratos_mech_lowerarm_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 305,
+        "triangles": 552,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.7059,
+        "uv_area": 0.4484,
+        "texel_density_px_per_m_at_2k": 1632.2,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "a933ddbd8e95fe0e"
+      },
+      "stratos_mech_upperarm_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 160,
+        "triangles": 296,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2547,
+        "uv_area": 0.3381,
+        "texel_density_px_per_m_at_2k": 2359.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark"
+        ],
+        "geom_sha256": "6525b62c690c8402"
+      },
+      "stratos_mech_hub_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 152,
+        "triangles": 284,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.1818,
+        "uv_area": 0.6622,
+        "texel_density_px_per_m_at_2k": 3908.8,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "e168e7c32ba8f727"
+      },
+      "stratos_mech_tierod_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 58,
+        "triangles": 104,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0704,
+        "uv_area": 0.7365,
+        "texel_density_px_per_m_at_2k": 6626.1,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange"
+        ],
+        "geom_sha256": "fa670f079f250d3a"
+      },
+      "stratos_mech_coilover_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 859,
+        "triangles": 1672,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.5923,
+        "uv_area": 0.4899,
+        "texel_density_px_per_m_at_2k": 1862.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_braided_line"
+        ],
+        "geom_sha256": "f9fd4db0731b0eed"
+      },
+      "stratos_mech_bypass_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 372,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3327,
+        "uv_area": 0.5666,
+        "texel_density_px_per_m_at_2k": 2672.5,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_red"
+        ],
+        "geom_sha256": "c178dfb86632062e"
+      },
+      "stratos_mech_airbump_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 187,
+        "triangles": 348,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0942,
+        "uv_area": 0.7247,
+        "texel_density_px_per_m_at_2k": 5679.3,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "a19557cc076816b6"
+      },
+      "stratos_mech_limitstrap_FR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 60,
+        "triangles": 108,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.073,
+        "uv_area": 0.8206,
+        "texel_density_px_per_m_at_2k": 6864.9,
+        "materials": [
+          "stratos_mech_steel_dark",
+          "stratos_mech_webbing"
+        ],
+        "geom_sha256": "7fd2c959a800358a"
+      },
+      "stratos_mech_rack_body": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 518,
+        "triangles": 988,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.378,
+        "uv_area": 0.564,
+        "texel_density_px_per_m_at_2k": 2501.7,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "87a41be922c910d7"
+      },
+      "stratos_mech_axle_R": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 685,
+        "triangles": 1216,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 2.4481,
+        "uv_area": 0.5394,
+        "texel_density_px_per_m_at_2k": 961.3,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "41f4512882062f86"
+      },
+      "stratos_mech_trailingarm_RL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 181,
+        "triangles": 328,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.6598,
+        "uv_area": 0.7879,
+        "texel_density_px_per_m_at_2k": 2238.0,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "1103f734e7d8e6e6"
+      },
+      "stratos_mech_upperlink_RL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 78,
+        "triangles": 144,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2383,
+        "uv_area": 0.6757,
+        "texel_density_px_per_m_at_2k": 3449.0,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_anodized_orange"
+        ],
+        "geom_sha256": "5c98bcf2a497f47e"
+      },
+      "stratos_mech_coilover_RL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 854,
+        "triangles": 1672,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.6809,
+        "uv_area": 0.4886,
+        "texel_density_px_per_m_at_2k": 1734.9,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark"
+        ],
+        "geom_sha256": "f82a18a124cd5fbf"
+      },
+      "stratos_mech_bypass_RL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 372,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4085,
+        "uv_area": 0.5209,
+        "texel_density_px_per_m_at_2k": 2312.7,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_red"
+        ],
+        "geom_sha256": "e262b67671221f4f"
+      },
+      "stratos_mech_airbump_RL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 147,
+        "triangles": 280,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0781,
+        "uv_area": 0.7508,
+        "texel_density_px_per_m_at_2k": 6350.7,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "0c64e83005d9563d"
+      },
+      "stratos_mech_limitstrap_RL": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 60,
+        "triangles": 108,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0912,
+        "uv_area": 0.8185,
+        "texel_density_px_per_m_at_2k": 6135.7,
+        "materials": [
+          "stratos_mech_steel_dark",
+          "stratos_mech_webbing"
+        ],
+        "geom_sha256": "2371fae54c7c36db"
+      },
+      "stratos_mech_trailingarm_RR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 181,
+        "triangles": 328,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.6598,
+        "uv_area": 0.7879,
+        "texel_density_px_per_m_at_2k": 2238.0,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "6aee4c2d85a2cbe5"
+      },
+      "stratos_mech_upperlink_RR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 78,
+        "triangles": 144,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2383,
+        "uv_area": 0.6757,
+        "texel_density_px_per_m_at_2k": 3449.0,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_anodized_orange"
+        ],
+        "geom_sha256": "0dbf9d0a4c8cd429"
+      },
+      "stratos_mech_coilover_RR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 854,
+        "triangles": 1672,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.6809,
+        "uv_area": 0.4886,
+        "texel_density_px_per_m_at_2k": 1734.9,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_red",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark"
+        ],
+        "geom_sha256": "ed949ccbbdd7037a"
+      },
+      "stratos_mech_bypass_RR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 372,
+        "triangles": 688,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4085,
+        "uv_area": 0.5209,
+        "texel_density_px_per_m_at_2k": 2312.7,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_red"
+        ],
+        "geom_sha256": "bae119b471b39221"
+      },
+      "stratos_mech_airbump_RR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 147,
+        "triangles": 280,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0781,
+        "uv_area": 0.7508,
+        "texel_density_px_per_m_at_2k": 6350.7,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "d9b62a719b62d3cb"
+      },
+      "stratos_mech_limitstrap_RR": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 60,
+        "triangles": 108,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0912,
+        "uv_area": 0.8185,
+        "texel_density_px_per_m_at_2k": 6135.7,
+        "materials": [
+          "stratos_mech_steel_dark",
+          "stratos_mech_webbing"
+        ],
+        "geom_sha256": "f3f2305566669d53"
+      },
+      "stratos_mech_swaybar_F": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 98,
+        "triangles": 168,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.2167,
+        "uv_area": 0.6572,
+        "texel_density_px_per_m_at_2k": 3566.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black"
+        ],
+        "geom_sha256": "6e21926879c9bdcb"
+      },
+      "stratos_mech_swaybar_R": {
+        "collection": "04_Suspension_TravelLimits",
+        "is_animated_prop": false,
+        "vertices": 98,
+        "triangles": 168,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3062,
+        "uv_area": 0.5578,
+        "texel_density_px_per_m_at_2k": 2764.2,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black"
+        ],
+        "geom_sha256": "d5af1665c0aa6aa9"
+      },
+      "stratos_mech_rotor_FL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 534,
+        "triangles": 1040,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4002,
+        "uv_area": 0.4687,
+        "texel_density_px_per_m_at_2k": 2216.4,
+        "materials": [
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rotor_iron"
+        ],
+        "geom_sha256": "13a2562530dda9c7"
+      },
+      "stratos_mech_caliper_FL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 139,
+        "triangles": 240,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.082,
+        "uv_area": 0.8066,
+        "texel_density_px_per_m_at_2k": 6425.0,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_braided_line",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "52425656712f7a1c"
+      },
+      "stratos_mech_wheel_FL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1335,
+        "triangles": 2448,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.0431,
+        "uv_area": 0.3703,
+        "texel_density_px_per_m_at_2k": 1220.3,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "b23643d55fcb0ac1"
+      },
+      "stratos_mech_tire_FL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1120,
+        "triangles": 1904,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.4873,
+        "uv_area": 0.2869,
+        "texel_density_px_per_m_at_2k": 587.5,
+        "materials": [
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "162b5c6c5ef6d40f"
+      },
+      "stratos_mech_rotor_FR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 534,
+        "triangles": 1040,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.4002,
+        "uv_area": 0.4687,
+        "texel_density_px_per_m_at_2k": 2216.4,
+        "materials": [
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rotor_iron"
+        ],
+        "geom_sha256": "f5a238f06b3b3564"
+      },
+      "stratos_mech_caliper_FR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 139,
+        "triangles": 240,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.082,
+        "uv_area": 0.8066,
+        "texel_density_px_per_m_at_2k": 6425.0,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_braided_line",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "a4e7116e255b0938"
+      },
+      "stratos_mech_wheel_FR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1335,
+        "triangles": 2448,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.0431,
+        "uv_area": 0.3703,
+        "texel_density_px_per_m_at_2k": 1220.3,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "7df02fd5661e544b"
+      },
+      "stratos_mech_tire_FR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1120,
+        "triangles": 1904,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.4873,
+        "uv_area": 0.2869,
+        "texel_density_px_per_m_at_2k": 587.5,
+        "materials": [
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "39f46a26ce6ade0e"
+      },
+      "stratos_mech_rotor_RL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 534,
+        "triangles": 1040,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3822,
+        "uv_area": 0.482,
+        "texel_density_px_per_m_at_2k": 2299.8,
+        "materials": [
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rotor_iron"
+        ],
+        "geom_sha256": "aad1109d3f346546"
+      },
+      "stratos_mech_caliper_RL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 139,
+        "triangles": 240,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0811,
+        "uv_area": 0.7913,
+        "texel_density_px_per_m_at_2k": 6396.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_braided_line",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "0bda15469dc02980"
+      },
+      "stratos_mech_wheel_RL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1335,
+        "triangles": 2448,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.0431,
+        "uv_area": 0.3734,
+        "texel_density_px_per_m_at_2k": 1225.3,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "2caad1b0b1f4f40d"
+      },
+      "stratos_mech_tire_RL": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1120,
+        "triangles": 1904,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.4873,
+        "uv_area": 0.2869,
+        "texel_density_px_per_m_at_2k": 587.4,
+        "materials": [
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "2052308ea633fc30"
+      },
+      "stratos_mech_rotor_RR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 534,
+        "triangles": 1040,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.3822,
+        "uv_area": 0.482,
+        "texel_density_px_per_m_at_2k": 2299.8,
+        "materials": [
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_rotor_iron"
+        ],
+        "geom_sha256": "358306f7800ae231"
+      },
+      "stratos_mech_caliper_RR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 139,
+        "triangles": 240,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0811,
+        "uv_area": 0.7913,
+        "texel_density_px_per_m_at_2k": 6396.6,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_braided_line",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "de182a876e6ce1a7"
+      },
+      "stratos_mech_wheel_RR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1335,
+        "triangles": 2448,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 1.0431,
+        "uv_area": 0.3734,
+        "texel_density_px_per_m_at_2k": 1225.3,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "93663aca1b1ccbd6"
+      },
+      "stratos_mech_tire_RR": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 1120,
+        "triangles": 1904,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 3.4873,
+        "uv_area": 0.2869,
+        "texel_density_px_per_m_at_2k": 587.4,
+        "materials": [
+          "stratos_mech_rubber"
+        ],
+        "geom_sha256": "483bb609508bf042"
+      },
+      "stratos_mech_spares": {
+        "collection": "05_Brakes_Wheels",
+        "is_animated_prop": false,
+        "vertices": 4910,
+        "triangles": 8704,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 8.6314,
+        "uv_area": 0.0762,
+        "texel_density_px_per_m_at_2k": 192.5,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_rubber",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "66cb5429eb71a8f8"
+      },
+      "stratos_mech_exhaust_headers": {
+        "collection": "06_Exhaust",
+        "is_animated_prop": false,
+        "vertices": 1318,
+        "triangles": 2488,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.6887,
+        "uv_area": 0.3297,
+        "texel_density_px_per_m_at_2k": 1417.0,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_steel_dark",
+          "stratos_mech_exhaust_ti",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "af57e254a4f3f099"
+      },
+      "stratos_mech_exhaust_system": {
+        "collection": "06_Exhaust",
+        "is_animated_prop": false,
+        "vertices": 812,
+        "triangles": 1560,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.8961,
+        "uv_area": 0.2691,
+        "texel_density_px_per_m_at_2k": 1122.3,
+        "materials": [
+          "stratos_mech_chrome",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_exhaust_ti",
+          "stratos_mech_heat_wrap"
+        ],
+        "geom_sha256": "72702573e167a54e"
+      },
+      "stratos_mech_frame": {
+        "collection": "07_Frame_Underside_Fasteners",
+        "is_animated_prop": false,
+        "vertices": 3236,
+        "triangles": 6312,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 11.369,
+        "uv_area": 0.0985,
+        "texel_density_px_per_m_at_2k": 190.7,
+        "materials": [
+          "stratos_mech_frame_coat",
+          "stratos_mech_anodized_orange",
+          "stratos_mech_steel_dark"
+        ],
+        "geom_sha256": "c4e9a138180a6986"
+      },
+      "stratos_mech_underside_skids": {
+        "collection": "07_Frame_Underside_Fasteners",
+        "is_animated_prop": false,
+        "vertices": 732,
+        "triangles": 1288,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 7.6917,
+        "uv_area": 0.628,
+        "texel_density_px_per_m_at_2k": 585.2,
+        "materials": [
+          "stratos_mech_billet_alu",
+          "stratos_mech_anodized_black",
+          "stratos_mech_steel_dark",
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "5fea08e90248082c"
+      },
+      "stratos_mech_firewall_shield": {
+        "collection": "07_Frame_Underside_Fasteners",
+        "is_animated_prop": false,
+        "vertices": 88,
+        "triangles": 132,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 4.908,
+        "uv_area": 0.6661,
+        "texel_density_px_per_m_at_2k": 754.5,
+        "materials": [
+          "stratos_mech_cast_alu",
+          "stratos_mech_billet_alu",
+          "stratos_mech_carbon"
+        ],
+        "geom_sha256": "0e9905e25af832b2"
+      },
+      "stratos_mech_fasteners_chassis": {
+        "collection": "07_Frame_Underside_Fasteners",
+        "is_animated_prop": false,
+        "vertices": 992,
+        "triangles": 1792,
+        "non_manifold_edges": 0,
+        "surface_area_m2": 0.0506,
+        "uv_area": 0.2407,
+        "texel_density_px_per_m_at_2k": 4468.0,
+        "materials": [
+          "stratos_mech_fastener_zinc"
+        ],
+        "geom_sha256": "8855ea5d2a32e95c"
+      }
+    }
+  },
+  "clearances": {
+    "belly_min_z_m": {
+      "stratos_mech_underside_skids": 0.382,
+      "stratos_mech_transfercase": 0.4315,
+      "stratos_mech_transmission": 0.4402,
+      "stratos_mech_diff_F": 0.449
+    },
+    "overall_belly_min_z_m": 0.382,
+    "exhaust_to_spares_mm": 31.41,
+    "exhaust_to_rear_axle_mm": 442.21,
+    "caliper_FL_to_wheel_barrel_mm": 11.01,
+    "caliper_RL_to_wheel_barrel_mm": 13.55,
+    "caliper_FL_to_rotor_pad_gap_mm": 3.0,
+    "caliper_RL_to_rotor_pad_gap_mm": 3.0,
+    "exterior_envelope_clearances_mm": {
+      "supercharger_to_roof_mm": 415.39,
+      "radiator_to_hood_mm": 36.84,
+      "fuelcell_to_hood_mm": 220.04,
+      "front_tower_brace_to_hood_mm": 141.94
+    }
+  },
+  "collada_export": {
+    "dae_path": "mod/vehicles/stratos/stratos_mechanical.dae",
+    "mesh_count": 77,
+    "animated_prop_nodes": [
+      "stratos_mech_driveshaft_F_spin",
+      "stratos_mech_fan_L",
+      "stratos_mech_fan_R",
+      "stratos_mech_pulley_alt",
+      "stratos_mech_pulley_crank",
+      "stratos_mech_pulley_sc",
+      "stratos_mech_pulley_wp"
+    ],
+    "total_vertices": 45751,
+    "total_triangles": 84168,
+    "dae_bytes": 6275713,
+    "dae_sha256": "746fc59849a4563eee3658836d382f1e12f9cd1ab3f2fe8426a73a6ac51952a3",
+    "smooth_corner_normals": true
+  },
+  "renders": [
+    "hero_3q_front.png",
+    "hero_3q_rear.png",
+    "side_ortho.png",
+    "top_ortho.png",
+    "underside_ortho.png",
+    "underside_3q_driveline.png",
+    "detail_engine_charge.png",
+    "detail_cooling_front.png",
+    "detail_front_susp_brakes.png",
+    "detail_rear_axle_exhaust.png",
+    "detail_transfer_gearbox.png",
+    "raking_mechanical_clothed.png"
+  ]
+}

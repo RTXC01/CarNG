@@ -1,0 +1,195 @@
+{
+  "phase": "08_mechanical_geometry",
+  "scope": "BeamNG.drive Phase 08 production mechanical geometry: rear-mid 6.2L Roots SC V8 & spinning accessory pulleys, charge & cooling circuits with dual spinning electric fans, 6A gearbox & primary drop box, split-case 16-bolt transfer case, front/rear diffs & spinning/articulating driveshafts, dual-rate coilovers, 5-tube bypasses, 2.5\" air-bumps, quad-wrap limit straps, spinning vented rotors & fixed 6-piston calipers, 4-into-1 tubular headers & center-channel exhaust, multi-piece underside armor, fasteners, and live BeamNG.drive verification",
+  "units": "m, mm, deg",
+  "coordinate_systems": {
+    "blender_engineering": "Stratos engineering frame (+X left, +Y aft, +Z up; front axle Y=0.0 m, rear axle Y=3.20 m, ground Z=0.0 m)",
+    "beamng_export_offset_m": [0.0, -1.6, 0.0]
+  },
+  "frozen_parents": {
+    "vehicle_spec": "engineering/vehicle_spec.json",
+    "hardpoints": "engineering/hardpoints.json",
+    "packaging_freeze": "engineering/chassis/packaging_freeze.json",
+    "kinematics": "engineering/suspension/kinematics.json",
+    "rolling_chassis": "engineering/chassis/rolling_chassis.json",
+    "driveable_prototype": "engineering/powertrain/driveable_prototype.json",
+    "exterior_spec": "engineering/exterior/exterior_spec.json",
+    "master_blend": "blender/master/STRATOS_MASTER.blend",
+    "exterior_blend": "blender/production/STRATOS_EXTERIOR.blend"
+  },
+  "subsystems": {
+    "engine_and_charge": {
+      "cylinder_count": 8,
+      "bank_angle_deg": 90.0,
+      "supercharger_drive_ratio": 1.85,
+      "accessory_face_y_m": 3.065,
+      "pulleys": {
+        "crank": {"pos_m": [0.0, 3.078, 1.032], "radius_m": 0.084, "rpm_mult": 1.0},
+        "supercharger": {"pos_m": [0.0, 3.078, 1.407], "radius_m": 0.052, "rpm_mult": 1.85},
+        "water_pump": {"pos_m": [-0.145, 3.078, 1.185], "radius_m": 0.062, "rpm_mult": -1.4},
+        "alternator": {"pos_m": [0.225, 3.078, 1.245], "radius_m": 0.044, "rpm_mult": 2.5}
+      },
+      "intercooler_hx_center_m": [0.0, -0.562, 0.885],
+      "intercooler_hx_size_m": [0.64, 0.042, 0.28]
+    },
+    "cooling_and_fuel": {
+      "fan_blade_count": 7,
+      "fan_radius_m": 0.162,
+      "fan_centers_L_m": [0.195, -0.415, 0.956],
+      "oil_cooler_center_m": [0.0, -0.558, 0.695],
+      "oil_cooler_size_m": [0.56, 0.044, 0.11],
+      "expansion_tank_center_m": [0.355, 2.255, 1.325]
+    },
+    "brakes": {
+      "front_rotor_diameter_m": 0.304,
+      "front_rotor_thickness_m": 0.032,
+      "rear_rotor_diameter_m": 0.298,
+      "rear_rotor_thickness_m": 0.030,
+      "piston_count": 6,
+      "floating_bobbins_per_rotor": 10,
+      "rotor_x_m": 0.962
+    },
+    "wheels_and_tires": {
+      "spoke_count": 6,
+      "beadlock_bolts_per_wheel": 24,
+      "lug_nuts_per_wheel": 8,
+      "tread_blocks_around": 28
+    },
+    "exhaust": {
+      "primaries_per_bank": 4,
+      "primary_radius_m": 0.019,
+      "collector_radius_m": 0.027,
+      "muffler_radius_m": 0.044,
+      "muffler_length_m": 0.24,
+      "tip_recess_m": 0.045
+    },
+    "underside_armor": {
+      "belly_skid_z_bottom_m": 0.386,
+      "belly_skid_thickness_m": 0.008,
+      "belly_skid_bolts_count": 20,
+      "min_belly_clearance_m": 0.380
+    },
+    "travel_limits": {
+      "bypass_tubes_per_shock": 5,
+      "coilover_helper_turns": 4,
+      "coilover_main_turns": 8,
+      "airbump_canister_radius_m": 0.032,
+      "limit_strap_plies": 4
+    }
+  },
+  "materials": {
+    "stratos_mech_frame_coat": {
+      "baseColorFactor": [0.095, 0.105, 0.120, 1.0],
+      "metallicFactor": 0.55,
+      "roughnessFactor": 0.40
+    },
+    "stratos_mech_cast_alu": {
+      "baseColorFactor": [0.46, 0.49, 0.52, 1.0],
+      "metallicFactor": 0.82,
+      "roughnessFactor": 0.42
+    },
+    "stratos_mech_billet_alu": {
+      "baseColorFactor": [0.74, 0.77, 0.80, 1.0],
+      "metallicFactor": 0.94,
+      "roughnessFactor": 0.20
+    },
+    "stratos_mech_chrome": {
+      "baseColorFactor": [0.88, 0.90, 0.93, 1.0],
+      "metallicFactor": 0.98,
+      "roughnessFactor": 0.08
+    },
+    "stratos_mech_anodized_orange": {
+      "baseColorFactor": [0.82, 0.145, 0.014, 1.0],
+      "metallicFactor": 0.72,
+      "roughnessFactor": 0.22,
+      "clearCoatFactor": 0.65,
+      "clearCoatRoughnessFactor": 0.10
+    },
+    "stratos_mech_anodized_red": {
+      "baseColorFactor": [0.68, 0.035, 0.025, 1.0],
+      "metallicFactor": 0.76,
+      "roughnessFactor": 0.22,
+      "clearCoatFactor": 0.55,
+      "clearCoatRoughnessFactor": 0.12
+    },
+    "stratos_mech_anodized_black": {
+      "baseColorFactor": [0.045, 0.050, 0.058, 1.0],
+      "metallicFactor": 0.78,
+      "roughnessFactor": 0.26
+    },
+    "stratos_mech_steel_dark": {
+      "baseColorFactor": [0.22, 0.24, 0.27, 1.0],
+      "metallicFactor": 0.86,
+      "roughnessFactor": 0.36
+    },
+    "stratos_mech_rotor_iron": {
+      "baseColorFactor": [0.48, 0.50, 0.53, 1.0],
+      "metallicFactor": 0.90,
+      "roughnessFactor": 0.28
+    },
+    "stratos_mech_exhaust_ti": {
+      "baseColorFactor": [0.60, 0.52, 0.44, 1.0],
+      "metallicFactor": 0.92,
+      "roughnessFactor": 0.26
+    },
+    "stratos_mech_heat_wrap": {
+      "baseColorFactor": [0.36, 0.32, 0.25, 1.0],
+      "metallicFactor": 0.10,
+      "roughnessFactor": 0.80
+    },
+    "stratos_mech_rubber": {
+      "baseColorFactor": [0.028, 0.030, 0.034, 1.0],
+      "metallicFactor": 0.02,
+      "roughnessFactor": 0.80
+    },
+    "stratos_mech_silicone_blue": {
+      "baseColorFactor": [0.035, 0.16, 0.48, 1.0],
+      "metallicFactor": 0.06,
+      "roughnessFactor": 0.34
+    },
+    "stratos_mech_braided_line": {
+      "baseColorFactor": [0.50, 0.53, 0.56, 1.0],
+      "metallicFactor": 0.85,
+      "roughnessFactor": 0.38
+    },
+    "stratos_mech_carbon": {
+      "baseColorFactor": [0.040, 0.045, 0.054, 1.0],
+      "metallicFactor": 0.24,
+      "roughnessFactor": 0.28,
+      "clearCoatFactor": 0.45,
+      "clearCoatRoughnessFactor": 0.16
+    },
+    "stratos_mech_webbing": {
+      "baseColorFactor": [0.08, 0.09, 0.11, 1.0],
+      "metallicFactor": 0.02,
+      "roughnessFactor": 0.85
+    },
+    "stratos_mech_fastener_zinc": {
+      "baseColorFactor": [0.76, 0.72, 0.54, 1.0],
+      "metallicFactor": 0.92,
+      "roughnessFactor": 0.24
+    },
+    "stratos_mech_radiator_core": {
+      "baseColorFactor": [0.12, 0.14, 0.16, 1.0],
+      "metallicFactor": 0.75,
+      "roughnessFactor": 0.46
+    }
+  },
+  "lod0_budgets": {
+    "min_mesh_count": 55,
+    "min_total_triangles": 30000,
+    "max_total_triangles": 95000,
+    "max_non_manifold_edges": 0,
+    "max_uv_out_of_bounds": 0,
+    "min_uv_coverage_fraction": 0.25,
+    "max_uv_lr_asymmetry_pct": 2.0
+  },
+  "clearance_gates": {
+    "min_belly_z_m": 0.380,
+    "min_exhaust_to_spares_mm": 18.0,
+    "min_exhaust_to_rear_axle_mm": 100.0,
+    "min_supercharger_to_roof_mm": 20.0,
+    "min_front_tower_to_hood_mm": 20.0,
+    "min_caliper_to_wheel_barrel_mm": 8.0
+  }
+}
