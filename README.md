@@ -1,7 +1,22 @@
 # Stratos Prerunner
-Phase 06 complete (Driveable prototype) • original modular BeamNG.drive 0.41 driveable vehicle mod (`449` live nodes, `2,820` beams, `2` roll-only `torsionbars`, `17` connected powertrain devices, `49` Collada flexbody meshes across `stratos_rolling_chassis.dae` + `stratos_powertrain.dae`), live Gridmap V2 verified rear-mid `6.2 L` Roots SC V8 (`855.8 hp` / `1,052 Nm`, `0–100 km/h` `4.36 s`, `244.5 km/h` peak, 6-speed auto `D1–D6` + `PRNDSM` manual override `M1–M6`, selectable `2WD/4WD`, active liquid cooling, and 3 verified failure paths) ready for Phase 07 (Exterior).
+Phase 07 complete (Production Exterior) • original modular BeamNG.drive 0.41 driveable vehicle mod (`449` live nodes, `2,820` beams, `2` roll-only `torsionbars`, `17` connected powertrain devices, `116` Collada flexbody meshes across `stratos_rolling_chassis.dae` + `stratos_powertrain.dae` + smooth-normal `stratos_exterior.dae`, `26` PBR v1.5 materials), live Gridmap V2 verified rear-mid `6.2 L` Roots SC V8 (`855.8 hp` / `1,052 Nm`, `0–100 km/h` `4.36 s`, `244.5 km/h` peak, selectable `2WD/4WD`) clothed in its Phase 07 production exterior visual shell (`67` meshes, `66,584` tris, `0` non-manifold, `44.58%` Smart-UV coverage / `0.0%` L/R asymmetry, full-seam `3.20–5.20 mm` panel gaps, collision-free billet hinges & glazing, `21.26 mm` front tub clearance) ready for Phase 08 (Mechanical geometry).
 
-Open [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend), [STRATOS_DRIVEABLE_PROTOTYPE.blend](blender/production/STRATOS_DRIVEABLE_PROTOTYPE.blend), or [STRATOS_ROLLING_CHASSIS.blend](blender/production/STRATOS_ROLLING_CHASSIS.blend) in Blender 5.3.1. Start with [driveable prototype live telemetry](renders/driveable_prototype/telemetry_summary.png), [in-game Gridmap V2 rear chase view](renders/driveable_prototype/ingame_gridmap_rear.png), [in-game Gridmap V2 3/4 view](renders/driveable_prototype/ingame_gridmap_3q.png), [driveable prototype 3/4 front render](renders/driveable_prototype/hero_3q_front.png), [rolling chassis live telemetry](renders/rolling_chassis/telemetry_summary.png), or [articulated kinematics hero](renders/kinematics/hero_articulation.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
+Open [STRATOS_EXTERIOR_SOURCE.blend](blender/master/STRATOS_EXTERIOR_SOURCE.blend), [STRATOS_EXTERIOR.blend](blender/production/STRATOS_EXTERIOR.blend), [STRATOS_MASTER.blend](blender/master/STRATOS_MASTER.blend), or [STRATOS_DRIVEABLE_PROTOTYPE.blend](blender/production/STRATOS_DRIVEABLE_PROTOTYPE.blend) in Blender 5.3.1. Start with [in-game Gridmap V2 daylight front 3/4](renders/exterior/ingame_daylight_3q_front.png), [in-game Gridmap V2 rear 3/4](renders/exterior/ingame_daylight_3q_rear.png), [production exterior studio hero](renders/exterior/hero_3q_front.png), [grazing shoulder reflections](renders/exterior/grazing_shoulder_raking.png), [open-closure hinges & glazing detail](renders/exterior/detail_hinges_glazing.png), [calibrated 4-view concept overlay](renders/exterior/overlay_4view.png), or [driveable prototype live telemetry](renders/driveable_prototype/telemetry_summary.png). The BeamNG mod lives in [mod/vehicles/stratos/](mod/vehicles/stratos/).
+
+## Phase 07 Exit · Production Exterior (Blender 5.3.1 + BeamNG.drive 0.41)
+
+Start with the [exterior verification record](docs/EXTERIOR.md), [exterior spec](engineering/exterior/exterior_spec.json), [3D mesh/gap/clearance report](tests/validation/exterior_mesh.json), [Phase 07 audit report](tests/validation/exterior.json), and [calibrated 4-view overlay](renders/exterior/overlay_4view.png).
+
+Rebuild the editable source (`STRATOS_EXTERIOR_SOURCE.blend`), baked production assembly (`STRATOS_EXTERIOR.blend`), smooth-normal `stratos_exterior.dae`, 10 studio/grazing/zebra/detail renders, calibrated 4-view overlay, additive BeamNG visual preview files, deployment to `mods/unpacked/stratos/vehicles/stratos`, and Phase 07 audit & unit tests:
+
+~~~powershell
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/exterior.py" -- --render
+Get-Content builds/exterior/run.log
+py scripts/automation/exterior_overlay.py
+py scripts/automation/generate_exterior_preview.py --deploy
+py scripts/automation/exterior_audit.py --write
+py -m unittest tests/test_exterior.py tests/test_driveable_prototype.py tests/test_rolling_chassis.py -v
+~~~
 
 ## Phase 06 Exit · Driveable Prototype (BeamNG.drive 0.41)
 
