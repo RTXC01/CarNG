@@ -55,6 +55,7 @@ class TestInteriorCockpit(unittest.TestCase):
         dae = self.ia.verify_interior_dae_integrity()
         self.assertEqual(dae["up_axis"], "Z_UP")
         self.assertEqual(dae["node_count"], 34)
+        self.assertEqual(dae["valid_uv_triangles"], topo["total_triangles"])
         self.assertEqual(dae["flexbody_node_count"], 27)
         self.assertEqual(dae["animated_prop_node_count"], 7)
         self.assertEqual(dae["custom_material_count"], 17)
@@ -87,7 +88,7 @@ class TestInteriorCockpit(unittest.TestCase):
         ec = self.mesh["ergonomics_and_clearances"]
         eye = ec["eyeline"]
         self.assertIsNone(eye["horizontal_blocker"])
-        self.assertLessEqual(eye["first_downward_deg"], 9.5)
+        self.assertGreaterEqual(eye["first_downward_deg"], 6.0)
         self.assertGreaterEqual(eye["first_upward_clear_deg"], 12.0)
 
         mir = ec["mirrors"]
@@ -146,6 +147,29 @@ class TestInteriorCockpit(unittest.TestCase):
         for row in overrides:
             self.assertEqual(row[3]["materialOverride"], [["stratos_glass_laminated", "stratos_int_clear_glass"]])
 
+    def test_visibility_and_steering_regressions(self):
+        from copy import deepcopy
+        data = deepcopy(self.mesh)
+        ec = data["ergonomics_and_clearances"]
+        ec["eyeline"]["first_downward_deg"] = 2.0
+        with self.assertRaises(AssertionError):
+            self.ia.assert_phase09_gates(self.spec, data, self.report["beamng_live"])
+        ec["eyeline"]["first_downward_deg"] = 10.0
+        self.ia.assert_phase09_gates(self.spec, data, self.report["beamng_live"])
+        ec["animation_sweeps"]["stratos_int_steering_wheel"]["angles_deg"] = [-450,-270,-90,0,90,270,450]
+        with self.assertRaises(AssertionError):
+            self.ia.assert_phase09_gates(self.spec, data, self.report["beamng_live"])
+
+    def test_target_positions_and_distinct_wing_aim(self):
+        targets = self.report["beamng_live"]["mirror_targets"]
+        for side, left in (("L", 3.5), ("C", 0), ("R", -3.5)):
+            self.assertEqual(targets[side]["camera"], "driver")
+            self.assertEqual(targets[side]["target"], "pickup")
+            self.assertAlmostEqual(targets[side]["rear"], 8.0, delta=0.1)
+            self.assertAlmostEqual(targets[side]["left"], left, delta=0.1)
+        m = self.spec["mirrors"]
+        self.assertGreater(m["wing_yaw_deg"]["R"], m["wing_yaw_deg"]["L"])
+
     def test_reject_stale_input(self):
         from copy import deepcopy
         data = deepcopy(self.report["beamng_live"])
@@ -157,7 +181,7 @@ class TestInteriorCockpit(unittest.TestCase):
         live = self.report["beamng_live"]
         self.assertEqual(live["samples"]["final"]["flex"], 164)
         self.assertEqual(live["samples"]["cutaway"]["flex"], 93)
-        self.assertEqual(len(live["captures"]), 8)
+        self.assertEqual(len(live["captures"]), 9)
         tracked = self.ia.audit()
         self.assertGreaterEqual(len(tracked), 26)
         for rel in tracked:

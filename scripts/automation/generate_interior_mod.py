@@ -110,8 +110,8 @@ def build_interior_mod_files() -> dict[str, dict]:
         m = spec["mirrors"]
         suffix = "L" if side == 1 else "R"
         x, y, z = m[f"wing_mirror_glass_{suffix}_center_m" if side else "interior_rearview_center_m"]
-        pitch = m["wing_pitch_deg"] if side else m["interior_rearview_pitch_deg"]
-        yaw = side * m["wing_yaw_deg"] if side else m["interior_rearview_yaw_deg"]
+        pitch = m["wing_pitch_deg"][suffix] if side else m["interior_rearview_pitch_deg"]
+        yaw = side * m["wing_yaw_deg"][suffix] if side else m["interior_rearview_yaw_deg"]
         ref = next(n for n in frame_int["nodes"] if isinstance(n, list) and n[0] == "ref")
         shift = spec["coordinate_systems"]["beamng_export_offset_m"][1]
         return [mesh, "ref", "ref_left", "ref_back", {

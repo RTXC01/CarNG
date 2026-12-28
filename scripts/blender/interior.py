@@ -818,12 +818,27 @@ def build_dashboard_and_instruments(mats: list, m: dict[str, int]) -> list[bpy.t
     add_cylinder_bm(bm_col, p_col_end, wc - col_dir * 0.010, 0.016, 0.016, segs=14, mat_idx=m["stratos_int_billet_silver"])
     # Upper billet dash clamp collar
     add_box_bm(bm_col, p_entry + Vector((0, 0.04, 0.038)), (0.095, 0.075, 0.055), mat_idx=m["stratos_int_billet_gunmetal"])
-    # Lower intermediate shaft down toward Phase 08 rack shaft `(0.38, 0.72, 0.92)` — stops 15 mm shy for 0 BVH overlap!
+    # Join the Phase 08 shaft at its cabin endpoint.
     p_uj = p_col_start
     p_rack_near = Vector((0.395, 0.738, 0.942))
     add_cylinder_bm(bm_col, p_uj - Vector((0, 0.02, 0.01)), p_uj + Vector((0, 0.02, 0.01)), 0.024, segs=12, mat_idx=m["stratos_int_billet_gunmetal"])
     add_cylinder_bm(bm_col, p_uj, p_rack_near, 0.013, segs=12, mat_idx=m["stratos_int_billet_silver"])
     add_cylinder_bm(bm_col, p_rack_near, p_rack_near.lerp(p_uj, 0.14), 0.021, segs=12, mat_idx=m["stratos_int_anodized_orange"])
+    # Steel socket slips over the rack stub. Recess the coupling end inside
+    # the socket, keeping the base steering assembly intact.
+    shaft = V(ERG["rack_shaft_end_m"])
+    steering = json.loads((ROOT / "engineering/chassis/packaging_freeze.json").read_text())["steering"]
+    pin = V(steering["rack_center"]) + Vector((steering["pinion_x_m"], 0, 0.068))
+    axis = (shaft - pin).normalized()
+    add_hollow_tube_bm(bm_col, shaft - axis * 0.021, shaft + axis * 0.009,
+                       0.020, 0.0145, segs=16, mat_idx=m["stratos_int_billet_gunmetal"])
+    add_cylinder_bm(bm_col, shaft + axis * 0.004, p_rack_near + axis * 0.004,
+                    0.017, segs=16, mat_idx=m["stratos_int_billet_silver"])
+    # Bellows surround the exposed shaft where it passes the toe board.
+    for start, end, outer in ((0.036, 0.053, 0.023), (0.051, 0.073, 0.026),
+                              (0.071, 0.100, 0.030), (0.098, 0.148, 0.034)):
+        add_hollow_tube_bm(bm_col, shaft - axis * end, shaft - axis * start,
+                           outer, 0.015, segs=16, mat_idx=m["stratos_int_soft_polymer"])
     # Left turn-signal & right wiper/lightbar column stalks
     p_stalk_base = p_col_end - col_dir * 0.052
     for u in (-1, 1):
@@ -942,6 +957,11 @@ def build_console_and_cabin_trim(mats: list, m: dict[str, int]) -> list[bpy.type
     # Driver side bulkhead notched cleanly around intermediate steering shaft pass-through `(0.38, 0.72, 0.92)`!
     add_box_bm(bm_fb, Vector((0.585, 0.625, 1.035)), (0.30, 0.014, 0.43), mat_idx=m["stratos_int_carbon_matte"])
     add_box_bm(bm_fb, Vector((0.365, 0.625, 1.135)), (0.16, 0.014, 0.23), mat_idx=m["stratos_int_carbon_matte"])
+    # Close the rectangular opening behind the inclined shaft boot.
+    add_box_bm(bm_fb, Vector((0.3625, 0.616, 0.9325)), (0.151, 0.008, 0.181),
+               mat_idx=m["stratos_int_soft_polymer"])
+    add_box_bm(bm_fb, Vector((0.388, 0.616, 0.830)), (0.100, 0.008, 0.025),
+               mat_idx=m["stratos_int_soft_polymer"])
     objs.append(finalize_bmesh_obj("stratos_int_front_bulkhead", bm_fb, mats, col))
 
     # 3c. Overhead Billet Twin-Master-Cylinder Race Pedal Box (`stratos_int_pedal_box`, clear of rack!)
@@ -1087,8 +1107,8 @@ def build_mirrors(mats: list, m: dict[str, int]) -> list[bpy.types.Object]:
         # Sit cleanly on aft face of Phase 07 stratos_mirror_L/R housing with slim black gasket bezel + convex dynamic mirror glass
         # Match the reflected plane to the physical glass. A tapered shroud
         # bridges the Phase 07 swept housing to the inboard-facing insert.
-        yaw = s * math.radians(MIR["wing_yaw_deg"])
-        pitch = math.radians(MIR["wing_pitch_deg"])
+        yaw = s * math.radians(MIR["wing_yaw_deg"][suf])
+        pitch = math.radians(MIR["wing_pitch_deg"][suf])
         rot = Euler((pitch, 0, yaw)).to_matrix()
         rim = [Vector((x, 0, z)) for x, z in
                ((-0.076, -0.036), (-0.067, -0.045), (0.067, -0.045), (0.076, -0.036),
@@ -1450,6 +1470,20 @@ def bake_and_uv_production(objs: list[bpy.types.Object]) -> dict:
             mesh_info[nm]["uv_area"] = round(area_uv, 4)
             mesh_info[nm]["texel_density_px_per_m_at_2k"] = round(2048.0 * math.sqrt(max(area_uv, 1e-6) / max(area_3d, 1e-6)), 1)
 
+    # The two angled shrouds differ in area. Match the packed texel density
+    # without stretching individual faces or growing either island set.
+    wings = ["stratos_int_mirror_glass_L", "stratos_int_mirror_glass_R"]
+    density_key = "texel_density_px_per_m_at_2k"
+    target_density = min(mesh_info[name][density_key] for name in wings)
+    for name in wings:
+        info = mesh_info[name]
+        scale = target_density / info[density_key]
+        if scale < 1:
+            for loop in obj_by_name[name].data.uv_layers.active.data:
+                loop.uv = tuple(0.5 + (v - 0.5) * scale for v in loop.uv)
+            info["uv_area"] = round(info["uv_area"] * scale**2, 4)
+            info[density_key] = target_density
+
     lr_deltas = {}
     for nm, info_l in mesh_info.items():
         if nm.endswith("_L"):
@@ -1762,15 +1796,15 @@ def audit_interior_ergonomics_and_clearances(obj_map: dict[str, bpy.types.Object
                         worst_tgt = t_nm
         if min_d <= 0.0:
             sweep_overlaps.append(f"{prop_nm}@{worst_ang}deg->{worst_tgt}")
-        return {"poses_tested": len(angles_deg), "min_clearance_mm": min_d, "worst_angle_deg": worst_ang, "closest_mesh": worst_tgt}
+        return {"poses_tested": len(angles_deg), "angles_deg": angles_deg, "min_clearance_mm": min_d, "worst_angle_deg": worst_ang, "closest_mesh": worst_tgt}
 
     anim_sweep["stratos_int_steering_wheel"] = check_prop_sweep(
-        "stratos_int_steering_wheel", [-450, -270, -90, 0, 90, 270, 450], "Y", float(ERG["steering_column_pitch_deg"]),
+        "stratos_int_steering_wheel", list(range(-180, 180, 15)), "Y", float(ERG["steering_column_pitch_deg"]),
         ["stratos_int_dashboard", "stratos_int_dash_displays", "stratos_int_seat_L", "stratos_int_doorcard_L", "stratos_int_gauge_pod"],
     )
     anim_sweep["stratos_int_pedal_throttle"] = check_prop_sweep(
         "stratos_int_pedal_throttle", [0, -6, -12, -18], "X", 0.0,
-        ["stratos_int_floor_L", "stratos_int_front_bulkhead", "stratos_int_console", "stratos_mech_rack_body"],
+        ["stratos_int_floor_L", "stratos_int_front_bulkhead", "stratos_int_steering_column", "stratos_int_console", "stratos_mech_rack_body"],
     )
     anim_sweep["stratos_int_pedal_brake"] = check_prop_sweep(
         "stratos_int_pedal_brake", [0, -5, -10, -15], "X", 0.0,
@@ -1902,7 +1936,8 @@ def export_collada_141(objects: list[bpy.types.Object], materials: list[bpy.type
                     norm_vals.extend(nkey)
                 n_ids.append(ni)
                 u, v_c = (uv_data[li].uv if uv_data else (0.0, 0.0))
-                ukey = (f"{u:.4f}", f"{v_c:.4f}")
+                # Keep Blender float32 UVs distinct even on narrow bevels.
+                ukey = (f"{u:.9g}", f"{v_c:.9g}")
                 ui = uv_dedup.get(ukey)
                 if ui is None:
                     ui = len(uv_dedup)

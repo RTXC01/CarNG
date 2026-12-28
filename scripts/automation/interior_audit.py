@@ -35,6 +35,7 @@ RENDER_FILES = [
     "ingame_mirrors.png",
     "ingame_levers.png",
     "ingame_pedals.png",
+    "ingame_graphics_low_light.png",
 ]
 
 
@@ -60,6 +61,25 @@ def verify_interior_dae_integrity() -> dict:
     assert up_axis is not None and up_axis.text == "Z_UP", "stratos_interior.dae up_axis must be Z_UP"
     int_nodes = {n.attrib["name"] for n in int_root.findall(".//c:library_visual_scenes/c:visual_scene/c:node", ns)}
     int_mats = {m.attrib["name"] for m in int_root.findall(".//c:library_materials/c:material", ns)}
+
+    # Check the final serialized triangle corners. Narrow bevels can collapse
+    # after rounding even when the Blender UV layer passes its bounds check.
+    checked = 0
+    for geom in int_root.findall(".//c:geometry", ns):
+        gid = geom.attrib["id"]
+        coords = geom.find(f".//c:source[@id='{gid}-map-0']/c:float_array", ns)
+        uv = list(map(float, coords.text.split()))
+        assert all(-1e-4 <= x <= 1.0001 for x in uv)
+        for group in geom.findall("c:mesh/c:triangles", ns):
+            indices = list(map(int, group.findtext("c:p", namespaces=ns).split()))
+            assert len(indices) == int(group.attrib["count"]) * 9
+            for i in range(0, len(indices), 9):
+                a, b, c = [2 * k for k in indices[i+2:i+9:3]]
+                area2 = ((uv[b]-uv[a]) * (uv[c+1]-uv[a+1])
+                         - (uv[c]-uv[a]) * (uv[b+1]-uv[a+1]))
+                assert abs(area2) >= 1e-14, f"Collapsed UV in {gid}, triangle {i // 9}"
+                checked += 1
+    assert checked == load_json("tests/validation/interior_mesh.json")["topology_and_uv"]["total_triangles"]
 
     # Check zero mesh-name collision with Phase 05, 06, 07, and 08 DAEs
     prior_nodes: set[str] = set()
@@ -118,6 +138,7 @@ def verify_interior_dae_integrity() -> dict:
         "bytes": int_dae.stat().st_size,
         "up_axis": up_axis.text,
         "node_count": len(int_nodes),
+        "valid_uv_triangles": checked,
         "flexbody_node_count": len(bound_flex),
         "animated_prop_node_count": len(bound_props),
         "custom_material_count": len(mat_json),
@@ -171,7 +192,7 @@ def assert_phase09_gates(spec: dict, mesh_rep: dict, live: dict) -> dict:
     # Driver eye-line & all 3 mirror optical sightlines
     eye = ec["eyeline"]
     assert eye["horizontal_blocker"] is None
-    assert eye["first_downward_deg"] <= cg["max_downward_blocker_deg"]
+    assert eye["first_downward_deg"] >= cg["min_downward_clear_deg"]
     assert eye["first_upward_clear_deg"] >= cg["min_upward_header_clear_deg"]
     mir = ec["mirrors"]
     for mk in ("left_wing_mirror", "right_wing_mirror", "interior_rearview_mirror"):
@@ -182,6 +203,8 @@ def assert_phase09_gates(spec: dict, mesh_rep: dict, live: dict) -> dict:
     assert ec["animation_sweep_overlap_count"] <= cg["max_animation_sweep_overlaps"]
     assert len(ec["non_mating_clearances_mm"]) == 27
     assert len(ec["animation_sweeps"]) == 7
+    wheel_angles = ec["animation_sweeps"]["stratos_int_steering_wheel"]["angles_deg"]
+    assert {angle % 360 for angle in wheel_angles} == set(range(0, 360, 15))
 
     # Replay the measured inputs through the current JBeam, including clamp order.
     jb = load_json("mod/vehicles/stratos/stratos_interior.jbeam")
@@ -217,6 +240,10 @@ def assert_phase09_gates(spec: dict, mesh_rep: dict, live: dict) -> dict:
                         ("final", "interior_preview"), ("end", "interior_preview")):
         car = live["status"][key]["vehicle"]
         assert car["configKey"] == config and car["jbeam"] == "stratos" and not car["damage"]
+    for side in ("L", "C", "R"):
+        target = live["mirror_targets"][side]
+        assert target["camera"] == "driver" and target["fov"] == 55
+        assert target["visible"] == (side != "C")
     assert live["instability_events"] == 0 and not live["vehicle_errors"]
     assert mesh_rep["collada_export"]["dae_sha256"] == sha(MOD_DIR / "stratos_interior.dae")
     assert set(mesh_rep["renders"]) == set(RENDER_FILES[:10])
