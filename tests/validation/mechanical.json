@@ -4,8 +4,8 @@
   "inputs": {
     "engineering/mechanical/mechanical_spec.json": "a422eeddfb1aa64cd8a726c298ed440e35929e569d5a37556bbbf16abd6db7c3",
     "scripts/blender/mechanical.py": "bee881d42045d30c36a4c50fed3e8c212c493e3967689d5f43be598a8e64b07e",
-    "scripts/automation/generate_mechanical_mod.py": "bb9f17c2e86279660e3dd6bcda81ec9f1be1c9d85c007b443c6cd7527aced5f8",
-    "scripts/automation/mechanical_audit.py": "869bc92165ce63bb6cd6e579931d638e22d4a5e04950c0e9a9ae961d48a54698",
+    "scripts/automation/generate_mechanical_mod.py": "5d3e5b163402ad00d88e0bdfe1deea72400247ff0f6eb15fd4591ef2b55936c6",
+    "scripts/automation/mechanical_audit.py": "63d9d950fe71640cbeb8c152b8014bd445c2c520d3915de0494e6305e076aecc",
     "tests/validation/mechanical_mesh.json": "4dfe8af9b1f1a81537a5e990bd80ffb725f4072351c50e321621c360b30835c0"
   },
   "frozen_parents": {

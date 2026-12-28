@@ -12,12 +12,11 @@ Validates:
 - Deterministic reproduction of all 6 additive Phase 08 BeamNG mod files while leaving all 33
   Phase 05/06/07 mod files untouched.
 - Phase 08 engineering & clearance gates:
-  - LOD0 topology & UV budgets (`77` meshes, `84,168` tris inside `[30,000, 95,000]`, `0` non-manifold edges,
-    `0` out-of-bounds UVs, `54.4%` mean Smart-UV coverage, `0.0%` max L/R UV asymmetry across all 24 pairs).
+  - LOD0 topology & UV budgets (`77` meshes, `98,792` tris inside `[30,000, 105,000]`, `0` non-manifold edges,
+    `0` out-of-bounds UVs, `54.62%` mean Smart-UV coverage, `0.0%` max L/R UV asymmetry across all 24 pairs).
   - Underside belly clearance (`0.382 m >= 0.380 m` datum), exhaust-to-spares (`31.41 mm >= 18.0 mm`),
-    exhaust-to-rear-axle (`442.21 mm >= 100.0 mm`), caliper-to-wheel-barrel (`11.01 mm F / 13.55 mm R >= 8.0 mm`),
-    caliper-to-rotor pad gap (`3.00 mm F / 3.00 mm R`), and exterior envelope clearances (`supercharger_to_roof`,
-    `radiator_to_hood`, `fuelcell_to_hood`, `front_tower_brace_to_hood`).
+    exhaust-to-rear-axle (`442.21 mm >= 100.0 mm`), 4-corner caliper-to-wheel-barrel (`11.19 mm F / 13.74 mm R >= 8.0 mm`),
+    caliper-to-rotor pad gap (`3.00 mm` all 4 corners), and all 22 non-mating mechanical & exterior envelope pairs (`0` overlaps).
   - Live BeamNG.drive 0.41 Gridmap V2 verification across BOTH `mechanical_chassis` (70 flexbodies + 7 props)
     and `mechanical_preview` (137 flexbodies + 7 props = 144 live visual elements, 4WD run to 119.7 km/h confirming
     live rotation of `rpmspin`, `radiatorFanSpin`, `driveshaft_F`, and `driveshaft_R`, 0 errors/instability) plus

@@ -130,7 +130,7 @@ def build_mechanical_mod_files() -> dict[str, dict]:
         ],
     )
 
-    # 3.0L Roots Supercharger + Charge-Air Intake/HX Circuit + Spinning SC Pulley (`rpmspin`, 1.85x)
+    # 3.0L Roots Supercharger + Charge-Air Intake/HX Circuit + Spinning SC Pulley (`rpmspin`, integer 2.0x wrap)
     clone_mech(
         "stratos_supercharger_roots",
         "stratos_supercharger_roots_mech",
