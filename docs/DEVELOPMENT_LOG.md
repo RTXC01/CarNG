@@ -218,3 +218,29 @@ First independent Gemini Helium (High) review scored `24d5bc3` at `8.5/10` (0 Cr
 ## 2026-12-29 | Flush removable lamps in Blender
 
 Resumed 43d1963. Replaced the initial projecting carrier study after owner review. Built the original two-run light signature into an integral fender opening, corrected oblique cover shading and lower array clearance, then reopened both libraries in Blender 5.3.1. Rechecked actual parent withdrawal and return, 468 front tire poses, triangulation, UV bounds, and eight Cycles renders with a front reference overlay. [Record and limitations](HEADLIGHTS.md). No game work in this pass.
+
+## 2026-12-29 | Standalone 40-inch tire review
+
+Started at 43d1963. The [manufacturer listing](https://www.bfgoodrichracing.com/race-tires/bfgoodrich-baja-t-a-kr3-kr3s-kr3sr/) includes multiple 40-inch options. Chose the 40x12.50R17 on the product photo and retained the nominal 17-inch bead. Used the photo to estimate 26 pairs of alternating shoulders, staggered center blocks and inset webs. Omitted branding. The editable source and display wheel are isolated from the vehicle. No manufacturer image is distributed.
+
+Inspected the first Cycles pass, filled a missing inner block pair, refined the shoulder tips and corrected the outer envelope. Blender 5.3.1 measured 1016.0 mm diameter, 317.5 mm section and 431.8 mm bead diameter to one decimal place. The evaluated tire meshes had zero non-manifold edges and zero BVH overlaps between the eight block families. Bases embed in the casing. The vertex distance in the report is a sample, not the minimum surface gap. No suspension or body fitment claim follows from these checks.
+
+The [six renders](../renders/tire40/) include mounted, crown, side, shoulder, bare and alternate raking light views. The seventh plate adds nominal dimensions to the orthographic views. To reproduce from the repository root with Blender 5.3.1 and Python with Pillow on Windows, use fresh output paths to preserve hand edits.
+
+```text
+blender -b --factory-startup --python-expr "import runpy; runpy.run_path('scripts/blender/tire40_study.py', init_globals={'output_file':'builds/tire40-review.blend'})"
+blender -b builds/tire40-review.blend -P scripts/blender/check_tire40.py -- builds/tire40-check.json
+blender -b builds/tire40-review.blend -P scripts/blender/render_tire40.py -- 123456 1600 14 builds/tire40-views
+```
+
+The overlay script reads the approved working images in renders/tire40 and writes 07_dimensions.png there. No BeamNG deployment or other sizes.
+
+## 2026-12-29 | Baja 40 in BeamNG
+
+Owner approved the 40-inch in-game option and then requested the display rims. Added four 508 mm radius pressure tires at 28 psi, upright full-size spares with new straps and six bronze split-spoke beadlocks from the Blender master. Checked steering both ways while stationary on the first orange-rim fit. Reduced the rear strap clevis radius by 4 mm after the static check detected overlap. The final Blender check found zero intersections with all four calipers and both restraints. Rebuild derived assets with Blender factory startup and scripts/blender/tire40_game.py, passing --rebuild-tire40 after --. Only the five new Baja 40 files were deployed to the unpacked Stratos mod.
+
+BeamNG 0.41 Gridmap V2 loaded both bronze wheel parts, the spare carrier, all four tires and all ten new flexbodies. At rest the telemetry showed no broken beams or deflated tires. The owner is inspecting appearance directly. No further sizes or changes to the default vehicle.
+
+### Baja 40 merge verification
+
+Moved the optional tire dimensions to engineering/chassis/tire40.json after the shared vehicle spec checksum changed. Restored the original vehicle spec and checked the bead diameter against the base wheel and hub. The reviewed DAE, JBeam and configuration are unchanged. Passed 95 local tests across packaging freeze, kinematics, rolling chassis, driveable prototype, mechanical, exterior, interior, body, materials and electronics, plus two Baja 40 checks for fitment and export consistency.

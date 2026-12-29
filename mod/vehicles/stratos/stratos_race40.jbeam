@@ -1,0 +1,1039 @@
+{
+  "stratos_tire_F_40x125_17": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front 40x12.50R17 Desert Race Tires",
+      "value": 1200
+    },
+    "slotType": "stratos_tire_F",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_race40_FL",
+        [
+          "wheel_FL",
+          "tire_FL"
+        ]
+      ],
+      [
+        "stratos_race40_FR",
+        [
+          "wheel_FR",
+          "tire_FR"
+        ]
+      ]
+    ],
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$tirepressure_F",
+        "range",
+        "psi",
+        "Wheels",
+        28,
+        8,
+        45,
+        "Front Tire Pressure",
+        "Gauge inflation pressure (PSI)",
+        {
+          "subCategory": "Front"
+        }
+      ]
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "disableMeshBreaking": false,
+        "disableHubMeshBreaking": false,
+        "hasTire": true
+      },
+      {
+        "enableTireReinfBeams": false,
+        "enableTireLbeams": true,
+        "enableTireSideReinfBeams": true,
+        "enableTreadReinfBeams": true,
+        "enableTirePeripheryReinfBeams": true
+      },
+      {
+        "radius": 0.508,
+        "tireWidth": 0.3175
+      },
+      {
+        "wheelSideBeamSpring": "$=$tirepressure_F*950",
+        "wheelSideBeamDamp": 65
+      },
+      {
+        "wheelSideBeamSpringExpansion": 551000,
+        "wheelSideBeamDampExpansion": 45
+      },
+      {
+        "wheelSideTransitionZone": 0.1,
+        "wheelSideBeamPrecompression": 0.99
+      },
+      {
+        "wheelSideReinfBeamSpring": "$=$tirepressure_F*320",
+        "wheelSideReinfBeamDamp": 80
+      },
+      {
+        "wheelSideReinfBeamSpringExpansion": 201000,
+        "wheelSideReinfBeamDampExpansion": 40
+      },
+      {
+        "wheelSideReinfTransitionZone": 0.09,
+        "wheelSideReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelReinfBeamSpring": 4500,
+        "wheelReinfBeamDamp": 350,
+        "wheelReinfBeamDampCutoffHz": 250,
+        "wheelReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelTreadBeamSpring": 68000,
+        "wheelTreadBeamDamp": 240,
+        "wheelTreadBeamDampCutoffHz": 500,
+        "wheelTreadBeamPrecompression": 0.99
+      },
+      {
+        "wheelTreadReinfBeamSpring": 125000,
+        "wheelTreadReinfBeamDamp": 130,
+        "wheelTreadReinfBeamDampCutoffHz": 500,
+        "wheelTreadReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelPeripheryBeamSpring": 45000,
+        "wheelPeripheryBeamDamp": 230,
+        "wheelPeripheryBeamDampCutoffHz": 500,
+        "wheelPeripheryBeamPrecompression": 0.99
+      },
+      {
+        "wheelPeripheryReinfBeamSpring": 85000,
+        "wheelPeripheryReinfBeamDamp": 120,
+        "wheelPeripheryReinfBeamDampCutoffHz": 500,
+        "wheelPeripheryReinfBeamPrecompression": 0.99
+      },
+      {
+        "nodeWeight": 0.9,
+        "nodeMaterial": "|NM_RUBBER",
+        "pressurePSI": "$tirepressure_F",
+        "dragCoef": 14
+      },
+      {
+        "frictionCoef": 1.0,
+        "slidingFrictionCoef": 1.05,
+        "stribeckExponent": 1.5,
+        "treadCoef": 0.92
+      },
+      {
+        "noLoadCoef": 1.38,
+        "loadSensitivitySlope": 0.0001,
+        "fullLoadCoef": 0.42,
+        "softnessCoef": 0.88
+      },
+      {
+        "wheelSideBeamDeform": 52000,
+        "wheelSideBeamStrength": 62000
+      },
+      {
+        "wheelTreadBeamDeform": 36000,
+        "wheelTreadBeamStrength": 44000
+      },
+      {
+        "wheelPeripheryBeamDeform": 95000,
+        "wheelPeripheryBeamStrength": 95000
+      },
+      {
+        "wheelPeripheryReinfBeamDeform": 95000,
+        "wheelPeripheryReinfBeamStrength": 95000
+      }
+    ]
+  },
+  "stratos_wheel_F_17x9_bronze": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front 17x9 Bronze Split-Spoke Beadlocks",
+      "value": 1600
+    },
+    "slotType": "stratos_wheel_F",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_tire_F",
+        [
+          "stratos_tire_F"
+        ],
+        [],
+        "stratos_tire_F_40x125_17",
+        "Front race tires"
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_race40_rim_FL",
+        [
+          "wheel_FL"
+        ]
+      ],
+      [
+        "stratos_race40_rim_FR",
+        [
+          "wheel_FR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false,
+        "nodeWeight": 5.7
+      },
+      {
+        "group": "wheelhub_FR"
+      },
+      [
+        "fw1r",
+        -0.93,
+        -1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      [
+        "fw1rr",
+        -1.1771,
+        -1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      {
+        "group": "wheelhub_FL"
+      },
+      [
+        "fw1l",
+        0.93,
+        -1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      [
+        "fw1ll",
+        1.1771,
+        -1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 2001000,
+        "beamDamp": 35,
+        "beamDeform": 140000,
+        "beamStrength": 1200000
+      },
+      [
+        "fw1r",
+        "fw1rr"
+      ],
+      [
+        "fw1l",
+        "fw1ll"
+      ]
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "disableMeshBreaking": false,
+        "disableHubMeshBreaking": false,
+        "enableHubcaps": false,
+        "hasTire": false
+      },
+      {
+        "hubRadius": 0.2159,
+        "wheelOffset": 0.0,
+        "hubWidth": 0.23,
+        "numRays": 16
+      },
+      {
+        "hubTreadBeamSpring": 951000,
+        "hubTreadBeamDamp": 20
+      },
+      {
+        "hubPeripheryBeamSpring": 1051000,
+        "hubPeripheryBeamDamp": 20
+      },
+      {
+        "hubSideBeamSpring": 1201000,
+        "hubSideBeamDamp": 20
+      },
+      {
+        "hubBeamDeform": 95000,
+        "hubBeamStrength": 160000
+      },
+      {
+        "hubNodeWeight": 0.65,
+        "hubNodeMaterial": "|NM_METAL",
+        "hubFrictionCoef": 0.5
+      }
+    ]
+  },
+  "stratos_tire_R_40x125_17": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 40x12.50R17 Desert Race Tires",
+      "value": 1200
+    },
+    "slotType": "stratos_tire_R",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_race40_RL",
+        [
+          "wheel_RL",
+          "tire_RL"
+        ]
+      ],
+      [
+        "stratos_race40_RR",
+        [
+          "wheel_RR",
+          "tire_RR"
+        ]
+      ]
+    ],
+    "variables": [
+      [
+        "name",
+        "type",
+        "unit",
+        "category",
+        "default",
+        "min",
+        "max",
+        "title",
+        "description"
+      ],
+      [
+        "$tirepressure_R",
+        "range",
+        "psi",
+        "Wheels",
+        28,
+        8,
+        45,
+        "Rear Tire Pressure",
+        "Gauge inflation pressure (PSI)",
+        {
+          "subCategory": "Rear"
+        }
+      ]
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "disableMeshBreaking": false,
+        "disableHubMeshBreaking": false,
+        "hasTire": true
+      },
+      {
+        "enableTireReinfBeams": false,
+        "enableTireLbeams": true,
+        "enableTireSideReinfBeams": true,
+        "enableTreadReinfBeams": true,
+        "enableTirePeripheryReinfBeams": true
+      },
+      {
+        "radius": 0.508,
+        "tireWidth": 0.3175
+      },
+      {
+        "wheelSideBeamSpring": "$=$tirepressure_R*950",
+        "wheelSideBeamDamp": 65
+      },
+      {
+        "wheelSideBeamSpringExpansion": 551000,
+        "wheelSideBeamDampExpansion": 45
+      },
+      {
+        "wheelSideTransitionZone": 0.1,
+        "wheelSideBeamPrecompression": 0.99
+      },
+      {
+        "wheelSideReinfBeamSpring": "$=$tirepressure_R*320",
+        "wheelSideReinfBeamDamp": 80
+      },
+      {
+        "wheelSideReinfBeamSpringExpansion": 201000,
+        "wheelSideReinfBeamDampExpansion": 40
+      },
+      {
+        "wheelSideReinfTransitionZone": 0.09,
+        "wheelSideReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelReinfBeamSpring": 4500,
+        "wheelReinfBeamDamp": 350,
+        "wheelReinfBeamDampCutoffHz": 250,
+        "wheelReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelTreadBeamSpring": 68000,
+        "wheelTreadBeamDamp": 240,
+        "wheelTreadBeamDampCutoffHz": 500,
+        "wheelTreadBeamPrecompression": 0.99
+      },
+      {
+        "wheelTreadReinfBeamSpring": 125000,
+        "wheelTreadReinfBeamDamp": 130,
+        "wheelTreadReinfBeamDampCutoffHz": 500,
+        "wheelTreadReinfBeamPrecompression": 0.99
+      },
+      {
+        "wheelPeripheryBeamSpring": 45000,
+        "wheelPeripheryBeamDamp": 230,
+        "wheelPeripheryBeamDampCutoffHz": 500,
+        "wheelPeripheryBeamPrecompression": 0.99
+      },
+      {
+        "wheelPeripheryReinfBeamSpring": 85000,
+        "wheelPeripheryReinfBeamDamp": 120,
+        "wheelPeripheryReinfBeamDampCutoffHz": 500,
+        "wheelPeripheryReinfBeamPrecompression": 0.99
+      },
+      {
+        "nodeWeight": 0.9,
+        "nodeMaterial": "|NM_RUBBER",
+        "pressurePSI": "$tirepressure_R",
+        "dragCoef": 14
+      },
+      {
+        "frictionCoef": 1.0,
+        "slidingFrictionCoef": 1.05,
+        "stribeckExponent": 1.5,
+        "treadCoef": 0.92
+      },
+      {
+        "noLoadCoef": 1.38,
+        "loadSensitivitySlope": 0.0001,
+        "fullLoadCoef": 0.42,
+        "softnessCoef": 0.88
+      },
+      {
+        "wheelSideBeamDeform": 52000,
+        "wheelSideBeamStrength": 62000
+      },
+      {
+        "wheelTreadBeamDeform": 36000,
+        "wheelTreadBeamStrength": 44000
+      },
+      {
+        "wheelPeripheryBeamDeform": 95000,
+        "wheelPeripheryBeamStrength": 95000
+      },
+      {
+        "wheelPeripheryReinfBeamDeform": 95000,
+        "wheelPeripheryReinfBeamStrength": 95000
+      }
+    ]
+  },
+  "stratos_wheel_R_17x9_bronze": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 17x9 Bronze Split-Spoke Beadlocks",
+      "value": 1600
+    },
+    "slotType": "stratos_wheel_R",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_tire_R",
+        [
+          "stratos_tire_R"
+        ],
+        [],
+        "stratos_tire_R_40x125_17",
+        "Rear race tires"
+      ]
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_race40_rim_RL",
+        [
+          "wheel_RL"
+        ]
+      ],
+      [
+        "stratos_race40_rim_RR",
+        [
+          "wheel_RR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "frictionCoef": 0.5,
+        "nodeMaterial": "|NM_METAL",
+        "collision": true,
+        "selfCollision": false,
+        "nodeWeight": 5.7
+      },
+      {
+        "group": "wheelhub_RR"
+      },
+      [
+        "rw1r",
+        -0.93,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      [
+        "rw1rr",
+        -1.1771,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      {
+        "group": "wheelhub_RL"
+      },
+      [
+        "rw1l",
+        0.93,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      [
+        "rw1ll",
+        1.1771,
+        1.6,
+        0.4953,
+        {
+          "staticCollision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 2001000,
+        "beamDamp": 35,
+        "beamDeform": 140000,
+        "beamStrength": 1200000
+      },
+      [
+        "rw1r",
+        "rw1rr"
+      ],
+      [
+        "rw1l",
+        "rw1ll"
+      ]
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "disableMeshBreaking": false,
+        "disableHubMeshBreaking": false,
+        "enableHubcaps": false,
+        "hasTire": false
+      },
+      {
+        "hubRadius": 0.2159,
+        "wheelOffset": 0.0,
+        "hubWidth": 0.23,
+        "numRays": 16
+      },
+      {
+        "hubTreadBeamSpring": 951000,
+        "hubTreadBeamDamp": 20
+      },
+      {
+        "hubPeripheryBeamSpring": 1051000,
+        "hubPeripheryBeamDamp": 20
+      },
+      {
+        "hubSideBeamSpring": 1201000,
+        "hubSideBeamDamp": 20
+      },
+      {
+        "hubBeamDeform": 95000,
+        "hubBeamStrength": 160000
+      },
+      {
+        "hubNodeWeight": 0.65,
+        "hubNodeMaterial": "|NM_METAL",
+        "hubFrictionCoef": 0.5
+      }
+    ]
+  },
+  "stratos_body_40": {
+    "information": {
+      "name": "Prerunner body with twin 40-inch bronze beadlock spares",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_ballast",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_race40_spares",
+        [
+          "stratos_frame",
+          "stratos_payload"
+        ]
+      ],
+      [
+        "stratos_bp_rack",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_race40_straps",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_skidplate_F",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_hinges_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_striker_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_rocker_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_hinges_R",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_striker_R",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_rocker_R",
+        [
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      {
+        "group": "stratos_payload"
+      },
+      [
+        "bal_spare_l",
+        0.263,
+        2.105,
+        1.2397,
+        {
+          "nodeWeight": 65.5
+        }
+      ],
+      [
+        "bal_spare_r",
+        -0.263,
+        2.105,
+        1.2397,
+        {
+          "nodeWeight": 65.5
+        }
+      ],
+      [
+        "bal_int_l",
+        0.481,
+        -0.282,
+        1.074,
+        {
+          "nodeWeight": 34.5
+        }
+      ],
+      [
+        "bal_int_r",
+        -0.481,
+        -0.282,
+        1.074,
+        {
+          "nodeWeight": 34.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 1401000,
+        "beamDamp": 120,
+        "beamDeform": 250000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "bal_spare_l",
+        "f10l"
+      ],
+      [
+        "bal_spare_l",
+        "f11l"
+      ],
+      [
+        "bal_spare_l",
+        "f12l"
+      ],
+      [
+        "bal_spare_l",
+        "f12bl"
+      ],
+      [
+        "bal_spare_l",
+        "rs_topl"
+      ],
+      [
+        "bal_spare_r",
+        "f10r"
+      ],
+      [
+        "bal_spare_r",
+        "f11r"
+      ],
+      [
+        "bal_spare_r",
+        "f12r"
+      ],
+      [
+        "bal_spare_r",
+        "f12br"
+      ],
+      [
+        "bal_spare_r",
+        "rs_topr"
+      ],
+      [
+        "bal_int_l",
+        "f4l"
+      ],
+      [
+        "bal_int_l",
+        "f5l"
+      ],
+      [
+        "bal_int_l",
+        "c1l"
+      ],
+      [
+        "bal_int_l",
+        "c3l"
+      ],
+      [
+        "bal_int_l",
+        "c6l"
+      ],
+      [
+        "bal_int_r",
+        "f4r"
+      ],
+      [
+        "bal_int_r",
+        "f5r"
+      ],
+      [
+        "bal_int_r",
+        "c1r"
+      ],
+      [
+        "bal_int_r",
+        "c3r"
+      ],
+      [
+        "bal_int_r",
+        "c6r"
+      ],
+      [
+        "bal_spare_l",
+        "bal_spare_r"
+      ],
+      [
+        "bal_int_l",
+        "bal_int_r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_bp_hood",
+        [
+          "stratos_bp_hood"
+        ],
+        [],
+        "stratos_bp_hood",
+        "Carbon extractor hood"
+      ],
+      [
+        "stratos_bp_barF",
+        [
+          "stratos_bp_barF"
+        ],
+        [],
+        "stratos_bp_barF",
+        "F recovery bar"
+      ],
+      [
+        "stratos_bp_barR",
+        [
+          "stratos_bp_barR"
+        ],
+        [],
+        "stratos_bp_barR",
+        "R recovery bar"
+      ],
+      [
+        "stratos_bp_fenderL",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        "stratos_bp_fenderL",
+        "Front fender L"
+      ],
+      [
+        "stratos_bp_bedL",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        "stratos_bp_bedL",
+        "Rear quarter L"
+      ],
+      [
+        "stratos_bp_doorL",
+        [
+          "stratos_bp_doorL"
+        ],
+        [],
+        "stratos_bp_doorL",
+        "Complete door L"
+      ],
+      [
+        "stratos_bp_fenderR",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        "stratos_bp_fenderR",
+        "Front fender R"
+      ],
+      [
+        "stratos_bp_bedR",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        "stratos_bp_bedR",
+        "Rear quarter R"
+      ],
+      [
+        "stratos_bp_doorR",
+        [
+          "stratos_bp_doorR"
+        ],
+        [],
+        "stratos_bp_doorR",
+        "Complete door R"
+      ],
+      [
+        "stratos_bp_cab",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        "stratos_bp_cab",
+        "Roof, fixed glass and cowl"
+      ]
+    ]
+  }
+}
