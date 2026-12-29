@@ -771,7 +771,8 @@ def main() -> None:
     files = build_phase12_mod_files()
     for fname, obj in sorted(files.items()):
         p = MOD_DIR / fname
-        p.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8", newline="\n")
+        nl = "\r\n" if p.suffix == ".json" else "\n"
+        p.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8", newline=nl)
     print(
         f"Generated {len(files)} Phase 12 mod files in {MOD_DIR} | "
         f"{len(files['electronics.materials.json'])} PBR materials | "

@@ -2,14 +2,14 @@
   "phase": "12_electronics",
   "status": "PHASE_12_ELECTRONICS_COMPLETE_READY_FOR_PHASE_13_POWERTRAIN_AUDIO",
   "inputs": {
-    "engineering/electronics/electronics_spec.json": "fa3f8386338a3d0be9440fc82912f0e0da808209cb7dbaee0305c3e5e2f2f003",
+    "engineering/electronics/electronics_spec.json": "85639c497f1391781c7d3fe4156c7220284d17efb1fd8b3ff79331f70e9ba5e9",
     "scripts/blender/electronics.py": "0af6758518698feb779fdf089748d213c9ce2bbcaeaebb1d2135c8f3755be516",
-    "scripts/automation/generate_electronics.py": "a93a2029f8ca7a7b7199f034909fd649693338e9e2fcf959f6a479e9da404c86",
+    "scripts/automation/generate_electronics.py": "761b34c08b8834244f012ac40b8b1849962b0e0af29dcc3583a50775ff7fe564",
     "scripts/automation/electronics_plots.py": "d91efe02cbd22f5cfc428c97c93fa217e5a99ef5e33c79b0c30633fab18c7acb",
     "scripts/automation/electronics_audit.py": "2ec3983a6a96c1355f4f69c3a1db1cbf92296af50b67f8e787213509cb40c96c",
     "scripts/beamng/phase12_dyn_runner.lua": "b44d5ebb670145a3303af3f16e4c4d9e946827c9639b478d667da54a42d8c52e",
     "tests/validation/electronics_mesh.json": "9eda2f65864398d233754afb17bd90ce402690a15eb2a41abfa1979bd0a20bd5",
-    "tests/validation/electronics_live.json": "d3f9a4ebd6f36d90bf78203f19aa8d6a5601687a8105bedac95325ab82fead77",
+    "tests/validation/electronics_live.json": "c0f057b77ada33ae3f8746f26f7e38bdfccb736ac1f52588ef0143f5fc6044df",
     "tests/validation/electronics_dyn_traces.json": "5fadaef2070b8982776fa8a5fff31f5865116f9adaf107f66105fe62c23f91d0"
   },
   "frozen_parents": {
@@ -61,16 +61,16 @@
     }
   },
   "mod_files_sha256": {
-    "mod/vehicles/stratos/electronics.materials.json": "c508fa02c2af8b0c66d433ffee78022b246d170430da38b08642ba163d868a32",
+    "mod/vehicles/stratos/electronics.materials.json": "cdaa82684b6bde1b05c206ed246e181f54b9573c5257ee5c2af81ccbd0ea6884",
     "mod/vehicles/stratos/electronics_baja.pc": "e533a6edb4820cb3c204aafe930e49641ae22ae12811db7ad75f71a96289dd21",
     "mod/vehicles/stratos/electronics_wear.pc": "22ea366fea09171b91569c9d83c70080f07e7af834db837da3abc31104a3e3b8",
-    "mod/vehicles/stratos/info_electronics_baja.json": "b9a57495c918fff592ec2fe9703eddcf5503e87eb0ef4ddcaaa6563496f5f10e",
-    "mod/vehicles/stratos/info_electronics_wear.json": "e574ebba3cd257f2d9bfbb33b774cff63900fe806bd921efe8e207e8e40aca45",
+    "mod/vehicles/stratos/info_electronics_baja.json": "16254a2c064283b05b8b025e8f9bbce6ba1f93faf26bc861f95f88d0658bb4f8",
+    "mod/vehicles/stratos/info_electronics_wear.json": "63ba4f6a43036dd9071284f9b7c3d20fc22c11221c8f4b6544fcf4ae53664443",
     "mod/vehicles/stratos/stratos_electronics.jbeam": "e746bdf3917b7dbc1f6f4870e0722f614514d2881a28b64364985e5ff5b42330",
     "mod/vehicles/stratos/stratos_electronics.dae": "d4e795f686afc484c5fa71fe37bd3530e40b5788d658cd2eec1d90a02e392b3e",
     "mod/vehicles/stratos/lua/controller/stratosElectronics.lua": "9c5b6345af2177f2e73dfb1ae5c70c8574d33cbde5161a5c550d3a959a1e4e02",
-    "mod/vehicles/stratos/ui/gauges_screen.html": "13f7fe51fb1b8b597854381891e4116e2be02d0f32489e33fc971bcbe6b284df",
-    "mod/vehicles/stratos/ui/nav_screen.html": "646717f9001313913f619ddab4f81a41220681df8579ca1e08867f6c20685328"
+    "mod/vehicles/stratos/ui/gauges_screen.html": "d0892f38181f6a9c8c865021413840ea98d59657dc7c38d76cacc1adabdab411",
+    "mod/vehicles/stratos/ui/nav_screen.html": "d4a114b8cde2efa5425f41c95bad35fbc103218d11efd2e1bc847dbff5f63ae0"
   },
   "mesh_summary": {
     "mesh_count": 29,
@@ -331,16 +331,16 @@
       "total_weight_kg": 2324.337890625
     },
     "deployed_mod_files": {
-      "electronics.materials.json": "c508fa02c2af8b0c66d433ffee78022b246d170430da38b08642ba163d868a32",
+      "electronics.materials.json": "cdaa82684b6bde1b05c206ed246e181f54b9573c5257ee5c2af81ccbd0ea6884",
       "stratos_electronics.jbeam": "e746bdf3917b7dbc1f6f4870e0722f614514d2881a28b64364985e5ff5b42330",
       "stratos_electronics.dae": "d4e795f686afc484c5fa71fe37bd3530e40b5788d658cd2eec1d90a02e392b3e",
       "electronics_baja.pc": "e533a6edb4820cb3c204aafe930e49641ae22ae12811db7ad75f71a96289dd21",
-      "info_electronics_baja.json": "b9a57495c918fff592ec2fe9703eddcf5503e87eb0ef4ddcaaa6563496f5f10e",
+      "info_electronics_baja.json": "16254a2c064283b05b8b025e8f9bbce6ba1f93faf26bc861f95f88d0658bb4f8",
       "electronics_wear.pc": "22ea366fea09171b91569c9d83c70080f07e7af834db837da3abc31104a3e3b8",
-      "info_electronics_wear.json": "e574ebba3cd257f2d9bfbb33b774cff63900fe806bd921efe8e207e8e40aca45",
+      "info_electronics_wear.json": "63ba4f6a43036dd9071284f9b7c3d20fc22c11221c8f4b6544fcf4ae53664443",
       "lua/controller/stratosElectronics.lua": "9c5b6345af2177f2e73dfb1ae5c70c8574d33cbde5161a5c550d3a959a1e4e02",
-      "ui/gauges_screen.html": "13f7fe51fb1b8b597854381891e4116e2be02d0f32489e33fc971bcbe6b284df",
-      "ui/nav_screen.html": "646717f9001313913f619ddab4f81a41220681df8579ca1e08867f6c20685328"
+      "ui/gauges_screen.html": "d0892f38181f6a9c8c865021413840ea98d59657dc7c38d76cacc1adabdab411",
+      "ui/nav_screen.html": "d4a114b8cde2efa5425f41c95bad35fbc103218d11efd2e1bc847dbff5f63ae0"
     },
     "captures": {
       "ingame_cockpit_baja_rev_shift.png": "c2c98cd24f1d926bf0c1f76c2768170e392e3838445342f60898d1129c25e071",
