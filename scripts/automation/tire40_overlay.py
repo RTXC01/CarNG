@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 root = Path(__file__).resolve().parents[2]
 folder = root / "renders/tire40"
-spec = json.loads((root / "engineering/vehicle_spec.json").read_text())["tire_study_40"]
+spec = json.loads((root / "engineering/chassis/tire40.json").read_text())
 profile = Image.open(folder / "03_profile.png").convert("RGB")
 crown = Image.open(folder / "02_crown.png").convert("RGB")
 n = profile.height

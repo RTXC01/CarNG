@@ -16,7 +16,8 @@ import exterior
 
 root = mech.ROOT
 mod = mech.MOD_DIR
-study = mech.VSPEC["tire_study_40"]
+study = json.loads((root / "engineering/chassis/tire40.json").read_text())
+assert study["bead"] == mech.VSPEC["wheel"]["bead"] == 2*mech.HUB_R
 R = study["diameter"]/2
 W = study["section"]
 sp = mech.HP["spare"]
@@ -304,4 +305,3 @@ dae=mech.export_collada_141(objects,mats,mod/"stratos_race40.dae",mech.Y_EXPORT_
 dae.pop("animated_prop_nodes")
 bpy.ops.wm.save_as_mainfile(filepath=str(output),compress=True)
 save(root/"tests/validation/tire40_mesh.json",dict(meshes=stats,export=dae,static_checks=checks))
-

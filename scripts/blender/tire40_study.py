@@ -11,7 +11,7 @@ import bmesh
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
-SPEC = json.loads((ROOT / "engineering/vehicle_spec.json").read_text())["tire_study_40"]
+SPEC = json.loads((ROOT / "engineering/chassis/tire40.json").read_text())
 # Mold coordinates in mm, converted to SI by xyz().
 R, W, B = (SPEC[k]*500 for k in ("diameter", "section", "bead"))
 PAIRS = 26

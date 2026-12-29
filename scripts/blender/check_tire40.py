@@ -11,7 +11,7 @@ from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
 root = Path(__file__).resolve().parents[2]
-target = json.loads((root / "engineering/vehicle_spec.json").read_text())["tire_study_40"]
+target = json.loads((root / "engineering/chassis/tire40.json").read_text())
 deps = bpy.context.evaluated_depsgraph_get()
 group = bpy.data.collections["01   /   40 x 12.50 R17"]
 pts = []
