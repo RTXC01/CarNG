@@ -21,6 +21,13 @@
     "section": 0.3429,
     "bead": 0.4318
   },
+  "tire_study_40": {
+    "designation": "40x12.50R17",
+    "diameter": 1.016,
+    "section": 0.3175,
+    "bead": 0.4318,
+    "status": "Nominal dimensions for Blender review only"
+  },
   "suspension": {
     "front": {
       "type": "double wishbone",
