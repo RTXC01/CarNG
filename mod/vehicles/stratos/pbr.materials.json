@@ -1288,8 +1288,8 @@
           0.51,
           1.0
         ],
-        "metallicFactor": 0.84,
-        "roughnessFactor": 0.34,
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.44,
         "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
         "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
         "detailNormalMapStrength": 0.32,
@@ -1315,13 +1315,13 @@
     "Stages": [
       {
         "baseColorFactor": [
+          0.76,
+          0.78,
           0.8,
-          0.82,
-          0.84,
           1.0
         ],
-        "metallicFactor": 0.9,
-        "roughnessFactor": 0.28,
+        "metallicFactor": 0.84,
+        "roughnessFactor": 0.38,
         "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
         "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
         "detailNormalMapStrength": 0.35,
@@ -2049,7 +2049,7 @@
         "opacityMap": "/vehicles/stratos/textures/stratos_glass_wear_o.data.png",
         "roughnessMap": "/vehicles/stratos/textures/stratos_glass_wear_r.data.png",
         "metallicFactor": 0.02,
-        "opacityFactor": 0.26
+        "opacityFactor": 0.85
       },
       {},
       {},
@@ -2075,7 +2075,7 @@
         "opacityMap": "/vehicles/stratos/textures/stratos_glass_wear_o.data.png",
         "roughnessMap": "/vehicles/stratos/textures/stratos_glass_wear_r.data.png",
         "metallicFactor": 0.02,
-        "opacityFactor": 0.18
+        "opacityFactor": 0.72
       },
       {},
       {},
@@ -2925,8 +2925,8 @@
           0.51,
           1.0
         ],
-        "metallicFactor": 0.84,
-        "roughnessFactor": 0.34,
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.44,
         "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
         "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
         "detailNormalMapStrength": 0.32,
@@ -2952,13 +2952,13 @@
     "Stages": [
       {
         "baseColorFactor": [
+          0.76,
+          0.78,
           0.8,
-          0.82,
-          0.84,
           1.0
         ],
-        "metallicFactor": 0.9,
-        "roughnessFactor": 0.28,
+        "metallicFactor": 0.84,
+        "roughnessFactor": 0.38,
         "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
         "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
         "detailNormalMapStrength": 0.35,

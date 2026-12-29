@@ -3,13 +3,13 @@
   "status": "PHASE_11_MATERIALS_COMPLETE_READY_FOR_PHASE_12_ELECTRONICS",
   "inputs": {
     "engineering/materials/materials_spec.json": "03017aa7bde6c3b9cb84cbcfae5283be1c7b3dec15b6f6832cd262cca8d47727",
-    "scripts/automation/generate_materials.py": "d35e98f9c701103596181ec6abf36c189a5ab248f8773f7a1a4970c3e7ae20d8",
+    "scripts/automation/generate_materials.py": "9d600c5417ec85b6bf392e48b9a185314ec11fbbc0bc01aeab6197e71992f28d",
     "scripts/automation/materials_uv_audit.py": "d052d5f1d39f04ab4df6afdf937205d4a17036b3bd99025048e4c30af12224e5",
     "scripts/automation/materials_swatches.py": "71d54edefb17ffc3d1299476324b005b0095a71b46aa863d06efee23ae8ea658",
     "scripts/blender/materials_views.py": "43412aadac7482292977d356206dc32f9abc11cc6b42d28ce46f15dd67c40743",
-    "scripts/automation/materials_audit.py": "b622172bd3794a53e633548000ed411986893c78d4ac5d92564cac6d54f921c9",
+    "scripts/automation/materials_audit.py": "4127b190e0e0057cfceaf3c95e6d132f20a13414052446b716441bc4b91028c4",
     "tests/validation/materials_uv.json": "c654ca8bdb8784dcdbab6069d6b7d82f3dd98ca171165ad2391e90e3985b96ad",
-    "tests/validation/materials_live.json": "2ed6d784b40950255e23536af0861dbff280933a405687a84dec8671eecc59a0"
+    "tests/validation/materials_live.json": "d18b5131efdc98b8ded26dae4cb2db6a7dc47e1408daa61567f7658ceba2379e"
   },
   "frozen_parents": {
     "vehicle_spec": {
@@ -52,7 +52,7 @@
     "mod/vehicles/stratos/info_materials_wear.json": "a7ff69976e918cc1e380163133ffe6ebf2f45352bfa73e4f17a843b91b37e8ef",
     "mod/vehicles/stratos/materials_factory.pc": "ecaf2b4548479d09e0532186df9bc480f9001010313e14387e70808c0898e2d0",
     "mod/vehicles/stratos/materials_wear.pc": "f263007eb2c25f39029cef6aba8e75b15f2c154da507d0369f2e2873136906b8",
-    "mod/vehicles/stratos/pbr.materials.json": "b4ba0eec229d6579f2f9fe6c13d4af475ed01a56cf1c47e15b765dd73296bfb2",
+    "mod/vehicles/stratos/pbr.materials.json": "bad9609254231d26a7de165a087f680908e25af620e19432df436d784f5bc045",
     "mod/vehicles/stratos/stratos_materials.jbeam": "9f617f8ca71e13e49d410092f1d18c0c57cdbb4d6deb0ec43997a138e910daa1"
   },
   "texture_summary": {
@@ -62,7 +62,7 @@
     "missing_texture_count": 0,
     "max_tileable_wrap_ratio": 1.163,
     "exhaust_ti_wear_blue_dominant_pct": 9.14,
-    "total_mod_textures_mb": 7.62
+    "total_mod_textures_mb": 7.64
   },
   "pbr_summary": {
     "pbr_material_count": 100,
@@ -183,7 +183,7 @@
       "instability_events": 0
     },
     "deployed_mod_files": {
-      "pbr.materials.json": "b4ba0eec229d6579f2f9fe6c13d4af475ed01a56cf1c47e15b765dd73296bfb2",
+      "pbr.materials.json": "bad9609254231d26a7de165a087f680908e25af620e19432df436d784f5bc045",
       "stratos_materials.jbeam": "9f617f8ca71e13e49d410092f1d18c0c57cdbb4d6deb0ec43997a138e910daa1",
       "materials_factory.pc": "ecaf2b4548479d09e0532186df9bc480f9001010313e14387e70808c0898e2d0",
       "info_materials_factory.json": "dc8db3ecc9c0e5d9cb4503edcb07b531674fd1cc83775cc57077616fcf928613",
@@ -197,7 +197,7 @@
       "ingame_day_paint_cobalt.png": "f08c59af51562c88b101bfea276e1ce298e7af55449928dd839f93c52e53f325",
       "ingame_day_wear_front3q.png": "cec429b5468be54bd38d05c71571fa642572deb9cba63ecd47bdcd39b27766e2",
       "ingame_day_wear_rear_exhaust.png": "b7437941d4bfca6aca10c0ee291d041ebbd6673a5dc5e4d6229fc2eea647882c",
-      "ingame_day_wear_driver.png": "548834517f6f6989ef2e429ede6f9085f6d470fce73eb86814d52568e9f53b72",
+      "ingame_day_wear_driver.png": "4cd0c5d0ef883c9cf5ab69cf238ff44299a39393dfb7e24b679e6ecdc95c41ce",
       "ingame_day_fracture_driver.png": "49fbe291006fe28735aba31d539164531564e3c49c0defa7a10299d53dc7d550",
       "ingame_night_factory_front3q.png": "3ed13ddcb2919b6fdb713176f18b1e3b80e8c3edb947574dabcb0536bd7ab500",
       "ingame_night_factory_rear3q.png": "c8e86050f93f66b814b289d0a6eaf05ade9b3226477e862e324ed3abbdbb0fd6",

@@ -364,8 +364,8 @@ def generate_all_textures() -> list[str]:
         0.23 + 0.26 * glass_dust,
     ], axis=-1)
     emit(_to_rgb_u8(gw_rgb), "stratos_glass_wear_b", "color", (1024, 512))
-    # Clear inside wiper arcs (0.11), subtly dusty outside arcs (0.34)
-    gw_o = np.clip(0.11 + 0.23 * glass_dust, 0.08, 0.38)
+    # Clear inside wiper arcs (0.11), unmistakably Mojave-dusted outside swept arcs (0.66)
+    gw_o = np.clip(0.11 + 0.55 * glass_dust, 0.10, 0.68)
     emit(_to_rgb_u8(gw_o), "stratos_glass_wear_o", "data", (1024, 512))
     gw_r = np.clip(0.04 + 0.58 * glass_dust, 0.04, 0.66)
     emit(_to_rgb_u8(gw_r), "stratos_glass_wear_r", "data", (1024, 512))
@@ -689,7 +689,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
                 "opacityMap": TEX + "stratos_glass_wear_o.data.png",
                 "roughnessMap": TEX + "stratos_glass_wear_r.data.png",
                 "metallicFactor": 0.02,
-                "opacityFactor": 0.26,
+                "opacityFactor": 0.85,
             },
             translucent=True,
             blend_op="LerpAlpha",
@@ -703,7 +703,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
                 "opacityMap": TEX + "stratos_glass_wear_o.data.png",
                 "roughnessMap": TEX + "stratos_glass_wear_r.data.png",
                 "metallicFactor": 0.02,
-                "opacityFactor": 0.18,
+                "opacityFactor": 0.72,
             },
             translucent=True,
             blend_op="LerpAlpha",
@@ -1058,8 +1058,8 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
         "stratos_int_billet_gunmetal",
         {
             "baseColorFactor": [0.46, 0.48, 0.51, 1.0],
-            "metallicFactor": 0.84,
-            "roughnessFactor": 0.34,
+            "metallicFactor": 0.78,
+            "roughnessFactor": 0.44,
             "detailMap": TEX + "stratos_brushed_d.color.png",
             "detailNormalMap": TEX + "stratos_brushed_n.normal.png",
             "detailNormalMapStrength": 0.32,
@@ -1069,9 +1069,9 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
     add(
         "stratos_int_billet_silver",
         {
-            "baseColorFactor": [0.80, 0.82, 0.84, 1.0],
-            "metallicFactor": 0.90,
-            "roughnessFactor": 0.28,
+            "baseColorFactor": [0.76, 0.78, 0.80, 1.0],
+            "metallicFactor": 0.84,
+            "roughnessFactor": 0.38,
             "detailMap": TEX + "stratos_brushed_d.color.png",
             "detailNormalMap": TEX + "stratos_brushed_n.normal.png",
             "detailNormalMapStrength": 0.35,

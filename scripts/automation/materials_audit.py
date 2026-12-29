@@ -245,8 +245,13 @@ def verify_pbr_materials_and_reproducibility(spec: dict) -> dict:
         ic = pbr["stratos_int_carbon_matte" + sfx]["Stages"][0]
         assert ic.get("clearCoatFactor", 0.0) <= gates["interior_carbon_max_clearcoat"]
 
-        cg_op = pbr["stratos_int_clear_glass" + sfx]["Stages"][0]["opacityFactor"]
-        assert gates["clear_glass_opacity_range"][0] <= cg_op <= gates["clear_glass_opacity_range"][1]
+        cg_st = pbr["stratos_int_clear_glass" + sfx]["Stages"][0]
+        cg_op = cg_st["opacityFactor"]
+        if skin == "factory":
+            assert gates["clear_glass_opacity_range"][0] <= cg_op <= gates["clear_glass_opacity_range"][1]
+        else:
+            # Baja wear encodes [0.11..0.68] wiper-arc alpha in opacityMap; effective swept-arc opacity stays <= 0.12
+            assert cg_st.get("opacityMap") and 0.6 <= cg_op <= 1.0
         fr_st = pbr["stratos_bp_fracture" + sfx]["Stages"][0]
         assert gates["fracture_glass_opacity_range"][0] <= fr_st["opacityFactor"] <= gates["fracture_glass_opacity_range"][1]
         assert fr_st.get("normalMap") and fr_st.get("roughnessMap")

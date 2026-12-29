@@ -81,7 +81,7 @@
     "instability_events": 0
   },
   "deployed_mod_files": {
-    "pbr.materials.json": "b4ba0eec229d6579f2f9fe6c13d4af475ed01a56cf1c47e15b765dd73296bfb2",
+    "pbr.materials.json": "bad9609254231d26a7de165a087f680908e25af620e19432df436d784f5bc045",
     "stratos_materials.jbeam": "9f617f8ca71e13e49d410092f1d18c0c57cdbb4d6deb0ec43997a138e910daa1",
     "materials_factory.pc": "ecaf2b4548479d09e0532186df9bc480f9001010313e14387e70808c0898e2d0",
     "info_materials_factory.json": "dc8db3ecc9c0e5d9cb4503edcb07b531674fd1cc83775cc57077616fcf928613",
@@ -95,7 +95,7 @@
     "ingame_day_paint_cobalt.png": "f08c59af51562c88b101bfea276e1ce298e7af55449928dd839f93c52e53f325",
     "ingame_day_wear_front3q.png": "cec429b5468be54bd38d05c71571fa642572deb9cba63ecd47bdcd39b27766e2",
     "ingame_day_wear_rear_exhaust.png": "b7437941d4bfca6aca10c0ee291d041ebbd6673a5dc5e4d6229fc2eea647882c",
-    "ingame_day_wear_driver.png": "548834517f6f6989ef2e429ede6f9085f6d470fce73eb86814d52568e9f53b72",
+    "ingame_day_wear_driver.png": "4cd0c5d0ef883c9cf5ab69cf238ff44299a39393dfb7e24b679e6ecdc95c41ce",
     "ingame_day_fracture_driver.png": "49fbe291006fe28735aba31d539164531564e3c49c0defa7a10299d53dc7d550",
     "ingame_night_factory_front3q.png": "3ed13ddcb2919b6fdb713176f18b1e3b80e8c3edb947574dabcb0536bd7ab500",
     "ingame_night_factory_rear3q.png": "c8e86050f93f66b814b289d0a6eaf05ade9b3226477e862e324ed3abbdbb0fd6",
