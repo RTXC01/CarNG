@@ -1,6 +1,19 @@
 # Stratos Prerunner
 
-Phase 11 is complete. Select `materials_factory` (or `materials_wear` for the Baja desert-weathered finish) in BeamNG.drive for the full deformable two-seat Stratos with production PBR v1.5 textures, live `instanceDiffuse` paintability, 2×2 twill carbon, anti-glare Alcantara cockpit, and day/night calibrated optics. [Materials & day/night verification](docs/MATERIALS.md) · [Body physics](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+Phase 12 is complete. Select `electronics_baja` (or `electronics_wear` for the Baja desert-weathered finish) in BeamNG.drive for the complete deformable two-seat Stratos with functional multi-circuit LED lighting & roof lightbar, dual-tone horn & cabin soundscape, live 60 FPS HTML5 cockpit cluster & Baja GPS/inclinometer displays, animated switches, 4-wheel ABS, TCS/ESC, and 5 selectable prerunner drive modes + 2WD/4WD. [Electronics & DSE verification](docs/ELECTRONICS.md) · [Materials](docs/MATERIALS.md) · [Body physics](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+
+## Reproduce Phase 12 electronics, live displays & lighting
+
+Use Python 3 (Matplotlib + Pillow) and Blender 5.3.1 on Windows. Editable electronics source lives in `blender/master/STRATOS_ELECTRONICS_SOURCE.blend`; baked production meshes live in `blender/production/STRATOS_ELECTRONICS.blend` and `mod/vehicles/stratos/stratos_electronics.dae`. Preserve any hand edits before overwriting generated files.
+
+```powershell
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/electronics.py"
+py scripts/automation/generate_electronics.py --deploy
+py scripts/automation/electronics_plots.py
+py scripts/automation/electronics_audit.py --write
+py -m unittest tests/test_electronics.py -v
+py scripts/automation/evidence.py
+```
 
 ## Reproduce Phase 11 PBR materials & UV audit
 
