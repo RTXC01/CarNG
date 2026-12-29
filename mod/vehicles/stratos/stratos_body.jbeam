@@ -1,0 +1,8909 @@
+{
+  "stratos_body": {
+    "information": {
+      "name": "Prerunner body and spare carrier",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_ballast",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_mech_spares",
+        [
+          "stratos_frame",
+          "stratos_payload"
+        ]
+      ],
+      [
+        "stratos_bp_rack",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_spare_restraints",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_skidplate_F",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_hinges_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_striker_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_rocker_L",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_hinges_R",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_door_striker_R",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_rocker_R",
+        [
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      {
+        "group": "stratos_payload"
+      },
+      [
+        "bal_spare_l",
+        0.263,
+        2.105,
+        1.227,
+        {
+          "nodeWeight": 65.5
+        }
+      ],
+      [
+        "bal_spare_r",
+        -0.263,
+        2.105,
+        1.227,
+        {
+          "nodeWeight": 65.5
+        }
+      ],
+      [
+        "bal_int_l",
+        0.481,
+        -0.282,
+        1.074,
+        {
+          "nodeWeight": 34.5
+        }
+      ],
+      [
+        "bal_int_r",
+        -0.481,
+        -0.282,
+        1.074,
+        {
+          "nodeWeight": 34.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0
+      },
+      {
+        "beamSpring": 1401000,
+        "beamDamp": 120,
+        "beamDeform": 250000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "bal_spare_l",
+        "f10l"
+      ],
+      [
+        "bal_spare_l",
+        "f11l"
+      ],
+      [
+        "bal_spare_l",
+        "f12l"
+      ],
+      [
+        "bal_spare_l",
+        "f12bl"
+      ],
+      [
+        "bal_spare_l",
+        "rs_topl"
+      ],
+      [
+        "bal_spare_r",
+        "f10r"
+      ],
+      [
+        "bal_spare_r",
+        "f11r"
+      ],
+      [
+        "bal_spare_r",
+        "f12r"
+      ],
+      [
+        "bal_spare_r",
+        "f12br"
+      ],
+      [
+        "bal_spare_r",
+        "rs_topr"
+      ],
+      [
+        "bal_int_l",
+        "f4l"
+      ],
+      [
+        "bal_int_l",
+        "f5l"
+      ],
+      [
+        "bal_int_l",
+        "c1l"
+      ],
+      [
+        "bal_int_l",
+        "c3l"
+      ],
+      [
+        "bal_int_l",
+        "c6l"
+      ],
+      [
+        "bal_int_r",
+        "f4r"
+      ],
+      [
+        "bal_int_r",
+        "f5r"
+      ],
+      [
+        "bal_int_r",
+        "c1r"
+      ],
+      [
+        "bal_int_r",
+        "c3r"
+      ],
+      [
+        "bal_int_r",
+        "c6r"
+      ],
+      [
+        "bal_spare_l",
+        "bal_spare_r"
+      ],
+      [
+        "bal_int_l",
+        "bal_int_r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_bp_hood",
+        [
+          "stratos_bp_hood"
+        ],
+        [],
+        "stratos_bp_hood",
+        "Carbon extractor hood"
+      ],
+      [
+        "stratos_bp_barF",
+        [
+          "stratos_bp_barF"
+        ],
+        [],
+        "stratos_bp_barF",
+        "F recovery bar"
+      ],
+      [
+        "stratos_bp_barR",
+        [
+          "stratos_bp_barR"
+        ],
+        [],
+        "stratos_bp_barR",
+        "R recovery bar"
+      ],
+      [
+        "stratos_bp_fenderL",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        "stratos_bp_fenderL",
+        "Front fender L"
+      ],
+      [
+        "stratos_bp_bedL",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        "stratos_bp_bedL",
+        "Rear quarter L"
+      ],
+      [
+        "stratos_bp_doorL",
+        [
+          "stratos_bp_doorL"
+        ],
+        [],
+        "stratos_bp_doorL",
+        "Complete door L"
+      ],
+      [
+        "stratos_bp_fenderR",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        "stratos_bp_fenderR",
+        "Front fender R"
+      ],
+      [
+        "stratos_bp_bedR",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        "stratos_bp_bedR",
+        "Rear quarter R"
+      ],
+      [
+        "stratos_bp_doorR",
+        [
+          "stratos_bp_doorR"
+        ],
+        [],
+        "stratos_bp_doorR",
+        "Complete door R"
+      ],
+      [
+        "stratos_bp_cab",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        "stratos_bp_cab",
+        "Roof, fixed glass and cowl"
+      ]
+    ]
+  },
+  "stratos_bp_hood": {
+    "information": {
+      "name": "Carbon extractor hood",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_hood",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_hood",
+        [
+          "stratos_bp_hood"
+        ]
+      ],
+      [
+        "stratos_hood_extractor",
+        [
+          "stratos_bp_hood"
+        ]
+      ],
+      [
+        "stratos_hood_hardware",
+        [
+          "stratos_bp_hood"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_hood",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.714286,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_hood_0",
+        -0.56,
+        -2.3,
+        1.2
+      ],
+      [
+        "bp_hood_1",
+        0,
+        -2.344,
+        1.2309999999999999,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_hood_2",
+        0.56,
+        -2.3,
+        1.2
+      ],
+      [
+        "bp_hood_3",
+        -0.72,
+        -1.89,
+        1.38
+      ],
+      [
+        "bp_hood_4",
+        0,
+        -1.934,
+        1.4109999999999998,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_hood_5",
+        0.72,
+        -1.89,
+        1.38
+      ],
+      [
+        "bp_hood_6",
+        -0.76,
+        -1.53,
+        1.44
+      ],
+      [
+        "bp_hood_7",
+        0,
+        -1.574,
+        1.4709999999999999,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_hood_8",
+        0.76,
+        -1.53,
+        1.44
+      ],
+      [
+        "bp_hood_9",
+        -0.78,
+        -1.21,
+        1.46
+      ],
+      [
+        "bp_hood_10",
+        0,
+        -1.254,
+        1.4909999999999999,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_hood_11",
+        0.78,
+        -1.21,
+        1.46
+      ],
+      [
+        "bp_hood_12",
+        0,
+        -2.08,
+        1.1,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_hood_13",
+        0,
+        -1.37,
+        1.23,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 281143,
+        "beamDamp": 31,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_hood_0",
+        "bp_hood_1"
+      ],
+      [
+        "bp_hood_0",
+        "bp_hood_4"
+      ],
+      [
+        "bp_hood_0",
+        "bp_hood_3"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_4"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_3"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_4"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_2"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_5"
+      ],
+      [
+        "bp_hood_2",
+        "bp_hood_5"
+      ],
+      [
+        "bp_hood_2",
+        "bp_hood_4"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_5"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_7"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_6"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_7"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_6"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_7"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_8"
+      ],
+      [
+        "bp_hood_5",
+        "bp_hood_8"
+      ],
+      [
+        "bp_hood_5",
+        "bp_hood_7"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_8"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_10"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_9"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_10"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_9"
+      ],
+      [
+        "bp_hood_9",
+        "bp_hood_10"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_11"
+      ],
+      [
+        "bp_hood_8",
+        "bp_hood_11"
+      ],
+      [
+        "bp_hood_8",
+        "bp_hood_10"
+      ],
+      [
+        "bp_hood_10",
+        "bp_hood_11"
+      ],
+      [
+        "bp_hood_12",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_0",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_0",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_2",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_2",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_5",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_5",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_8",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_8",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_9",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_9",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_10",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_10",
+        "bp_hood_12"
+      ],
+      [
+        "bp_hood_11",
+        "bp_hood_13"
+      ],
+      [
+        "bp_hood_11",
+        "bp_hood_12"
+      ],
+      {
+        "beamSpring": 445714,
+        "beamDamp": 38
+      },
+      [
+        "bp_hood_0",
+        "f0l",
+        {
+          "breakGroup": "bp_hood_pins",
+          "beamStrength": 6500,
+          "beamDeform": 4355
+        }
+      ],
+      [
+        "bp_hood_0",
+        "f0r",
+        {
+          "breakGroup": "bp_hood_pins",
+          "beamStrength": 6500,
+          "beamDeform": 4355
+        }
+      ],
+      [
+        "bp_hood_2",
+        "f0l",
+        {
+          "breakGroup": "bp_hood_pins",
+          "beamStrength": 6500,
+          "beamDeform": 4355
+        }
+      ],
+      [
+        "bp_hood_2",
+        "f0r",
+        {
+          "breakGroup": "bp_hood_pins",
+          "beamStrength": 6500,
+          "beamDeform": 4355
+        }
+      ],
+      [
+        "bp_hood_11",
+        "c2l",
+        {
+          "breakGroup": "bp_hood_hingeL",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_11",
+        "fs2l",
+        {
+          "breakGroup": "bp_hood_hingeL",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_11",
+        "f2l",
+        {
+          "breakGroup": "bp_hood_hingeL",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_8",
+        "c2l",
+        {
+          "breakGroup": "bp_hood_hingeL",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_8",
+        "fs2l",
+        {
+          "breakGroup": "bp_hood_hingeL",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_8",
+        "f2l",
+        {
+          "breakGroup": "bp_hood_hingeL",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_9",
+        "c2r",
+        {
+          "breakGroup": "bp_hood_hingeR",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_9",
+        "fs2r",
+        {
+          "breakGroup": "bp_hood_hingeR",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_9",
+        "f2r",
+        {
+          "breakGroup": "bp_hood_hingeR",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_6",
+        "c2r",
+        {
+          "breakGroup": "bp_hood_hingeR",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_6",
+        "fs2r",
+        {
+          "breakGroup": "bp_hood_hingeR",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      [
+        "bp_hood_6",
+        "f2r",
+        {
+          "breakGroup": "bp_hood_hingeR",
+          "beamStrength": 14500,
+          "beamDeform": 9715
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_hood",
+        "dragCoef": 8
+      },
+      [
+        "bp_hood_0",
+        "bp_hood_1",
+        "bp_hood_4"
+      ],
+      [
+        "bp_hood_0",
+        "bp_hood_4",
+        "bp_hood_3"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_2",
+        "bp_hood_5"
+      ],
+      [
+        "bp_hood_1",
+        "bp_hood_5",
+        "bp_hood_4"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_4",
+        "bp_hood_7"
+      ],
+      [
+        "bp_hood_3",
+        "bp_hood_7",
+        "bp_hood_6"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_5",
+        "bp_hood_8"
+      ],
+      [
+        "bp_hood_4",
+        "bp_hood_8",
+        "bp_hood_7"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_7",
+        "bp_hood_10"
+      ],
+      [
+        "bp_hood_6",
+        "bp_hood_10",
+        "bp_hood_9"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_8",
+        "bp_hood_11"
+      ],
+      [
+        "bp_hood_7",
+        "bp_hood_11",
+        "bp_hood_10"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_barF": {
+    "information": {
+      "name": "F recovery bar",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_barF",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_bumper_F",
+        [
+          "stratos_bp_barF"
+        ]
+      ],
+      [
+        "stratos_grille",
+        [
+          "stratos_bp_barF"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_barF",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 4.4,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_barF_0",
+        -0.79,
+        -2.31,
+        0.84,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_1",
+        -0.45,
+        -2.44,
+        0.76,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_2",
+        0.45,
+        -2.44,
+        0.76,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_3",
+        0.79,
+        -2.31,
+        0.84,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_4",
+        -0.86,
+        -2.27,
+        0.96,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_5",
+        -0.355,
+        -2.46,
+        1.067,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_6",
+        0.355,
+        -2.46,
+        1.067,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_7",
+        0.86,
+        -2.27,
+        0.96,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barF_8",
+        -0.5,
+        -2.16,
+        0.91,
+        {
+          "collision": true
+        }
+      ],
+      [
+        "bp_barF_9",
+        0.5,
+        -2.16,
+        0.91,
+        {
+          "collision": true
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 410000,
+        "beamDamp": 45,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_barF_0",
+        "bp_barF_1"
+      ],
+      [
+        "bp_barF_0",
+        "bp_barF_5"
+      ],
+      [
+        "bp_barF_0",
+        "bp_barF_4"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_5"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_4"
+      ],
+      [
+        "bp_barF_4",
+        "bp_barF_5"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_2"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_6"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_6"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_5"
+      ],
+      [
+        "bp_barF_5",
+        "bp_barF_6"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_3"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_7"
+      ],
+      [
+        "bp_barF_3",
+        "bp_barF_7"
+      ],
+      [
+        "bp_barF_3",
+        "bp_barF_6"
+      ],
+      [
+        "bp_barF_6",
+        "bp_barF_7"
+      ],
+      [
+        "bp_barF_8",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_0",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_0",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_3",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_3",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_4",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_4",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_5",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_5",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_6",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_6",
+        "bp_barF_8"
+      ],
+      [
+        "bp_barF_7",
+        "bp_barF_9"
+      ],
+      [
+        "bp_barF_7",
+        "bp_barF_8"
+      ],
+      {
+        "beamSpring": 650000,
+        "beamDamp": 55
+      },
+      [
+        "bp_barF_2",
+        "f0l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_2",
+        "f1l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_2",
+        "fx1l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_6",
+        "f0l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_6",
+        "f1l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_6",
+        "fx1l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_9",
+        "f0l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_9",
+        "f1l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_9",
+        "fx1l",
+        {
+          "breakGroup": "bp_barF_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_1",
+        "f0r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_1",
+        "f1r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_1",
+        "fx1r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_5",
+        "f0r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_5",
+        "f1r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_5",
+        "fx1r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_8",
+        "f0r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_8",
+        "f1r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barF_8",
+        "fx1r",
+        {
+          "breakGroup": "bp_barF_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_barF",
+        "dragCoef": 32
+      },
+      [
+        "bp_barF_0",
+        "bp_barF_1",
+        "bp_barF_5"
+      ],
+      [
+        "bp_barF_0",
+        "bp_barF_5",
+        "bp_barF_4"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_2",
+        "bp_barF_6"
+      ],
+      [
+        "bp_barF_1",
+        "bp_barF_6",
+        "bp_barF_5"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_3",
+        "bp_barF_7"
+      ],
+      [
+        "bp_barF_2",
+        "bp_barF_7",
+        "bp_barF_6"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_barR": {
+    "information": {
+      "name": "R recovery bar",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_barR",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_bp_rearbar",
+        [
+          "stratos_bp_barR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_barR",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 2.7,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_barR_0",
+        -0.91,
+        2.46,
+        0.9,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_1",
+        -0.38,
+        2.57,
+        0.81,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_2",
+        0.38,
+        2.57,
+        0.81,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_3",
+        0.91,
+        2.46,
+        0.9,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_4",
+        -0.91,
+        2.46,
+        0.97,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_5",
+        -0.41,
+        2.59,
+        1.04,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_6",
+        0.41,
+        2.59,
+        1.04,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_7",
+        0.91,
+        2.46,
+        0.97,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_barR_8",
+        -0.5,
+        2.31,
+        0.91,
+        {
+          "collision": true
+        }
+      ],
+      [
+        "bp_barR_9",
+        0.5,
+        2.31,
+        0.91,
+        {
+          "collision": true
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 410000,
+        "beamDamp": 45,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_barR_0",
+        "bp_barR_1"
+      ],
+      [
+        "bp_barR_0",
+        "bp_barR_5"
+      ],
+      [
+        "bp_barR_0",
+        "bp_barR_4"
+      ],
+      [
+        "bp_barR_1",
+        "bp_barR_5"
+      ],
+      [
+        "bp_barR_1",
+        "bp_barR_4"
+      ],
+      [
+        "bp_barR_4",
+        "bp_barR_5"
+      ],
+      [
+        "bp_barR_1",
+        "bp_barR_2"
+      ],
+      [
+        "bp_barR_1",
+        "bp_barR_6"
+      ],
+      [
+        "bp_barR_2",
+        "bp_barR_6"
+      ],
+      [
+        "bp_barR_2",
+        "bp_barR_5"
+      ],
+      [
+        "bp_barR_5",
+        "bp_barR_6"
+      ],
+      [
+        "bp_barR_2",
+        "bp_barR_3"
+      ],
+      [
+        "bp_barR_2",
+        "bp_barR_7"
+      ],
+      [
+        "bp_barR_3",
+        "bp_barR_7"
+      ],
+      [
+        "bp_barR_3",
+        "bp_barR_6"
+      ],
+      [
+        "bp_barR_6",
+        "bp_barR_7"
+      ],
+      [
+        "bp_barR_8",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_0",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_0",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_1",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_1",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_2",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_2",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_3",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_3",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_4",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_4",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_5",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_5",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_6",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_6",
+        "bp_barR_8"
+      ],
+      [
+        "bp_barR_7",
+        "bp_barR_9"
+      ],
+      [
+        "bp_barR_7",
+        "bp_barR_8"
+      ],
+      {
+        "beamSpring": 650000,
+        "beamDamp": 55
+      },
+      [
+        "bp_barR_2",
+        "f12l",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_2",
+        "f12bl",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_2",
+        "f11l",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_6",
+        "f12l",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_6",
+        "f12bl",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_6",
+        "f11l",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_9",
+        "f12l",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_9",
+        "f12bl",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_9",
+        "f11l",
+        {
+          "breakGroup": "bp_barR_l",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_1",
+        "f12r",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_1",
+        "f12br",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_1",
+        "f11r",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_5",
+        "f12r",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_5",
+        "f12br",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_5",
+        "f11r",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_8",
+        "f12r",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_8",
+        "f12br",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      [
+        "bp_barR_8",
+        "f11r",
+        {
+          "breakGroup": "bp_barR_r",
+          "beamStrength": 19500,
+          "beamDeform": 13065
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_barR",
+        "dragCoef": 32
+      },
+      [
+        "bp_barR_5",
+        "bp_barR_1",
+        "bp_barR_0"
+      ],
+      [
+        "bp_barR_4",
+        "bp_barR_5",
+        "bp_barR_0"
+      ],
+      [
+        "bp_barR_6",
+        "bp_barR_2",
+        "bp_barR_1"
+      ],
+      [
+        "bp_barR_5",
+        "bp_barR_6",
+        "bp_barR_1"
+      ],
+      [
+        "bp_barR_7",
+        "bp_barR_3",
+        "bp_barR_2"
+      ],
+      [
+        "bp_barR_6",
+        "bp_barR_7",
+        "bp_barR_2"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_fenderL": {
+    "information": {
+      "name": "Front fender L",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_fenderL",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_fender_FL",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_eyebrow_FL",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_wheeltub_FL",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_bp_vent_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_bp_returns_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_front_fascia_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_headlight_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_headlight_glass_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_fenderL",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.083333,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_fenderL_0",
+        0.74,
+        -2.33,
+        0.96,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_1",
+        1.095,
+        -1.99,
+        1.21,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_2",
+        1.12,
+        -1.58,
+        1.29,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_3",
+        1.09,
+        -1.19,
+        1.17,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_4",
+        0.995,
+        -0.95,
+        0.68
+      ],
+      [
+        "bp_fenderL_5",
+        0.82,
+        -2.26,
+        1.27
+      ],
+      [
+        "bp_fenderL_6",
+        1.08,
+        -1.99,
+        1.39,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_7",
+        1.11,
+        -1.58,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_8",
+        1.07,
+        -1.19,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_9",
+        0.99,
+        -0.95,
+        1.37
+      ],
+      [
+        "bp_fenderL_10",
+        0.56,
+        -2.27,
+        1.22
+      ],
+      [
+        "bp_fenderL_11",
+        0.7,
+        -1.99,
+        1.35
+      ],
+      [
+        "bp_fenderL_12",
+        0.77,
+        -1.58,
+        1.45
+      ],
+      [
+        "bp_fenderL_13",
+        0.81,
+        -1.19,
+        1.46
+      ],
+      [
+        "bp_fenderL_14",
+        0.85,
+        -1.02,
+        1.42
+      ],
+      [
+        "bp_fenderL_15",
+        0.65,
+        -2.14,
+        1.04,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        0.79,
+        -1.43,
+        1.28,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderL_17",
+        0.79,
+        -1.01,
+        1.05,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 177667,
+        "beamDamp": 19,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_1"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_5"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_5"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_2"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_3"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_4"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_10"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_10"
+      ],
+      [
+        "bp_fenderL_10",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_11",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_12",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_13",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_15",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_15",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_16",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_10",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_10",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_11",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_11",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_12",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_12",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_13",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_13",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_14",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_14",
+        "bp_fenderL_16"
+      ],
+      {
+        "beamSpring": 281667,
+        "beamDamp": 24
+      },
+      [
+        "bp_fenderL_0",
+        "f0l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_0",
+        "f1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_0",
+        "fls1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_15",
+        "f0l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_15",
+        "f1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_15",
+        "fls1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_12",
+        "fs1l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_12",
+        "fs2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_12",
+        "f2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        "fs1l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        "fs2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        "f2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_4",
+        "c1l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_4",
+        "c2l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_14",
+        "c1l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_14",
+        "c2l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_17",
+        "c1l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_17",
+        "c2l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_fenderL",
+        "dragCoef": 14
+      },
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_1",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_6",
+        "bp_fenderL_5"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_2",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_7",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_3",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_8",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_4",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_9",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_6",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_11",
+        "bp_fenderL_10"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_7",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_12",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_8",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_13",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_9",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_14",
+        "bp_fenderL_13"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_bedL": {
+    "information": {
+      "name": "Rear quarter L",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_bedL",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_bedside_L",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_bed_liner_L",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_eyebrow_RL",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_wheeltub_RL",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_bp_scoop_L",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_rear_cap_L",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_taillight_L",
+        [
+          "stratos_bp_bedL"
+        ]
+      ],
+      [
+        "stratos_taillight_glass_L",
+        [
+          "stratos_bp_bedL"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_bedL",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.3125,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_bedL_0",
+        0.91,
+        0.37,
+        0.87
+      ],
+      [
+        "bp_bedL_1",
+        0.98,
+        0.86,
+        0.72,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_2",
+        1.1,
+        1.21,
+        1.27,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_3",
+        1.12,
+        1.61,
+        1.35,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_4",
+        1.1,
+        2.0,
+        1.24,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_5",
+        1.04,
+        2.3,
+        0.86,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_6",
+        0.79,
+        2.55,
+        0.97
+      ],
+      [
+        "bp_bedL_7",
+        0.95,
+        0.37,
+        1.39
+      ],
+      [
+        "bp_bedL_8",
+        1.05,
+        0.86,
+        1.42,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_9",
+        1.11,
+        1.21,
+        1.44,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_10",
+        1.13,
+        1.61,
+        1.45,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_11",
+        1.12,
+        2.0,
+        1.45,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_12",
+        1.08,
+        2.3,
+        1.44,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedL_13",
+        0.84,
+        2.55,
+        1.44
+      ],
+      [
+        "bp_bedL_14",
+        0.81,
+        0.37,
+        1.51
+      ],
+      [
+        "bp_bedL_15",
+        0.76,
+        0.86,
+        1.51
+      ],
+      [
+        "bp_bedL_16",
+        0.72,
+        1.21,
+        1.48
+      ],
+      [
+        "bp_bedL_17",
+        0.71,
+        1.61,
+        1.48
+      ],
+      [
+        "bp_bedL_18",
+        0.72,
+        2.0,
+        1.48
+      ],
+      [
+        "bp_bedL_19",
+        0.71,
+        2.3,
+        1.48
+      ],
+      [
+        "bp_bedL_20",
+        0.68,
+        2.55,
+        1.47
+      ],
+      [
+        "bp_bedL_21",
+        0.74,
+        0.65,
+        1.12,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_bedL_22",
+        0.75,
+        1.56,
+        1.3,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_bedL_23",
+        0.72,
+        2.36,
+        1.1,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 215250,
+        "beamDamp": 24,
+        "beamDeform": 13500,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_bedL_0",
+        "bp_bedL_1"
+      ],
+      [
+        "bp_bedL_0",
+        "bp_bedL_8"
+      ],
+      [
+        "bp_bedL_0",
+        "bp_bedL_7"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_8"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_7"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_8"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_2"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_9"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_9"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_8"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_9"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_3"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_10"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_10"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_9"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_10"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_4"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_11"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_11"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_10"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_11"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_5"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_12"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_12"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_11"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_12"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_6"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_13"
+      ],
+      [
+        "bp_bedL_6",
+        "bp_bedL_13"
+      ],
+      [
+        "bp_bedL_6",
+        "bp_bedL_12"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_13"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_15"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_14"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_15"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_14"
+      ],
+      [
+        "bp_bedL_14",
+        "bp_bedL_15"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_16"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_16"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_15"
+      ],
+      [
+        "bp_bedL_15",
+        "bp_bedL_16"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_17"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_17"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_16"
+      ],
+      [
+        "bp_bedL_16",
+        "bp_bedL_17"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_18"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_18"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_17"
+      ],
+      [
+        "bp_bedL_17",
+        "bp_bedL_18"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_19"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_19"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_18"
+      ],
+      [
+        "bp_bedL_18",
+        "bp_bedL_19"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_20"
+      ],
+      [
+        "bp_bedL_13",
+        "bp_bedL_20"
+      ],
+      [
+        "bp_bedL_13",
+        "bp_bedL_19"
+      ],
+      [
+        "bp_bedL_19",
+        "bp_bedL_20"
+      ],
+      [
+        "bp_bedL_21",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_21",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_22",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_0",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_0",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_6",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_6",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_13",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_13",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_14",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_14",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_15",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_15",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_16",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_16",
+        "bp_bedL_21"
+      ],
+      [
+        "bp_bedL_17",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_17",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_18",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_18",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_19",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_19",
+        "bp_bedL_22"
+      ],
+      [
+        "bp_bedL_20",
+        "bp_bedL_23"
+      ],
+      [
+        "bp_bedL_20",
+        "bp_bedL_22"
+      ],
+      {
+        "beamSpring": 341250,
+        "beamDamp": 29
+      },
+      [
+        "bp_bedL_0",
+        "c5l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_0",
+        "c6l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_0",
+        "f8l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_14",
+        "c5l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_14",
+        "c6l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_14",
+        "f8l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_21",
+        "c5l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_21",
+        "c6l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_21",
+        "f8l",
+        {
+          "breakGroup": "bp_bedL_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_17",
+        "rs_topl",
+        {
+          "breakGroup": "bp_bedL_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_17",
+        "f10l",
+        {
+          "breakGroup": "bp_bedL_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_17",
+        "rs1l",
+        {
+          "breakGroup": "bp_bedL_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_22",
+        "rs_topl",
+        {
+          "breakGroup": "bp_bedL_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_22",
+        "f10l",
+        {
+          "breakGroup": "bp_bedL_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_22",
+        "rs1l",
+        {
+          "breakGroup": "bp_bedL_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_6",
+        "f12l",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_6",
+        "f12bl",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_6",
+        "f11l",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_20",
+        "f12l",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_20",
+        "f12bl",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_20",
+        "f11l",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_23",
+        "f12l",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_23",
+        "f12bl",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedL_23",
+        "f11l",
+        {
+          "breakGroup": "bp_bedL_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_bedL",
+        "dragCoef": 12
+      },
+      [
+        "bp_bedL_0",
+        "bp_bedL_1",
+        "bp_bedL_8"
+      ],
+      [
+        "bp_bedL_0",
+        "bp_bedL_8",
+        "bp_bedL_7"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_2",
+        "bp_bedL_9"
+      ],
+      [
+        "bp_bedL_1",
+        "bp_bedL_9",
+        "bp_bedL_8"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_3",
+        "bp_bedL_10"
+      ],
+      [
+        "bp_bedL_2",
+        "bp_bedL_10",
+        "bp_bedL_9"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_4",
+        "bp_bedL_11"
+      ],
+      [
+        "bp_bedL_3",
+        "bp_bedL_11",
+        "bp_bedL_10"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_5",
+        "bp_bedL_12"
+      ],
+      [
+        "bp_bedL_4",
+        "bp_bedL_12",
+        "bp_bedL_11"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_6",
+        "bp_bedL_13"
+      ],
+      [
+        "bp_bedL_5",
+        "bp_bedL_13",
+        "bp_bedL_12"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_8",
+        "bp_bedL_15"
+      ],
+      [
+        "bp_bedL_7",
+        "bp_bedL_15",
+        "bp_bedL_14"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_9",
+        "bp_bedL_16"
+      ],
+      [
+        "bp_bedL_8",
+        "bp_bedL_16",
+        "bp_bedL_15"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_10",
+        "bp_bedL_17"
+      ],
+      [
+        "bp_bedL_9",
+        "bp_bedL_17",
+        "bp_bedL_16"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_11",
+        "bp_bedL_18"
+      ],
+      [
+        "bp_bedL_10",
+        "bp_bedL_18",
+        "bp_bedL_17"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_12",
+        "bp_bedL_19"
+      ],
+      [
+        "bp_bedL_11",
+        "bp_bedL_19",
+        "bp_bedL_18"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_13",
+        "bp_bedL_20"
+      ],
+      [
+        "bp_bedL_12",
+        "bp_bedL_20",
+        "bp_bedL_19"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_doorL": {
+    "information": {
+      "name": "Complete door L",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_doorL",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_door_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_door_handle_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_mirror_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_bp_moving_belt_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_bp_moving_seal_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_int_doorcard_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_int_mirror_glass_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_bp_doorglass_L",
+        [
+          "stratos_bp_doorL"
+        ],
+        [],
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformMaterialBase": "stratos_glass_laminated",
+          "deformMaterialDamaged": "stratos_bp_fracture",
+          "deformSound": "event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01",
+          "deformVolume": 0.65,
+          "materialOverride": [
+            [
+              "stratos_glass_laminated",
+              "stratos_int_clear_glass"
+            ]
+          ]
+        }
+      ]
+    ],
+    "mirrors": [
+      [
+        "mesh",
+        "idRef:",
+        "id1:",
+        "id2:"
+      ],
+      [
+        "stratos_int_mirror_glass_L",
+        "bp_doorL_12",
+        "bp_doorL_3",
+        "bp_doorL_13",
+        {
+          "refBaseTranslation": {
+            "x": 0.301,
+            "y": 0.201,
+            "z": 0.21
+          },
+          "baseRotationGlobal": {
+            "x": -4,
+            "y": 0,
+            "z": -22
+          }
+        }
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_doorL",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.5625,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_doorL_0",
+        0.97,
+        -0.89,
+        0.78
+      ],
+      [
+        "bp_doorL_1",
+        0.89,
+        -0.3,
+        0.84,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_doorL_2",
+        0.89,
+        0.16,
+        0.87
+      ],
+      [
+        "bp_doorL_3",
+        1.01,
+        -0.84,
+        1.23
+      ],
+      [
+        "bp_doorL_4",
+        0.97,
+        -0.3,
+        1.22,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_doorL_5",
+        1.01,
+        0.2,
+        1.23
+      ],
+      [
+        "bp_doorL_6",
+        0.85,
+        -0.87,
+        1.39,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorL_7",
+        0.85,
+        -0.3,
+        1.42,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorL_8",
+        0.82,
+        0.23,
+        1.47,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorL_9",
+        0.74,
+        -0.61,
+        1.68,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorL_10",
+        0.68,
+        -0.3,
+        1.83,
+        {
+          "selfCollision": true,
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorL_11",
+        0.67,
+        0.16,
+        1.83,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorL_12",
+        0.78,
+        -0.84,
+        1.23,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_doorL_13",
+        0.78,
+        0.2,
+        1.23,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_doorL_14",
+        0.76,
+        -0.28,
+        0.92,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_doorL_15",
+        1.14,
+        -0.73,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 256250,
+        "beamDamp": 28,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_doorL_0",
+        "bp_doorL_1"
+      ],
+      [
+        "bp_doorL_0",
+        "bp_doorL_4"
+      ],
+      [
+        "bp_doorL_0",
+        "bp_doorL_3"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_4"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_3"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_4"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_2"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_5"
+      ],
+      [
+        "bp_doorL_2",
+        "bp_doorL_5"
+      ],
+      [
+        "bp_doorL_2",
+        "bp_doorL_4"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_5"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_7"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_6"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_7"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_6"
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_7",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_8"
+      ],
+      [
+        "bp_doorL_5",
+        "bp_doorL_8"
+      ],
+      [
+        "bp_doorL_5",
+        "bp_doorL_7"
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_8",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_10",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_9",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_10",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_9",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_9",
+        "bp_doorL_10",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_11",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_8",
+        "bp_doorL_11",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_8",
+        "bp_doorL_10",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_10",
+        "bp_doorL_11",
+        {
+          "deformGroup": "bp_crack_doorglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorL_12",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_12",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_13",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_0",
+        "bp_doorL_12"
+      ],
+      [
+        "bp_doorL_0",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_2",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_2",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_12"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_5",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_5",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_12"
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_8",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_8",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_9",
+        "bp_doorL_12"
+      ],
+      [
+        "bp_doorL_9",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_10",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_10",
+        "bp_doorL_12"
+      ],
+      [
+        "bp_doorL_11",
+        "bp_doorL_13"
+      ],
+      [
+        "bp_doorL_11",
+        "bp_doorL_14"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_15"
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_15"
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_15"
+      ],
+      [
+        "bp_doorL_9",
+        "bp_doorL_15"
+      ],
+      [
+        "bp_doorL_12",
+        "bp_doorL_15"
+      ],
+      {
+        "beamSpring": 406250,
+        "beamDamp": 34
+      },
+      [
+        "bp_doorL_0",
+        "c1l",
+        {
+          "breakGroup": "bp_doorL_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_0",
+        "f4l",
+        {
+          "breakGroup": "bp_doorL_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_0",
+        "c2l",
+        {
+          "breakGroup": "bp_doorL_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_14",
+        "c1l",
+        {
+          "breakGroup": "bp_doorL_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_14",
+        "f4l",
+        {
+          "breakGroup": "bp_doorL_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_14",
+        "c2l",
+        {
+          "breakGroup": "bp_doorL_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_3",
+        "c1l",
+        {
+          "breakGroup": "bp_doorL_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_3",
+        "c2l",
+        {
+          "breakGroup": "bp_doorL_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_3",
+        "c3l",
+        {
+          "breakGroup": "bp_doorL_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_12",
+        "c1l",
+        {
+          "breakGroup": "bp_doorL_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_12",
+        "c2l",
+        {
+          "breakGroup": "bp_doorL_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_12",
+        "c3l",
+        {
+          "breakGroup": "bp_doorL_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorL_5",
+        "c5l",
+        {
+          "breakGroup": "bp_doorL_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorL_5",
+        "c6l",
+        {
+          "breakGroup": "bp_doorL_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorL_5",
+        "f8l",
+        {
+          "breakGroup": "bp_doorL_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorL_13",
+        "c5l",
+        {
+          "breakGroup": "bp_doorL_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorL_13",
+        "c6l",
+        {
+          "breakGroup": "bp_doorL_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorL_13",
+        "f8l",
+        {
+          "breakGroup": "bp_doorL_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_doorL",
+        "dragCoef": 16
+      },
+      [
+        "bp_doorL_0",
+        "bp_doorL_1",
+        "bp_doorL_4"
+      ],
+      [
+        "bp_doorL_0",
+        "bp_doorL_4",
+        "bp_doorL_3"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_2",
+        "bp_doorL_5"
+      ],
+      [
+        "bp_doorL_1",
+        "bp_doorL_5",
+        "bp_doorL_4"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_4",
+        "bp_doorL_7"
+      ],
+      [
+        "bp_doorL_3",
+        "bp_doorL_7",
+        "bp_doorL_6"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_5",
+        "bp_doorL_8"
+      ],
+      [
+        "bp_doorL_4",
+        "bp_doorL_8",
+        "bp_doorL_7"
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_7",
+        "bp_doorL_10"
+      ],
+      [
+        "bp_doorL_6",
+        "bp_doorL_10",
+        "bp_doorL_9"
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_8",
+        "bp_doorL_11"
+      ],
+      [
+        "bp_doorL_7",
+        "bp_doorL_11",
+        "bp_doorL_10"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_fenderR": {
+    "information": {
+      "name": "Front fender R",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_fenderR",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_fender_FR",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_eyebrow_FR",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_wheeltub_FR",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_bp_vent_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_bp_returns_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_front_fascia_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_headlight_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_headlight_glass_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_fenderR",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.083333,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_fenderR_0",
+        -0.74,
+        -2.33,
+        0.96,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_1",
+        -1.095,
+        -1.99,
+        1.21,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_2",
+        -1.12,
+        -1.58,
+        1.29,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_3",
+        -1.09,
+        -1.19,
+        1.17,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_4",
+        -0.995,
+        -0.95,
+        0.68
+      ],
+      [
+        "bp_fenderR_5",
+        -0.82,
+        -2.26,
+        1.27
+      ],
+      [
+        "bp_fenderR_6",
+        -1.08,
+        -1.99,
+        1.39,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_7",
+        -1.11,
+        -1.58,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_8",
+        -1.07,
+        -1.19,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_9",
+        -0.99,
+        -0.95,
+        1.37
+      ],
+      [
+        "bp_fenderR_10",
+        -0.56,
+        -2.27,
+        1.22
+      ],
+      [
+        "bp_fenderR_11",
+        -0.7,
+        -1.99,
+        1.35
+      ],
+      [
+        "bp_fenderR_12",
+        -0.77,
+        -1.58,
+        1.45
+      ],
+      [
+        "bp_fenderR_13",
+        -0.81,
+        -1.19,
+        1.46
+      ],
+      [
+        "bp_fenderR_14",
+        -0.85,
+        -1.02,
+        1.42
+      ],
+      [
+        "bp_fenderR_15",
+        -0.65,
+        -2.14,
+        1.04,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        -0.79,
+        -1.43,
+        1.28,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderR_17",
+        -0.79,
+        -1.01,
+        1.05,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 177667,
+        "beamDamp": 19,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_1"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_2"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_3"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_4"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_9"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_9"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_9"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_10"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_10"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_14"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_14"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_14"
+      ],
+      [
+        "bp_fenderR_15",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_15",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_16",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_14",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_14",
+        "bp_fenderR_16"
+      ],
+      {
+        "beamSpring": 281667,
+        "beamDamp": 24
+      },
+      [
+        "bp_fenderR_0",
+        "f0r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_0",
+        "f1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_0",
+        "fls1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_15",
+        "f0r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_15",
+        "f1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_15",
+        "fls1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_12",
+        "fs1r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_12",
+        "fs2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_12",
+        "f2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        "fs1r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        "fs2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        "f2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_4",
+        "c1r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_4",
+        "c2r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_14",
+        "c1r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_14",
+        "c2r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_17",
+        "c1r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_17",
+        "c2r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_fenderR",
+        "dragCoef": 14
+      },
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_1",
+        "bp_fenderR_0"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_6",
+        "bp_fenderR_0"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_2",
+        "bp_fenderR_1"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_7",
+        "bp_fenderR_1"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_3",
+        "bp_fenderR_2"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_8",
+        "bp_fenderR_2"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_4",
+        "bp_fenderR_3"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_9",
+        "bp_fenderR_3"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_6",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_11",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_7",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_12",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_8",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_13",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_14",
+        "bp_fenderR_9",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_14",
+        "bp_fenderR_8"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_bedR": {
+    "information": {
+      "name": "Rear quarter R",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_bedR",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_bedside_R",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_bed_liner_R",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_eyebrow_RR",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_wheeltub_RR",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_bp_scoop_R",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_rear_cap_R",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_taillight_R",
+        [
+          "stratos_bp_bedR"
+        ]
+      ],
+      [
+        "stratos_taillight_glass_R",
+        [
+          "stratos_bp_bedR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_bedR",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.3125,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_bedR_0",
+        -0.91,
+        0.37,
+        0.87
+      ],
+      [
+        "bp_bedR_1",
+        -0.98,
+        0.86,
+        0.72,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_2",
+        -1.1,
+        1.21,
+        1.27,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_3",
+        -1.12,
+        1.61,
+        1.35,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_4",
+        -1.1,
+        2.0,
+        1.24,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_5",
+        -1.04,
+        2.3,
+        0.86,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_6",
+        -0.79,
+        2.55,
+        0.97
+      ],
+      [
+        "bp_bedR_7",
+        -0.95,
+        0.37,
+        1.39
+      ],
+      [
+        "bp_bedR_8",
+        -1.05,
+        0.86,
+        1.42,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_9",
+        -1.11,
+        1.21,
+        1.44,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_10",
+        -1.13,
+        1.61,
+        1.45,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_11",
+        -1.12,
+        2.0,
+        1.45,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_12",
+        -1.08,
+        2.3,
+        1.44,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_bedR_13",
+        -0.84,
+        2.55,
+        1.44
+      ],
+      [
+        "bp_bedR_14",
+        -0.81,
+        0.37,
+        1.51
+      ],
+      [
+        "bp_bedR_15",
+        -0.76,
+        0.86,
+        1.51
+      ],
+      [
+        "bp_bedR_16",
+        -0.72,
+        1.21,
+        1.48
+      ],
+      [
+        "bp_bedR_17",
+        -0.71,
+        1.61,
+        1.48
+      ],
+      [
+        "bp_bedR_18",
+        -0.72,
+        2.0,
+        1.48
+      ],
+      [
+        "bp_bedR_19",
+        -0.71,
+        2.3,
+        1.48
+      ],
+      [
+        "bp_bedR_20",
+        -0.68,
+        2.55,
+        1.47
+      ],
+      [
+        "bp_bedR_21",
+        -0.74,
+        0.65,
+        1.12,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_bedR_22",
+        -0.75,
+        1.56,
+        1.3,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_bedR_23",
+        -0.72,
+        2.36,
+        1.1,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 215250,
+        "beamDamp": 24,
+        "beamDeform": 13500,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_bedR_0",
+        "bp_bedR_1"
+      ],
+      [
+        "bp_bedR_0",
+        "bp_bedR_8"
+      ],
+      [
+        "bp_bedR_0",
+        "bp_bedR_7"
+      ],
+      [
+        "bp_bedR_1",
+        "bp_bedR_8"
+      ],
+      [
+        "bp_bedR_1",
+        "bp_bedR_7"
+      ],
+      [
+        "bp_bedR_7",
+        "bp_bedR_8"
+      ],
+      [
+        "bp_bedR_1",
+        "bp_bedR_2"
+      ],
+      [
+        "bp_bedR_1",
+        "bp_bedR_9"
+      ],
+      [
+        "bp_bedR_2",
+        "bp_bedR_9"
+      ],
+      [
+        "bp_bedR_2",
+        "bp_bedR_8"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_9"
+      ],
+      [
+        "bp_bedR_2",
+        "bp_bedR_3"
+      ],
+      [
+        "bp_bedR_2",
+        "bp_bedR_10"
+      ],
+      [
+        "bp_bedR_3",
+        "bp_bedR_10"
+      ],
+      [
+        "bp_bedR_3",
+        "bp_bedR_9"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_10"
+      ],
+      [
+        "bp_bedR_3",
+        "bp_bedR_4"
+      ],
+      [
+        "bp_bedR_3",
+        "bp_bedR_11"
+      ],
+      [
+        "bp_bedR_4",
+        "bp_bedR_11"
+      ],
+      [
+        "bp_bedR_4",
+        "bp_bedR_10"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_11"
+      ],
+      [
+        "bp_bedR_4",
+        "bp_bedR_5"
+      ],
+      [
+        "bp_bedR_4",
+        "bp_bedR_12"
+      ],
+      [
+        "bp_bedR_5",
+        "bp_bedR_12"
+      ],
+      [
+        "bp_bedR_5",
+        "bp_bedR_11"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_12"
+      ],
+      [
+        "bp_bedR_5",
+        "bp_bedR_6"
+      ],
+      [
+        "bp_bedR_5",
+        "bp_bedR_13"
+      ],
+      [
+        "bp_bedR_6",
+        "bp_bedR_13"
+      ],
+      [
+        "bp_bedR_6",
+        "bp_bedR_12"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_13"
+      ],
+      [
+        "bp_bedR_7",
+        "bp_bedR_15"
+      ],
+      [
+        "bp_bedR_7",
+        "bp_bedR_14"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_15"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_14"
+      ],
+      [
+        "bp_bedR_14",
+        "bp_bedR_15"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_16"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_16"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_15"
+      ],
+      [
+        "bp_bedR_15",
+        "bp_bedR_16"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_17"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_17"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_16"
+      ],
+      [
+        "bp_bedR_16",
+        "bp_bedR_17"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_18"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_18"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_17"
+      ],
+      [
+        "bp_bedR_17",
+        "bp_bedR_18"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_19"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_19"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_18"
+      ],
+      [
+        "bp_bedR_18",
+        "bp_bedR_19"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_20"
+      ],
+      [
+        "bp_bedR_13",
+        "bp_bedR_20"
+      ],
+      [
+        "bp_bedR_13",
+        "bp_bedR_19"
+      ],
+      [
+        "bp_bedR_19",
+        "bp_bedR_20"
+      ],
+      [
+        "bp_bedR_21",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_21",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_22",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_0",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_0",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_1",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_1",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_2",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_2",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_3",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_3",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_4",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_4",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_5",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_5",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_6",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_6",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_7",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_7",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_13",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_13",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_14",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_14",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_15",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_15",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_16",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_16",
+        "bp_bedR_21"
+      ],
+      [
+        "bp_bedR_17",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_17",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_18",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_18",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_19",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_19",
+        "bp_bedR_22"
+      ],
+      [
+        "bp_bedR_20",
+        "bp_bedR_23"
+      ],
+      [
+        "bp_bedR_20",
+        "bp_bedR_22"
+      ],
+      {
+        "beamSpring": 341250,
+        "beamDamp": 29
+      },
+      [
+        "bp_bedR_0",
+        "c5r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_0",
+        "c6r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_0",
+        "f8r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_14",
+        "c5r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_14",
+        "c6r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_14",
+        "f8r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_21",
+        "c5r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_21",
+        "c6r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_21",
+        "f8r",
+        {
+          "breakGroup": "bp_bedR_pillar",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_17",
+        "rs_topr",
+        {
+          "breakGroup": "bp_bedR_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_17",
+        "f10r",
+        {
+          "breakGroup": "bp_bedR_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_17",
+        "rs1r",
+        {
+          "breakGroup": "bp_bedR_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_22",
+        "rs_topr",
+        {
+          "breakGroup": "bp_bedR_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_22",
+        "f10r",
+        {
+          "breakGroup": "bp_bedR_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_22",
+        "rs1r",
+        {
+          "breakGroup": "bp_bedR_tower",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_6",
+        "f12r",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_6",
+        "f12br",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_6",
+        "f11r",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_20",
+        "f12r",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_20",
+        "f12br",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_20",
+        "f11r",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_23",
+        "f12r",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_23",
+        "f12br",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      [
+        "bp_bedR_23",
+        "f11r",
+        {
+          "breakGroup": "bp_bedR_tail",
+          "beamStrength": 9200,
+          "beamDeform": 6164
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_bedR",
+        "dragCoef": 12
+      },
+      [
+        "bp_bedR_8",
+        "bp_bedR_1",
+        "bp_bedR_0"
+      ],
+      [
+        "bp_bedR_7",
+        "bp_bedR_8",
+        "bp_bedR_0"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_2",
+        "bp_bedR_1"
+      ],
+      [
+        "bp_bedR_8",
+        "bp_bedR_9",
+        "bp_bedR_1"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_3",
+        "bp_bedR_2"
+      ],
+      [
+        "bp_bedR_9",
+        "bp_bedR_10",
+        "bp_bedR_2"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_4",
+        "bp_bedR_3"
+      ],
+      [
+        "bp_bedR_10",
+        "bp_bedR_11",
+        "bp_bedR_3"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_5",
+        "bp_bedR_4"
+      ],
+      [
+        "bp_bedR_11",
+        "bp_bedR_12",
+        "bp_bedR_4"
+      ],
+      [
+        "bp_bedR_13",
+        "bp_bedR_6",
+        "bp_bedR_5"
+      ],
+      [
+        "bp_bedR_12",
+        "bp_bedR_13",
+        "bp_bedR_5"
+      ],
+      [
+        "bp_bedR_15",
+        "bp_bedR_8",
+        "bp_bedR_7"
+      ],
+      [
+        "bp_bedR_14",
+        "bp_bedR_15",
+        "bp_bedR_7"
+      ],
+      [
+        "bp_bedR_16",
+        "bp_bedR_9",
+        "bp_bedR_8"
+      ],
+      [
+        "bp_bedR_15",
+        "bp_bedR_16",
+        "bp_bedR_8"
+      ],
+      [
+        "bp_bedR_17",
+        "bp_bedR_10",
+        "bp_bedR_9"
+      ],
+      [
+        "bp_bedR_16",
+        "bp_bedR_17",
+        "bp_bedR_9"
+      ],
+      [
+        "bp_bedR_18",
+        "bp_bedR_11",
+        "bp_bedR_10"
+      ],
+      [
+        "bp_bedR_17",
+        "bp_bedR_18",
+        "bp_bedR_10"
+      ],
+      [
+        "bp_bedR_19",
+        "bp_bedR_12",
+        "bp_bedR_11"
+      ],
+      [
+        "bp_bedR_18",
+        "bp_bedR_19",
+        "bp_bedR_11"
+      ],
+      [
+        "bp_bedR_20",
+        "bp_bedR_13",
+        "bp_bedR_12"
+      ],
+      [
+        "bp_bedR_19",
+        "bp_bedR_20",
+        "bp_bedR_12"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_doorR": {
+    "information": {
+      "name": "Complete door R",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_doorR",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_door_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_door_handle_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_mirror_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_bp_moving_belt_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_bp_moving_seal_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_int_doorcard_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_int_mirror_glass_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_bp_doorglass_R",
+        [
+          "stratos_bp_doorR"
+        ],
+        [],
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformMaterialBase": "stratos_glass_laminated",
+          "deformMaterialDamaged": "stratos_bp_fracture",
+          "deformSound": "event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01",
+          "deformVolume": 0.65,
+          "materialOverride": [
+            [
+              "stratos_glass_laminated",
+              "stratos_int_clear_glass"
+            ]
+          ]
+        }
+      ]
+    ],
+    "mirrors": [
+      [
+        "mesh",
+        "idRef:",
+        "id1:",
+        "id2:"
+      ],
+      [
+        "stratos_int_mirror_glass_R",
+        "bp_doorR_3",
+        "bp_doorR_12",
+        "bp_doorR_5",
+        {
+          "refBaseTranslation": {
+            "x": -0.071,
+            "y": 0.201,
+            "z": 0.21
+          },
+          "baseRotationGlobal": {
+            "x": -2,
+            "y": 0,
+            "z": 29
+          }
+        }
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_doorR",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.5625,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_doorR_0",
+        -0.97,
+        -0.89,
+        0.78
+      ],
+      [
+        "bp_doorR_1",
+        -0.89,
+        -0.3,
+        0.84,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_doorR_2",
+        -0.89,
+        0.16,
+        0.87
+      ],
+      [
+        "bp_doorR_3",
+        -1.01,
+        -0.84,
+        1.23
+      ],
+      [
+        "bp_doorR_4",
+        -0.97,
+        -0.3,
+        1.22,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_doorR_5",
+        -1.01,
+        0.2,
+        1.23
+      ],
+      [
+        "bp_doorR_6",
+        -0.85,
+        -0.87,
+        1.39,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorR_7",
+        -0.85,
+        -0.3,
+        1.42,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorR_8",
+        -0.82,
+        0.23,
+        1.47,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorR_9",
+        -0.74,
+        -0.61,
+        1.68,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorR_10",
+        -0.68,
+        -0.3,
+        1.83,
+        {
+          "selfCollision": true,
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorR_11",
+        -0.67,
+        0.16,
+        1.83,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_doorR_12",
+        -0.78,
+        -0.84,
+        1.23,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_doorR_13",
+        -0.78,
+        0.2,
+        1.23,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_doorR_14",
+        -0.76,
+        -0.28,
+        0.92,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_doorR_15",
+        -1.14,
+        -0.73,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 256250,
+        "beamDamp": 28,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_doorR_0",
+        "bp_doorR_1"
+      ],
+      [
+        "bp_doorR_0",
+        "bp_doorR_4"
+      ],
+      [
+        "bp_doorR_0",
+        "bp_doorR_3"
+      ],
+      [
+        "bp_doorR_1",
+        "bp_doorR_4"
+      ],
+      [
+        "bp_doorR_1",
+        "bp_doorR_3"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_4"
+      ],
+      [
+        "bp_doorR_1",
+        "bp_doorR_2"
+      ],
+      [
+        "bp_doorR_1",
+        "bp_doorR_5"
+      ],
+      [
+        "bp_doorR_2",
+        "bp_doorR_5"
+      ],
+      [
+        "bp_doorR_2",
+        "bp_doorR_4"
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_5"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_7"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_6"
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_7"
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_6"
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_7",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_8"
+      ],
+      [
+        "bp_doorR_5",
+        "bp_doorR_8"
+      ],
+      [
+        "bp_doorR_5",
+        "bp_doorR_7"
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_8",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_10",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_9",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_10",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_9",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_9",
+        "bp_doorR_10",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_11",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_8",
+        "bp_doorR_11",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_8",
+        "bp_doorR_10",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_10",
+        "bp_doorR_11",
+        {
+          "deformGroup": "bp_crack_doorglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_doorR_12",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_12",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_13",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_0",
+        "bp_doorR_12"
+      ],
+      [
+        "bp_doorR_0",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_1",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_1",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_2",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_2",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_12"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_5",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_5",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_12"
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_8",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_8",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_9",
+        "bp_doorR_12"
+      ],
+      [
+        "bp_doorR_9",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_10",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_10",
+        "bp_doorR_12"
+      ],
+      [
+        "bp_doorR_11",
+        "bp_doorR_13"
+      ],
+      [
+        "bp_doorR_11",
+        "bp_doorR_14"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_15"
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_15"
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_15"
+      ],
+      [
+        "bp_doorR_9",
+        "bp_doorR_15"
+      ],
+      [
+        "bp_doorR_12",
+        "bp_doorR_15"
+      ],
+      {
+        "beamSpring": 406250,
+        "beamDamp": 34
+      },
+      [
+        "bp_doorR_0",
+        "c1r",
+        {
+          "breakGroup": "bp_doorR_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_0",
+        "f4r",
+        {
+          "breakGroup": "bp_doorR_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_0",
+        "c2r",
+        {
+          "breakGroup": "bp_doorR_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_14",
+        "c1r",
+        {
+          "breakGroup": "bp_doorR_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_14",
+        "f4r",
+        {
+          "breakGroup": "bp_doorR_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_14",
+        "c2r",
+        {
+          "breakGroup": "bp_doorR_lower",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_3",
+        "c1r",
+        {
+          "breakGroup": "bp_doorR_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_3",
+        "c2r",
+        {
+          "breakGroup": "bp_doorR_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_3",
+        "c3r",
+        {
+          "breakGroup": "bp_doorR_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_12",
+        "c1r",
+        {
+          "breakGroup": "bp_doorR_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_12",
+        "c2r",
+        {
+          "breakGroup": "bp_doorR_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_12",
+        "c3r",
+        {
+          "breakGroup": "bp_doorR_upper",
+          "beamStrength": 10900,
+          "beamDeform": 7303
+        }
+      ],
+      [
+        "bp_doorR_5",
+        "c5r",
+        {
+          "breakGroup": "bp_doorR_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorR_5",
+        "c6r",
+        {
+          "breakGroup": "bp_doorR_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorR_5",
+        "f8r",
+        {
+          "breakGroup": "bp_doorR_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorR_13",
+        "c5r",
+        {
+          "breakGroup": "bp_doorR_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorR_13",
+        "c6r",
+        {
+          "breakGroup": "bp_doorR_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      [
+        "bp_doorR_13",
+        "f8r",
+        {
+          "breakGroup": "bp_doorR_latch",
+          "beamStrength": 7800,
+          "beamDeform": 5226
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_doorR",
+        "dragCoef": 16
+      },
+      [
+        "bp_doorR_4",
+        "bp_doorR_1",
+        "bp_doorR_0"
+      ],
+      [
+        "bp_doorR_3",
+        "bp_doorR_4",
+        "bp_doorR_0"
+      ],
+      [
+        "bp_doorR_5",
+        "bp_doorR_2",
+        "bp_doorR_1"
+      ],
+      [
+        "bp_doorR_4",
+        "bp_doorR_5",
+        "bp_doorR_1"
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_4",
+        "bp_doorR_3"
+      ],
+      [
+        "bp_doorR_6",
+        "bp_doorR_7",
+        "bp_doorR_3"
+      ],
+      [
+        "bp_doorR_8",
+        "bp_doorR_5",
+        "bp_doorR_4"
+      ],
+      [
+        "bp_doorR_7",
+        "bp_doorR_8",
+        "bp_doorR_4"
+      ],
+      [
+        "bp_doorR_10",
+        "bp_doorR_7",
+        "bp_doorR_6"
+      ],
+      [
+        "bp_doorR_9",
+        "bp_doorR_10",
+        "bp_doorR_6"
+      ],
+      [
+        "bp_doorR_11",
+        "bp_doorR_8",
+        "bp_doorR_7"
+      ],
+      [
+        "bp_doorR_10",
+        "bp_doorR_11",
+        "bp_doorR_7"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  },
+  "stratos_bp_cab": {
+    "information": {
+      "name": "Roof, fixed glass and cowl",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_cab",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_roof",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_roof_duct",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_lightbar_F",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_lightbar_R",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_windshield_seal",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_cowl_panel",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_sail_L",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_cant_rail_L",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_bp_fixed_belt_L",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_bp_fixed_seal_L",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_sail_R",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_cant_rail_R",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_bp_fixed_belt_R",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_bp_fixed_seal_R",
+        [
+          "stratos_bp_cab"
+        ]
+      ],
+      [
+        "stratos_bp_windshield",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformMaterialBase": "stratos_glass_laminated",
+          "deformMaterialDamaged": "stratos_bp_fracture",
+          "deformSound": "event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01",
+          "deformVolume": 0.65,
+          "materialOverride": [
+            [
+              "stratos_glass_laminated",
+              "stratos_int_clear_glass"
+            ]
+          ]
+        }
+      ],
+      [
+        "stratos_bp_backlight",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformMaterialBase": "stratos_glass_laminated",
+          "deformMaterialDamaged": "stratos_bp_fracture",
+          "deformSound": "event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01",
+          "deformVolume": 0.65,
+          "materialOverride": [
+            [
+              "stratos_glass_laminated",
+              "stratos_int_clear_glass"
+            ]
+          ]
+        }
+      ],
+      [
+        "stratos_bp_quarterglass_L",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformMaterialBase": "stratos_glass_laminated",
+          "deformMaterialDamaged": "stratos_bp_fracture",
+          "deformSound": "event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01",
+          "deformVolume": 0.65,
+          "materialOverride": [
+            [
+              "stratos_glass_laminated",
+              "stratos_int_clear_glass"
+            ]
+          ]
+        }
+      ],
+      [
+        "stratos_bp_quarterglass_R",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformMaterialBase": "stratos_glass_laminated",
+          "deformMaterialDamaged": "stratos_bp_fracture",
+          "deformSound": "event:>Destruction>Vehicle>Glass>impact_glass_windscreen_01",
+          "deformVolume": 0.65,
+          "materialOverride": [
+            [
+              "stratos_glass_laminated",
+              "stratos_int_clear_glass"
+            ]
+          ]
+        }
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_cab",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.310345,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_cab_0",
+        -0.8,
+        -1.02,
+        1.46,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_1",
+        0,
+        -1.23,
+        1.48,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_2",
+        0.8,
+        -1.02,
+        1.46,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_3",
+        -0.69,
+        -0.64,
+        1.69,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_4",
+        0,
+        -0.84,
+        1.72,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_5",
+        0.69,
+        -0.64,
+        1.69,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_6",
+        -0.635,
+        -0.43,
+        1.89,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_7",
+        0,
+        -0.5,
+        1.86,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_8",
+        0.635,
+        -0.43,
+        1.89,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_9",
+        -0.61,
+        0,
+        1.9
+      ],
+      [
+        "bp_cab_10",
+        0,
+        0.13,
+        2.04
+      ],
+      [
+        "bp_cab_11",
+        0.61,
+        0,
+        1.9
+      ],
+      [
+        "bp_cab_12",
+        -0.61,
+        0.43,
+        1.86,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_13",
+        0,
+        0.48,
+        1.91,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_14",
+        0.61,
+        0.43,
+        1.86,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_15",
+        -0.72,
+        0.39,
+        1.47,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_16",
+        0,
+        0.4,
+        1.46,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_17",
+        0.72,
+        0.39,
+        1.47,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_18",
+        0.81,
+        0.25,
+        1.49,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_19",
+        0.74,
+        0.6,
+        1.6,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_20",
+        0.66,
+        0.18,
+        1.83,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_21",
+        0.68,
+        0.4,
+        1.77,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_22",
+        -0.81,
+        0.25,
+        1.49,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_23",
+        -0.74,
+        0.6,
+        1.6,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_24",
+        -0.66,
+        0.18,
+        1.83,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_25",
+        -0.68,
+        0.4,
+        1.77,
+        {
+          "nodeMaterial": "|NM_GLASS"
+        }
+      ],
+      [
+        "bp_cab_26",
+        -0.47,
+        -0.15,
+        1.65,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_cab_27",
+        0.47,
+        -0.15,
+        1.65,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_cab_28",
+        0,
+        0.24,
+        1.63,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 214897,
+        "beamDamp": 24,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_cab_0",
+        "bp_cab_1",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_0",
+        "bp_cab_4",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_0",
+        "bp_cab_3",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_4",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_3",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_4",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_2",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_5",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_2",
+        "bp_cab_5",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_2",
+        "bp_cab_4",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_5",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_7",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_6",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_7",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_6",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_7",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_8",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_5",
+        "bp_cab_8",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_5",
+        "bp_cab_7",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_8",
+        {
+          "deformGroup": "bp_crack_windshield",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_10"
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_9"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_10"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_9"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_10"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_11"
+      ],
+      [
+        "bp_cab_8",
+        "bp_cab_11"
+      ],
+      [
+        "bp_cab_8",
+        "bp_cab_10"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_11"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_13"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_12"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_13"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_12"
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_13",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_14"
+      ],
+      [
+        "bp_cab_11",
+        "bp_cab_14"
+      ],
+      [
+        "bp_cab_11",
+        "bp_cab_13"
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_14",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_16",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_15",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_16",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_15",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_15",
+        "bp_cab_16",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_17",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_14",
+        "bp_cab_17",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_14",
+        "bp_cab_16",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_16",
+        "bp_cab_17",
+        {
+          "deformGroup": "bp_crack_backlight",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_19",
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_21",
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_20",
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_19",
+        "bp_cab_21",
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_19",
+        "bp_cab_20",
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_20",
+        "bp_cab_21",
+        {
+          "deformGroup": "bp_crack_quarterglass_L",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_22",
+        "bp_cab_23",
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_22",
+        "bp_cab_25",
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_22",
+        "bp_cab_24",
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_23",
+        "bp_cab_25",
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_23",
+        "bp_cab_24",
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_24",
+        "bp_cab_25",
+        {
+          "deformGroup": "bp_crack_quarterglass_R",
+          "deformationTriggerRatio": 0.018,
+          "beamDeform": 3300,
+          "beamStrength": 17000
+        }
+      ],
+      [
+        "bp_cab_26",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_26",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_27",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_0",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_0",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_2",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_2",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_5",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_5",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_8",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_8",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_11",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_11",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_14",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_14",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_15",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_15",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_16",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_16",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_17",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_17",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_19",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_19",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_20",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_20",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_21",
+        "bp_cab_27"
+      ],
+      [
+        "bp_cab_21",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_22",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_22",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_23",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_23",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_24",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_24",
+        "bp_cab_28"
+      ],
+      [
+        "bp_cab_25",
+        "bp_cab_26"
+      ],
+      [
+        "bp_cab_25",
+        "bp_cab_28"
+      ],
+      {
+        "beamSpring": 340690,
+        "beamDamp": 29
+      },
+      [
+        "bp_cab_2",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_2",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_2",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_8",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_8",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_8",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_11",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_11",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_11",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_14",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_14",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_14",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_17",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_17",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_17",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_18",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_18",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_18",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_19",
+        "c2l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_19",
+        "c4l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_19",
+        "c5l",
+        {
+          "breakGroup": "bp_cab_l",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_0",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_0",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_0",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_6",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_6",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_6",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_9",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_9",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_9",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_12",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_12",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_12",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_15",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_15",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_15",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_22",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_22",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_22",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_23",
+        "c2r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_23",
+        "c4r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      [
+        "bp_cab_23",
+        "c5r",
+        {
+          "breakGroup": "bp_cab_r",
+          "beamStrength": 45000,
+          "beamDeform": 30150
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_cab",
+        "dragCoef": 10
+      },
+      [
+        "bp_cab_0",
+        "bp_cab_1",
+        "bp_cab_4"
+      ],
+      [
+        "bp_cab_0",
+        "bp_cab_4",
+        "bp_cab_3"
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_2",
+        "bp_cab_5"
+      ],
+      [
+        "bp_cab_1",
+        "bp_cab_5",
+        "bp_cab_4"
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_4",
+        "bp_cab_7"
+      ],
+      [
+        "bp_cab_3",
+        "bp_cab_7",
+        "bp_cab_6"
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_5",
+        "bp_cab_8"
+      ],
+      [
+        "bp_cab_4",
+        "bp_cab_8",
+        "bp_cab_7"
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_7",
+        "bp_cab_10"
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_10",
+        "bp_cab_9"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_8",
+        "bp_cab_11"
+      ],
+      [
+        "bp_cab_7",
+        "bp_cab_11",
+        "bp_cab_10"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_10",
+        "bp_cab_13"
+      ],
+      [
+        "bp_cab_9",
+        "bp_cab_13",
+        "bp_cab_12"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_11",
+        "bp_cab_14"
+      ],
+      [
+        "bp_cab_10",
+        "bp_cab_14",
+        "bp_cab_13"
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_13",
+        "bp_cab_16"
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_16",
+        "bp_cab_15"
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_17"
+      ],
+      [
+        "bp_cab_13",
+        "bp_cab_17",
+        "bp_cab_16"
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_19",
+        "bp_cab_21"
+      ],
+      [
+        "bp_cab_18",
+        "bp_cab_21",
+        "bp_cab_20"
+      ],
+      [
+        "bp_cab_25",
+        "bp_cab_23",
+        "bp_cab_22"
+      ],
+      [
+        "bp_cab_24",
+        "bp_cab_25",
+        "bp_cab_22"
+      ],
+      {
+        "group": ""
+      }
+    ]
+  }
+}

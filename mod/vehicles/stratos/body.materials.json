@@ -1,0 +1,31 @@
+{
+  "stratos_bp_fracture": {
+    "name": "stratos_bp_fracture",
+    "mapTo": "stratos_bp_fracture",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.65,
+          0.78,
+          0.85,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.31,
+        "opacityFactor": 0.54,
+        "baseColorMap": "/vehicles/stratos/stratos_fracture.png",
+        "opacityMap": "/vehicles/stratos/stratos_fracture_mask.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  }
+}

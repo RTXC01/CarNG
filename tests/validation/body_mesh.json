@@ -1,0 +1,247 @@
+{
+  "source_blend": "blender/production/STRATOS_EXTERIOR.blend",
+  "source_blend_sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343",
+  "production_blend": "blender/production/STRATOS_BODY.blend",
+  "dae_path": "mod/vehicles/stratos/stratos_body.dae",
+  "dae_sha256": "c50f856dbbe6aa1e67512687b131acc7f5978cf73bc56e7872df2303028e4bb9",
+  "dae_bytes": 620276,
+  "mesh_count": 22,
+  "total_vertices": 4198,
+  "total_triangles": 8160,
+  "total_non_manifold_edges": 0,
+  "total_uv_out_of_bounds": 0,
+  "materials": [
+    "stratos_armor_titanium",
+    "stratos_carbon_composite",
+    "stratos_glass_laminated",
+    "stratos_machined_silver",
+    "stratos_paint_copper",
+    "stratos_paint_orange",
+    "stratos_rubber_seal",
+    "stratos_ruby_accent",
+    "stratos_trim_gunmetal",
+    "stratos_trim_recess"
+  ],
+  "meshes": {
+    "stratos_bp_rack": {
+      "verts": 540,
+      "tris": 1052,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_trim_gunmetal",
+        "stratos_machined_silver",
+        "stratos_armor_titanium",
+        "stratos_ruby_accent"
+      ]
+    },
+    "stratos_bp_rearbar": {
+      "verts": 872,
+      "tris": 1728,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_trim_gunmetal",
+        "stratos_machined_silver",
+        "stratos_armor_titanium",
+        "stratos_ruby_accent"
+      ]
+    },
+    "stratos_bp_vent_L": {
+      "verts": 168,
+      "tris": 320,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_copper",
+        "stratos_carbon_composite",
+        "stratos_trim_recess",
+        "stratos_trim_gunmetal"
+      ]
+    },
+    "stratos_bp_scoop_L": {
+      "verts": 500,
+      "tris": 964,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_copper",
+        "stratos_carbon_composite",
+        "stratos_trim_recess",
+        "stratos_trim_gunmetal"
+      ]
+    },
+    "stratos_bp_returns_L": {
+      "verts": 18,
+      "tris": 28,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_carbon_composite"
+      ]
+    },
+    "stratos_bp_vent_R": {
+      "verts": 168,
+      "tris": 320,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_copper",
+        "stratos_carbon_composite",
+        "stratos_trim_recess",
+        "stratos_trim_gunmetal"
+      ]
+    },
+    "stratos_bp_scoop_R": {
+      "verts": 500,
+      "tris": 964,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_copper",
+        "stratos_carbon_composite",
+        "stratos_trim_recess",
+        "stratos_trim_gunmetal"
+      ]
+    },
+    "stratos_bp_returns_R": {
+      "verts": 18,
+      "tris": 28,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_carbon_composite"
+      ]
+    },
+    "stratos_bp_fixed_belt_L": {
+      "verts": 36,
+      "tris": 68,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_orange"
+      ]
+    },
+    "stratos_bp_fixed_seal_L": {
+      "verts": 134,
+      "tris": 256,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_carbon_composite",
+        "stratos_rubber_seal"
+      ]
+    },
+    "stratos_bp_moving_belt_L": {
+      "verts": 108,
+      "tris": 212,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_orange"
+      ]
+    },
+    "stratos_bp_moving_seal_L": {
+      "verts": 138,
+      "tris": 272,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_carbon_composite",
+        "stratos_rubber_seal"
+      ]
+    },
+    "stratos_bp_fixed_belt_R": {
+      "verts": 36,
+      "tris": 68,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_orange"
+      ]
+    },
+    "stratos_bp_fixed_seal_R": {
+      "verts": 102,
+      "tris": 192,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_carbon_composite",
+        "stratos_rubber_seal"
+      ]
+    },
+    "stratos_bp_moving_belt_R": {
+      "verts": 108,
+      "tris": 212,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_paint_orange"
+      ]
+    },
+    "stratos_bp_moving_seal_R": {
+      "verts": 138,
+      "tris": 272,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_carbon_composite",
+        "stratos_rubber_seal"
+      ]
+    },
+    "stratos_bp_windshield": {
+      "verts": 506,
+      "tris": 1008,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_glass_laminated"
+      ]
+    },
+    "stratos_bp_backlight": {
+      "verts": 12,
+      "tris": 20,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_glass_laminated"
+      ]
+    },
+    "stratos_bp_doorglass_L": {
+      "verts": 32,
+      "tris": 60,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_glass_laminated"
+      ]
+    },
+    "stratos_bp_doorglass_R": {
+      "verts": 32,
+      "tris": 60,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_glass_laminated"
+      ]
+    },
+    "stratos_bp_quarterglass_L": {
+      "verts": 16,
+      "tris": 28,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_glass_laminated"
+      ]
+    },
+    "stratos_bp_quarterglass_R": {
+      "verts": 16,
+      "tris": 28,
+      "non_manifold_edges": 0,
+      "uv_out_of_bounds": 0,
+      "materials": [
+        "stratos_glass_laminated"
+      ]
+    }
+  }
+}

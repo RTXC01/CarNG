@@ -1,0 +1,364 @@
+{
+  "phase": "10_body_physics",
+  "status": "PHASE_10_BODY_PHYSICS_COMPLETE_READY_FOR_PHASE_11_MATERIALS",
+  "inputs": {
+    "scripts/blender/body_parts.py": "d9e452ce5b3b7b536a825428c93ee1bb0856efad2df745f54a0addd3fcbc8fe8",
+    "scripts/blender/body_views.py": "b13a1839577db4ae9295b5050b5cefba6b35f8d0bbbd7a5dd8d9c4818b88b21d",
+    "scripts/automation/generate_body.py": "c5c85ffdbc1fe5616ccd689a9e9a32a0336d63a188a1fcf38803778119e72392",
+    "scripts/automation/body_audit.py": "1749ea57fe3c0d309ad3cff5973c15dcba507eef658848eb8dc2e3305ef18604",
+    "tests/validation/body_mesh.json": "bdd16c0eedf39c23c2782090a998ba225a313288c3c326dae7073a03c6647907",
+    "tests/validation/body_fit.json": "768e27ce4265d4ddba4798dcc7f329ac049ae1e2647bbbcc827f9bac95766dec",
+    "tests/validation/body_live.json": "13e9f0ef185755bf3130cdaecbb601473f35fd3bf473eb2079c9f5381ced3c74"
+  },
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "exterior_blend": {
+      "path": "blender/production/STRATOS_EXTERIOR.blend",
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
+    },
+    "mechanical_blend": {
+      "path": "blender/production/STRATOS_MECHANICAL.blend",
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
+    },
+    "interior_blend": {
+      "path": "blender/production/STRATOS_INTERIOR.blend",
+      "sha256": "a4e48d1a6bd44605767e3705647284649423b9991dd89bc1d901eee71484504b"
+    }
+  },
+  "blender_assets": {
+    "production_blend": {
+      "path": "blender/production/STRATOS_BODY.blend",
+      "sha256": "2bbc1ba601141c2bd3661a03109356f777eb7f6efceeb8f90931d496231426ed"
+    }
+  },
+  "mod_files_sha256": {
+    "mod/vehicles/stratos/body.materials.json": "56f5958b8dc55ef91aa7e060bdeab89940dc1d566b2d73adbe3e74848d98006c",
+    "mod/vehicles/stratos/body_physics.pc": "40244c2299c279012ed9fcbac8e226e39a02637785b6b56ce1599801dc42bc06",
+    "mod/vehicles/stratos/info_body_physics.json": "7bf92100f4b41d304271a81590ce6167d33c878f42d56de04275b4c7616f416b",
+    "mod/vehicles/stratos/stratos_body.jbeam": "89d8685239a4b2a4a0b62fb64799a80ce6ba591f4b0735f67a45559c07241459",
+    "mod/vehicles/stratos/stratos_fracture.png": "3b2879972bd40035fef198e904688a0e80a8ea15ae80cf3653d0dfa547c23a1d",
+    "mod/vehicles/stratos/stratos_fracture_mask.png": "6696e2dde3e9a0f0f8493e3d9ac1b11f63bcf057cbd29f5c78a539cbbd13fe5d"
+  },
+  "dae_audit": {
+    "dae_path": "mod/vehicles/stratos/stratos_body.dae",
+    "sha256": "c50f856dbbe6aa1e67512687b131acc7f5978cf73bc56e7872df2303028e4bb9",
+    "bytes": 620276,
+    "up_axis": "Z_UP",
+    "node_count": 22,
+    "valid_uv_triangles": 8160,
+    "combined_6dae_node_count": 249,
+    "collision_with_prior_daes": 0,
+    "missing_bindings": 0,
+    "missing_materials": 0
+  },
+  "jbeam_summary": {
+    "panel_count": 10,
+    "body_nodes": 183,
+    "body_beams": 936,
+    "body_triangles": 152,
+    "body_mass_kg": 485.0,
+    "replaced_ballast_mass_kg": 485.0,
+    "vehicle_cg_shift_mm": [
+      -0.0,
+      -9.11,
+      7.87
+    ],
+    "min_collision_node_to_frame_mm": 88.95,
+    "break_group_count": 27,
+    "glass_deform_group_count": 6
+  },
+  "fit_max_mm": {
+    "stratos_bp_hood": 32.9,
+    "stratos_bp_barF": 5.11,
+    "stratos_bp_barR": 15.23,
+    "stratos_bp_fenderL": 36.39,
+    "stratos_bp_bedL": 40.39,
+    "stratos_bp_doorL": 42.16,
+    "stratos_bp_fenderR": 36.39,
+    "stratos_bp_bedR": 40.39,
+    "stratos_bp_doorR": 42.16,
+    "stratos_bp_cab": 41.17
+  },
+  "beamng_live": {
+    "date": "2026-12-29",
+    "simulator": "BeamNG.drive 0.41.0.0.332972 Direct3D11",
+    "level": "/levels/gridmap_v2/main.level.json",
+    "method": "Native BeamNG MCP on Gridmap V2. Controlled velocities applied via GE Lua applyClusterVelocityScaleAdd for exact like-for-like crash benchmarking; all telemetry queried live from vehicle Lua and corroborated with HUD-free captures.",
+    "instability_events": 0,
+    "vehicle_errors": [],
+    "load_times_ms": {
+      "body_physics_cold": 6.17,
+      "body_physics_reload": 6.57,
+      "body_physics_stripped": 6.85,
+      "interior_preview_compat": 4.56,
+      "racetruck_tt2_spec": 18.62
+    },
+    "static_settle": {
+      "config": "body_physics",
+      "nodes": 618,
+      "beams": 3688,
+      "triangles": 684,
+      "flexbodies": 174,
+      "props": 14,
+      "mirrors": 3,
+      "mass_kg": 2324.37,
+      "broken_beams": 0,
+      "deformed_beams": 0,
+      "damage": 0.0,
+      "settled_speed_mps": 0.00415,
+      "settled_max_node_vel_mps": 0.03682,
+      "deform_groups_registered": [
+        "bp_crack_windshield",
+        "bp_crack_backlight",
+        "bp_crack_doorglass_L",
+        "bp_crack_doorglass_R",
+        "bp_crack_quarterglass_L",
+        "bp_crack_quarterglass_R",
+        "mainEngine",
+        "mainEngine_supercharger",
+        "oilpan_damage",
+        "radiator_damage"
+      ],
+      "captures": [
+        "ingame_intact_3q.png",
+        "ingame_headlamp_returns.png"
+      ]
+    },
+    "driving_integrity": {
+      "config": "body_physics",
+      "mode": "4WD Drive WOT + full service braking",
+      "verified_speed_kmh": 87.81,
+      "broken_beams": 0,
+      "deformed_beams": 0,
+      "damage": 0.0,
+      "instability_events": 0
+    },
+    "door_mirror_targets": {
+      "L": {
+        "camera": "driver",
+        "fov": 55,
+        "target": "pickup",
+        "rear_m": 8.0,
+        "left_m": 3.5,
+        "relativeYaw": -0.285,
+        "relativePitch": 0.12,
+        "visible": true,
+        "source_frame": "shot_20261229_002659_53.png"
+      },
+      "R": {
+        "camera": "driver",
+        "fov": 55,
+        "target": "pickup",
+        "rear_m": 8.0,
+        "left_m": -3.5,
+        "relativeYaw": 0.41,
+        "relativePitch": 0.069,
+        "visible": true,
+        "source_frame": "shot_20261229_002712_54.png"
+      },
+      "composite_capture": "ingame_door_mirrors.png"
+    },
+    "side_impact_pickup_50kmh": {
+      "impactor": "pickup [default]",
+      "impact_speed_kmh": 50.0,
+      "dot_toward_stratos": 1.0,
+      "broken_beams": 24,
+      "deformed_beams": 8,
+      "damage": 348.75,
+      "broken_break_groups": {
+        "bp_doorL_upper": 6,
+        "bp_doorL_lower": 6,
+        "bp_doorL_latch": 6,
+        "bp_fenderL_cowl": 6
+      },
+      "detached_door_rest_z_m": {
+        "min_z": 99.89,
+        "centroid_z": 100.06,
+        "max_z": 100.36,
+        "ground_z": 100.0
+      },
+      "floating_door_trim_observed": false,
+      "instability_events": 0,
+      "before_capture": "ingame_side_before.png",
+      "after_capture": "ingame_side_detached_door.png"
+    },
+    "rear_impact_wall_55kmh": {
+      "barrier": "wall (Betonschutzwand)",
+      "impact_speed_kmh": 55.0,
+      "broken_beams": 100,
+      "deformed_beams": 62,
+      "damage": 2895.38,
+      "broken_break_groups": {
+        "bp_barR_l": 9,
+        "bp_barR_r": 9,
+        "bp_bedL_pillar": 9,
+        "bp_bedL_tower": 6,
+        "bp_bedL_tail": 9,
+        "bp_bedR_pillar": 9,
+        "bp_bedR_tower": 6,
+        "bp_bedR_tail": 9,
+        "bp_doorL_lower": 6,
+        "bp_doorL_latch": 6,
+        "bp_doorR_upper": 6,
+        "bp_doorR_lower": 6,
+        "bp_doorR_latch": 6,
+        "bp_hood_pins": 4
+      },
+      "rear_rack_and_spares_intact_on_frame": true,
+      "side_scoop_moved_with_bedside": true,
+      "doorglass_L_fractured": true,
+      "doorglass_R_fractured": true,
+      "instability_events": 0,
+      "capture": "ingame_rear_impact.png",
+      "detached_rearbar_rest_z_m": 100.08,
+      "bp_scoop_poke_through_observed": false
+    },
+    "frontal_barrier_benchmark_50kmh": {
+      "barrier": "wall (Betonschutzwand) at (-122, -164, 100)",
+      "start_pos": [
+        -122.0,
+        -172.0,
+        100.25
+      ],
+      "impact_speed_kmh": 50.0,
+      "stratos_body_physics": {
+        "mass_kg": 2324.37,
+        "nodes": 618,
+        "beams": 3688,
+        "flexbodies": 174,
+        "triangles": 684,
+        "broken_beams": 84,
+        "deformed_beams": 72,
+        "damage": 3576.57,
+        "hood_rear_hinges_held": true,
+        "broken_break_groups": {
+          "bp_barF_l": 9,
+          "bp_barF_r": 9,
+          "bp_hood_pins": 4,
+          "bp_fenderL_nose": 6,
+          "bp_fenderL_tower": 6,
+          "bp_fenderL_cowl": 6,
+          "bp_fenderR_nose": 6,
+          "bp_fenderR_tower": 6,
+          "bp_fenderR_cowl": 6,
+          "bp_doorL_upper": 6,
+          "bp_doorL_lower": 6,
+          "bp_doorL_latch": 6,
+          "bp_doorR_latch": 6
+        },
+        "instability_events": 0,
+        "before_capture": "ingame_frontal_before.png",
+        "after_capture": "ingame_frontal_after.png"
+      },
+      "official_sp_dunekicker_tt2": {
+        "jbeam": "racetruck",
+        "config": "tt2_spec",
+        "mass_kg": 2793.2,
+        "nodes": 1093,
+        "beams": 6003,
+        "flexbodies": 191,
+        "triangles": 1481,
+        "broken_beams": 7,
+        "deformed_beams": 81,
+        "damage": 1381.56,
+        "broken_break_groups": {
+          "hood_FL": 7
+        },
+        "instability_events": 0
+      },
+      "comparison_capture": "ingame_frontal_benchmark.png"
+    },
+    "glazing_fracture_all_6_panes": {
+      "method": "Independent localized node impulses verifying every pane deformGroup triggers without cross-bleeding or instability",
+      "deform_group_damage": {
+        "bp_crack_windshield": 0.0027,
+        "bp_crack_backlight": 0.006545,
+        "bp_crack_doorglass_L": 0.003273,
+        "bp_crack_doorglass_R": 0.004909,
+        "bp_crack_quarterglass_L": 0.006,
+        "bp_crack_quarterglass_R": 0.006
+      },
+      "cockpit_readable_through_cracked_windshield": true,
+      "instability_events": 0,
+      "exterior_capture": "ingame_windshield_fracture.png",
+      "driver_pov_capture": "ingame_driver_pov_fracture.png"
+    },
+    "modular_panel_removal": {
+      "removed_slots": [
+        "stratos_bp_doorL",
+        "stratos_bp_doorR",
+        "stratos_bp_hood",
+        "stratos_bp_barF",
+        "stratos_bp_barR"
+      ],
+      "expected_mass_reduction_kg": 145.0,
+      "live_mass_kg": 2179.36,
+      "measured_mass_reduction_kg": 145.01,
+      "nodes": 552,
+      "beams": 3358,
+      "flexbodies": 152,
+      "props": 14,
+      "mirrors": 1,
+      "broken_beams": 0,
+      "damage": 0.0,
+      "instability_events": 0,
+      "capture": "ingame_modular_stripped.png"
+    },
+    "backward_compat_interior_preview": {
+      "config": "interior_preview",
+      "load_time_ms": 4.56,
+      "nodes": 449,
+      "beams": 2820,
+      "flexbodies": 164,
+      "props": 14,
+      "mirrors": 3,
+      "mass_kg": 2324.36,
+      "broken_beams": 0,
+      "damage": 0.0,
+      "instability_events": 0
+    },
+    "deployed": {
+      "stratos_body.dae": "c50f856dbbe6aa1e67512687b131acc7f5978cf73bc56e7872df2303028e4bb9",
+      "stratos_body.jbeam": "89d8685239a4b2a4a0b62fb64799a80ce6ba591f4b0735f67a45559c07241459",
+      "body.materials.json": "56f5958b8dc55ef91aa7e060bdeab89940dc1d566b2d73adbe3e74848d98006c",
+      "body_physics.pc": "40244c2299c279012ed9fcbac8e226e39a02637785b6b56ce1599801dc42bc06",
+      "info_body_physics.json": "7bf92100f4b41d304271a81590ce6167d33c878f42d56de04275b4c7616f416b",
+      "stratos_fracture.png": "3b2879972bd40035fef198e904688a0e80a8ea15ae80cf3653d0dfa547c23a1d",
+      "stratos_fracture_mask.png": "6696e2dde3e9a0f0f8493e3d9ac1b11f63bcf057cbd29f5c78a539cbbd13fe5d"
+    },
+    "captures": {
+      "ingame_intact_3q.png": "d683b9107f161e3f93b02b7387fcca33eb45c30bf5aca3da9e6cc19c968d76ac",
+      "ingame_headlamp_returns.png": "e24e19849be667b82afbc42ef34afbd437c63babbf4de8ef088fd14f9db865b5",
+      "ingame_door_mirrors.png": "21ed78321f83782351c33270960f6bfed4e5fddc03aada5187215e25f14fe64e",
+      "ingame_side_before.png": "1597d70ac05905cd52fdb68334aebe85a4edf066fc0e15c761ec720e6e9a3e8f",
+      "ingame_side_detached_door.png": "5723368f9c985e38befc137981b0e4e021daec0e418361d96418f6cb95efe890",
+      "ingame_rear_impact.png": "a52f12540dfaeccadd675d3bf3e35271534c950c58a4a819c8e0615fb9851583",
+      "ingame_frontal_before.png": "383b2c7f46ad832074425461f01cb8e74d7e0bad6ef6726d5a4bc7730dc616ed",
+      "ingame_frontal_after.png": "62358f048402be8246b46cd11e55087a4912ffef5ae7dc6715f866f40301e7ba",
+      "ingame_frontal_benchmark.png": "e7334c4623bc3260d247ca546548c051e93ceb1a6c1276ce81aff9f86e45f324",
+      "ingame_windshield_fracture.png": "4824932041a8f63d1b68836068f3d2e6f00c04b24b3afee7dfb2ddfc3401577d",
+      "ingame_driver_pov_fracture.png": "ca4ae92fd902714c9f7276ed884b92e1b5486af9aae519d9a0f85d1989190e46",
+      "ingame_modular_stripped.png": "382c2207d9e087a049ef1b3c332fb2dd6096b859440def8883383dd22b8c62e7"
+    }
+  },
+  "gate_results": {
+    "blender_body_topology_and_uv_pass": true,
+    "jbeam_structure_mass_and_fit_pass": true,
+    "beamng_static_and_driving_integrity_pass": true,
+    "beamng_deformable_door_mirrors_pass": true,
+    "beamng_side_rear_frontal_deformation_pass": true,
+    "beamng_all_6_glazing_panes_pass": true,
+    "beamng_modular_removal_and_compat_pass": true
+  }
+}

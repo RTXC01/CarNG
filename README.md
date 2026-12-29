@@ -1,8 +1,21 @@
 # Stratos Prerunner
 
-Phase 09 is complete. Select `interior_preview` in BeamNG.drive for the full two-seat Stratos or `interior_cutaway` to inspect the cockpit. [Verification and images](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+Phase 10 is complete. Select `body_physics` in BeamNG.drive for the full two-seat Stratos with live deformable body panels, detachable closures, and breakable laminated glazing (or `interior_preview` / `interior_cutaway` for the static-shell cockpit baseline). [Body physics & crash benchmarks](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
 
-## Reproduce the cockpit
+## Reproduce Phase 10 deformable body physics
+
+Use Blender 5.3.1 and Python with Pillow on Windows. All 22 damage-split meshes are derived non-destructively from frozen `STRATOS_EXTERIOR.blend`, saved to `blender/production/STRATOS_BODY.blend`, and exported to `mod/vehicles/stratos/stratos_body.dae`. Preserve any hand edits before overwriting generated files.
+
+```powershell
+blender-launcher.exe -b "$PWD/blender/production/STRATOS_EXTERIOR.blend" --factory-startup --python-exit-code 1 -P "$PWD/scripts/blender/body_parts.py"
+py scripts/automation/generate_body.py --deploy
+blender-launcher.exe -b "$PWD/blender/production/STRATOS_EXTERIOR.blend" --factory-startup --python-exit-code 1 -P "$PWD/scripts/blender/body_views.py"
+py scripts/automation/body_audit.py --write
+py -m unittest tests/test_body.py -v
+py scripts/automation/evidence.py
+```
+
+## Reproduce the cockpit (Phase 09)
 
 Use Blender 5.3.1 and Python with Pillow on Windows. The registered Blender MCP add-on was offline and its CLI could not resolve `blender`, so these runs used the installed launcher. Use `--stage` after the builder's `--` to inspect isolated Blender output first. Preserve any hand edits before overwriting generated files. The deployed destination is restricted to the Stratos unpacked user mod.
 
