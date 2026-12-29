@@ -1,0 +1,43 @@
+{
+  "meshes": {
+    "stratos_race40_FL": {
+      "vertices": 15424,
+      "tris": 29356,
+      "non_manifold": 0
+    },
+    "stratos_race40_FR": {
+      "vertices": 15424,
+      "tris": 29356,
+      "non_manifold": 0
+    },
+    "stratos_race40_RL": {
+      "vertices": 15424,
+      "tris": 29356,
+      "non_manifold": 0
+    },
+    "stratos_race40_RR": {
+      "vertices": 15424,
+      "tris": 29356,
+      "non_manifold": 0
+    },
+    "stratos_race40_spares": {
+      "vertices": 33584,
+      "tris": 63608,
+      "non_manifold": 0
+    },
+    "stratos_race40_straps": {
+      "vertices": 500,
+      "tris": 952,
+      "non_manifold": 0
+    }
+  },
+  "export": {
+    "dae_path": "mod/vehicles/stratos/stratos_race40.dae",
+    "mesh_count": 6,
+    "total_vertices": 95780,
+    "total_triangles": 181984,
+    "dae_bytes": 16254008,
+    "dae_sha256": "fabe6d86a0a03fa0a895c3e8ccced34e85d6a9f945eb7e32ab38919bdc452415",
+    "smooth_corner_normals": true
+  }
+}

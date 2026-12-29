@@ -1,0 +1,95 @@
+{
+  "stratos_race40_wall": {
+    "name": "stratos_race40_wall",
+    "mapTo": "stratos_race40_wall",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.244,
+          0.244,
+          0.249,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.71,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.22,
+        "detailScale": [
+          10,
+          10
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_race40_tread": {
+    "name": "stratos_race40_tread",
+    "mapTo": "stratos_race40_tread",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.269,
+          0.269,
+          0.274,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.65,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.22,
+        "detailScale": [
+          10,
+          10
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_race40_mark": {
+    "name": "stratos_race40_mark",
+    "mapTo": "stratos_race40_mark",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.17,
+          0.17,
+          0.17500000000000002,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.77,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.22,
+        "detailScale": [
+          10,
+          10
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  }
+}
