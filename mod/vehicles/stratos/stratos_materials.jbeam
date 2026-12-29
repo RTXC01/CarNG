@@ -1,0 +1,46 @@
+{
+  "stratos_pbr_materials": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Production PBR v1.5 Material Suite",
+      "value": 2500
+    },
+    "slotType": "stratos_mod",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "paint_design",
+        [
+          "paint_design"
+        ],
+        [],
+        "stratos_skin_factory",
+        "Paint & Surface Finish"
+      ]
+    ]
+  },
+  "stratos_skin_factory": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Factory PBR Metallic & Carbon",
+      "value": 1200
+    },
+    "slotType": "paint_design",
+    "globalSkin": "factory"
+  },
+  "stratos_skin_baja_wear": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Baja Desert Weathered & Patina",
+      "value": 1600
+    },
+    "slotType": "paint_design",
+    "globalSkin": "baja_wear"
+  }
+}

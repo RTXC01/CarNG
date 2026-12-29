@@ -1,0 +1,217 @@
+{
+  "phase": "11_materials",
+  "status": "PHASE_11_MATERIALS_COMPLETE_READY_FOR_PHASE_12_ELECTRONICS",
+  "inputs": {
+    "engineering/materials/materials_spec.json": "03017aa7bde6c3b9cb84cbcfae5283be1c7b3dec15b6f6832cd262cca8d47727",
+    "scripts/automation/generate_materials.py": "9d600c5417ec85b6bf392e48b9a185314ec11fbbc0bc01aeab6197e71992f28d",
+    "scripts/automation/materials_uv_audit.py": "d052d5f1d39f04ab4df6afdf937205d4a17036b3bd99025048e4c30af12224e5",
+    "scripts/automation/materials_swatches.py": "71d54edefb17ffc3d1299476324b005b0095a71b46aa863d06efee23ae8ea658",
+    "scripts/blender/materials_views.py": "43412aadac7482292977d356206dc32f9abc11cc6b42d28ce46f15dd67c40743",
+    "scripts/automation/materials_audit.py": "4127b190e0e0057cfceaf3c95e6d132f20a13414052446b716441bc4b91028c4",
+    "tests/validation/materials_uv.json": "c654ca8bdb8784dcdbab6069d6b7d82f3dd98ca171165ad2391e90e3985b96ad",
+    "tests/validation/materials_live.json": "d18b5131efdc98b8ded26dae4cb2db6a7dc47e1408daa61567f7658ceba2379e"
+  },
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "exterior_blend": {
+      "path": "blender/production/STRATOS_EXTERIOR.blend",
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
+    },
+    "mechanical_blend": {
+      "path": "blender/production/STRATOS_MECHANICAL.blend",
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
+    },
+    "interior_blend": {
+      "path": "blender/production/STRATOS_INTERIOR.blend",
+      "sha256": "a4e48d1a6bd44605767e3705647284649423b9991dd89bc1d901eee71484504b"
+    },
+    "body_blend": {
+      "path": "blender/production/STRATOS_BODY.blend",
+      "sha256": "2bbc1ba601141c2bd3661a03109356f777eb7f6efceeb8f90931d496231426ed"
+    }
+  },
+  "blender_assets": {
+    "materials_showcase_blend": {
+      "path": "blender/production/STRATOS_MATERIALS.blend",
+      "sha256": "7b0fcd3b1413b2436c317e0798496490768a5d944b7292bcab50ed0f170b590b"
+    }
+  },
+  "mod_files_sha256": {
+    "mod/vehicles/stratos/info_materials_factory.json": "dc8db3ecc9c0e5d9cb4503edcb07b531674fd1cc83775cc57077616fcf928613",
+    "mod/vehicles/stratos/info_materials_wear.json": "a7ff69976e918cc1e380163133ffe6ebf2f45352bfa73e4f17a843b91b37e8ef",
+    "mod/vehicles/stratos/materials_factory.pc": "ecaf2b4548479d09e0532186df9bc480f9001010313e14387e70808c0898e2d0",
+    "mod/vehicles/stratos/materials_wear.pc": "f263007eb2c25f39029cef6aba8e75b15f2c154da507d0369f2e2873136906b8",
+    "mod/vehicles/stratos/pbr.materials.json": "bad9609254231d26a7de165a087f680908e25af620e19432df436d784f5bc045",
+    "mod/vehicles/stratos/stratos_materials.jbeam": "9f617f8ca71e13e49d410092f1d18c0c57cdbb4d6deb0ec43997a138e910daa1"
+  },
+  "texture_summary": {
+    "source_master_count": 64,
+    "production_texture_count": 64,
+    "referenced_texture_paths": 67,
+    "missing_texture_count": 0,
+    "max_tileable_wrap_ratio": 1.163,
+    "exhaust_ti_wear_blue_dominant_pct": 9.14,
+    "total_mod_textures_mb": 7.64
+  },
+  "pbr_summary": {
+    "pbr_material_count": 100,
+    "custom_base_materials_covered": 50,
+    "skins_verified": [
+      "factory",
+      "baja_wear"
+    ],
+    "duplicate_keys_with_prior_materials": 0,
+    "all_dynamic_cubemap_enabled": true,
+    "live_paintable_materials": [
+      "stratos_paint_orange",
+      "stratos_paint_copper"
+    ]
+  },
+  "uv_summary": {
+    "total_meshes": 200,
+    "total_triangles": 217304,
+    "missing_uv_meshes": 0,
+    "oob_uv_meshes": 0,
+    "collapsed_uv_triangles": 1771,
+    "primary_bilateral_lr_pairs_checked": 60,
+    "primary_bilateral_lr_max_asymmetry_pct": 0.82,
+    "body_split_trim_lr_asymmetry_pct": {
+      "stratos_bp_fixed_belt_L/stratos_bp_fixed_belt_R": 3.0,
+      "stratos_bp_fixed_seal_L/stratos_bp_fixed_seal_R": 58.972,
+      "stratos_bp_moving_belt_L/stratos_bp_moving_belt_R": 2.425,
+      "stratos_bp_moving_seal_L/stratos_bp_moving_seal_R": 19.682
+    },
+    "overall_effective_detail_median_px_per_m": 13181.77,
+    "per_dae_min_effective_px_per_m": {
+      "stratos_exterior.dae": 477.56,
+      "stratos_mechanical.dae": 1567.54,
+      "stratos_interior.dae": 4413.32,
+      "stratos_body.dae": 799.96
+    }
+  },
+  "beamng_live": {
+    "date": "2026-12-29",
+    "simulator": "BeamNG.drive 0.41.0.0.332972 (Direct3D11, native MCP)",
+    "level": "/levels/gridmap_v2/main.level.json",
+    "vehicle_model": "stratos",
+    "deploy_path": "mods/unpacked/stratos/vehicles/stratos",
+    "materials_reloaded": 100,
+    "textures_deployed": 64,
+    "missing_textures": 0,
+    "vehicle_material_errors": 0,
+    "instability_events": 0,
+    "daylight_factory": {
+      "config": "materials_factory",
+      "time_of_day": 0.1,
+      "sun_elevation_deg": 66.57,
+      "load_time_ms": 8.82,
+      "nodes": 618,
+      "beams": 3688,
+      "flexbodies": 174,
+      "props": 14,
+      "mirrors": 3,
+      "dry_mass_kg": 2289.12,
+      "wet_mass_kg": 2324.37,
+      "broken_beams": 0,
+      "deformed_beams": 0,
+      "damage": 0.0,
+      "dash_and_steering_glare_eliminated": true,
+      "carbon_twill_and_clearcoat_verified": true,
+      "detail_ao_tiling_verified_zero_checkerboard": true,
+      "daylight_fracture_windshield_cid": 1347,
+      "daylight_fracture_horizon_readable": true
+    },
+    "live_paint_swap": {
+      "config": "materials_factory",
+      "paint_name": "Baja Cobalt Blue",
+      "base_color": [
+        0.09,
+        0.34,
+        0.78,
+        1.25
+      ],
+      "metallic": 0.68,
+      "roughness": 0.2,
+      "clearcoat": 0.95,
+      "clearcoat_roughness": 0.06,
+      "instance_diffuse_verified": true,
+      "carbon_and_trim_unaffected": true
+    },
+    "daylight_baja_wear": {
+      "config": "materials_wear",
+      "time_of_day": 0.1,
+      "load_time_ms": 8.86,
+      "stone_chip_dust_wear_verified": true,
+      "dusty_baja_tires_verified": true,
+      "exhaust_heat_patina_verified": true,
+      "wiper_arc_windshield_dust_verified": true,
+      "driver_pov_capture": "ingame_day_wear_driver.png"
+    },
+    "midnight_night_scene": {
+      "config": "materials_factory",
+      "time_of_day": 0.5,
+      "sun_elevation_deg": -66.57,
+      "night_fracture_time_of_day": 0.266,
+      "night_fracture_sun_elevation_deg": -4.9,
+      "night_fracture_phase": "night",
+      "night_fracture_windshield_diff_pct": 23.63,
+      "illumination_helper": "official pickup (high beams on, 13.5 m ahead facing Stratos)",
+      "oncoming_headlight_illumination_verified": true,
+      "amber_and_red_leds_calibrated": true,
+      "night_cockpit_instruments_legible": true,
+      "night_fracture_glare_clear_sightline": true
+    },
+    "backward_compat_body_physics": {
+      "config": "body_physics",
+      "load_time_ms": 7.41,
+      "nodes": 618,
+      "beams": 3688,
+      "broken_beams": 0,
+      "deformed_beams": 0,
+      "damage": 0.0,
+      "instability_events": 0
+    },
+    "deployed_mod_files": {
+      "pbr.materials.json": "bad9609254231d26a7de165a087f680908e25af620e19432df436d784f5bc045",
+      "stratos_materials.jbeam": "9f617f8ca71e13e49d410092f1d18c0c57cdbb4d6deb0ec43997a138e910daa1",
+      "materials_factory.pc": "ecaf2b4548479d09e0532186df9bc480f9001010313e14387e70808c0898e2d0",
+      "info_materials_factory.json": "dc8db3ecc9c0e5d9cb4503edcb07b531674fd1cc83775cc57077616fcf928613",
+      "materials_wear.pc": "f263007eb2c25f39029cef6aba8e75b15f2c154da507d0369f2e2873136906b8",
+      "info_materials_wear.json": "a7ff69976e918cc1e380163133ffe6ebf2f45352bfa73e4f17a843b91b37e8ef"
+    },
+    "captures": {
+      "ingame_day_factory_front3q.png": "c072c8e9d13f67d0dfa064143226e41a2831277791d38653a659bed75cfeb5f5",
+      "ingame_day_factory_rear3q.png": "9576cf56aba18e923bb4629623b05ce691c45726aa4f5c46b211efa9b615013b",
+      "ingame_day_driver_antiglare.png": "87c4b9e93463c565110746220963a2e6552a23cc1b7ee59712a8fa45fe37642e",
+      "ingame_day_paint_cobalt.png": "f08c59af51562c88b101bfea276e1ce298e7af55449928dd839f93c52e53f325",
+      "ingame_day_wear_front3q.png": "cec429b5468be54bd38d05c71571fa642572deb9cba63ecd47bdcd39b27766e2",
+      "ingame_day_wear_rear_exhaust.png": "b7437941d4bfca6aca10c0ee291d041ebbd6673a5dc5e4d6229fc2eea647882c",
+      "ingame_day_wear_driver.png": "4cd0c5d0ef883c9cf5ab69cf238ff44299a39393dfb7e24b679e6ecdc95c41ce",
+      "ingame_day_fracture_driver.png": "49fbe291006fe28735aba31d539164531564e3c49c0defa7a10299d53dc7d550",
+      "ingame_night_factory_front3q.png": "3ed13ddcb2919b6fdb713176f18b1e3b80e8c3edb947574dabcb0536bd7ab500",
+      "ingame_night_factory_rear3q.png": "c8e86050f93f66b814b289d0a6eaf05ade9b3226477e862e324ed3abbdbb0fd6",
+      "ingame_night_driver_cockpit.png": "f00fa772ae5cad606597c83c0eb925bb703e4d9e9361ae36e676f130afc10bbe",
+      "ingame_night_fracture_glare.png": "2e0a65473873f12f3d33afcc1b629dca7f66d2b156492ee31dc90c2e48f654da"
+    }
+  },
+  "gate_results": {
+    "uv_texel_density_pass": true,
+    "textures_zero_missing_and_seamless_pass": true,
+    "pbr_100_materials_and_antiglare_pass": true,
+    "blender_cycles_day_night_wear_uv_pass": true,
+    "beamng_daylight_paint_wear_pass": true,
+    "beamng_midnight_and_fracture_glare_pass": true,
+    "backward_compat_body_physics_pass": true
+  }
+}

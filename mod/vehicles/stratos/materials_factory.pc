@@ -1,0 +1,105 @@
+{
+  "format": 2,
+  "mainPartName": "stratos",
+  "model": "stratos",
+  "parts": {
+    "stratos_frame": "stratos_frame_interior",
+    "stratos_ballast": "stratos_body",
+    "stratos_engine": "stratos_engine_v8_62sc_mech",
+    "stratos_intake": "stratos_supercharger_roots_mech",
+    "stratos_ecu": "stratos_ecu_race",
+    "stratos_exhaust": "stratos_exhaust_mech",
+    "stratos_transmission": "stratos_transmission_6A_mech",
+    "stratos_converter": "stratos_converter_hd",
+    "stratos_transfer_case": "stratos_transfer_case_4WD_mech",
+    "stratos_radiator": "stratos_radiator_mech",
+    "stratos_fueltank": "stratos_fueltank_mech",
+    "stratos_differential_F": "stratos_differential_F_mech",
+    "stratos_driveshaft_F": "stratos_driveshaft_F_mech",
+    "stratos_halfshafts_F": "stratos_halfshafts_F_mech",
+    "stratos_differential_R": "stratos_differential_R",
+    "stratos_driveshaft_R": "stratos_driveshaft_R_mech",
+    "stratos_suspension_F": "stratos_suspension_F_mech",
+    "stratos_coilover_F": "stratos_coilover_F_mech",
+    "stratos_shock_F": "stratos_shock_F_mech",
+    "stratos_airbump_F": "stratos_airbump_F_mech",
+    "stratos_limitstrap_F": "stratos_limitstrap_F_mech",
+    "stratos_swaybar_F": "stratos_swaybar_F_mech",
+    "stratos_steering": "stratos_steering_mech",
+    "stratos_brake_F": "stratos_brake_F_mech",
+    "stratos_wheeldata_F": "stratos_wheeldata_F",
+    "stratos_wheel_F": "stratos_wheel_F_17x9_mech",
+    "stratos_tire_F": "stratos_tire_F_39x135_17_mech",
+    "stratos_suspension_R": "stratos_suspension_R_mech",
+    "stratos_coilover_R": "stratos_coilover_R_mech",
+    "stratos_shock_R": "stratos_shock_R_mech",
+    "stratos_airbump_R": "stratos_airbump_R_mech",
+    "stratos_limitstrap_R": "stratos_limitstrap_R_mech",
+    "stratos_swaybar_R": "stratos_swaybar_R_mech",
+    "stratos_brake_R": "stratos_brake_R_mech",
+    "stratos_wheeldata_R": "stratos_wheeldata_R",
+    "stratos_wheel_R": "stratos_wheel_R_17x9_mech",
+    "stratos_tire_R": "stratos_tire_R_39x135_17_mech",
+    "stratos_mod": "stratos_pbr_materials",
+    "stratos_interior": "stratos_interior",
+    "stratos_seat_L": "stratos_seat_L",
+    "stratos_seat_R": "stratos_seat_R",
+    "stratos_steering_wheel": "stratos_steering_wheel",
+    "stratos_door_trim": "",
+    "stratos_bp_hood": "stratos_bp_hood",
+    "stratos_bp_barF": "stratos_bp_barF",
+    "stratos_bp_barR": "stratos_bp_barR",
+    "stratos_bp_fenderL": "stratos_bp_fenderL",
+    "stratos_bp_bedL": "stratos_bp_bedL",
+    "stratos_bp_doorL": "stratos_bp_doorL",
+    "stratos_bp_fenderR": "stratos_bp_fenderR",
+    "stratos_bp_bedR": "stratos_bp_bedR",
+    "stratos_bp_doorR": "stratos_bp_doorR",
+    "stratos_bp_cab": "stratos_bp_cab",
+    "paint_design": "stratos_skin_factory"
+  },
+  "vars": {
+    "$tirepressure_F": 28,
+    "$tirepressure_R": 28,
+    "$finaldrive": 5.13,
+    "$fuel": 47.0
+  },
+  "paints": [
+    {
+      "baseColor": [
+        0.9113,
+        0.4002,
+        0.1121,
+        1.2
+      ],
+      "metallic": 0.58,
+      "roughness": 0.22,
+      "clearcoat": 0.92,
+      "clearcoatRoughness": 0.07
+    },
+    {
+      "baseColor": [
+        0.7858,
+        0.3227,
+        0.1121,
+        1.0
+      ],
+      "metallic": 0.65,
+      "roughness": 0.24,
+      "clearcoat": 0.72,
+      "clearcoatRoughness": 0.1
+    },
+    {
+      "baseColor": [
+        0.16,
+        0.17,
+        0.19,
+        1.0
+      ],
+      "metallic": 0.25,
+      "roughness": 0.44,
+      "clearcoat": 0.35,
+      "clearcoatRoughness": 0.2
+    }
+  ]
+}

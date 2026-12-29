@@ -1,0 +1,11 @@
+{
+  "Configuration": "Prerunner | Factory PBR",
+  "Description": "Full deformable two-seat Stratos Prerunner with production PBR v1.5 materials: live paintable metallic clearcoat, 2x2 twill carbon, CNC billet, anti-glare Alcantara, and calibrated day/night optics.",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 228000,
+  "defaultPaintName1": "Stratos Orange"
+}

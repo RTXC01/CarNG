@@ -1,0 +1,770 @@
+{
+  "total_meshes": 200,
+  "total_triangles": 217304,
+  "missing_uv_meshes": 0,
+  "oob_uv_meshes": 0,
+  "collapsed_uv_triangles": 1771,
+  "primary_bilateral_lr_pairs_checked": 60,
+  "primary_bilateral_lr_max_asymmetry_pct": 0.82,
+  "body_split_trim_lr_asymmetry_pct": {
+    "stratos_bp_fixed_belt_L/stratos_bp_fixed_belt_R": 3.0,
+    "stratos_bp_fixed_seal_L/stratos_bp_fixed_seal_R": 58.972,
+    "stratos_bp_moving_belt_L/stratos_bp_moving_belt_R": 2.425,
+    "stratos_bp_moving_seal_L/stratos_bp_moving_seal_R": 19.682
+  },
+  "overall_effective_detail_min_px_per_m": 477.56,
+  "overall_effective_detail_median_px_per_m": 13181.77,
+  "per_dae": {
+    "stratos_exterior.dae": {
+      "mesh_count": 67,
+      "triangles": 66584,
+      "collapsed_uv_triangles": 1771,
+      "base_td_1024_min_px_per_m": 286.84,
+      "base_td_1024_median_px_per_m": 882.64,
+      "base_td_1024_max_px_per_m": 8318.78,
+      "effective_detail_min_px_per_m": 477.56,
+      "effective_detail_median_px_per_m": 10365.63,
+      "lowest_base_meshes": [
+        {
+          "dae": "stratos_exterior.dae",
+          "mesh": "stratos_bumper_R",
+          "triangles": 2780,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 2.5277,
+          "uv_area": 0.1983,
+          "base_td_1024_px_per_m": 286.84,
+          "effective_detail_px_per_m": 2941.18,
+          "materials": [
+            "stratos_armor_titanium",
+            "stratos_machined_silver",
+            "stratos_ruby_accent",
+            "stratos_trim_gunmetal"
+          ]
+        },
+        {
+          "dae": "stratos_exterior.dae",
+          "mesh": "stratos_bedside_R",
+          "triangles": 2698,
+          "collapsed_uv_triangles": 249,
+          "surface_area_m2": 4.1337,
+          "uv_area": 0.3591,
+          "base_td_1024_px_per_m": 301.81,
+          "effective_detail_px_per_m": 6036.23,
+          "materials": [
+            "stratos_paint_orange"
+          ]
+        },
+        {
+          "dae": "stratos_exterior.dae",
+          "mesh": "stratos_bedside_L",
+          "triangles": 2698,
+          "collapsed_uv_triangles": 246,
+          "surface_area_m2": 4.1329,
+          "uv_area": 0.3592,
+          "base_td_1024_px_per_m": 301.87,
+          "effective_detail_px_per_m": 6037.47,
+          "materials": [
+            "stratos_paint_orange"
+          ]
+        },
+        {
+          "dae": "stratos_exterior.dae",
+          "mesh": "stratos_glass_seals",
+          "triangles": 848,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 0.9951,
+          "uv_area": 0.0964,
+          "base_td_1024_px_per_m": 318.67,
+          "effective_detail_px_per_m": 4575.09,
+          "materials": [
+            "stratos_carbon_composite",
+            "stratos_rubber_seal"
+          ]
+        },
+        {
+          "dae": "stratos_exterior.dae",
+          "mesh": "stratos_fender_FL",
+          "triangles": 2996,
+          "collapsed_uv_triangles": 553,
+          "surface_area_m2": 2.1536,
+          "uv_area": 0.2526,
+          "base_td_1024_px_per_m": 350.68,
+          "effective_detail_px_per_m": 7013.61,
+          "materials": [
+            "stratos_paint_orange"
+          ]
+        }
+      ]
+    },
+    "stratos_mechanical.dae": {
+      "mesh_count": 77,
+      "triangles": 98792,
+      "collapsed_uv_triangles": 0,
+      "base_td_1024_min_px_per_m": 95.31,
+      "base_td_1024_median_px_per_m": 1149.93,
+      "base_td_1024_max_px_per_m": 3383.49,
+      "effective_detail_min_px_per_m": 1567.54,
+      "effective_detail_median_px_per_m": 13198.0,
+      "lowest_base_meshes": [
+        {
+          "dae": "stratos_mechanical.dae",
+          "mesh": "stratos_mech_frame",
+          "triangles": 6312,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 11.369,
+          "uv_area": 0.0985,
+          "base_td_1024_px_per_m": 95.31,
+          "effective_detail_px_per_m": 1848.01,
+          "materials": [
+            "stratos_mech_anodized_orange",
+            "stratos_mech_frame_coat",
+            "stratos_mech_steel_dark"
+          ]
+        },
+        {
+          "dae": "stratos_mechanical.dae",
+          "mesh": "stratos_mech_spares",
+          "triangles": 8704,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 8.4193,
+          "uv_area": 0.075,
+          "base_td_1024_px_per_m": 96.66,
+          "effective_detail_px_per_m": 1567.54,
+          "materials": [
+            "stratos_mech_anodized_black",
+            "stratos_mech_anodized_orange",
+            "stratos_mech_chrome",
+            "stratos_mech_fastener_zinc",
+            "stratos_mech_rubber"
+          ]
+        },
+        {
+          "dae": "stratos_mechanical.dae",
+          "mesh": "stratos_mech_charge_circuit",
+          "triangles": 1336,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 1.364,
+          "uv_area": 0.0839,
+          "base_td_1024_px_per_m": 253.89,
+          "effective_detail_px_per_m": 3235.74,
+          "materials": [
+            "stratos_mech_anodized_black",
+            "stratos_mech_anodized_red",
+            "stratos_mech_billet_alu",
+            "stratos_mech_braided_line",
+            "stratos_mech_carbon",
+            "stratos_mech_fastener_zinc",
+            "stratos_mech_radiator_core",
+            "stratos_mech_silicone_blue"
+          ]
+        },
+        {
+          "dae": "stratos_mechanical.dae",
+          "mesh": "stratos_mech_tire_FL",
+          "triangles": 1904,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 3.3726,
+          "uv_area": 0.2764,
+          "base_td_1024_px_per_m": 293.17,
+          "effective_detail_px_per_m": 5277.11,
+          "materials": [
+            "stratos_mech_rubber"
+          ]
+        },
+        {
+          "dae": "stratos_mechanical.dae",
+          "mesh": "stratos_mech_tire_FR",
+          "triangles": 1904,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 3.3726,
+          "uv_area": 0.2764,
+          "base_td_1024_px_per_m": 293.17,
+          "effective_detail_px_per_m": 5277.11,
+          "materials": [
+            "stratos_mech_rubber"
+          ]
+        }
+      ]
+    },
+    "stratos_interior.dae": {
+      "mesh_count": 34,
+      "triangles": 43768,
+      "collapsed_uv_triangles": 0,
+      "base_td_1024_min_px_per_m": 340.23,
+      "base_td_1024_median_px_per_m": 1586.91,
+      "base_td_1024_max_px_per_m": 23514.02,
+      "effective_detail_min_px_per_m": 4413.32,
+      "effective_detail_median_px_per_m": 16853.46,
+      "lowest_base_meshes": [
+        {
+          "dae": "stratos_interior.dae",
+          "mesh": "stratos_int_seat_L",
+          "triangles": 7100,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 3.9191,
+          "uv_area": 0.4326,
+          "base_td_1024_px_per_m": 340.23,
+          "effective_detail_px_per_m": 4413.32,
+          "materials": [
+            "stratos_int_alcantara_dark",
+            "stratos_int_alcantara_perf",
+            "stratos_int_anodized_orange",
+            "stratos_int_billet_gunmetal",
+            "stratos_int_billet_silver",
+            "stratos_int_carbon_matte",
+            "stratos_int_stitch_orange"
+          ]
+        },
+        {
+          "dae": "stratos_interior.dae",
+          "mesh": "stratos_int_seat_R",
+          "triangles": 7100,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 3.9191,
+          "uv_area": 0.4326,
+          "base_td_1024_px_per_m": 340.23,
+          "effective_detail_px_per_m": 4413.32,
+          "materials": [
+            "stratos_int_alcantara_dark",
+            "stratos_int_alcantara_perf",
+            "stratos_int_anodized_orange",
+            "stratos_int_billet_gunmetal",
+            "stratos_int_billet_silver",
+            "stratos_int_carbon_matte",
+            "stratos_int_stitch_orange"
+          ]
+        },
+        {
+          "dae": "stratos_interior.dae",
+          "mesh": "stratos_int_rear_bulkhead_trim",
+          "triangles": 48,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 2.6992,
+          "uv_area": 0.6161,
+          "base_td_1024_px_per_m": 489.21,
+          "effective_detail_px_per_m": 6417.12,
+          "materials": [
+            "stratos_int_alcantara_perf",
+            "stratos_int_billet_gunmetal",
+            "stratos_int_carbon_matte"
+          ]
+        },
+        {
+          "dae": "stratos_interior.dae",
+          "mesh": "stratos_int_dashboard",
+          "triangles": 5260,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 2.8465,
+          "uv_area": 0.6937,
+          "base_td_1024_px_per_m": 505.52,
+          "effective_detail_px_per_m": 7038.8,
+          "materials": [
+            "stratos_int_alcantara_dark",
+            "stratos_int_anodized_orange",
+            "stratos_int_billet_gunmetal",
+            "stratos_int_billet_silver",
+            "stratos_int_carbon_matte"
+          ]
+        },
+        {
+          "dae": "stratos_interior.dae",
+          "mesh": "stratos_int_front_bulkhead",
+          "triangles": 120,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 2.1993,
+          "uv_area": 0.713,
+          "base_td_1024_px_per_m": 583.04,
+          "effective_detail_px_per_m": 7805.47,
+          "materials": [
+            "stratos_int_carbon_matte",
+            "stratos_int_floor_grip",
+            "stratos_int_soft_polymer"
+          ]
+        }
+      ]
+    },
+    "stratos_body.dae": {
+      "mesh_count": 22,
+      "triangles": 8160,
+      "collapsed_uv_triangles": 0,
+      "base_td_1024_min_px_per_m": 283.41,
+      "base_td_1024_median_px_per_m": 1286.28,
+      "base_td_1024_max_px_per_m": 3870.93,
+      "effective_detail_min_px_per_m": 799.96,
+      "effective_detail_median_px_per_m": 12937.44,
+      "lowest_base_meshes": [
+        {
+          "dae": "stratos_body.dae",
+          "mesh": "stratos_bp_rearbar",
+          "triangles": 1728,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 0.8599,
+          "uv_area": 0.0659,
+          "base_td_1024_px_per_m": 283.41,
+          "effective_detail_px_per_m": 2777.3,
+          "materials": [
+            "stratos_armor_titanium",
+            "stratos_ruby_accent",
+            "stratos_trim_gunmetal"
+          ]
+        },
+        {
+          "dae": "stratos_body.dae",
+          "mesh": "stratos_bp_rack",
+          "triangles": 1052,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 1.6678,
+          "uv_area": 0.1325,
+          "base_td_1024_px_per_m": 288.6,
+          "effective_detail_px_per_m": 3025.6,
+          "materials": [
+            "stratos_armor_titanium",
+            "stratos_machined_silver",
+            "stratos_trim_gunmetal"
+          ]
+        },
+        {
+          "dae": "stratos_body.dae",
+          "mesh": "stratos_bp_returns_L",
+          "triangles": 28,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 0.077,
+          "uv_area": 0.0405,
+          "base_td_1024_px_per_m": 743.1,
+          "effective_detail_px_per_m": 11889.57,
+          "materials": [
+            "stratos_carbon_composite"
+          ]
+        },
+        {
+          "dae": "stratos_body.dae",
+          "mesh": "stratos_bp_returns_R",
+          "triangles": 28,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 0.0765,
+          "uv_area": 0.0405,
+          "base_td_1024_px_per_m": 745.48,
+          "effective_detail_px_per_m": 11927.61,
+          "materials": [
+            "stratos_carbon_composite"
+          ]
+        },
+        {
+          "dae": "stratos_body.dae",
+          "mesh": "stratos_bp_windshield",
+          "triangles": 1008,
+          "collapsed_uv_triangles": 0,
+          "surface_area_m2": 2.4683,
+          "uv_area": 1.5064,
+          "base_td_1024_px_per_m": 799.96,
+          "effective_detail_px_per_m": 799.96,
+          "materials": [
+            "stratos_glass_laminated"
+          ]
+        }
+      ]
+    }
+  },
+  "per_material": {
+    "mirror_CX": {
+      "triangles": 24,
+      "surface_area_m2": 0.0527,
+      "uv_area": 0.4615,
+      "base_td_1024_px_per_m": 3029.35,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 3029.35
+    },
+    "mirror_F": {
+      "triangles": 84,
+      "surface_area_m2": 0.0225,
+      "uv_area": 0.2134,
+      "base_td_1024_px_per_m": 3152.75,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 3152.75
+    },
+    "stratos_armor_titanium": {
+      "triangles": 3248,
+      "surface_area_m2": 2.822,
+      "uv_area": 0.803,
+      "base_td_1024_px_per_m": 546.24,
+      "detail_scale": 18.0,
+      "effective_detail_px_per_m": 4916.15
+    },
+    "stratos_carbon_composite": {
+      "triangles": 18660,
+      "surface_area_m2": 19.0483,
+      "uv_area": 8.3455,
+      "base_td_1024_px_per_m": 677.79,
+      "detail_scale": 32.0,
+      "effective_detail_px_per_m": 10844.71
+    },
+    "stratos_glass_laminated": {
+      "triangles": 2408,
+      "surface_area_m2": 11.2732,
+      "uv_area": 11.3792,
+      "base_td_1024_px_per_m": 1028.8,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 1028.8
+    },
+    "stratos_glass_lens": {
+      "triangles": 112,
+      "surface_area_m2": 0.5385,
+      "uv_area": 2.9751,
+      "base_td_1024_px_per_m": 2406.91,
+      "detail_scale": 18.0,
+      "effective_detail_px_per_m": 21662.17
+    },
+    "stratos_int_alcantara_dark": {
+      "triangles": 3936,
+      "surface_area_m2": 5.5352,
+      "uv_area": 2.4425,
+      "base_td_1024_px_per_m": 680.23,
+      "detail_scale": 28.0,
+      "effective_detail_px_per_m": 9523.2
+    },
+    "stratos_int_alcantara_perf": {
+      "triangles": 1320,
+      "surface_area_m2": 2.6061,
+      "uv_area": 0.4256,
+      "base_td_1024_px_per_m": 413.82,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 4965.82
+    },
+    "stratos_int_anodized_orange": {
+      "triangles": 12600,
+      "surface_area_m2": 0.5382,
+      "uv_area": 1.4073,
+      "base_td_1024_px_per_m": 1655.83,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 19869.99
+    },
+    "stratos_int_billet_gunmetal": {
+      "triangles": 7520,
+      "surface_area_m2": 2.9613,
+      "uv_area": 4.7879,
+      "base_td_1024_px_per_m": 1302.07,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 13020.65
+    },
+    "stratos_int_billet_silver": {
+      "triangles": 11332,
+      "surface_area_m2": 0.8153,
+      "uv_area": 2.081,
+      "base_td_1024_px_per_m": 1635.98,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 16359.78
+    },
+    "stratos_int_cage_foam": {
+      "triangles": 448,
+      "surface_area_m2": 1.0376,
+      "uv_area": 0.4102,
+      "base_td_1024_px_per_m": 643.89,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 7726.67
+    },
+    "stratos_int_carbon_matte": {
+      "triangles": 3456,
+      "surface_area_m2": 11.8142,
+      "uv_area": 5.0561,
+      "base_td_1024_px_per_m": 669.9,
+      "detail_scale": 28.0,
+      "effective_detail_px_per_m": 9378.54
+    },
+    "stratos_int_dial_face": {
+      "triangles": 66,
+      "surface_area_m2": 0.0042,
+      "uv_area": 0.0454,
+      "base_td_1024_px_per_m": 3357.51,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 3357.51
+    },
+    "stratos_int_fire_red": {
+      "triangles": 136,
+      "surface_area_m2": 0.1039,
+      "uv_area": 0.3553,
+      "base_td_1024_px_per_m": 1893.67,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 22724.05
+    },
+    "stratos_int_floor_grip": {
+      "triangles": 96,
+      "surface_area_m2": 3.4322,
+      "uv_area": 1.1409,
+      "base_td_1024_px_per_m": 590.39,
+      "detail_scale": 18.0,
+      "effective_detail_px_per_m": 5313.51
+    },
+    "stratos_int_graphics": {
+      "triangles": 26,
+      "surface_area_m2": 0.0542,
+      "uv_area": 0.7794,
+      "base_td_1024_px_per_m": 3884.5,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 3884.5
+    },
+    "stratos_int_harness_red": {
+      "triangles": 264,
+      "surface_area_m2": 0.5526,
+      "uv_area": 0.509,
+      "base_td_1024_px_per_m": 982.77,
+      "detail_scale": 22.0,
+      "effective_detail_px_per_m": 10810.46
+    },
+    "stratos_int_screen_cluster": {
+      "triangles": 70,
+      "surface_area_m2": 0.0401,
+      "uv_area": 0.0741,
+      "base_td_1024_px_per_m": 1391.2,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 1391.2
+    },
+    "stratos_int_screen_gps": {
+      "triangles": 34,
+      "surface_area_m2": 0.0289,
+      "uv_area": 0.0596,
+      "base_td_1024_px_per_m": 1470.88,
+      "detail_scale": 1.0,
+      "effective_detail_px_per_m": 1470.88
+    },
+    "stratos_int_soft_polymer": {
+      "triangles": 1612,
+      "surface_area_m2": 0.5006,
+      "uv_area": 1.3991,
+      "base_td_1024_px_per_m": 1711.88,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 20542.54
+    },
+    "stratos_int_stitch_orange": {
+      "triangles": 744,
+      "surface_area_m2": 0.0941,
+      "uv_area": 0.0451,
+      "base_td_1024_px_per_m": 709.16,
+      "detail_scale": 32.0,
+      "effective_detail_px_per_m": 11346.56
+    },
+    "stratos_led_amber": {
+      "triangles": 336,
+      "surface_area_m2": 0.0291,
+      "uv_area": 0.0514,
+      "base_td_1024_px_per_m": 1359.97,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 13599.68
+    },
+    "stratos_led_red": {
+      "triangles": 2268,
+      "surface_area_m2": 0.2304,
+      "uv_area": 0.2545,
+      "base_td_1024_px_per_m": 1076.25,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 10762.53
+    },
+    "stratos_led_white": {
+      "triangles": 2220,
+      "surface_area_m2": 0.2035,
+      "uv_area": 0.1885,
+      "base_td_1024_px_per_m": 985.5,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 9854.95
+    },
+    "stratos_machined_silver": {
+      "triangles": 2340,
+      "surface_area_m2": 2.4525,
+      "uv_area": 1.8102,
+      "base_td_1024_px_per_m": 879.74,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 8797.35
+    },
+    "stratos_mech_anodized_black": {
+      "triangles": 6736,
+      "surface_area_m2": 7.891,
+      "uv_area": 4.3226,
+      "base_td_1024_px_per_m": 757.89,
+      "detail_scale": 22.0,
+      "effective_detail_px_per_m": 8336.8
+    },
+    "stratos_mech_anodized_orange": {
+      "triangles": 10224,
+      "surface_area_m2": 7.2106,
+      "uv_area": 7.6661,
+      "base_td_1024_px_per_m": 1055.85,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 10558.47
+    },
+    "stratos_mech_anodized_red": {
+      "triangles": 2448,
+      "surface_area_m2": 1.0724,
+      "uv_area": 1.179,
+      "base_td_1024_px_per_m": 1073.7,
+      "detail_scale": 20.0,
+      "effective_detail_px_per_m": 10736.97
+    },
+    "stratos_mech_billet_alu": {
+      "triangles": 8224,
+      "surface_area_m2": 17.004,
+      "uv_area": 11.0391,
+      "base_td_1024_px_per_m": 825.07,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 9900.86
+    },
+    "stratos_mech_braided_line": {
+      "triangles": 1976,
+      "surface_area_m2": 0.7278,
+      "uv_area": 0.1426,
+      "base_td_1024_px_per_m": 453.32,
+      "detail_scale": 28.0,
+      "effective_detail_px_per_m": 6346.5
+    },
+    "stratos_mech_carbon": {
+      "triangles": 296,
+      "surface_area_m2": 2.0945,
+      "uv_area": 0.3189,
+      "base_td_1024_px_per_m": 399.58,
+      "detail_scale": 28.0,
+      "effective_detail_px_per_m": 5594.12
+    },
+    "stratos_mech_cast_alu": {
+      "triangles": 1788,
+      "surface_area_m2": 6.3574,
+      "uv_area": 2.204,
+      "base_td_1024_px_per_m": 602.93,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 7235.21
+    },
+    "stratos_mech_chrome": {
+      "triangles": 5592,
+      "surface_area_m2": 1.0119,
+      "uv_area": 1.3614,
+      "base_td_1024_px_per_m": 1187.74,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 14252.85
+    },
+    "stratos_mech_exhaust_ti": {
+      "triangles": 2192,
+      "surface_area_m2": 0.9694,
+      "uv_area": 0.4147,
+      "base_td_1024_px_per_m": 669.78,
+      "detail_scale": 16.0,
+      "effective_detail_px_per_m": 5358.21
+    },
+    "stratos_mech_fastener_zinc": {
+      "triangles": 30112,
+      "surface_area_m2": 0.3289,
+      "uv_area": 0.6774,
+      "base_td_1024_px_per_m": 1469.48,
+      "detail_scale": 16.0,
+      "effective_detail_px_per_m": 11755.86
+    },
+    "stratos_mech_frame_coat": {
+      "triangles": 7476,
+      "surface_area_m2": 12.8246,
+      "uv_area": 3.2692,
+      "base_td_1024_px_per_m": 517.01,
+      "detail_scale": 40.0,
+      "effective_detail_px_per_m": 10340.28
+    },
+    "stratos_mech_heat_wrap": {
+      "triangles": 96,
+      "surface_area_m2": 0.1891,
+      "uv_area": 0.0595,
+      "base_td_1024_px_per_m": 574.24,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 6890.87
+    },
+    "stratos_mech_radiator_core": {
+      "triangles": 36,
+      "surface_area_m2": 1.2493,
+      "uv_area": 0.2442,
+      "base_td_1024_px_per_m": 452.71,
+      "detail_scale": 22.0,
+      "effective_detail_px_per_m": 4979.84
+    },
+    "stratos_mech_rotor_iron": {
+      "triangles": 1792,
+      "surface_area_m2": 0.9065,
+      "uv_area": 1.111,
+      "base_td_1024_px_per_m": 1133.66,
+      "detail_scale": 12.0,
+      "effective_detail_px_per_m": 6801.95
+    },
+    "stratos_mech_rubber": {
+      "triangles": 14500,
+      "surface_area_m2": 20.4206,
+      "uv_area": 1.7958,
+      "base_td_1024_px_per_m": 303.67,
+      "detail_scale": 36.0,
+      "effective_detail_px_per_m": 5466.03
+    },
+    "stratos_mech_silicone_blue": {
+      "triangles": 352,
+      "surface_area_m2": 0.1349,
+      "uv_area": 0.015,
+      "base_td_1024_px_per_m": 341.75,
+      "detail_scale": 18.0,
+      "effective_detail_px_per_m": 3075.72
+    },
+    "stratos_mech_steel_dark": {
+      "triangles": 4904,
+      "surface_area_m2": 5.6731,
+      "uv_area": 3.4742,
+      "base_td_1024_px_per_m": 801.34,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 9616.05
+    },
+    "stratos_mech_webbing": {
+      "triangles": 48,
+      "surface_area_m2": 0.2936,
+      "uv_area": 2.75,
+      "base_td_1024_px_per_m": 3133.98,
+      "detail_scale": 18.0,
+      "effective_detail_px_per_m": 28205.86
+    },
+    "stratos_paint_copper": {
+      "triangles": 1032,
+      "surface_area_m2": 0.2349,
+      "uv_area": 0.9045,
+      "base_td_1024_px_per_m": 2009.36,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 24112.32
+    },
+    "stratos_paint_orange": {
+      "triangles": 22324,
+      "surface_area_m2": 23.5723,
+      "uv_area": 7.336,
+      "base_td_1024_px_per_m": 571.25,
+      "detail_scale": 40.0,
+      "effective_detail_px_per_m": 11425.06
+    },
+    "stratos_rubber_seal": {
+      "triangles": 3416,
+      "surface_area_m2": 2.1634,
+      "uv_area": 1.8555,
+      "base_td_1024_px_per_m": 948.33,
+      "detail_scale": 28.0,
+      "effective_detail_px_per_m": 13276.57
+    },
+    "stratos_ruby_accent": {
+      "triangles": 3072,
+      "surface_area_m2": 0.1497,
+      "uv_area": 0.0182,
+      "base_td_1024_px_per_m": 357.05,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 4284.55
+    },
+    "stratos_trim_gunmetal": {
+      "triangles": 10440,
+      "surface_area_m2": 4.2495,
+      "uv_area": 2.8003,
+      "base_td_1024_px_per_m": 831.25,
+      "detail_scale": 22.0,
+      "effective_detail_px_per_m": 9143.76
+    },
+    "stratos_trim_recess": {
+      "triangles": 2868,
+      "surface_area_m2": 6.1233,
+      "uv_area": 3.5162,
+      "base_td_1024_px_per_m": 775.97,
+      "detail_scale": 24.0,
+      "effective_detail_px_per_m": 9311.6
+    }
+  }
+}
