@@ -1,0 +1,121 @@
+{
+  "build": "0.41.0.0.332972",
+  "initial": {
+    "level": "/levels/gridmap_v2/main.level.json",
+    "sim": {
+      "timeScale": 1,
+      "physicsRunning": true
+    },
+    "vehicle": {
+      "damage": 0,
+      "jbeam": "stratos",
+      "configKey": "baja_40",
+      "pos": {
+        "y": -379.99871826172,
+        "x": -122.00742340088,
+        "z": 100.43126678467
+      },
+      "id": 49670,
+      "speed": 0.0018038994432947
+    },
+    "camera": {
+      "pos": {
+        "y": -378.93990854241,
+        "x": -128.00056321717,
+        "z": 101.1323164944
+      },
+      "mode": "orbit"
+    },
+    "vehicleCount": 1
+  },
+  "config": "baja_40",
+  "partTree": {
+    "/stratos_frame/stratos_suspension_F/stratos_wheel_F/stratos_tire_F/": "stratos_tire_F_40x125_17",
+    "/stratos_frame/stratos_suspension_F/stratos_wheel_F/": "stratos_wheel_F_17x9_bronze",
+    "/stratos_frame/stratos_suspension_R/stratos_wheel_R/": "stratos_wheel_R_17x9_bronze",
+    "/stratos_frame/stratos_ballast/": "stratos_body_40",
+    "/stratos_frame/stratos_suspension_R/stratos_wheel_R/stratos_tire_R/": "stratos_tire_R_40x125_17"
+  },
+  "telemetry": {
+    "broken": 0,
+    "meshes": [
+      "stratos_race40_spares",
+      "stratos_race40_straps",
+      "stratos_race40_rim_FL",
+      "stratos_race40_rim_FR",
+      "stratos_race40_FL",
+      "stratos_race40_FR",
+      "stratos_race40_rim_RL",
+      "stratos_race40_rim_RR",
+      "stratos_race40_RL",
+      "stratos_race40_RR"
+    ],
+    "wheels": {
+      "FR": {
+        "deflated": false,
+        "radius": 0.508,
+        "angularVelocity": 0.0027865683659911,
+        "downforce": 5028.8459074163,
+        "width": 0.3175,
+        "contact": 10
+      },
+      "FL": {
+        "deflated": false,
+        "radius": 0.508,
+        "angularVelocity": 0.0053562726825476,
+        "downforce": 5050.7153145166,
+        "width": 0.3175,
+        "contact": 10
+      },
+      "RL": {
+        "deflated": false,
+        "radius": 0.508,
+        "angularVelocity": 0.014789806678891,
+        "downforce": 6366.0209576447,
+        "width": 0.3175,
+        "contact": 10
+      },
+      "RR": {
+        "deflated": false,
+        "radius": 0.508,
+        "angularVelocity": -0.018188554793596,
+        "downforce": 6348.2945588518,
+        "width": 0.3175,
+        "contact": 10
+      }
+    }
+  },
+  "status": {
+    "level": "/levels/gridmap_v2/main.level.json",
+    "sim": {
+      "timeScale": 1,
+      "physicsRunning": true
+    },
+    "vehicle": {
+      "damage": 0,
+      "jbeam": "stratos",
+      "configKey": "baja_40",
+      "pos": {
+        "y": -194.5094909668,
+        "x": -227.54588317871,
+        "z": 100.43198394775
+      },
+      "id": 49670,
+      "speed": 3.1221806812887
+    },
+    "camera": {
+      "pos": {
+        "y": -200.53527338378,
+        "x": -229.22275839591,
+        "z": 101.06837882003
+      },
+      "mode": "orbit"
+    },
+    "vehicleCount": 1
+  },
+  "instability": {
+    "events": {},
+    "count": 0
+  },
+  "notes": "Stationary check after loading bronze wheels. Telemetry and part tree only. Earlier stationary lock checks used the original orange rims."
+}

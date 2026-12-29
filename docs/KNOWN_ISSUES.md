@@ -1,5 +1,7 @@
 # Open issues · Phase 13 powertrain and sound
 
+**Baja 40.** The tread and sidewall contour are photo estimates. The optional 40x12.50R17 package uses existing tire tuning and wheel physics with the revised radius and width. Caliper and strap checks are static. Full-travel clearance, handling, impact behavior and LOD optimization remain unverified. The bronze setup was checked through live parts and telemetry without new screenshots.
+
 > **Scope note (BeamNG.drive mod).** All transfer-case real-world manufacturing and micro-FEA items recorded in historical Phase 03 studies (`COVER_RIBS`, `END_CLAMP`, `RETURN`, `COLLAR`, `FLANGE`, `SADDLE`, `BOND`, `HOUSING`, `SUPPORT`, `IDLER`, `TRANSFER` — including 3D solid rib-junction FEA, residual adhesive peel, `±2–5 µm` flatness/waviness, bearing raceway tilt, washer/oil-feed wear, casting draft/fillets, torque release, and ISO bearing-life ratings) are **explicitly closed as out of scope** for the BeamNG.drive vehicle mod per [AGENTS.md](../AGENTS.md) and [ROADMAP.md](../ROADMAP.md). The transfer case is frozen at `59.220 kg` in the reconciled vehicle mass ledger.
 
 ## Open vehicle issues (Phases 13–19)
