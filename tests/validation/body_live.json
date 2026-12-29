@@ -104,9 +104,9 @@
   "rear_impact_wall_55kmh": {
     "barrier": "wall (Betonschutzwand)",
     "impact_speed_kmh": 55.0,
-    "broken_beams": 94,
-    "deformed_beams": 80,
-    "damage": 3105.07,
+    "broken_beams": 100,
+    "deformed_beams": 62,
+    "damage": 2895.38,
     "broken_break_groups": {
       "bp_barR_l": 9,
       "bp_barR_r": 9,
@@ -116,6 +116,7 @@
       "bp_bedR_pillar": 9,
       "bp_bedR_tower": 6,
       "bp_bedR_tail": 9,
+      "bp_doorL_lower": 6,
       "bp_doorL_latch": 6,
       "bp_doorR_upper": 6,
       "bp_doorR_lower": 6,
@@ -127,7 +128,9 @@
     "doorglass_L_fractured": true,
     "doorglass_R_fractured": true,
     "instability_events": 0,
-    "capture": "ingame_rear_impact.png"
+    "capture": "ingame_rear_impact.png",
+    "detached_rearbar_rest_z_m": 100.08,
+    "bp_scoop_poke_through_observed": false
   },
   "frontal_barrier_benchmark_50kmh": {
     "barrier": "wall (Betonschutzwand) at (-122, -164, 100)",
@@ -234,26 +237,26 @@
     "instability_events": 0
   },
   "deployed": {
-    "stratos_body.dae": "710b1951dc46e9be54785c207ea00f3dd32ec21ba5ae6de1afaa729591b3bfc2",
-    "stratos_body.jbeam": "5cd8a6b804488afeaa236fa36525702ebf210a65cc1e1b77b5430e4907933bb0",
+    "stratos_body.dae": "c50f856dbbe6aa1e67512687b131acc7f5978cf73bc56e7872df2303028e4bb9",
+    "stratos_body.jbeam": "89d8685239a4b2a4a0b62fb64799a80ce6ba591f4b0735f67a45559c07241459",
     "body.materials.json": "56f5958b8dc55ef91aa7e060bdeab89940dc1d566b2d73adbe3e74848d98006c",
     "body_physics.pc": "40244c2299c279012ed9fcbac8e226e39a02637785b6b56ce1599801dc42bc06",
     "info_body_physics.json": "7bf92100f4b41d304271a81590ce6167d33c878f42d56de04275b4c7616f416b",
-    "stratos_fracture.png": "4278f0cd2cbec52303b82850ee66e07ae5544ca6ba3272273fe9ada7d09eade8",
-    "stratos_fracture_mask.png": "77adfebdc319f98877dcdd756d4fdf725ac73958d424754c208911f4e1ad7985"
+    "stratos_fracture.png": "3b2879972bd40035fef198e904688a0e80a8ea15ae80cf3653d0dfa547c23a1d",
+    "stratos_fracture_mask.png": "6696e2dde3e9a0f0f8493e3d9ac1b11f63bcf057cbd29f5c78a539cbbd13fe5d"
   },
   "captures": {
-    "ingame_intact_3q.png": "359d9c13d3beedf59d14a9fe7f3da039600fc5b61de570d95831df758f85a1b1",
-    "ingame_headlamp_returns.png": "1de907bfdcf58f97c220f97b9a86e80f586a89f7ae03cf28fc25ee239499b421",
+    "ingame_intact_3q.png": "d683b9107f161e3f93b02b7387fcca33eb45c30bf5aca3da9e6cc19c968d76ac",
+    "ingame_headlamp_returns.png": "e24e19849be667b82afbc42ef34afbd437c63babbf4de8ef088fd14f9db865b5",
     "ingame_door_mirrors.png": "21ed78321f83782351c33270960f6bfed4e5fddc03aada5187215e25f14fe64e",
     "ingame_side_before.png": "1597d70ac05905cd52fdb68334aebe85a4edf066fc0e15c761ec720e6e9a3e8f",
     "ingame_side_detached_door.png": "5723368f9c985e38befc137981b0e4e021daec0e418361d96418f6cb95efe890",
-    "ingame_rear_impact.png": "8e9a3360a433445d03198eada057e306060f7cd5c17733eb1e19b04ed5454998",
+    "ingame_rear_impact.png": "a52f12540dfaeccadd675d3bf3e35271534c950c58a4a819c8e0615fb9851583",
     "ingame_frontal_before.png": "383b2c7f46ad832074425461f01cb8e74d7e0bad6ef6726d5a4bc7730dc616ed",
     "ingame_frontal_after.png": "62358f048402be8246b46cd11e55087a4912ffef5ae7dc6715f866f40301e7ba",
     "ingame_frontal_benchmark.png": "e7334c4623bc3260d247ca546548c051e93ceb1a6c1276ce81aff9f86e45f324",
-    "ingame_windshield_fracture.png": "56acfb7828dd242dae05e17431553a0e8a6467b305e647cfe816e95db0e112aa",
-    "ingame_driver_pov_fracture.png": "19f82947d56b8aeccd362b5db459fd24c5f348a9c437e06bcabea7f17967ac7c",
+    "ingame_windshield_fracture.png": "4824932041a8f63d1b68836068f3d2e6f00c04b24b3afee7dfb2ddfc3401577d",
+    "ingame_driver_pov_fracture.png": "ca4ae92fd902714c9f7276ed884b92e1b5486af9aae519d9a0f85d1989190e46",
     "ingame_modular_stripped.png": "382c2207d9e087a049ef1b3c332fb2dd6096b859440def8883383dd22b8c62e7"
   }
 }

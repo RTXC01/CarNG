@@ -3,7 +3,7 @@
   "source_blend_sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343",
   "production_blend": "blender/production/STRATOS_BODY.blend",
   "dae_path": "mod/vehicles/stratos/stratos_body.dae",
-  "dae_sha256": "710b1951dc46e9be54785c207ea00f3dd32ec21ba5ae6de1afaa729591b3bfc2",
+  "dae_sha256": "c50f856dbbe6aa1e67512687b131acc7f5978cf73bc56e7872df2303028e4bb9",
   "dae_bytes": 620276,
   "mesh_count": 22,
   "total_vertices": 4198,

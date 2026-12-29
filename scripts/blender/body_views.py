@@ -99,4 +99,3 @@ lights[0].rotation_euler = (aim-lights[0].location).to_track_quat('-Z','Y').to_e
 lights[0].data.shape = 'RECTANGLE'
 lights[0].data.size_y = .25
 render('raking_overlay',(6,-7,3.8),5.75)
-report = {k:max(v.values()) for k,v in report.items()}

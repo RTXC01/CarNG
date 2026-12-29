@@ -2982,7 +2982,7 @@
       {
         "beamSpring": 215250,
         "beamDamp": 24,
-        "beamDeform": 7400,
+        "beamDeform": 13500,
         "beamStrength": 35000,
         "dampCutoffHz": 400
       },
@@ -3399,8 +3399,8 @@
         "c5l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3408,8 +3408,8 @@
         "c6l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3417,8 +3417,8 @@
         "f8l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3426,8 +3426,8 @@
         "c5l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3435,8 +3435,8 @@
         "c6l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3444,8 +3444,8 @@
         "f8l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3453,8 +3453,8 @@
         "c5l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3462,8 +3462,8 @@
         "c6l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3471,8 +3471,8 @@
         "f8l",
         {
           "breakGroup": "bp_bedL_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3480,8 +3480,8 @@
         "rs_topl",
         {
           "breakGroup": "bp_bedL_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3489,8 +3489,8 @@
         "f10l",
         {
           "breakGroup": "bp_bedL_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3498,8 +3498,8 @@
         "rs1l",
         {
           "breakGroup": "bp_bedL_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3507,8 +3507,8 @@
         "rs_topl",
         {
           "breakGroup": "bp_bedL_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3516,8 +3516,8 @@
         "f10l",
         {
           "breakGroup": "bp_bedL_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3525,8 +3525,8 @@
         "rs1l",
         {
           "breakGroup": "bp_bedL_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3534,8 +3534,8 @@
         "f12l",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3543,8 +3543,8 @@
         "f12bl",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3552,8 +3552,8 @@
         "f11l",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3561,8 +3561,8 @@
         "f12l",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3570,8 +3570,8 @@
         "f12bl",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3579,8 +3579,8 @@
         "f11l",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3588,8 +3588,8 @@
         "f12l",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3597,8 +3597,8 @@
         "f12bl",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -3606,8 +3606,8 @@
         "f11l",
         {
           "breakGroup": "bp_bedL_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       {
@@ -5622,7 +5622,7 @@
       {
         "beamSpring": 215250,
         "beamDamp": 24,
-        "beamDeform": 7400,
+        "beamDeform": 13500,
         "beamStrength": 35000,
         "dampCutoffHz": 400
       },
@@ -6039,8 +6039,8 @@
         "c5r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6048,8 +6048,8 @@
         "c6r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6057,8 +6057,8 @@
         "f8r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6066,8 +6066,8 @@
         "c5r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6075,8 +6075,8 @@
         "c6r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6084,8 +6084,8 @@
         "f8r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6093,8 +6093,8 @@
         "c5r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6102,8 +6102,8 @@
         "c6r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6111,8 +6111,8 @@
         "f8r",
         {
           "breakGroup": "bp_bedR_pillar",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6120,8 +6120,8 @@
         "rs_topr",
         {
           "breakGroup": "bp_bedR_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6129,8 +6129,8 @@
         "f10r",
         {
           "breakGroup": "bp_bedR_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6138,8 +6138,8 @@
         "rs1r",
         {
           "breakGroup": "bp_bedR_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6147,8 +6147,8 @@
         "rs_topr",
         {
           "breakGroup": "bp_bedR_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6156,8 +6156,8 @@
         "f10r",
         {
           "breakGroup": "bp_bedR_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6165,8 +6165,8 @@
         "rs1r",
         {
           "breakGroup": "bp_bedR_tower",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6174,8 +6174,8 @@
         "f12r",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6183,8 +6183,8 @@
         "f12br",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6192,8 +6192,8 @@
         "f11r",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6201,8 +6201,8 @@
         "f12r",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6210,8 +6210,8 @@
         "f12br",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6219,8 +6219,8 @@
         "f11r",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6228,8 +6228,8 @@
         "f12r",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6237,8 +6237,8 @@
         "f12br",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       [
@@ -6246,8 +6246,8 @@
         "f11r",
         {
           "breakGroup": "bp_bedR_tail",
-          "beamStrength": 11500,
-          "beamDeform": 7705
+          "beamStrength": 9200,
+          "beamDeform": 6164
         }
       ],
       {

@@ -55,17 +55,17 @@ def split(src, names, boundary):
 split('bumper_R', ('rack', 'rearbar'), 3.9)
 for side, sign in [('L', 1), ('R', -1)]:
     split('side_intake_' + side, ('vent_' + side, 'scoop_' + side), 1.6)
-    # Recessed carbon returns at the lower LED pocket and arch/fascia joint.
+    # Recessed carbon returns behind the lower LED pocket and arch/fascia corner seam.
     bm = bmesh.new()
     def pocket(x, z):
         return Vector(ex.fit_flare((sign * (x + .235 * max(0, x - .49)),
-                                    -.819 + .157 * ((x - .48) / .54)**2 + .018 * (1.17-z), z)))
+                                    -.812 + .157 * ((x - .48) / .54)**2 + .018 * (1.17-z), z)))
     ex.add_slab_bm(bm, [pocket(x, z) for x, z in
                          [(.473, 1.15), (.622, .965), (.754, .967), (.749, 1.09), (.55, 1.15)]],
                    Vector((0, .012, 0)))
     ex.add_slab_bm(bm, [Vector((sign*x, y, z)) for x, y, z in
-                         [(.862, -.612, .894), (.948, -.612, .896), (.998, -.574, 1.107),
-                          (.925, -.631, 1.08)]], Vector((0, .021, 0)))
+                         [(.862, -.572, .894), (.948, -.544, .896), (.998, -.532, 1.107),
+                          (.925, -.552, 1.08)]], Vector((0, .014, 0)))
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     mesh = emit('returns_' + side, bm, [bpy.data.materials['stratos_carbon_composite']])
     uv = mesh.uv_layers.new()
@@ -95,10 +95,11 @@ for side, sign in [('L', 1), ('R', -1)]:
         emit(part+'belt_'+side, bm, belt.materials)
         bm = bmesh.new()
         bm.from_mesh(seals)
-        # Keep whole connected components, including the backlight on L only.
+        # Classify connected seal components geometrically (2 side aperture loops,
+        # 2 B-pillar division bars, 2 cowl corner infills, and 1 centered backlight
+        # surround assigned to L fixed only so it is not duplicated).
         left = set(bm.verts)
-        discard = []
-        retain = []
+        components = []
         while left:
             group = [min(left, key=lambda v: v.index)]
             left.remove(group[0])
@@ -108,10 +109,21 @@ for side, sign in [('L', 1), ('R', -1)]:
                     if w in left:
                         group.append(w)
                         left.remove(w)
-            if len(group) == 176 and sign*group[0].co.x > 0:
+            components.append(group)
+        assert len(components) == 7, f'Expected 7 seal components, found {len(components)}'
+        discard = []
+        retain = []
+        for group in components:
+            xs = [v.co.x for v in group]
+            ys = [v.co.y for v in group]
+            x_min, x_max = min(xs), max(xs)
+            y_span = max(ys) - min(ys)
+            x_mid = 0.5 * (x_min + x_max)
+            is_backlight = (x_min < -0.1 and x_max > 0.1)
+            is_aperture_loop = (not is_backlight and y_span > 1.0)
+            if is_aperture_loop and sign * x_mid > 0:
                 continue
-            if (fixed and ((len(group)==32 and sign==1) or
-                           (len(group)<32 and sign*group[0].co.x>0))):
+            if fixed and ((is_backlight and sign == 1) or (not is_backlight and not is_aperture_loop and sign * x_mid > 0)):
                 retain.extend(group)
             else:
                 discard.extend(group)

@@ -63,7 +63,7 @@ class TestBodyPhysics(unittest.TestCase):
         self.assertLessEqual(max(abs(x) for x in jb["vehicle_cg_shift_mm"]), 15.0)
         self.assertGreaterEqual(jb["min_collision_node_to_frame_mm"], 80.0)
         self.assertEqual(jb["glass_deform_group_count"], 6)
-        self.assertGreaterEqual(jb["break_group_count"], 20)
+        self.assertEqual(jb["break_group_count"], 27)
 
     def test_panel_fit_bounds_and_bilateral_symmetry(self) -> None:
         self.assertEqual(set(self.fit.keys()), set(self.ba.EXPECTED_PANELS))

@@ -32,8 +32,9 @@ def fracture():
         rays = []
         for i in range(31):
             a = (i+rng.random())*math.tau/31
+            n_steps = rng.randrange(6, 26)
             pts = [(x,y)]
-            for k in range(1, 25):
+            for k in range(1, n_steps):
                 r = 51*scale*k
                 a += rng.uniform(-.067,.067)
                 u,v = x+r*math.cos(a), y+r*math.sin(a)
@@ -42,11 +43,12 @@ def fracture():
                     b = a+rng.uniform(-1,1)
                     draw.line([(u,v),(u+79*math.cos(b),v+79*math.sin(b))], (181,217,225,164), 2)
             rays.append(pts)
-            draw.line(pts[:rng.randrange(6,26)], (218,236,241,222), 3)
+            draw.line(pts, (218,236,241,222), 3)
         for i, ray in enumerate(rays):
-            for k in range(1,10):
+            prev = rays[i-1]
+            for k in range(1, min(10, len(ray), len(prev)-1)):
                 if rng.random() < 1.2/k:
-                    draw.line([ray[k], rays[i-1][k+rng.randrange(2)]], (208,225,230,210), 3)
+                    draw.line([ray[k], prev[k+rng.randrange(2)]], (208,225,230,210), 3)
     return im.resize((1024,512), Image.Resampling.LANCZOS)
 
 
@@ -140,7 +142,8 @@ class Panel:
                 opts['nodeMaterial'] = '|NM_GLASS'
             nodes.append([self.name(i),*p]+([opts] if opts else []))
         nodes.append({'group':''})
-        beams = [['id1:','id2:'],dict(beamSpring=round(410000*scale),beamDamp=round(45*scale),beamDeform=7400,
+        skin_deform = 13500 if self.key.startswith('bp_bed') else 7400
+        beams = [['id1:','id2:'],dict(beamSpring=round(410000*scale),beamDamp=round(45*scale),beamDeform=skin_deform,
                                       beamStrength=35000,dampCutoffHz=400)]
         for (i,j), pane in self.links.items():
             opts = [dict(deformGroup='bp_crack_'+pane, deformationTriggerRatio=.018,
@@ -196,9 +199,9 @@ def panels():
                 [(.95,.37,1.39),(1.05,.86,1.42),(1.11,1.21,1.44),(1.13,1.61,1.45),(1.12,2.,1.45),(1.08,2.3,1.44),(.84,2.55,1.44)],
                 [(.81,.37,1.51),(.76,.86,1.51),(.72,1.21,1.48),(.71,1.61,1.48),(.72,2.,1.48),(.71,2.3,1.48),(.68,2.55,1.47)]],(1,0,1))
         p.brace((.74,.65,1.12),(.75,1.56,1.30),(.72,2.36,1.10))
-        p.mount('pillar',[0,14,21],anchors('c5 c6 f8'))
-        p.mount('tower',[17,22],anchors('rs_top f10 rs1'))
-        p.mount('tail',[6,20,23],anchors('f12 f12b f11'))
+        p.mount('pillar',[0,14,21],anchors('c5 c6 f8'),9200)
+        p.mount('tower',[17,22],anchors('rs_top f10 rs1'),9200)
+        p.mount('tail',[6,20,23],anchors('f12 f12b f11'),9200)
         yield p
         p = Panel('door'+side,'Complete door '+side,25,names(
             'door_ door_handle_ mirror_ bp_moving_belt_ bp_moving_seal_ int_doorcard_ int_mirror_glass_'),16,sign)
