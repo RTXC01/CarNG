@@ -230,3 +230,9 @@ blender -b builds/tire40-review.blend -P scripts/blender/render_tire40.py -- 123
 ```
 
 The overlay script reads the approved working images in renders/tire40 and writes 07_dimensions.png there. No BeamNG deployment or other sizes.
+
+## 2026-12-29 | Baja 40 in BeamNG
+
+Owner approved the 40-inch in-game option and then requested the display rims. Added four 508 mm radius pressure tires at 28 psi, upright full-size spares with new straps and six bronze split-spoke beadlocks from the Blender master. Checked steering both ways while stationary on the first orange-rim fit. Reduced the rear strap clevis radius by 4 mm after the static check detected overlap. The final Blender check found zero intersections with all four calipers and both restraints. Rebuild derived assets with Blender factory startup and scripts/blender/tire40_game.py, passing --rebuild-tire40 after --. Only the five new Baja 40 files were deployed to the unpacked Stratos mod.
+
+BeamNG 0.41 Gridmap V2 loaded both bronze wheel parts, the spare carrier, all four tires and all ten new flexbodies. At rest the telemetry showed no broken beams or deflated tires. The owner is inspecting appearance directly. No further sizes or changes to the default vehicle.

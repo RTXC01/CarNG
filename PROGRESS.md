@@ -1,8 +1,8 @@
 # Checkpoint · 2026-12-29
 
-## 40-inch tire visual review | 2026-12-29
+## Baja 40 | 2026-12-29
 
-[Mounted](renders/tire40/01_product.png) / [Bare](renders/tire40/05_bare.png) / [Shoulder](renders/tire40/04_hook.png) / [Dimensions](renders/tire40/07_dimensions.png) / [Blender master](blender/master/STRATOS_40_REVIEW.blend) / [Mesh check](tests/validation/tire40_study.json). The owner requested a Blender-only preview of the 40-inch tire. The study uses the 40x12.50R17 pictured in the reference. The 39-inch production wheel and vehicle remain unchanged. Await visual direction before fitment, production work or other sizes.
+The [optional configuration](mod/vehicles/stratos/baja_40.pc) uses four 40x12.50R17 pressure tires and two matching upright spares, all with the [preview](blender/master/STRATOS_40_REVIEW.blend) bronze split-spoke beadlocks. [Production mesh](blender/production/STRATOS_TIRE40.blend) / [Fit checks](tests/validation/tire40_mesh.json) / [Gridmap V2 telemetry](tests/validation/tire40_live.json). Original configurations unchanged. Additional sizes remain on hold.
 
 ## Phase 12 · Functional LED lighting, horn, live HTML5 displays, animated switches, ABS, TCS/ESC & 5-mode drive selector · 2026-12-29
 

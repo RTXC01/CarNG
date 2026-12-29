@@ -5,9 +5,19 @@
       "tris": 29356,
       "non_manifold": 0
     },
+    "stratos_race40_rim_FL": {
+      "vertices": 8040,
+      "tris": 15528,
+      "non_manifold": 0
+    },
     "stratos_race40_FR": {
       "vertices": 15424,
       "tris": 29356,
+      "non_manifold": 0
+    },
+    "stratos_race40_rim_FR": {
+      "vertices": 8040,
+      "tris": 15528,
       "non_manifold": 0
     },
     "stratos_race40_RL": {
@@ -15,14 +25,24 @@
       "tris": 29356,
       "non_manifold": 0
     },
+    "stratos_race40_rim_RL": {
+      "vertices": 8040,
+      "tris": 15528,
+      "non_manifold": 0
+    },
     "stratos_race40_RR": {
       "vertices": 15424,
       "tris": 29356,
       "non_manifold": 0
     },
+    "stratos_race40_rim_RR": {
+      "vertices": 8040,
+      "tris": 15528,
+      "non_manifold": 0
+    },
     "stratos_race40_spares": {
-      "vertices": 33584,
-      "tris": 63608,
+      "vertices": 46672,
+      "tris": 89256,
       "non_manifold": 0
     },
     "stratos_race40_straps": {
@@ -33,11 +53,33 @@
   },
   "export": {
     "dae_path": "mod/vehicles/stratos/stratos_race40.dae",
-    "mesh_count": 6,
-    "total_vertices": 95780,
-    "total_triangles": 181984,
-    "dae_bytes": 16254008,
-    "dae_sha256": "fabe6d86a0a03fa0a895c3e8ccced34e85d6a9f945eb7e32ab38919bdc452415",
+    "mesh_count": 10,
+    "total_vertices": 141028,
+    "total_triangles": 269744,
+    "dae_bytes": 22425641,
+    "dae_sha256": "2226bde79bb6199c175784f4bae4b8a5e030822e42e8d6972d3592448372f57a",
     "smooth_corner_normals": true
+  },
+  "static_checks": {
+    "stratos_mech_caliper_RR": {
+      "crossings": 0,
+      "sampled_gap_mm": 16.965
+    },
+    "stratos_mech_caliper_RL": {
+      "crossings": 0,
+      "sampled_gap_mm": 16.965
+    },
+    "stratos_mech_caliper_FR": {
+      "crossings": 0,
+      "sampled_gap_mm": 14.089
+    },
+    "stratos_mech_caliper_FL": {
+      "crossings": 0,
+      "sampled_gap_mm": 14.089
+    },
+    "straps": {
+      "crossings": 0,
+      "sampled_gap_mm": 4.439
+    }
   }
 }
