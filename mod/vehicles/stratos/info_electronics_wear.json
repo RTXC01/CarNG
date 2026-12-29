@@ -1,0 +1,13 @@
+{
+  "Configuration": "Prerunner Electronics (Baja Desert Wear)",
+  "Description": "Phase 12 full electronics suite paired with Phase 11 Baja Desert Weathered PBR skin (stone-chip dust patina, wiper-arc windshield dust, and heat-cycled titanium exhaust).",
+  "Drivetrain": "Selectable 4WD",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "SC",
+  "Power": 856,
+  "Torque": 1052,
+  "Transmission": "Automatic",
+  "Weight": 2324,
+  "Value": 148000,
+  "Config Type": "Custom"
+}
