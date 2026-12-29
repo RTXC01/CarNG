@@ -1,5 +1,9 @@
 # Open issues · Phase 13 powertrain and sound
 
+## Modular headlamps | Integrated in `baja_40`
+
+The [modular fender and headlamp assemblies](HEADLIGHTS.md) are exported and live in BeamNG.drive (`stratos_headlights.dae`, `headlights.materials.json`, `stratos_headlights.jbeam`, wired in `baja_40.pc`). Fixed wheel-arch trim still overlaps the fender skin slightly (as on the prior fender); full multi-speed physical crash testing (Phase 14) and LOD1/LOD2 tiers (Phase 17) remain scheduled in their respective roadmap phases.
+
 **Baja 40.** The tread and sidewall contour are photo estimates. The optional 40x12.50R17 package uses existing tire tuning and wheel physics with the revised radius and width. Caliper and strap checks are static. Full-travel clearance, handling, impact behavior and LOD optimization remain unverified. The bronze setup was checked through live parts and telemetry without new screenshots.
 
 > **Scope note (BeamNG.drive mod).** All transfer-case real-world manufacturing and micro-FEA items recorded in historical Phase 03 studies (`COVER_RIBS`, `END_CLAMP`, `RETURN`, `COLLAR`, `FLANGE`, `SADDLE`, `BOND`, `HOUSING`, `SUPPORT`, `IDLER`, `TRANSFER` — including 3D solid rib-junction FEA, residual adhesive peel, `±2–5 µm` flatness/waviness, bearing raceway tilt, washer/oil-feed wear, casting draft/fillets, torque release, and ISO bearing-life ratings) are **explicitly closed as out of scope** for the BeamNG.drive vehicle mod per [AGENTS.md](../AGENTS.md) and [ROADMAP.md](../ROADMAP.md). The transfer case is frozen at `59.220 kg` in the reconciled vehicle mass ledger.

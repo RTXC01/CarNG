@@ -1,0 +1,109 @@
+{
+  "build": "0.41.0.0.332972",
+  "level": "/levels/gridmap_v2/main.level.json",
+  "config": "baja_40",
+  "load_time_ms": {
+    "cold_with_dae_import": 9.08,
+    "hot_reload": 5.73
+  },
+  "baseline_telemetry": {
+    "nodes": 617,
+    "beams": 3693,
+    "broken": 0,
+    "deformed": 0,
+    "mass_kg": 2324.34,
+    "flexbodies": 195,
+    "props": 40,
+    "hlmod_meshes": [
+      "stratos_hlmod_drl_L",
+      "stratos_hlmod_drl_R",
+      "stratos_hlmod_fender_FL",
+      "stratos_hlmod_fender_FR",
+      "stratos_hlmod_glass_L",
+      "stratos_hlmod_glass_R",
+      "stratos_hlmod_high_L",
+      "stratos_hlmod_high_R",
+      "stratos_hlmod_housing_L",
+      "stratos_hlmod_housing_R",
+      "stratos_hlmod_low_L",
+      "stratos_hlmod_low_R",
+      "stratos_hlmod_receiver_L",
+      "stratos_hlmod_receiver_R",
+      "stratos_hlmod_sig_L",
+      "stratos_hlmod_sig_R"
+    ]
+  },
+  "lighting_checks": {
+    "day_drl": {
+      "stratos_drl": 1,
+      "stratos_drl_night": 0,
+      "lowbeam": 0,
+      "highbeam": 0
+    },
+    "low_beam_and_dim_drl": {
+      "stratos_drl": 0,
+      "stratos_drl_night": 1,
+      "lowbeam": 1,
+      "highbeam": 0,
+      "signal_L": 1,
+      "signal_R": 1
+    },
+    "high_beam_and_signals": {
+      "stratos_drl": 0,
+      "stratos_drl_night": 1,
+      "lowbeam": 0,
+      "highbeam": 1,
+      "signal_L": 1,
+      "signal_R": 1
+    }
+  },
+  "modular_removal_check": {
+    "removed_slot": "stratos_headlight_L",
+    "hlmod_count_before": 16,
+    "hlmod_count_after": 10,
+    "props_before": 40,
+    "props_after": 37,
+    "remaining_hlmod_meshes": [
+      "stratos_hlmod_drl_R",
+      "stratos_hlmod_fender_FL",
+      "stratos_hlmod_fender_FR",
+      "stratos_hlmod_glass_R",
+      "stratos_hlmod_high_R",
+      "stratos_hlmod_housing_R",
+      "stratos_hlmod_low_R",
+      "stratos_hlmod_receiver_L",
+      "stratos_hlmod_receiver_R",
+      "stratos_hlmod_sig_R"
+    ],
+    "errors": 0,
+    "instability_events": 0
+  },
+  "damage_break_check": {
+    "deform_group": "stratos_hl_L_break",
+    "broke_sensor_beams": 1,
+    "deform_triggered": true,
+    "disable_mesh_breaking": true,
+    "glass_damaged_material": "stratos_bp_fracture",
+    "fender_intact": true,
+    "right_headlamp_lit": true
+  },
+  "backward_compat": {
+    "config": "electronics_baja",
+    "load_time_ms": 5.74,
+    "errors": 0,
+    "instability_events": 0
+  },
+  "errors": 0,
+  "missing_materials": 0,
+  "instability_events": 0,
+  "screenshots": {
+    "before": "renders/headlights/ingame_before.png",
+    "day_3q_drl": "renders/headlights/ingame_day_3q_drl.png",
+    "day_detail_drl": "renders/headlights/ingame_day_detail_drl.png",
+    "day_detail_low": "renders/headlights/ingame_day_detail_low.png",
+    "night_3q_high": "renders/headlights/ingame_night_3q_high.png",
+    "night_detail_high_sig": "renders/headlights/ingame_night_detail_high_sig.png",
+    "removed_socket": "renders/headlights/ingame_removed_socket.png",
+    "damaged_left": "renders/headlights/ingame_damaged_L.png"
+  }
+}
