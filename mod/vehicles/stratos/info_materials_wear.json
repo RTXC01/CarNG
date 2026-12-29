@@ -1,0 +1,11 @@
+{
+  "Configuration": "Prerunner | Baja Weathered",
+  "Description": "Baja desert-weathered Stratos Prerunner PBR finish: live paint over sand-blasted stone chips, dusty 39-inch tires and frame, heat-cycled titanium exhaust, and wiper-arc windshield dust.",
+  "Transmission": "6-Speed Automatic (PRNDSM)",
+  "Drivetrain": "Selectable 2WD / 4WD",
+  "Power": 850,
+  "Torque": 1050,
+  "Weight": 2324,
+  "Value": 228000,
+  "defaultPaintName1": "Stratos Orange"
+}

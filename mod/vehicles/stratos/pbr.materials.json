@@ -1,0 +1,3299 @@
+{
+  "stratos_paint_orange.skin.factory": {
+    "name": "stratos_paint_orange.skin.factory",
+    "mapTo": "stratos_paint_orange.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.14,
+          0.14,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.25,
+        "roughnessFactor": 0.48,
+        "normalMap": "/vehicles/stratos/textures/stratos_orange_peel_n.normal.png"
+      },
+      {
+        "colorPaletteMap": "/vehicles/stratos/textures/stratos_palette_r.color.png",
+        "instanceDiffuse": true,
+        "metallicFactor": 1.0,
+        "roughnessMap": "/vehicles/stratos/textures/stratos_paint_flake_r.data.png",
+        "clearCoatFactor": 1.0,
+        "clearCoatMap": "/vehicles/stratos/textures/stratos_paint_cc.data.png",
+        "clearCoatRoughnessFactor": 0.07,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_orange_peel_n.normal.png",
+        "detailNormalMapStrength": 0.12,
+        "detailScale": [
+          40,
+          40
+        ]
+      },
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None",
+    "activeLayers": 2
+  },
+  "stratos_paint_copper.skin.factory": {
+    "name": "stratos_paint_copper.skin.factory",
+    "mapTo": "stratos_paint_copper.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.18,
+          0.14,
+          0.12,
+          1.0
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.42
+      },
+      {
+        "colorPaletteMap": "/vehicles/stratos/textures/stratos_palette_g.color.png",
+        "instanceDiffuse": true,
+        "metallicFactor": 1.0,
+        "roughnessMap": "/vehicles/stratos/textures/stratos_paint_flake_r.data.png",
+        "clearCoatFactor": 0.78,
+        "clearCoatRoughnessFactor": 0.1,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.18,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None",
+    "activeLayers": 2
+  },
+  "stratos_ruby_accent.skin.factory": {
+    "name": "stratos_ruby_accent.skin.factory",
+    "mapTo": "stratos_ruby_accent.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.76,
+          0.16,
+          0.12,
+          1.0
+        ],
+        "metallicFactor": 0.52,
+        "roughnessFactor": 0.22,
+        "clearCoatFactor": 0.68,
+        "clearCoatRoughnessFactor": 0.1,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.25,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_carbon_composite.skin.factory": {
+    "name": "stratos_carbon_composite.skin.factory",
+    "mapTo": "stratos_carbon_composite.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.58,
+          0.61,
+          0.66,
+          1.0
+        ],
+        "metallicFactor": 0.22,
+        "roughnessFactor": 0.24,
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.11,
+        "detailMap": "/vehicles/stratos/textures/stratos_carbon_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
+        "detailNormalMapStrength": 0.65,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_carbon_ao.data.png",
+        "detailScale": [
+          32,
+          32
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_carbon.skin.factory": {
+    "name": "stratos_mech_carbon.skin.factory",
+    "mapTo": "stratos_mech_carbon.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.6,
+          0.63,
+          0.68,
+          1.0
+        ],
+        "metallicFactor": 0.22,
+        "roughnessFactor": 0.28,
+        "clearCoatFactor": 0.54,
+        "clearCoatRoughnessFactor": 0.15,
+        "detailMap": "/vehicles/stratos/textures/stratos_carbon_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
+        "detailNormalMapStrength": 0.65,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_carbon_matte.skin.factory": {
+    "name": "stratos_int_carbon_matte.skin.factory",
+    "mapTo": "stratos_int_carbon_matte.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.76,
+          0.78,
+          0.82,
+          1.0
+        ],
+        "metallicFactor": 0.16,
+        "roughnessFactor": 0.48,
+        "clearCoatFactor": 0.14,
+        "clearCoatRoughnessFactor": 0.32,
+        "detailMap": "/vehicles/stratos/textures/stratos_carbon_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_trim_recess.skin.factory": {
+    "name": "stratos_trim_recess.skin.factory",
+    "mapTo": "stratos_trim_recess.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.13,
+          0.14,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.68,
+        "detailMap": "/vehicles/stratos/textures/stratos_powdercoat_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_powdercoat_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_powdercoat_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_trim_gunmetal.skin.factory": {
+    "name": "stratos_trim_gunmetal.skin.factory",
+    "mapTo": "stratos_trim_gunmetal.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4,
+          0.43,
+          0.46,
+          1.0
+        ],
+        "metallicFactor": 0.74,
+        "roughnessFactor": 0.32,
+        "detailMap": "/vehicles/stratos/textures/stratos_powdercoat_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_powdercoat_n.normal.png",
+        "detailNormalMapStrength": 0.42,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_powdercoat_r.data.png",
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_rubber_seal.skin.factory": {
+    "name": "stratos_rubber_seal.skin.factory",
+    "mapTo": "stratos_rubber_seal.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.14,
+          0.15,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.8,
+        "detailMap": "/vehicles/stratos/textures/stratos_rubber_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.38,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_rubber_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_machined_silver.skin.factory": {
+    "name": "stratos_machined_silver.skin.factory",
+    "mapTo": "stratos_machined_silver.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.82,
+          0.84,
+          1.0
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.22,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_brushed_r.data.png",
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_armor_titanium.skin.factory": {
+    "name": "stratos_armor_titanium.skin.factory",
+    "mapTo": "stratos_armor_titanium.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.52,
+          0.55,
+          1.0
+        ],
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.32,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.4,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_brushed_r.data.png",
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_glass_laminated.skin.factory": {
+    "name": "stratos_glass_laminated.skin.factory",
+    "mapTo": "stratos_glass_laminated.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.16,
+          0.22,
+          0.25,
+          0.2
+        ],
+        "metallicFactor": 0.04,
+        "roughnessFactor": 0.04,
+        "opacityFactor": 0.2
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_int_clear_glass.skin.factory": {
+    "name": "stratos_int_clear_glass.skin.factory",
+    "mapTo": "stratos_int_clear_glass.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.12,
+          0.16,
+          0.19,
+          0.11
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.04,
+        "opacityFactor": 0.11
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_glass_lens.skin.factory": {
+    "name": "stratos_glass_lens.skin.factory",
+    "mapTo": "stratos_glass_lens.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.12,
+          0.15,
+          0.14
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.04,
+        "opacityFactor": 0.14,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_lens_optic_n.normal.png",
+        "detailNormalMapStrength": 0.22,
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_bp_fracture.skin.factory": {
+    "name": "stratos_bp_fracture.skin.factory",
+    "mapTo": "stratos_bp_fracture.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.74,
+          0.8,
+          1.0
+        ],
+        "baseColorMap": "/vehicles/stratos/stratos_fracture.png",
+        "opacityMap": "/vehicles/stratos/stratos_fracture_mask.png",
+        "normalMap": "/vehicles/stratos/textures/stratos_fracture_n.normal.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_fracture_r.data.png",
+        "metallicFactor": 0.02,
+        "opacityFactor": 0.46
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_led_white.skin.factory": {
+    "name": "stratos_led_white.skin.factory",
+    "mapTo": "stratos_led_white.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.96,
+          0.98,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.12,
+        "emissiveFactor": [
+          1.85,
+          2.0,
+          2.2
+        ],
+        "emissiveIntensityNits": 4200,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_led_optic_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_led_red.skin.factory": {
+    "name": "stratos_led_red.skin.factory",
+    "mapTo": "stratos_led_red.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.96,
+          0.14,
+          0.08,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.14,
+        "emissiveFactor": [
+          2.0,
+          0.03,
+          0.008
+        ],
+        "emissiveIntensityNits": 2400,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_led_optic_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_led_amber.skin.factory": {
+    "name": "stratos_led_amber.skin.factory",
+    "mapTo": "stratos_led_amber.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.52,
+          0.08,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.16,
+        "emissiveFactor": [
+          1.8,
+          0.34,
+          0.01
+        ],
+        "emissiveIntensityNits": 1800,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_led_optic_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_frame_coat.skin.factory": {
+    "name": "stratos_mech_frame_coat.skin.factory",
+    "mapTo": "stratos_mech_frame_coat.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.32,
+          0.34,
+          0.36,
+          1.0
+        ],
+        "metallicFactor": 0.56,
+        "roughnessFactor": 0.4,
+        "detailMap": "/vehicles/stratos/textures/stratos_powdercoat_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_powdercoat_n.normal.png",
+        "detailNormalMapStrength": 0.5,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_powdercoat_r.data.png",
+        "detailScale": [
+          40,
+          40
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_cast_alu.skin.factory": {
+    "name": "stratos_mech_cast_alu.skin.factory",
+    "mapTo": "stratos_mech_cast_alu.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.7,
+          0.72,
+          0.74,
+          1.0
+        ],
+        "metallicFactor": 0.84,
+        "roughnessFactor": 0.42,
+        "detailMap": "/vehicles/stratos/textures/stratos_cast_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_cast_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_cast_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_cast_ao.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_billet_alu.skin.factory": {
+    "name": "stratos_mech_billet_alu.skin.factory",
+    "mapTo": "stratos_mech_billet_alu.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.87,
+          0.89,
+          0.91,
+          1.0
+        ],
+        "metallicFactor": 0.94,
+        "roughnessFactor": 0.2,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.38,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_brushed_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_chrome.skin.factory": {
+    "name": "stratos_mech_chrome.skin.factory",
+    "mapTo": "stratos_mech_chrome.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.95,
+          0.96,
+          0.97,
+          1.0
+        ],
+        "metallicFactor": 0.98,
+        "roughnessFactor": 0.06,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.06,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_orange.skin.factory": {
+    "name": "stratos_mech_anodized_orange.skin.factory",
+    "mapTo": "stratos_mech_anodized_orange.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.91,
+          0.4,
+          0.11,
+          1.0
+        ],
+        "metallicFactor": 0.74,
+        "roughnessFactor": 0.22,
+        "clearCoatFactor": 0.64,
+        "clearCoatRoughnessFactor": 0.1,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.28,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_red.skin.factory": {
+    "name": "stratos_mech_anodized_red.skin.factory",
+    "mapTo": "stratos_mech_anodized_red.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.84,
+          0.19,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.76,
+        "roughnessFactor": 0.22,
+        "clearCoatFactor": 0.55,
+        "clearCoatRoughnessFactor": 0.12,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.28,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_black.skin.factory": {
+    "name": "stratos_mech_anodized_black.skin.factory",
+    "mapTo": "stratos_mech_anodized_black.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.26,
+          1.0
+        ],
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.28,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.3,
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_steel_dark.skin.factory": {
+    "name": "stratos_mech_steel_dark.skin.factory",
+    "mapTo": "stratos_mech_steel_dark.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.48,
+          0.5,
+          0.53,
+          1.0
+        ],
+        "metallicFactor": 0.86,
+        "roughnessFactor": 0.36,
+        "detailMap": "/vehicles/stratos/textures/stratos_cast_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_cast_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_cast_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_rotor_iron.skin.factory": {
+    "name": "stratos_mech_rotor_iron.skin.factory",
+    "mapTo": "stratos_mech_rotor_iron.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.74,
+          0.76,
+          1.0
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.28,
+        "detailMap": "/vehicles/stratos/textures/stratos_rotor_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rotor_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_rotor_r.data.png",
+        "detailScale": [
+          12,
+          12
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_exhaust_ti.skin.factory": {
+    "name": "stratos_mech_exhaust_ti.skin.factory",
+    "mapTo": "stratos_mech_exhaust_ti.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_exhaust_ti_b.color.png",
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.26,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.32,
+        "detailScale": [
+          16,
+          16
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_heat_wrap.skin.factory": {
+    "name": "stratos_mech_heat_wrap.skin.factory",
+    "mapTo": "stratos_mech_heat_wrap.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.64,
+          0.6,
+          0.53,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.82,
+        "detailMap": "/vehicles/stratos/textures/stratos_heatwrap_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_heatwrap_n.normal.png",
+        "detailNormalMapStrength": 0.65,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_heatwrap_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_rubber.skin.factory": {
+    "name": "stratos_mech_rubber.skin.factory",
+    "mapTo": "stratos_mech_rubber.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.11,
+          0.115,
+          0.12,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.85,
+        "detailMap": "/vehicles/stratos/textures/stratos_rubber_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_rubber_r.data.png",
+        "detailScale": [
+          36,
+          36
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_silicone_blue.skin.factory": {
+    "name": "stratos_mech_silicone_blue.skin.factory",
+    "mapTo": "stratos_mech_silicone_blue.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.18,
+          0.42,
+          0.72,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.34,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.16,
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_braided_line.skin.factory": {
+    "name": "stratos_mech_braided_line.skin.factory",
+    "mapTo": "stratos_mech_braided_line.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.75,
+          0.77,
+          0.79,
+          1.0
+        ],
+        "metallicFactor": 0.88,
+        "roughnessFactor": 0.36,
+        "detailMap": "/vehicles/stratos/textures/stratos_braided_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_braided_n.normal.png",
+        "detailNormalMapStrength": 0.7,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_braided_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_webbing.skin.factory": {
+    "name": "stratos_mech_webbing.skin.factory",
+    "mapTo": "stratos_mech_webbing.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.32,
+          0.36,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.86,
+        "detailMap": "/vehicles/stratos/textures/stratos_webbing_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_webbing_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_webbing_r.data.png",
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_fastener_zinc.skin.factory": {
+    "name": "stratos_mech_fastener_zinc.skin.factory",
+    "mapTo": "stratos_mech_fastener_zinc.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.89,
+          0.86,
+          0.75,
+          1.0
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.24,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.2,
+        "detailScale": [
+          16,
+          16
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_radiator_core.skin.factory": {
+    "name": "stratos_mech_radiator_core.skin.factory",
+    "mapTo": "stratos_mech_radiator_core.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.46,
+          0.49,
+          0.52,
+          1.0
+        ],
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.44,
+        "detailMap": "/vehicles/stratos/textures/stratos_radiator_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_radiator_n.normal.png",
+        "detailNormalMapStrength": 0.75,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_radiator_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_radiator_ao.data.png",
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_alcantara_dark.skin.factory": {
+    "name": "stratos_int_alcantara_dark.skin.factory",
+    "mapTo": "stratos_int_alcantara_dark.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.145,
+          0.15,
+          0.162,
+          1.0
+        ],
+        "metallicFactor": 0.01,
+        "roughnessFactor": 0.93,
+        "detailMap": "/vehicles/stratos/textures/stratos_alcantara_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_alcantara_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_alcantara_perf.skin.factory": {
+    "name": "stratos_int_alcantara_perf.skin.factory",
+    "mapTo": "stratos_int_alcantara_perf.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.21,
+          0.22,
+          0.24,
+          1.0
+        ],
+        "metallicFactor": 0.01,
+        "roughnessFactor": 0.91,
+        "detailMap": "/vehicles/stratos/textures/stratos_alcantara_perf_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_perf_n.normal.png",
+        "detailNormalMapStrength": 0.6,
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_alcantara_perf_ao.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_soft_polymer.skin.factory": {
+    "name": "stratos_int_soft_polymer.skin.factory",
+    "mapTo": "stratos_int_soft_polymer.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.23,
+          0.25,
+          1.0
+        ],
+        "metallicFactor": 0.03,
+        "roughnessFactor": 0.72,
+        "detailMap": "/vehicles/stratos/textures/stratos_alcantara_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_n.normal.png",
+        "detailNormalMapStrength": 0.24,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_billet_gunmetal.skin.factory": {
+    "name": "stratos_int_billet_gunmetal.skin.factory",
+    "mapTo": "stratos_int_billet_gunmetal.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.46,
+          0.48,
+          0.51,
+          1.0
+        ],
+        "metallicFactor": 0.84,
+        "roughnessFactor": 0.34,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.32,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_billet_silver.skin.factory": {
+    "name": "stratos_int_billet_silver.skin.factory",
+    "mapTo": "stratos_int_billet_silver.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.82,
+          0.84,
+          1.0
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.28,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_anodized_orange.skin.factory": {
+    "name": "stratos_int_anodized_orange.skin.factory",
+    "mapTo": "stratos_int_anodized_orange.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.88,
+          0.39,
+          0.12,
+          1.0
+        ],
+        "metallicFactor": 0.58,
+        "roughnessFactor": 0.42,
+        "clearCoatFactor": 0.12,
+        "clearCoatRoughnessFactor": 0.34,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.28,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_harness_red.skin.factory": {
+    "name": "stratos_int_harness_red.skin.factory",
+    "mapTo": "stratos_int_harness_red.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.78,
+          0.17,
+          0.15,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.82,
+        "detailMap": "/vehicles/stratos/textures/stratos_webbing_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_webbing_n.normal.png",
+        "detailNormalMapStrength": 0.6,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_webbing_r.data.png",
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_stitch_orange.skin.factory": {
+    "name": "stratos_int_stitch_orange.skin.factory",
+    "mapTo": "stratos_int_stitch_orange.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.94,
+          0.5,
+          0.14,
+          1.0
+        ],
+        "metallicFactor": 0.03,
+        "roughnessFactor": 0.76,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_webbing_n.normal.png",
+        "detailNormalMapStrength": 0.4,
+        "detailScale": [
+          32,
+          32
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_cage_foam.skin.factory": {
+    "name": "stratos_int_cage_foam.skin.factory",
+    "mapTo": "stratos_int_cage_foam.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2,
+          0.21,
+          0.22,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.94,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_floor_grip.skin.factory": {
+    "name": "stratos_int_floor_grip.skin.factory",
+    "mapTo": "stratos_int_floor_grip.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.4,
+          0.42,
+          0.45,
+          1.0
+        ],
+        "metallicFactor": 0.68,
+        "roughnessFactor": 0.46,
+        "detailMap": "/vehicles/stratos/textures/stratos_diamond_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_diamond_n.normal.png",
+        "detailNormalMapStrength": 0.75,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_diamond_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_diamond_ao.data.png",
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_fire_red.skin.factory": {
+    "name": "stratos_int_fire_red.skin.factory",
+    "mapTo": "stratos_int_fire_red.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.84,
+          0.16,
+          0.13,
+          1.0
+        ],
+        "metallicFactor": 0.45,
+        "roughnessFactor": 0.18,
+        "clearCoatFactor": 0.85,
+        "clearCoatRoughnessFactor": 0.08,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_orange_peel_n.normal.png",
+        "detailNormalMapStrength": 0.12,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_screen_cluster.skin.factory": {
+    "name": "stratos_int_screen_cluster.skin.factory",
+    "mapTo": "stratos_int_screen_cluster.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.15,
+          0.34,
+          0.42,
+          1.0
+        ],
+        "metallicFactor": 0.06,
+        "roughnessFactor": 0.24,
+        "emissiveFactor": [
+          0.14,
+          0.52,
+          0.72
+        ],
+        "emissiveIntensityNits": 220
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_screen_gps.skin.factory": {
+    "name": "stratos_int_screen_gps.skin.factory",
+    "mapTo": "stratos_int_screen_gps.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.36,
+          0.31,
+          0.18,
+          1.0
+        ],
+        "metallicFactor": 0.06,
+        "roughnessFactor": 0.24,
+        "emissiveFactor": [
+          0.62,
+          0.4,
+          0.1
+        ],
+        "emissiveIntensityNits": 200
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_dial_face.skin.factory": {
+    "name": "stratos_int_dial_face.skin.factory",
+    "mapTo": "stratos_int_dial_face.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.16,
+          0.18,
+          0.2,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.32,
+        "emissiveFactor": [
+          0.05,
+          0.07,
+          0.09
+        ],
+        "emissiveIntensityNits": 80
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_graphics.skin.factory": {
+    "name": "stratos_int_graphics.skin.factory",
+    "mapTo": "stratos_int_graphics.skin.factory",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.34,
+        "emissiveFactor": [
+          0.54,
+          0.56,
+          0.58
+        ],
+        "emissiveIntensityNits": 240,
+        "baseColorMap": "/vehicles/stratos/stratos_instruments.png",
+        "emissiveMap": "/vehicles/stratos/stratos_instruments.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_paint_orange.skin.baja_wear": {
+    "name": "stratos_paint_orange.skin.baja_wear",
+    "mapTo": "stratos_paint_orange.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_wear_dust_b.color.png",
+        "normalMap": "/vehicles/stratos/textures/stratos_wear_dust_n.normal.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_wear_dust_r.data.png",
+        "metallicFactor": 0.08
+      },
+      {
+        "colorPaletteMap": "/vehicles/stratos/textures/stratos_palette_r.color.png",
+        "instanceDiffuse": true,
+        "metallicFactor": 1.0,
+        "opacityMap": "/vehicles/stratos/textures/stratos_wear_paint_o.data.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_paint_flake_r.data.png",
+        "clearCoatFactor": 0.85,
+        "clearCoatMap": "/vehicles/stratos/textures/stratos_wear_paint_cc.data.png",
+        "clearCoatRoughnessFactor": 0.16,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_orange_peel_n.normal.png",
+        "detailNormalMapStrength": 0.16,
+        "detailScale": [
+          40,
+          40
+        ]
+      },
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None",
+    "activeLayers": 2
+  },
+  "stratos_paint_copper.skin.baja_wear": {
+    "name": "stratos_paint_copper.skin.baja_wear",
+    "mapTo": "stratos_paint_copper.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_wear_dust_b.color.png",
+        "normalMap": "/vehicles/stratos/textures/stratos_wear_dust_n.normal.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_wear_dust_r.data.png",
+        "metallicFactor": 0.12
+      },
+      {
+        "colorPaletteMap": "/vehicles/stratos/textures/stratos_palette_g.color.png",
+        "instanceDiffuse": true,
+        "metallicFactor": 1.0,
+        "opacityMap": "/vehicles/stratos/textures/stratos_wear_paint_o.data.png",
+        "clearCoatFactor": 0.55,
+        "clearCoatRoughnessFactor": 0.2,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.25,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None",
+    "activeLayers": 2
+  },
+  "stratos_ruby_accent.skin.baja_wear": {
+    "name": "stratos_ruby_accent.skin.baja_wear",
+    "mapTo": "stratos_ruby_accent.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.64,
+          0.2,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.38,
+        "roughnessFactor": 0.44,
+        "clearCoatFactor": 0.28,
+        "clearCoatRoughnessFactor": 0.22,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.25,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_carbon_composite.skin.baja_wear": {
+    "name": "stratos_carbon_composite.skin.baja_wear",
+    "mapTo": "stratos_carbon_composite.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.56,
+          0.54,
+          0.5,
+          1.0
+        ],
+        "metallicFactor": 0.14,
+        "roughnessFactor": 0.48,
+        "clearCoatFactor": 0.34,
+        "clearCoatRoughnessFactor": 0.24,
+        "detailMap": "/vehicles/stratos/textures/stratos_carbon_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
+        "detailNormalMapStrength": 0.65,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_carbon_ao.data.png",
+        "detailScale": [
+          32,
+          32
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_carbon.skin.baja_wear": {
+    "name": "stratos_mech_carbon.skin.baja_wear",
+    "mapTo": "stratos_mech_carbon.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.56,
+          0.54,
+          0.5,
+          1.0
+        ],
+        "metallicFactor": 0.22,
+        "roughnessFactor": 0.44,
+        "clearCoatFactor": 0.26,
+        "clearCoatRoughnessFactor": 0.24,
+        "detailMap": "/vehicles/stratos/textures/stratos_carbon_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
+        "detailNormalMapStrength": 0.65,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_carbon_matte.skin.baja_wear": {
+    "name": "stratos_int_carbon_matte.skin.baja_wear",
+    "mapTo": "stratos_int_carbon_matte.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.76,
+          0.78,
+          0.82,
+          1.0
+        ],
+        "metallicFactor": 0.16,
+        "roughnessFactor": 0.48,
+        "clearCoatFactor": 0.14,
+        "clearCoatRoughnessFactor": 0.32,
+        "detailMap": "/vehicles/stratos/textures/stratos_carbon_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_trim_recess.skin.baja_wear": {
+    "name": "stratos_trim_recess.skin.baja_wear",
+    "mapTo": "stratos_trim_recess.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.22,
+          0.2,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.84,
+        "detailMap": "/vehicles/stratos/textures/stratos_powdercoat_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_powdercoat_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_powdercoat_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_trim_gunmetal.skin.baja_wear": {
+    "name": "stratos_trim_gunmetal.skin.baja_wear",
+    "mapTo": "stratos_trim_gunmetal.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.46,
+          0.44,
+          0.41,
+          1.0
+        ],
+        "metallicFactor": 0.52,
+        "roughnessFactor": 0.56,
+        "detailMap": "/vehicles/stratos/textures/stratos_powdercoat_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_powdercoat_n.normal.png",
+        "detailNormalMapStrength": 0.42,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_powdercoat_r.data.png",
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_rubber_seal.skin.baja_wear": {
+    "name": "stratos_rubber_seal.skin.baja_wear",
+    "mapTo": "stratos_rubber_seal.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.26,
+          0.24,
+          0.21,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.9,
+        "detailMap": "/vehicles/stratos/textures/stratos_rubber_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.38,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_rubber_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_machined_silver.skin.baja_wear": {
+    "name": "stratos_machined_silver.skin.baja_wear",
+    "mapTo": "stratos_machined_silver.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.7,
+          0.67,
+          1.0
+        ],
+        "metallicFactor": 0.76,
+        "roughnessFactor": 0.4,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_brushed_r.data.png",
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_armor_titanium.skin.baja_wear": {
+    "name": "stratos_armor_titanium.skin.baja_wear",
+    "mapTo": "stratos_armor_titanium.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.54,
+          0.5,
+          0.45,
+          1.0
+        ],
+        "metallicFactor": 0.58,
+        "roughnessFactor": 0.54,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_wear_dust_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_wear_dust_r.data.png",
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_glass_laminated.skin.baja_wear": {
+    "name": "stratos_glass_laminated.skin.baja_wear",
+    "mapTo": "stratos_glass_laminated.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_glass_wear_b.color.png",
+        "opacityMap": "/vehicles/stratos/textures/stratos_glass_wear_o.data.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_glass_wear_r.data.png",
+        "metallicFactor": 0.02,
+        "opacityFactor": 0.26
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_int_clear_glass.skin.baja_wear": {
+    "name": "stratos_int_clear_glass.skin.baja_wear",
+    "mapTo": "stratos_int_clear_glass.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_glass_wear_b.color.png",
+        "opacityMap": "/vehicles/stratos/textures/stratos_glass_wear_o.data.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_glass_wear_r.data.png",
+        "metallicFactor": 0.02,
+        "opacityFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_glass_lens.skin.baja_wear": {
+    "name": "stratos_glass_lens.skin.baja_wear",
+    "mapTo": "stratos_glass_lens.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.12,
+          0.15,
+          0.14
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.12,
+        "opacityFactor": 0.18,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_lens_optic_n.normal.png",
+        "detailNormalMapStrength": 0.22,
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_bp_fracture.skin.baja_wear": {
+    "name": "stratos_bp_fracture.skin.baja_wear",
+    "mapTo": "stratos_bp_fracture.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.74,
+          0.8,
+          1.0
+        ],
+        "baseColorMap": "/vehicles/stratos/stratos_fracture.png",
+        "opacityMap": "/vehicles/stratos/stratos_fracture_mask.png",
+        "normalMap": "/vehicles/stratos/textures/stratos_fracture_n.normal.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_fracture_r.data.png",
+        "metallicFactor": 0.02,
+        "opacityFactor": 0.46
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "LerpAlpha",
+    "translucent": true,
+    "translucentZWrite": false,
+    "castShadows": false,
+    "doubleSided": true
+  },
+  "stratos_led_white.skin.baja_wear": {
+    "name": "stratos_led_white.skin.baja_wear",
+    "mapTo": "stratos_led_white.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.96,
+          0.98,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.12,
+        "emissiveFactor": [
+          1.85,
+          2.0,
+          2.2
+        ],
+        "emissiveIntensityNits": 4200,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_led_optic_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_led_red.skin.baja_wear": {
+    "name": "stratos_led_red.skin.baja_wear",
+    "mapTo": "stratos_led_red.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.96,
+          0.14,
+          0.08,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.14,
+        "emissiveFactor": [
+          2.0,
+          0.03,
+          0.008
+        ],
+        "emissiveIntensityNits": 2400,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_led_optic_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_led_amber.skin.baja_wear": {
+    "name": "stratos_led_amber.skin.baja_wear",
+    "mapTo": "stratos_led_amber.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.52,
+          0.08,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.16,
+        "emissiveFactor": [
+          1.8,
+          0.34,
+          0.01
+        ],
+        "emissiveIntensityNits": 1800,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_led_optic_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_frame_coat.skin.baja_wear": {
+    "name": "stratos_mech_frame_coat.skin.baja_wear",
+    "mapTo": "stratos_mech_frame_coat.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.38,
+          0.33,
+          1.0
+        ],
+        "metallicFactor": 0.34,
+        "roughnessFactor": 0.68,
+        "detailMap": "/vehicles/stratos/textures/stratos_powdercoat_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_powdercoat_n.normal.png",
+        "detailNormalMapStrength": 0.5,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_powdercoat_r.data.png",
+        "detailScale": [
+          40,
+          40
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_cast_alu.skin.baja_wear": {
+    "name": "stratos_mech_cast_alu.skin.baja_wear",
+    "mapTo": "stratos_mech_cast_alu.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.6,
+          0.57,
+          0.52,
+          1.0
+        ],
+        "metallicFactor": 0.66,
+        "roughnessFactor": 0.58,
+        "detailMap": "/vehicles/stratos/textures/stratos_cast_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_cast_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_cast_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_cast_ao.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_billet_alu.skin.baja_wear": {
+    "name": "stratos_mech_billet_alu.skin.baja_wear",
+    "mapTo": "stratos_mech_billet_alu.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.74,
+          0.71,
+          0.66,
+          1.0
+        ],
+        "metallicFactor": 0.78,
+        "roughnessFactor": 0.38,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.38,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_brushed_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_chrome.skin.baja_wear": {
+    "name": "stratos_mech_chrome.skin.baja_wear",
+    "mapTo": "stratos_mech_chrome.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.95,
+          0.96,
+          0.97,
+          1.0
+        ],
+        "metallicFactor": 0.98,
+        "roughnessFactor": 0.1,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.06,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_orange.skin.baja_wear": {
+    "name": "stratos_mech_anodized_orange.skin.baja_wear",
+    "mapTo": "stratos_mech_anodized_orange.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.78,
+          0.39,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.56,
+        "roughnessFactor": 0.4,
+        "clearCoatFactor": 0.3,
+        "clearCoatRoughnessFactor": 0.22,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.28,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_red.skin.baja_wear": {
+    "name": "stratos_mech_anodized_red.skin.baja_wear",
+    "mapTo": "stratos_mech_anodized_red.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.72,
+          0.22,
+          0.19,
+          1.0
+        ],
+        "metallicFactor": 0.58,
+        "roughnessFactor": 0.38,
+        "clearCoatFactor": 0.25,
+        "clearCoatRoughnessFactor": 0.24,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.28,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_anodized_black.skin.baja_wear": {
+    "name": "stratos_mech_anodized_black.skin.baja_wear",
+    "mapTo": "stratos_mech_anodized_black.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.29,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.58,
+        "roughnessFactor": 0.48,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.3,
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_steel_dark.skin.baja_wear": {
+    "name": "stratos_mech_steel_dark.skin.baja_wear",
+    "mapTo": "stratos_mech_steel_dark.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.46,
+          0.44,
+          0.4,
+          1.0
+        ],
+        "metallicFactor": 0.68,
+        "roughnessFactor": 0.54,
+        "detailMap": "/vehicles/stratos/textures/stratos_cast_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_cast_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_cast_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_rotor_iron.skin.baja_wear": {
+    "name": "stratos_mech_rotor_iron.skin.baja_wear",
+    "mapTo": "stratos_mech_rotor_iron.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.58,
+          0.56,
+          0.54,
+          1.0
+        ],
+        "metallicFactor": 0.82,
+        "roughnessFactor": 0.38,
+        "detailMap": "/vehicles/stratos/textures/stratos_rotor_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rotor_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_rotor_r.data.png",
+        "detailScale": [
+          12,
+          12
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_exhaust_ti.skin.baja_wear": {
+    "name": "stratos_mech_exhaust_ti.skin.baja_wear",
+    "mapTo": "stratos_mech_exhaust_ti.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_exhaust_ti_wear_b.color.png",
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.34,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.32,
+        "detailScale": [
+          16,
+          16
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_heat_wrap.skin.baja_wear": {
+    "name": "stratos_mech_heat_wrap.skin.baja_wear",
+    "mapTo": "stratos_mech_heat_wrap.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.52,
+          0.46,
+          0.39,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.82,
+        "detailMap": "/vehicles/stratos/textures/stratos_heatwrap_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_heatwrap_n.normal.png",
+        "detailNormalMapStrength": 0.65,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_heatwrap_r.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_rubber.skin.baja_wear": {
+    "name": "stratos_mech_rubber.skin.baja_wear",
+    "mapTo": "stratos_mech_rubber.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/stratos/textures/stratos_rubber_wear_b.color.png",
+        "roughnessMap": "/vehicles/stratos/textures/stratos_rubber_wear_r.data.png",
+        "metallicFactor": 0.01,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.6,
+        "detailScale": [
+          36,
+          36
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_silicone_blue.skin.baja_wear": {
+    "name": "stratos_mech_silicone_blue.skin.baja_wear",
+    "mapTo": "stratos_mech_silicone_blue.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.28,
+          0.44,
+          0.62,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.5,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.16,
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_braided_line.skin.baja_wear": {
+    "name": "stratos_mech_braided_line.skin.baja_wear",
+    "mapTo": "stratos_mech_braided_line.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.75,
+          0.77,
+          0.79,
+          1.0
+        ],
+        "metallicFactor": 0.88,
+        "roughnessFactor": 0.36,
+        "detailMap": "/vehicles/stratos/textures/stratos_braided_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_braided_n.normal.png",
+        "detailNormalMapStrength": 0.7,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_braided_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_webbing.skin.baja_wear": {
+    "name": "stratos_mech_webbing.skin.baja_wear",
+    "mapTo": "stratos_mech_webbing.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.39,
+          0.35,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.86,
+        "detailMap": "/vehicles/stratos/textures/stratos_webbing_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_webbing_n.normal.png",
+        "detailNormalMapStrength": 0.55,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_webbing_r.data.png",
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_fastener_zinc.skin.baja_wear": {
+    "name": "stratos_mech_fastener_zinc.skin.baja_wear",
+    "mapTo": "stratos_mech_fastener_zinc.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.89,
+          0.86,
+          0.75,
+          1.0
+        ],
+        "metallicFactor": 0.92,
+        "roughnessFactor": 0.24,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.2,
+        "detailScale": [
+          16,
+          16
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_mech_radiator_core.skin.baja_wear": {
+    "name": "stratos_mech_radiator_core.skin.baja_wear",
+    "mapTo": "stratos_mech_radiator_core.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.47,
+          0.43,
+          1.0
+        ],
+        "metallicFactor": 0.6,
+        "roughnessFactor": 0.62,
+        "detailMap": "/vehicles/stratos/textures/stratos_radiator_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_radiator_n.normal.png",
+        "detailNormalMapStrength": 0.75,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_radiator_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_radiator_ao.data.png",
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_alcantara_dark.skin.baja_wear": {
+    "name": "stratos_int_alcantara_dark.skin.baja_wear",
+    "mapTo": "stratos_int_alcantara_dark.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2,
+          0.19,
+          0.18,
+          1.0
+        ],
+        "metallicFactor": 0.01,
+        "roughnessFactor": 0.93,
+        "detailMap": "/vehicles/stratos/textures/stratos_alcantara_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_alcantara_r.data.png",
+        "detailScale": [
+          28,
+          28
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_alcantara_perf.skin.baja_wear": {
+    "name": "stratos_int_alcantara_perf.skin.baja_wear",
+    "mapTo": "stratos_int_alcantara_perf.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.26,
+          0.25,
+          0.23,
+          1.0
+        ],
+        "metallicFactor": 0.01,
+        "roughnessFactor": 0.91,
+        "detailMap": "/vehicles/stratos/textures/stratos_alcantara_perf_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_perf_n.normal.png",
+        "detailNormalMapStrength": 0.6,
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_alcantara_perf_ao.data.png",
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_soft_polymer.skin.baja_wear": {
+    "name": "stratos_int_soft_polymer.skin.baja_wear",
+    "mapTo": "stratos_int_soft_polymer.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.28,
+          0.27,
+          0.25,
+          1.0
+        ],
+        "metallicFactor": 0.03,
+        "roughnessFactor": 0.72,
+        "detailMap": "/vehicles/stratos/textures/stratos_alcantara_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_n.normal.png",
+        "detailNormalMapStrength": 0.24,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_billet_gunmetal.skin.baja_wear": {
+    "name": "stratos_int_billet_gunmetal.skin.baja_wear",
+    "mapTo": "stratos_int_billet_gunmetal.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.46,
+          0.48,
+          0.51,
+          1.0
+        ],
+        "metallicFactor": 0.84,
+        "roughnessFactor": 0.34,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.32,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_billet_silver.skin.baja_wear": {
+    "name": "stratos_int_billet_silver.skin.baja_wear",
+    "mapTo": "stratos_int_billet_silver.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.8,
+          0.82,
+          0.84,
+          1.0
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.28,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.35,
+        "detailScale": [
+          20,
+          20
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_anodized_orange.skin.baja_wear": {
+    "name": "stratos_int_anodized_orange.skin.baja_wear",
+    "mapTo": "stratos_int_anodized_orange.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.88,
+          0.39,
+          0.12,
+          1.0
+        ],
+        "metallicFactor": 0.58,
+        "roughnessFactor": 0.42,
+        "clearCoatFactor": 0.12,
+        "clearCoatRoughnessFactor": 0.34,
+        "detailMap": "/vehicles/stratos/textures/stratos_brushed_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_brushed_n.normal.png",
+        "detailNormalMapStrength": 0.28,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_harness_red.skin.baja_wear": {
+    "name": "stratos_int_harness_red.skin.baja_wear",
+    "mapTo": "stratos_int_harness_red.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.68,
+          0.2,
+          0.18,
+          1.0
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.82,
+        "detailMap": "/vehicles/stratos/textures/stratos_webbing_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_webbing_n.normal.png",
+        "detailNormalMapStrength": 0.6,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_webbing_r.data.png",
+        "detailScale": [
+          22,
+          22
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_stitch_orange.skin.baja_wear": {
+    "name": "stratos_int_stitch_orange.skin.baja_wear",
+    "mapTo": "stratos_int_stitch_orange.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.94,
+          0.5,
+          0.14,
+          1.0
+        ],
+        "metallicFactor": 0.03,
+        "roughnessFactor": 0.76,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_webbing_n.normal.png",
+        "detailNormalMapStrength": 0.4,
+        "detailScale": [
+          32,
+          32
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_cage_foam.skin.baja_wear": {
+    "name": "stratos_int_cage_foam.skin.baja_wear",
+    "mapTo": "stratos_int_cage_foam.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.2,
+          0.21,
+          0.22,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.94,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_rubber_n.normal.png",
+        "detailNormalMapStrength": 0.45,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_floor_grip.skin.baja_wear": {
+    "name": "stratos_int_floor_grip.skin.baja_wear",
+    "mapTo": "stratos_int_floor_grip.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.48,
+          0.45,
+          0.4,
+          1.0
+        ],
+        "metallicFactor": 0.46,
+        "roughnessFactor": 0.68,
+        "detailMap": "/vehicles/stratos/textures/stratos_diamond_d.color.png",
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_diamond_n.normal.png",
+        "detailNormalMapStrength": 0.75,
+        "roughnessDetailMap": "/vehicles/stratos/textures/stratos_diamond_r.data.png",
+        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_diamond_ao.data.png",
+        "detailScale": [
+          18,
+          18
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_fire_red.skin.baja_wear": {
+    "name": "stratos_int_fire_red.skin.baja_wear",
+    "mapTo": "stratos_int_fire_red.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.84,
+          0.16,
+          0.13,
+          1.0
+        ],
+        "metallicFactor": 0.45,
+        "roughnessFactor": 0.18,
+        "clearCoatFactor": 0.85,
+        "clearCoatRoughnessFactor": 0.08,
+        "detailNormalMap": "/vehicles/stratos/textures/stratos_orange_peel_n.normal.png",
+        "detailNormalMapStrength": 0.12,
+        "detailScale": [
+          24,
+          24
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_screen_cluster.skin.baja_wear": {
+    "name": "stratos_int_screen_cluster.skin.baja_wear",
+    "mapTo": "stratos_int_screen_cluster.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.15,
+          0.34,
+          0.42,
+          1.0
+        ],
+        "metallicFactor": 0.06,
+        "roughnessFactor": 0.24,
+        "emissiveFactor": [
+          0.14,
+          0.52,
+          0.72
+        ],
+        "emissiveIntensityNits": 220
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_screen_gps.skin.baja_wear": {
+    "name": "stratos_int_screen_gps.skin.baja_wear",
+    "mapTo": "stratos_int_screen_gps.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.36,
+          0.31,
+          0.18,
+          1.0
+        ],
+        "metallicFactor": 0.06,
+        "roughnessFactor": 0.24,
+        "emissiveFactor": [
+          0.62,
+          0.4,
+          0.1
+        ],
+        "emissiveIntensityNits": 200
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_dial_face.skin.baja_wear": {
+    "name": "stratos_int_dial_face.skin.baja_wear",
+    "mapTo": "stratos_int_dial_face.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.16,
+          0.18,
+          0.2,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.32,
+        "emissiveFactor": [
+          0.05,
+          0.07,
+          0.09
+        ],
+        "emissiveIntensityNits": 80
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  },
+  "stratos_int_graphics.skin.baja_wear": {
+    "name": "stratos_int_graphics.skin.baja_wear",
+    "mapTo": "stratos_int_graphics.skin.baja_wear",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.34,
+        "emissiveFactor": [
+          0.54,
+          0.56,
+          0.58
+        ],
+        "emissiveIntensityNits": 240,
+        "baseColorMap": "/vehicles/stratos/stratos_instruments.png",
+        "emissiveMap": "/vehicles/stratos/stratos_instruments.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucentBlendOp": "None"
+  }
+}

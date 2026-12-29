@@ -1,0 +1,131 @@
+{
+  "phase": "11_materials",
+  "title": "Stratos Prerunner Production PBR v1.5 Materials, UV Texel Density & Day/Night Calibration",
+  "scope_note": "BeamNG.drive vehicle mod scope: game-ready seamless PBR texture sets (.color.png / .normal.png / .data.png), live instanceDiffuse paintability, factory & Baja desert wear skins, anti-glare cockpit surfaces, transparent/fractured glazing, and Blender + BeamNG.drive daylight/night verification.",
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "exterior_blend": {
+      "path": "blender/production/STRATOS_EXTERIOR.blend",
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
+    },
+    "mechanical_blend": {
+      "path": "blender/production/STRATOS_MECHANICAL.blend",
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
+    },
+    "interior_blend": {
+      "path": "blender/production/STRATOS_INTERIOR.blend",
+      "sha256": "a4e48d1a6bd44605767e3705647284649423b9991dd89bc1d901eee71484504b"
+    },
+    "body_blend": {
+      "path": "blender/production/STRATOS_BODY.blend",
+      "sha256": "2bbc1ba601141c2bd3661a03109356f777eb7f6efceeb8f90931d496231426ed"
+    }
+  },
+  "active_daes": [
+    "mod/vehicles/stratos/stratos_exterior.dae",
+    "mod/vehicles/stratos/stratos_mechanical.dae",
+    "mod/vehicles/stratos/stratos_interior.dae",
+    "mod/vehicles/stratos/stratos_body.dae"
+  ],
+  "uv_density_gates": {
+    "reference_resolution_px": 1024,
+    "max_missing_uv_meshes": 0,
+    "max_oob_uv_meshes": 0,
+    "max_collapsed_uv_triangles": 0,
+    "min_effective_detail_texel_density_px_per_m": 512.0,
+    "min_exterior_median_base_px_per_m": 500.0,
+    "min_interior_median_base_px_per_m": 800.0,
+    "max_bilateral_uv_asymmetry_pct": 2.0
+  },
+  "skins": {
+    "factory": {
+      "part_name": "stratos_skin_factory",
+      "globalSkin": "factory",
+      "config": "materials_factory",
+      "description": "Factory 2026 Stratos Prerunner PBR v1.5 finish with live paintable metallic clearcoat, 2x2 twill carbon, CNC billet, anti-glare Alcantara, and calibrated day/night glazing."
+    },
+    "baja_wear": {
+      "part_name": "stratos_skin_baja_wear",
+      "globalSkin": "baja_wear",
+      "config": "materials_wear",
+      "description": "Baja desert prerunner weathered PBR v1.5 finish with live paint over sand-blasted stone chips, dusty tires/frame, heat-cycled titanium exhaust, scuffed skids, and wiper-arc windshield dust."
+    }
+  },
+  "paints": {
+    "Stratos Ember Orange": {
+      "baseColor": [0.9113, 0.4002, 0.1121, 1.2],
+      "metallic": 0.58,
+      "roughness": 0.22,
+      "clearcoat": 0.92,
+      "clearcoatRoughness": 0.07
+    },
+    "Stratos Copper Accent": {
+      "baseColor": [0.7858, 0.3227, 0.1121, 1.0],
+      "metallic": 0.65,
+      "roughness": 0.24,
+      "clearcoat": 0.72,
+      "clearcoatRoughness": 0.1
+    },
+    "Basalt Satin": {
+      "baseColor": [0.16, 0.17, 0.19, 1.0],
+      "metallic": 0.25,
+      "roughness": 0.44,
+      "clearcoat": 0.35,
+      "clearcoatRoughness": 0.2
+    },
+    "Desert Sand Metallic": {
+      "baseColor": [0.76, 0.64, 0.47, 1.1],
+      "metallic": 0.38,
+      "roughness": 0.28,
+      "clearcoat": 0.85,
+      "clearcoatRoughness": 0.09
+    },
+    "Baja Cobalt Blue": {
+      "baseColor": [0.09, 0.34, 0.78, 1.25],
+      "metallic": 0.68,
+      "roughness": 0.2,
+      "clearcoat": 0.95,
+      "clearcoatRoughness": 0.06
+    }
+  },
+  "glare_and_transparency_gates": {
+    "dash_alcantara_min_roughness": 0.9,
+    "steering_tdc_min_roughness": 0.38,
+    "steering_tdc_max_clearcoat": 0.18,
+    "interior_carbon_max_clearcoat": 0.2,
+    "clear_glass_opacity_range": [0.08, 0.22],
+    "fracture_glass_opacity_range": [0.35, 0.55],
+    "lens_opacity_range": [0.1, 0.22],
+    "require_dynamic_cubemap_on_all_pbr_materials": true,
+    "max_missing_textures": 0
+  },
+  "texture_families": [
+    "paint_metallic",
+    "paint_wear",
+    "carbon_twill",
+    "powdercoat_frame",
+    "billet_brushed",
+    "cast_metal",
+    "rotor_iron",
+    "exhaust_titanium",
+    "heat_wrap",
+    "braided_steel",
+    "radiator_fins",
+    "rubber_tire",
+    "alcantara_suede",
+    "webbing_fabric",
+    "floor_grip_diamond",
+    "glazing_and_optics"
+  ]
+}
