@@ -1,6 +1,20 @@
 # Stratos Prerunner
 
-Phase 10 is complete. Select `body_physics` in BeamNG.drive for the full two-seat Stratos with live deformable body panels, detachable closures, and breakable laminated glazing (or `interior_preview` / `interior_cutaway` for the static-shell cockpit baseline). [Body physics & crash benchmarks](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+Phase 11 is complete. Select `materials_factory` (or `materials_wear` for the Baja desert-weathered finish) in BeamNG.drive for the full deformable two-seat Stratos with production PBR v1.5 textures, live `instanceDiffuse` paintability, 2×2 twill carbon, anti-glare Alcantara cockpit, and day/night calibrated optics. [Materials & day/night verification](docs/MATERIALS.md) · [Body physics](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+
+## Reproduce Phase 11 PBR materials & UV audit
+
+Use Python 3 (NumPy + Pillow) and Blender 5.3.1 on Windows. Editable texture masters live in `textures/source/`; baked game-ready PBR maps live in `textures/production/` and `mod/vehicles/stratos/textures/`. Preserve any hand edits before overwriting generated files.
+
+```powershell
+py scripts/automation/generate_materials.py --deploy
+py scripts/automation/materials_uv_audit.py
+py scripts/automation/materials_swatches.py
+blender-launcher.exe -b --factory-startup -t 6 --python-exit-code 1 -P "$PWD/scripts/blender/materials_views.py"
+py scripts/automation/materials_audit.py --write
+py -m unittest tests/test_materials.py -v
+py scripts/automation/evidence.py
+```
 
 ## Reproduce Phase 10 deformable body physics
 
