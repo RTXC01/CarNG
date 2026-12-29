@@ -1,0 +1,19 @@
+{
+  "blender": "5.3.1",
+  "study": {
+    "designation": "40x12.50R17",
+    "diameter": 1.016,
+    "section": 0.3175,
+    "bead": 0.4318,
+    "status": "Nominal dimensions for Blender review only"
+  },
+  "measured_m": {
+    "diameter": 1.0160009519331221,
+    "section": 0.3174999952316284,
+    "bead": 0.43179998423126426
+  },
+  "non_manifold_edges": 0,
+  "block_family_intersections": {},
+  "nearest_vertex_between_block_families_m": 0.00327637093141675,
+  "paired_repeats": 26
+}
