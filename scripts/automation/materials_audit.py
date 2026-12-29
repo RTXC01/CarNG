@@ -62,6 +62,7 @@ INGAME_RENDERS = [
     "ingame_day_paint_cobalt.png",
     "ingame_day_wear_front3q.png",
     "ingame_day_wear_rear_exhaust.png",
+    "ingame_day_wear_driver.png",
     "ingame_day_fracture_driver.png",
     "ingame_night_factory_front3q.png",
     "ingame_night_factory_rear3q.png",
@@ -95,6 +96,7 @@ MAP_KEYS = (
     "roughnessMap",
     "metallicMap",
     "ambientOcclusionMap",
+    "ambientOcclusionDetailMap",
     "clearCoatMap",
     "opacityMap",
     "emissiveMap",
@@ -166,12 +168,19 @@ def verify_textures_and_zero_missing() -> dict:
                         missing.append(f"{mf}:{mname}:{k}->{val}")
 
     assert not missing, f"Missing textures referenced in materials.json: {missing}"
+
+    # Verify realistic heat-cycled titanium exhaust wear (restrained blue-dominant weld zones, not painted blue)
+    ti_arr = np.asarray(Image.open(MOD_TEX_DIR / "stratos_exhaust_ti_wear_b.color.png").convert("RGB"), dtype=np.float32)
+    ti_blue_dom_pct = float(100.0 * np.mean((ti_arr[:, :, 2] - ti_arr[:, :, 0]) > 30.0))
+    assert ti_blue_dom_pct <= 25.0, f"Exhaust titanium wear map overly blue-dominant: {ti_blue_dom_pct:.2f}%"
+
     return {
         "source_master_count": len(src_pngs),
         "production_texture_count": len(prod_pngs),
         "referenced_texture_paths": len(referenced),
         "missing_texture_count": len(missing),
         "max_tileable_wrap_ratio": round(max_wrap_ratio, 3),
+        "exhaust_ti_wear_blue_dominant_pct": round(ti_blue_dom_pct, 2),
         "total_mod_textures_mb": round(sum((MOD_TEX_DIR / f).stat().st_size for f in mod_pngs) / (1024 * 1024), 2),
         "texture_hashes": tex_hashes,
     }
@@ -215,6 +224,10 @@ def verify_pbr_materials_and_reproducibility(spec: dict) -> dict:
             mat = pbr[key]
             assert mat.get("version") == 1.5
             assert mat.get("dynamicCubemap") is True, f"dynamicCubemap not enabled on {key}"
+            # Never bind a tiled detail AO texture to 1x base ambientOcclusionMap when detailScale is active
+            st0 = mat["Stages"][0]
+            if st0.get("detailScale"):
+                assert "ambientOcclusionMap" not in st0, f"Tiled material {key} must use ambientOcclusionDetailMap, not ambientOcclusionMap"
 
     # Verify live instanceDiffuse paintability + anti-glare & optical transparency gates
     gates = spec["glare_and_transparency_gates"]
@@ -256,6 +269,11 @@ def assert_phase11_gates(spec: dict, uv_rep: dict, tex_info: dict, mat_info: dic
     assert uv_rep["total_meshes"] == 200
     assert uv_rep["missing_uv_meshes"] <= ug["max_missing_uv_meshes"]
     assert uv_rep["oob_uv_meshes"] <= ug["max_oob_uv_meshes"]
+    assert uv_rep["per_dae"]["stratos_mechanical.dae"]["collapsed_uv_triangles"] == 0
+    assert uv_rep["per_dae"]["stratos_interior.dae"]["collapsed_uv_triangles"] == 0
+    assert uv_rep["per_dae"]["stratos_body.dae"]["collapsed_uv_triangles"] == 0
+    assert uv_rep["per_dae"]["stratos_exterior.dae"]["collapsed_uv_triangles"] <= ug["max_frozen_exterior_rim_collapsed_uv_triangles"]
+    assert uv_rep["primary_bilateral_lr_max_asymmetry_pct"] <= ug["max_primary_bilateral_uv_asymmetry_pct"]
     assert uv_rep["per_dae"]["stratos_exterior.dae"]["base_td_1024_median_px_per_m"] >= ug["min_exterior_median_base_px_per_m"]
     assert uv_rep["per_dae"]["stratos_interior.dae"]["base_td_1024_median_px_per_m"] >= ug["min_interior_median_base_px_per_m"]
     assert uv_rep["per_dae"]["stratos_mechanical.dae"]["effective_detail_min_px_per_m"] >= ug["min_effective_detail_texel_density_px_per_m"]
@@ -293,6 +311,7 @@ def assert_phase11_gates(spec: dict, uv_rep: dict, tex_info: dict, mat_info: dic
     assert nt["amber_and_red_leds_calibrated"] is True
     assert nt["night_cockpit_instruments_legible"] is True
     assert nt["night_fracture_glare_clear_sightline"] is True
+    assert nt["night_fracture_windshield_diff_pct"] >= 3.0
 
     bc = live["backward_compat_body_physics"]
     assert bc["nodes"] == 618 and bc["beams"] == 3688 and bc["broken_beams"] == 0 and bc["damage"] == 0.0
@@ -367,6 +386,9 @@ def build_report() -> dict:
             "missing_uv_meshes": uv_rep["missing_uv_meshes"],
             "oob_uv_meshes": uv_rep["oob_uv_meshes"],
             "collapsed_uv_triangles": uv_rep["collapsed_uv_triangles"],
+            "primary_bilateral_lr_pairs_checked": uv_rep["primary_bilateral_lr_pairs_checked"],
+            "primary_bilateral_lr_max_asymmetry_pct": uv_rep["primary_bilateral_lr_max_asymmetry_pct"],
+            "body_split_trim_lr_asymmetry_pct": uv_rep["body_split_trim_lr_asymmetry_pct"],
             "overall_effective_detail_median_px_per_m": uv_rep["overall_effective_detail_median_px_per_m"],
             "per_dae_min_effective_px_per_m": {
                 k: v["effective_detail_min_px_per_m"] for k, v in uv_rep["per_dae"].items()

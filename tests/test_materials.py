@@ -39,6 +39,7 @@ class TestMaterials(unittest.TestCase):
         self.assertEqual(info["missing_texture_count"], 0)
         self.assertGreaterEqual(info["referenced_texture_paths"], 50)
         self.assertLessEqual(info["max_tileable_wrap_ratio"], 1.25)
+        self.assertLessEqual(info["exhaust_ti_wear_blue_dominant_pct"], 25.0)
 
     def test_pbr_100_materials_reproducible_paintable_and_antiglare(self) -> None:
         info = self.ma.verify_pbr_materials_and_reproducibility(self.spec)
@@ -53,6 +54,10 @@ class TestMaterials(unittest.TestCase):
         self.assertEqual(self.uv["total_meshes"], 200)
         self.assertEqual(self.uv["missing_uv_meshes"], 0)
         self.assertEqual(self.uv["oob_uv_meshes"], 0)
+        self.assertEqual(self.uv["per_dae"]["stratos_mechanical.dae"]["collapsed_uv_triangles"], 0)
+        self.assertEqual(self.uv["per_dae"]["stratos_interior.dae"]["collapsed_uv_triangles"], 0)
+        self.assertEqual(self.uv["per_dae"]["stratos_body.dae"]["collapsed_uv_triangles"], 0)
+        self.assertLessEqual(self.uv["primary_bilateral_lr_max_asymmetry_pct"], 1.0)
         self.assertGreaterEqual(self.uv["per_dae"]["stratos_exterior.dae"]["base_td_1024_median_px_per_m"], 500.0)
         self.assertGreaterEqual(self.uv["per_dae"]["stratos_interior.dae"]["base_td_1024_median_px_per_m"], 800.0)
         self.assertGreaterEqual(self.uv["per_dae"]["stratos_mechanical.dae"]["effective_detail_min_px_per_m"], 512.0)
@@ -78,6 +83,7 @@ class TestMaterials(unittest.TestCase):
         self.assertTrue(self.live["daylight_baja_wear"]["exhaust_heat_patina_verified"])
         self.assertLess(self.live["midnight_night_scene"]["sun_elevation_deg"], -40.0)
         self.assertTrue(self.live["midnight_night_scene"]["night_fracture_glare_clear_sightline"])
+        self.assertGreaterEqual(self.live["midnight_night_scene"]["night_fracture_windshield_diff_pct"], 3.0)
         self.assertEqual(self.live["backward_compat_body_physics"]["broken_beams"], 0)
 
     def test_negative_controls_reject_missing_textures_or_night_glare_failure(self) -> None:

@@ -224,7 +224,7 @@ def generate_all_textures() -> list[str]:
     emit(_height_to_normal(rotor_h, strength=4.0), "stratos_rotor_n", "normal", (512, 512))
     emit(_to_rgb_u8(0.24 + 0.18 * (1.0 - rotor_h)), "stratos_rotor_r", "data", (512, 512))
 
-    # 9. Heat-cycled titanium exhaust (factory straw tint + Baja vivid violet/gold heat patina)
+    # 9. Heat-cycled titanium exhaust (factory straw tint + Baja warm bronze/straw with localized directional violet weld bands)
     ti_wave = _periodic_fbm(S, [(4, 0.55), (12, 0.30), (32, 0.15)], seed=1111)
     ti_clean_rgb = np.stack([
         np.clip(0.79 + 0.09 * ti_wave, 0.0, 1.0),
@@ -232,12 +232,14 @@ def generate_all_textures() -> list[str]:
         np.clip(0.67 - 0.05 * ti_wave, 0.0, 1.0),
     ], axis=-1)
     emit(_to_rgb_u8(ti_clean_rgb), "stratos_exhaust_ti_b", "color", (512, 512))
-    # Baja heat-cycled straw -> bronze -> violet/blue bands
-    band = np.sin(ti_wave * math.tau * 1.5) * 0.5 + 0.5
+    # Directional heat-cycling bands along pipe axis (integer 2-cycle & 1-cycle periodicity for 0-seam wrap)
+    ty = np.linspace(0.0, math.tau * 2.0, S, endpoint=False, dtype=np.float32)[:, None]
+    heat_band = np.clip((np.sin(ty + 1.6 * ti_wave) - 0.68) / 0.32, 0.0, 1.0) ** 1.4
+    straw = np.clip(0.5 + 0.5 * np.sin(ty * 0.5 + 2.2 * ti_wave), 0.0, 1.0)
     ti_wear_rgb = np.stack([
-        np.clip(0.62 + 0.22 * band - 0.18 * (1.0 - band), 0.0, 1.0),
-        np.clip(0.52 + 0.14 * band - 0.12 * np.abs(band - 0.5), 0.0, 1.0),
-        np.clip(0.45 + 0.36 * (1.0 - band), 0.0, 1.0),
+        np.clip(0.76 + 0.08 * straw - 0.24 * heat_band, 0.0, 1.0),
+        np.clip(0.67 + 0.05 * straw - 0.28 * heat_band, 0.0, 1.0),
+        np.clip(0.54 - 0.06 * straw + 0.26 * heat_band, 0.0, 1.0),
     ], axis=-1)
     emit(_to_rgb_u8(ti_wear_rgb), "stratos_exhaust_ti_wear_b", "color", (512, 512))
 
@@ -278,12 +280,12 @@ def generate_all_textures() -> list[str]:
     emit(_to_rgb_u8(0.84 + 0.14 * rub_h), "stratos_rubber_d", "color", (512, 512))
     emit(_height_to_normal(rub_h, strength=4.2), "stratos_rubber_n", "normal", (512, 512))
     emit(_to_rgb_u8(0.78 + 0.14 * rub_h), "stratos_rubber_r", "data", (512, 512))
-    # Dusty desert tire albedo & ultra-matte roughness
-    rub_dust_f = np.clip(0.30 + 0.55 * wear_macro + 0.15 * rub_h, 0.0, 1.0)
+    # Dusty desert tire albedo & ultra-matte roughness (dark vulcanized rubber with Mojave sand dust)
+    rub_dust_f = np.clip(0.24 + 0.52 * wear_macro + 0.14 * rub_h, 0.0, 1.0)
     rub_wear_rgb = np.stack([
-        0.18 + 0.26 * rub_dust_f,
-        0.17 + 0.22 * rub_dust_f,
-        0.16 + 0.15 * rub_dust_f,
+        0.12 + 0.21 * rub_dust_f,
+        0.115 + 0.18 * rub_dust_f,
+        0.11 + 0.13 * rub_dust_f,
     ], axis=-1)
     emit(_to_rgb_u8(rub_wear_rgb), "stratos_rubber_wear_b", "color", (512, 512))
     emit(_to_rgb_u8(0.86 + 0.10 * rub_dust_f), "stratos_rubber_wear_r", "data", (512, 512))
@@ -443,7 +445,6 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
                 "baseColorFactor": [0.14, 0.14, 0.16, 1.0],
                 "metallicFactor": 0.25,
                 "roughnessFactor": 0.48,
-                "normalMap": TEX + "stratos_orange_peel_n.normal.png",
             },
             {
                 "colorPaletteMap": TEX + "stratos_palette_r.color.png",
@@ -550,7 +551,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
             "detailNormalMap": TEX + "stratos_carbon_n.normal.png",
             "detailNormalMapStrength": 0.65,
             "roughnessDetailMap": TEX + "stratos_carbon_r.data.png",
-            "ambientOcclusionMap": TEX + "stratos_carbon_ao.data.png",
+            "ambientOcclusionDetailMap": TEX + "stratos_carbon_ao.data.png",
             "detailScale": [32, 32],
         },
     )
@@ -807,7 +808,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
             "detailNormalMap": TEX + "stratos_cast_n.normal.png",
             "detailNormalMapStrength": 0.55,
             "roughnessDetailMap": TEX + "stratos_cast_r.data.png",
-            "ambientOcclusionMap": TEX + "stratos_cast_ao.data.png",
+            "ambientOcclusionDetailMap": TEX + "stratos_cast_ao.data.png",
             "detailScale": [24, 24],
         },
     )
@@ -1009,7 +1010,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
             "detailNormalMap": TEX + "stratos_radiator_n.normal.png",
             "detailNormalMapStrength": 0.75,
             "roughnessDetailMap": TEX + "stratos_radiator_r.data.png",
-            "ambientOcclusionMap": TEX + "stratos_radiator_ao.data.png",
+            "ambientOcclusionDetailMap": TEX + "stratos_radiator_ao.data.png",
             "detailScale": [22, 22],
         },
     )
@@ -1037,7 +1038,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
             "detailMap": TEX + "stratos_alcantara_perf_d.color.png",
             "detailNormalMap": TEX + "stratos_alcantara_perf_n.normal.png",
             "detailNormalMapStrength": 0.60,
-            "ambientOcclusionMap": TEX + "stratos_alcantara_perf_ao.data.png",
+            "ambientOcclusionDetailMap": TEX + "stratos_alcantara_perf_ao.data.png",
             "detailScale": [24, 24],
         },
     )
@@ -1137,7 +1138,7 @@ def _build_skin_materials(skin: str) -> dict[str, dict]:
             "detailNormalMap": TEX + "stratos_diamond_n.normal.png",
             "detailNormalMapStrength": 0.75,
             "roughnessDetailMap": TEX + "stratos_diamond_r.data.png",
-            "ambientOcclusionMap": TEX + "stratos_diamond_ao.data.png",
+            "ambientOcclusionDetailMap": TEX + "stratos_diamond_ao.data.png",
             "detailScale": [18, 18],
         },
     )

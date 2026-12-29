@@ -16,8 +16,7 @@
           1.0
         ],
         "metallicFactor": 0.25,
-        "roughnessFactor": 0.48,
-        "normalMap": "/vehicles/stratos/textures/stratos_orange_peel_n.normal.png"
+        "roughnessFactor": 0.48
       },
       {
         "colorPaletteMap": "/vehicles/stratos/textures/stratos_palette_r.color.png",
@@ -137,7 +136,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
         "detailNormalMapStrength": 0.65,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_carbon_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_carbon_ao.data.png",
         "detailScale": [
           32,
           32
@@ -679,7 +678,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_cast_n.normal.png",
         "detailNormalMapStrength": 0.55,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_cast_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_cast_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_cast_ao.data.png",
         "detailScale": [
           24,
           24
@@ -1163,7 +1162,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_radiator_n.normal.png",
         "detailNormalMapStrength": 0.75,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_radiator_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_radiator_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_radiator_ao.data.png",
         "detailScale": [
           22,
           22
@@ -1229,7 +1228,7 @@
         "detailMap": "/vehicles/stratos/textures/stratos_alcantara_perf_d.color.png",
         "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_perf_n.normal.png",
         "detailNormalMapStrength": 0.6,
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_alcantara_perf_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_alcantara_perf_ao.data.png",
         "detailScale": [
           24,
           24
@@ -1488,7 +1487,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_diamond_n.normal.png",
         "detailNormalMapStrength": 0.75,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_diamond_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_diamond_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_diamond_ao.data.png",
         "detailScale": [
           18,
           18
@@ -1789,7 +1788,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_carbon_n.normal.png",
         "detailNormalMapStrength": 0.65,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_carbon_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_carbon_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_carbon_ao.data.png",
         "detailScale": [
           32,
           32
@@ -2323,7 +2322,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_cast_n.normal.png",
         "detailNormalMapStrength": 0.55,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_cast_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_cast_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_cast_ao.data.png",
         "detailScale": [
           24,
           24
@@ -2800,7 +2799,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_radiator_n.normal.png",
         "detailNormalMapStrength": 0.75,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_radiator_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_radiator_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_radiator_ao.data.png",
         "detailScale": [
           22,
           22
@@ -2866,7 +2865,7 @@
         "detailMap": "/vehicles/stratos/textures/stratos_alcantara_perf_d.color.png",
         "detailNormalMap": "/vehicles/stratos/textures/stratos_alcantara_perf_n.normal.png",
         "detailNormalMapStrength": 0.6,
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_alcantara_perf_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_alcantara_perf_ao.data.png",
         "detailScale": [
           24,
           24
@@ -3125,7 +3124,7 @@
         "detailNormalMap": "/vehicles/stratos/textures/stratos_diamond_n.normal.png",
         "detailNormalMapStrength": 0.75,
         "roughnessDetailMap": "/vehicles/stratos/textures/stratos_diamond_r.data.png",
-        "ambientOcclusionMap": "/vehicles/stratos/textures/stratos_diamond_ao.data.png",
+        "ambientOcclusionDetailMap": "/vehicles/stratos/textures/stratos_diamond_ao.data.png",
         "detailScale": [
           18,
           18

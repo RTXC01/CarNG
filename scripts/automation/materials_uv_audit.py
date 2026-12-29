@@ -7,6 +7,8 @@ import statistics
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[2]
 MOD_DIR = ROOT / "mod" / "vehicles" / "stratos"
 SPEC_PATH = ROOT / "engineering" / "materials" / "materials_spec.json"
@@ -26,11 +28,25 @@ def _normalize_mat_name(raw: str) -> str:
 
 
 def _detail_scale_lookup() -> dict[str, tuple[float, int]]:
-    """Return {base_material_name: (detail_scale_geom_mean, detail_tex_px)} from pbr.materials.json if present."""
+    """Return {base_material_name: (detail_scale_geom_mean, actual_detail_tex_px)} from pbr.materials.json."""
     pbr_path = MOD_DIR / "pbr.materials.json"
     if not pbr_path.exists():
         return {}
     pbr = json.loads(pbr_path.read_text(encoding="utf-8"))
+    tex_px_cache: dict[str, int] = {}
+
+    def tex_width(rel_path: str | None, default_px: int) -> int:
+        if not rel_path or not rel_path.startswith("/vehicles/stratos/"):
+            return default_px
+        if rel_path not in tex_px_cache:
+            fp = MOD_DIR / rel_path[len("/vehicles/stratos/") :]
+            if fp.exists():
+                with Image.open(fp) as im:
+                    tex_px_cache[rel_path] = int(im.width)
+            else:
+                tex_px_cache[rel_path] = default_px
+        return tex_px_cache[rel_path]
+
     out: dict[str, tuple[float, int]] = {}
     for key, mat in pbr.items():
         if not key.endswith(".skin.factory"):
@@ -41,9 +57,16 @@ def _detail_scale_lookup() -> dict[str, tuple[float, int]]:
         scale = st0.get("detailScale") or st1.get("detailScale")
         if isinstance(scale, list) and len(scale) == 2:
             s_val = math.sqrt(float(scale[0]) * float(scale[1]))
-            out[base] = (s_val, 512)
+            d_ref = (
+                st0.get("detailMap")
+                or st0.get("detailNormalMap")
+                or st1.get("detailNormalMap")
+                or st0.get("roughnessDetailMap")
+            )
+            out[base] = (s_val, tex_width(d_ref, 512))
         else:
-            out[base] = (1.0, 1024)
+            b_ref = st0.get("baseColorMap") or st0.get("normalMap")
+            out[base] = (1.0, tex_width(b_ref, 1024))
     return out
 
 
@@ -76,6 +99,7 @@ def compute_uv_report() -> dict:
             mesh_3d = 0.0
             mesh_uv = 0.0
             mesh_tris = 0
+            mesh_collapsed = 0
             mesh_mats: dict[str, list[float]] = {}
             for tri in geom.findall("c:mesh/c:triangles", NS):
                 mat = _normalize_mat_name(tri.attrib.get("material", "NONE"))
@@ -97,6 +121,7 @@ def compute_uv_report() -> dict:
                     area2 = (uv[tb] - uv[ta]) * (uv[tc + 1] - uv[ta + 1]) - (uv[tc] - uv[ta]) * (uv[tb + 1] - uv[ta + 1])
                     if abs(area2) < 1e-14:
                         collapsed_tris += 1
+                        mesh_collapsed += 1
                     auv = 0.5 * abs(area2)
                     m_3d += a3
                     m_uv += auv
@@ -127,6 +152,7 @@ def compute_uv_report() -> dict:
                 "dae": df,
                 "mesh": name,
                 "triangles": mesh_tris,
+                "collapsed_uv_triangles": mesh_collapsed,
                 "surface_area_m2": round(mesh_3d, 4),
                 "uv_area": round(mesh_uv, 4),
                 "base_td_1024_px_per_m": round(base_td_1024, 2),
@@ -141,6 +167,7 @@ def compute_uv_report() -> dict:
         dae_reports[df] = {
             "mesh_count": len(meshes),
             "triangles": sum(m["triangles"] for m in meshes),
+            "collapsed_uv_triangles": sum(m["collapsed_uv_triangles"] for m in meshes),
             "base_td_1024_min_px_per_m": round(tds[0], 2),
             "base_td_1024_median_px_per_m": round(statistics.median(tds), 2),
             "base_td_1024_max_px_per_m": round(tds[-1], 2),
@@ -149,10 +176,11 @@ def compute_uv_report() -> dict:
             "lowest_base_meshes": sorted(meshes, key=lambda x: x["base_td_1024_px_per_m"])[:5],
         }
 
-    # Check bilateral L/R UV density symmetry across all _L/_R paired meshes
+    # Check bilateral L/R UV density symmetry: separate Phase 07-09 primary pairs vs Phase 10 split trim strips
     by_name = {m["mesh"]: m for m in all_meshes}
-    lr_asym_max_pct = 0.0
-    lr_pairs_checked = 0
+    primary_lr_max_pct = 0.0
+    primary_lr_pairs = 0
+    body_split_lr_details: dict[str, float] = {}
     for name, rec in sorted(by_name.items()):
         for suf_l, suf_r in (("_L", "_R"), ("_FL", "_FR"), ("_RL", "_RR")):
             if name.endswith(suf_l):
@@ -160,12 +188,12 @@ def compute_uv_report() -> dict:
                 if partner in by_name:
                     a = rec["base_td_1024_px_per_m"]
                     b = by_name[partner]["base_td_1024_px_per_m"]
-                    # Skip known intentional single-centered-backlight-seal exception from Phase 10
-                    if name == "stratos_bp_fixed_seal_L":
-                        continue
                     asym = 100.0 * abs(a - b) / max(0.5 * (a + b), 1e-6)
-                    lr_asym_max_pct = max(lr_asym_max_pct, asym)
-                    lr_pairs_checked += 1
+                    if rec["dae"] == "stratos_body.dae" and ("seal" in name or "belt" in name):
+                        body_split_lr_details[f"{name}/{partner}"] = round(asym, 3)
+                    else:
+                        primary_lr_max_pct = max(primary_lr_max_pct, asym)
+                        primary_lr_pairs += 1
 
     per_material = {}
     for mat, (a3, auv, tcnt) in sorted(mat_totals.items()):
@@ -187,8 +215,9 @@ def compute_uv_report() -> dict:
         "missing_uv_meshes": missing_uv,
         "oob_uv_meshes": oob_uv_meshes,
         "collapsed_uv_triangles": collapsed_tris,
-        "bilateral_lr_pairs_checked": lr_pairs_checked,
-        "bilateral_lr_max_asymmetry_pct": round(lr_asym_max_pct, 3),
+        "primary_bilateral_lr_pairs_checked": primary_lr_pairs,
+        "primary_bilateral_lr_max_asymmetry_pct": round(primary_lr_max_pct, 3),
+        "body_split_trim_lr_asymmetry_pct": body_split_lr_details,
         "overall_effective_detail_min_px_per_m": round(min(m["effective_detail_px_per_m"] for m in all_meshes), 2),
         "overall_effective_detail_median_px_per_m": round(
             statistics.median(m["effective_detail_px_per_m"] for m in all_meshes), 2
@@ -205,7 +234,7 @@ def main() -> None:
     print(
         f"Wrote {OUT_PATH.relative_to(ROOT)} | {rep['total_meshes']} meshes / {rep['total_triangles']} tris | "
         f"missing_uv={rep['missing_uv_meshes']} oob={rep['oob_uv_meshes']} collapsed={rep['collapsed_uv_triangles']} | "
-        f"LR asym={rep['bilateral_lr_max_asymmetry_pct']}% ({rep['bilateral_lr_pairs_checked']} pairs) | "
+        f"primary LR asym={rep['primary_bilateral_lr_max_asymmetry_pct']}% ({rep['primary_bilateral_lr_pairs_checked']} pairs) | "
         f"min eff detail={rep['overall_effective_detail_min_px_per_m']} px/m"
     )
 

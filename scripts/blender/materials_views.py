@@ -159,7 +159,7 @@ def apply_pbr_skin(pbr_lib: dict, skin: str, paints: list[dict]) -> None:
             mix_b.inputs["Factor"].default_value = 1.0
             mix_b.inputs["B"].default_value = lin_bcf
             nt.links.new(btex.outputs["Color"], mix_b.inputs["A"])
-            nt.links.new(mix_b.outputs["Result"], bsdf.inputs["Base Color"])
+            base_out = mix_b.outputs["Result"]
         elif st0.get("detailMap"):
             dtex = make_tex(st0["detailMap"], "sRGB", dscale or [24, 24])
             mix_b = nt.nodes.new("ShaderNodeMix")
@@ -168,7 +168,26 @@ def apply_pbr_skin(pbr_lib: dict, skin: str, paints: list[dict]) -> None:
             mix_b.inputs["Factor"].default_value = 1.0
             mix_b.inputs["B"].default_value = lin_bcf
             nt.links.new(dtex.outputs["Color"], mix_b.inputs["A"])
-            nt.links.new(mix_b.outputs["Result"], bsdf.inputs["Base Color"])
+            base_out = mix_b.outputs["Result"]
+        else:
+            base_out = None
+
+        ao_path = st0.get("ambientOcclusionDetailMap") or st0.get("ambientOcclusionMap")
+        if ao_path:
+            ao_scale = (dscale or [24, 24]) if st0.get("ambientOcclusionDetailMap") else None
+            aotex = make_tex(ao_path, "Non-Color", ao_scale)
+            mix_ao = nt.nodes.new("ShaderNodeMix")
+            mix_ao.data_type = "RGBA"
+            mix_ao.blend_type = "MULTIPLY"
+            mix_ao.inputs["Factor"].default_value = 0.85
+            if base_out is not None:
+                nt.links.new(base_out, mix_ao.inputs["A"])
+            else:
+                mix_ao.inputs["A"].default_value = lin_bcf
+            nt.links.new(aotex.outputs["Color"], mix_ao.inputs["B"])
+            nt.links.new(mix_ao.outputs["Result"], bsdf.inputs["Base Color"])
+        elif base_out is not None:
+            nt.links.new(base_out, bsdf.inputs["Base Color"])
         else:
             bsdf.inputs["Base Color"].default_value = lin_bcf
 
@@ -356,6 +375,7 @@ def render_cam(name: str, loc: tuple[float, float, float], target: tuple[float, 
 
 def main() -> None:
     only_cockpit = "--only-cockpit" in sys.argv
+    only_refresh = "--only-refresh" in sys.argv
     spec = json.loads((ROOT / "engineering/materials/materials_spec.json").read_text(encoding="utf-8"))
     pbr_lib = json.loads((MOD_DIR / "pbr.materials.json").read_text(encoding="utf-8"))
     paints = [
@@ -379,6 +399,13 @@ def main() -> None:
     if only_cockpit:
         render_cam("Cam_Cockpit", (0.455, 1.555, 1.636), (0.46, 0.85, 1.28), 24.0, RENDER_DIR / "studio_cockpit_antiglare.png")
         print("Phase 11 Blender cockpit anti-glare render complete.")
+        return
+
+    if only_refresh:
+        render_cam("Cam_Day_F3Q", (-3.8, -2.9, 1.95), (0.0, 1.6, 1.02), 38.0, RENDER_DIR / "studio_day_front3q.png")
+        apply_pbr_skin(pbr_lib, "baja_wear", paints)
+        render_cam("Cam_Wear_F3Q", (-3.8, -2.9, 1.95), (0.0, 1.6, 1.02), 38.0, RENDER_DIR / "studio_baja_wear.png")
+        print("Phase 11 Blender refreshed factory + Baja wear renders complete.")
         return
 
     # Vehicle sits around Y in [-0.7, 4.3] m (wheelbase 0.0 -> 3.2 m), Z in [0.0, 2.05] m
