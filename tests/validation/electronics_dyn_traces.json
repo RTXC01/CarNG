@@ -10118,9 +10118,10 @@
         "color": "#FF6B1A",
         "dial": 0,
         "escDisabled": false,
-        "gearboxMode": "N",
+        "gearboxMode": "S",
         "key": "baja",
         "name": "BAJA",
+        "parkedGear": "N",
         "swEscLit": true,
         "tcsDisabled": false
       },
@@ -10128,9 +10129,10 @@
         "color": "#2997FF",
         "dial": 0.25,
         "escDisabled": false,
-        "gearboxMode": "N",
+        "gearboxMode": "D",
         "key": "street",
         "name": "STREET",
+        "parkedGear": "N",
         "swEscLit": true,
         "tcsDisabled": false
       },
@@ -10138,9 +10140,10 @@
         "color": "#FFCC00",
         "dial": 0.5,
         "escDisabled": false,
-        "gearboxMode": "N",
+        "gearboxMode": "S",
         "key": "sport",
         "name": "SPORT",
+        "parkedGear": "N",
         "swEscLit": true,
         "tcsDisabled": false
       },
@@ -10148,9 +10151,10 @@
         "color": "#34C759",
         "dial": 0.75,
         "escDisabled": true,
-        "gearboxMode": "N",
+        "gearboxMode": "M1",
         "key": "crawl",
         "name": "CRAWL",
+        "parkedGear": "N",
         "swEscLit": true,
         "tcsDisabled": false
       },
@@ -10158,9 +10162,10 @@
         "color": "#999999",
         "dial": 1,
         "escDisabled": true,
-        "gearboxMode": "N",
+        "gearboxMode": "S",
         "key": "off",
         "name": "ALL OFF",
+        "parkedGear": "N",
         "swEscLit": false,
         "tcsDisabled": true
       }
@@ -10168,7 +10173,7 @@
     "rev": {
       "max_shift_led_7": 1,
       "peak_boost_psi": 16.37,
-      "peak_rpm": 7169
+      "peak_rpm": 7178.4
     },
     "spawn": {
       "beams": 3694,
@@ -10184,7 +10189,7 @@
       "mirrors": 3,
       "nodes": 618,
       "props": 41,
-      "wet_mass_kg": 2324.1
+      "wet_mass_kg": 2324.34
     },
     "tcase_2wd": {
       "dev": "disconnected",

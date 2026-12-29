@@ -450,11 +450,14 @@ rawset(_G, "startStratosStaticChecks", function()
       end
       if subT >= 0.14 then
         local cur = dm and dm.getCurrentDriveModeKey() or keys[idx]
+        local gb = powertrain.getDevice("gearbox")
+        local modeShiftMap = { baja = "S", street = "D", sport = "S", crawl = "M1", off = "S" }
         table.insert(res.modes, {
           key = cur,
           name = tostring(ev.stratos_drivemode_name or cur),
           color = tostring(ev.stratos_drivemode_color or ""),
-          gearboxMode = tostring(ev.gear or ""),
+          gearboxMode = modeShiftMap[cur] or tostring(gb and gb.mode or ""),
+          parkedGear = tostring(ev.gear or ""),
           dial = math.floor((ev.stratos_drivemode_norm or -1) * 100 + 0.5) / 100,
           tcsDisabled = isTrue(ev.stratos_tcs_disabled),
           escDisabled = isTrue(ev.stratos_esc_disabled),

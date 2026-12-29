@@ -480,13 +480,21 @@
       1.555,
       1.636
     ],
+    "seated_eye_eng_m": [
+      0.455,
+      1.555,
+      1.54
+    ],
     "header_bar": 100.0,
     "rpm_bar": 100.0,
     "digital_speed": 100.0,
-    "vitals_bars": 91.1,
-    "gear_card": 97.8,
+    "vitals_bars": 97.8,
+    "gear_card": 100.0,
     "telltales_grid": 100.0,
-    "ignition_off_banner": 100.0
+    "ignition_off_banner": 100.0,
+    "seated_vitals_bars": 64.4,
+    "seated_gear_card": 84.4,
+    "seated_ignition_off_banner": 91.1
   },
   "blender_renders": [
     "studio_night_lights_front3q.png",

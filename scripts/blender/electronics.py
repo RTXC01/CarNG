@@ -867,7 +867,7 @@ def audit_clearances_and_prior_names(objs: list[bpy.types.Object]) -> dict:
     dc_rot = Euler((math.radians(dc["pitch_deg"]), 0.0, math.radians(dc["yaw_deg"])), "XYZ").to_matrix().to_4x4()
     dc_xf = Matrix.Translation(dc_center) @ dc_rot
 
-    def _zone_visibility_pct(x0_px: float, x1_px: float, y0_px: float, y1_px: float, nx: int = 9, ny: int = 5) -> float:
+    def _zone_visibility_pct(eye: Vector, x0_px: float, x1_px: float, y0_px: float, y1_px: float, nx: int = 9, ny: int = 5) -> float:
         clear = 0
         total = nx * ny
         for ix in range(nx):
@@ -878,24 +878,29 @@ def audit_clearances_and_prior_names(objs: list[bpy.types.Object]) -> dict:
                 lx = dc_hw * (1.0 - 2.0 * u)
                 lz = dc_hh * (1.0 - 2.0 * v_top)
                 target = dc_xf @ Vector((lx, 0.0008, lz))
-                ray = target - eye_eng
+                ray = target - eye
                 dist = ray.length
                 rdir = ray.normalized()
-                hit_sw = bvh_sw.ray_cast(eye_eng, rdir, dist - 0.002)
-                hit_col = bvh_col.ray_cast(eye_eng, rdir, dist - 0.002)
+                hit_sw = bvh_sw.ray_cast(eye, rdir, dist - 0.002)
+                hit_col = bvh_col.ray_cast(eye, rdir, dist - 0.002)
                 if hit_sw[0] is None and hit_col[0] is None:
                     clear += 1
         return round(100.0 * clear / total, 1)
 
+    seated_eye_eng = Vector((0.455, 1.555, 1.540))
     cluster_sightline_pct = {
         "driver_eye_eng_m": [round(c, 4) for c in eye_eng],
-        "header_bar": _zone_visibility_pct(154, 864, 4, 40),
-        "rpm_bar": _zone_visibility_pct(166, 850, 48, 84),
-        "digital_speed": _zone_visibility_pct(166, 278, 94, 206),
-        "vitals_bars": _zone_visibility_pct(284, 390, 94, 206),
-        "gear_card": _zone_visibility_pct(622, 694, 94, 206),
-        "telltales_grid": _zone_visibility_pct(700, 850, 94, 208),
-        "ignition_off_banner": _zone_visibility_pct(200, 824, 72, 130),
+        "seated_eye_eng_m": [round(c, 4) for c in seated_eye_eng],
+        "header_bar": _zone_visibility_pct(eye_eng, 154, 864, 4, 40),
+        "rpm_bar": _zone_visibility_pct(eye_eng, 166, 850, 48, 84),
+        "digital_speed": _zone_visibility_pct(eye_eng, 166, 268, 94, 206),
+        "vitals_bars": _zone_visibility_pct(eye_eng, 274, 372, 94, 206),
+        "gear_card": _zone_visibility_pct(eye_eng, 648, 710, 94, 206),
+        "telltales_grid": _zone_visibility_pct(eye_eng, 716, 852, 94, 208),
+        "ignition_off_banner": _zone_visibility_pct(eye_eng, 200, 824, 52, 102),
+        "seated_vitals_bars": _zone_visibility_pct(seated_eye_eng, 274, 372, 94, 206),
+        "seated_gear_card": _zone_visibility_pct(seated_eye_eng, 648, 710, 94, 206),
+        "seated_ignition_off_banner": _zone_visibility_pct(seated_eye_eng, 200, 824, 52, 102),
     }
 
     # Remove appended ref objects before saving production blend

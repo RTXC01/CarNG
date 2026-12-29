@@ -90,20 +90,20 @@
     ctx.fillStyle = "#06080b";
     ctx.fillRect(0, 0, W, H);
 
-    // Ignition-off dark standby screen: placed cleanly in unobstructed upper window between paddles (y=86..126)!
+    // Ignition-off dark standby screen: placed cleanly in upper window well above steering hub at all seated eye heights!
     if ((state.ignitionLevel || 0) < 1) {
       ctx.fillStyle = "#0c1118";
-      ctx.fillRect(0, 0, W, 42);
+      ctx.fillRect(0, 0, W, 38);
       ctx.fillStyle = "#263344";
-      ctx.fillRect(0, 40, W, 2);
-      ctx.fillStyle = "#7a90a8";
-      ctx.font = "800 24px 'Segoe UI', Arial, sans-serif";
+      ctx.fillRect(0, 36, W, 2);
+      ctx.fillStyle = "#8ca4be";
+      ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("STRATOS PRERUNNER  //  IGNITION OFF", W / 2, 88);
-      ctx.fillStyle = "#485b70";
-      ctx.font = "600 14px 'Segoe UI', Arial, sans-serif";
-      ctx.fillText("TURN IGNITION ON TO INITIALIZE TELEMETRY", W / 2, 120);
+      ctx.fillText("STRATOS PRERUNNER  //  IGNITION OFF", W / 2, 64);
+      ctx.fillStyle = "#566c84";
+      ctx.font = "600 13px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("TURN IGNITION ON TO INITIALIZE TELEMETRY", W / 2, 90);
       return;
     }
 
@@ -196,11 +196,11 @@
       ctx.fillText(String(r), barX + (r / 7) * barW, barY + barH + 10);
     }
 
-    // 3. UNOBSTRUCTED INNER-RIM GOLDEN WINDOW (x=166..850, y=94..208):
-    //    Framed cleanly between billet shift paddles (x<162, x>854) and outside circular steering hub dome (x=396..616)!
-    // 3A. Left Bay: Primary Digital Speed + Unit (x=166..278, y=94..206) — 100% clear
+    // 3. UNOBSTRUCTED INNER-RIM GOLDEN WINDOW (x=166..852, y=94..206):
+    //    Framed cleanly between billet shift paddles (x<162, x>856) and well outside circular steering hub dome (x=378..642) even at low seated eye heights!
+    // 3A. Left Bay: Primary Digital Speed + Unit (x=166..268, y=94..206) — 100% clear
     const spd = Math.round(Math.abs(state.wheelspeed) * speedMul);
-    rr(166, 94, 112, 112, 9);
+    rr(166, 94, 102, 112, 9);
     ctx.fillStyle = "#0d131c";
     ctx.fill();
     ctx.strokeStyle = "#24344a";
@@ -208,14 +208,14 @@
     ctx.stroke();
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 58px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(String(spd), 222, 146);
+    ctx.font = "900 54px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(String(spd), 217, 146);
     ctx.fillStyle = "#92a6bc";
     ctx.font = "800 13px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(unitSpeed.toUpperCase(), 222, 190);
+    ctx.fillText(unitSpeed.toUpperCase(), 217, 190);
 
-    // 3B. Left-Mid Bay: Boost, Coolant & Fuel Compact Bars (x=284..390, y=94..206) — 100% clear left of hub
-    const bx = 284, bw = 106;
+    // 3B. Left-Mid Bay: Boost, Coolant & Fuel Compact Bars (x=274..372, y=94..206) — 100% clear left of hub at all seated heights
+    const bx = 274, bw = 98;
     // Boost
     ctx.textAlign = "left";
     ctx.fillStyle = "#8ea0b5";
@@ -223,7 +223,7 @@
     ctx.fillText("BOOST", bx, 104);
     ctx.textAlign = "right";
     ctx.fillStyle = "#f2f6fa";
-    ctx.font = "800 12px 'Segoe UI', Arial, sans-serif";
+    ctx.font = "800 11px 'Segoe UI', Arial, sans-serif";
     ctx.fillText(state.boost.toFixed(1) + " PSI", bx + bw, 104);
     ctx.fillStyle = "#141b24";
     ctx.fillRect(bx, 113, bw, 11);
@@ -239,7 +239,7 @@
     ctx.textAlign = "right";
     const hot = state.watertemp >= 112;
     ctx.fillStyle = hot ? "#ff3838" : "#f2f6fa";
-    ctx.font = "800 12px 'Segoe UI', Arial, sans-serif";
+    ctx.font = "800 11px 'Segoe UI', Arial, sans-serif";
     ctx.fillText(Math.round(state.watertemp) + " °C", bx + bw, 141);
     ctx.fillStyle = "#141b24";
     ctx.fillRect(bx, 150, bw, 11);
@@ -254,41 +254,41 @@
     ctx.textAlign = "right";
     const lowF = state.fuel < 0.15;
     ctx.fillStyle = lowF ? "#ff8800" : "#f2f6fa";
-    ctx.font = "800 12px 'Segoe UI', Arial, sans-serif";
+    ctx.font = "800 11px 'Segoe UI', Arial, sans-serif";
     ctx.fillText(Math.round(clamp(state.fuel, 0, 1) * 100) + " %", bx + bw, 178);
     ctx.fillStyle = "#141b24";
     ctx.fillRect(bx, 187, bw, 11);
     ctx.fillStyle = lowF ? "#ff8800" : "#22d66b";
     ctx.fillRect(bx, 187, bw * clamp(state.fuel, 0, 1), 11);
 
-    // 3C. Right-Center: Prominent Gear Card (x=622..694, y=94..206) — 100% clear right of hub dome
-    rr(622, 94, 72, 112, 9);
+    // 3C. Right-Center: Prominent Gear Card (x=648..710, y=94..206) — 100% clear right of hub dome at all seated heights
+    rr(648, 94, 62, 112, 9);
     ctx.fillStyle = "#10161e";
     ctx.fill();
     ctx.strokeStyle = modeColor;
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.fillStyle = "#8ea0b5";
-    ctx.font = "700 11px 'Segoe UI', Arial, sans-serif";
+    ctx.font = "700 10px 'Segoe UI', Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("GEAR", 658, 110);
+    ctx.fillText("GEAR", 679, 110);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 58px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(String(state.gear), 658, 166);
+    ctx.font = "900 52px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(String(state.gear), 679, 166);
 
-    // 3D. Right Unobstructed Telltale Grid (x=700..850, y=94..208) — 8 primary safety & lamp pills 100% clear
-    const rx = 700;
-    drawTelltale(rx, 94, 73, 24, "ABS", state.absActive > 0.5, "#ffcc00", state.hasABS ? "#16202b" : "#2a1214");
-    drawTelltale(rx + 77, 94, 73, 24, state.tcsOff ? "TCS OFF" : "TCS", state.tcsActive > 0.5 || state.tcsOff, state.tcsOff ? "#ff5a1f" : "#ffcc00");
+    // 3D. Right Unobstructed Telltale Grid (x=716..852, y=94..208) — 8 primary safety & lamp pills 100% clear
+    const rx = 716;
+    drawTelltale(rx, 94, 66, 24, "ABS", state.absActive > 0.5, "#ffcc00", state.hasABS ? "#16202b" : "#2a1214");
+    drawTelltale(rx + 70, 94, 66, 24, state.tcsOff ? "TCS OFF" : "TCS", state.tcsActive > 0.5 || state.tcsOff, state.tcsOff ? "#ff5a1f" : "#ffcc00");
 
-    drawTelltale(rx, 124, 73, 24, state.escOff ? "ESC OFF" : "ESC", state.escActive > 0.5 || state.escOff, state.escOff ? "#ff5a1f" : "#ffcc00");
-    drawTelltale(rx + 77, 124, 73, 24, "PARK", state.parkingbrake > 0.5, "#ff2e2e");
+    drawTelltale(rx, 124, 66, 24, state.escOff ? "ESC OFF" : "ESC", state.escActive > 0.5 || state.escOff, state.escOff ? "#ff5a1f" : "#ffcc00");
+    drawTelltale(rx + 70, 124, 66, 24, "PARK", state.parkingbrake > 0.5, "#ff2e2e");
 
-    drawTelltale(rx, 154, 73, 24, "LOW", state.lowbeam > 0.5, "#1ee858");
-    drawTelltale(rx + 77, 154, 73, 24, "HIGH", state.highbeam > 0.5, "#2b90ff");
+    drawTelltale(rx, 154, 66, 24, "LOW", state.lowbeam > 0.5, "#1ee858");
+    drawTelltale(rx + 70, 154, 66, 24, "HIGH", state.highbeam > 0.5, "#2b90ff");
 
-    drawTelltale(rx, 184, 73, 24, "L-BAR", state.lightbar > 0.5, "#ff8811");
-    drawTelltale(rx + 77, 184, 73, 24, "HAZARD", state.hazard > 0.5, "#ff2e2e");
+    drawTelltale(rx, 184, 66, 24, "L-BAR", state.lightbar > 0.5, "#ff8811");
+    drawTelltale(rx + 70, 184, 66, 24, "HAZARD", state.hazard > 0.5, "#ff2e2e");
 
     // 4. Lower Accent Band (y=222..352): dark structural backing behind steering-wheel spoke
     ctx.fillStyle = "#0a0f16";

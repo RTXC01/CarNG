@@ -3,14 +3,14 @@
   "status": "PHASE_12_ELECTRONICS_COMPLETE_READY_FOR_PHASE_13_POWERTRAIN_AUDIO",
   "inputs": {
     "engineering/electronics/electronics_spec.json": "c26a36083f5eebf8d37358928750ba3fbb1e804f2379d08ec2b3a2e108176c02",
-    "scripts/blender/electronics.py": "ceffa6687c566f7cb7fe97cde2e73c377a28b65da29ad348c0edd6e1d6688e9b",
+    "scripts/blender/electronics.py": "be1dd5714e7489c8b4c507badc6dde10c25a1fb0937da7217cc649831cb33643",
     "scripts/automation/generate_electronics.py": "cc251a86ddca05927aee9468f0cd34351595afc71381c38fcfc081b5fdb5cb21",
-    "scripts/automation/electronics_plots.py": "cc9e516d19c7f5e3d35d355c37c2d4d16249e11d867088c872b305eaa78d0bf9",
+    "scripts/automation/electronics_plots.py": "f26ac048f8b4bcf1934c7b7824fb706852a0ebef26ad5120ac4ddf37312a8e06",
     "scripts/automation/electronics_audit.py": "61325fcbe18c87078f45933b9221502e188d548ba9e915aec5356face01ee463",
-    "scripts/beamng/phase12_dyn_runner.lua": "f0282e872d2ae6645676ee0c2aa83d31123718c10f59644fd3c3767e2e654534",
-    "tests/validation/electronics_mesh.json": "83dde00fffc2025ec9ce1da42a2d58e082ed97a9d94fb6c1c40be9014cfa2a03",
-    "tests/validation/electronics_live.json": "6a9b3a88fb9af372972211ab060318d255059d141377f984f1b2d7b15951fbde",
-    "tests/validation/electronics_dyn_traces.json": "e4ff2f27afb12e7c9a47e075e8a1b9c94abf29e3fec19e6a8632da914018ef12"
+    "scripts/beamng/phase12_dyn_runner.lua": "ede995ce9bde8ce165f60e09018346ed689285d854ed4565de7d17c62137c785",
+    "tests/validation/electronics_mesh.json": "667c258820d9bcea8da597d6ac0e47ebd67c7b32ee3993109133d91990ff3c0f",
+    "tests/validation/electronics_live.json": "8815315e9d7097c527c9a7d93a088a55e5ef5e2e2214d9f5233238c671e9017b",
+    "tests/validation/electronics_dyn_traces.json": "bb597de15668df61e40d32284781a089432a2c2f09ef7eb2b05ff97d46585e32"
   },
   "frozen_parents": {
     "vehicle_spec": {
@@ -53,11 +53,11 @@
   "blender_assets": {
     "source_blend": {
       "path": "blender/master/STRATOS_ELECTRONICS_SOURCE.blend",
-      "sha256": "cbcb0479f0038844c0cc53bc378029795541c7ba44ef08dbd4104a1d06e1cc43"
+      "sha256": "0f1df07a39ebd02dfaca47a8a0960d30b004c5c95264ee6f9e681feef7595cb2"
     },
     "production_blend": {
       "path": "blender/production/STRATOS_ELECTRONICS.blend",
-      "sha256": "00fa4aaf4b89c00a0ef5a2768b51dcca5d7fa35bb6d1ce19e4120e57952d53d5"
+      "sha256": "768e58f222d1f63491da7447dc87ece897b7ea6828a1bcce98d4fbf5abab6537"
     }
   },
   "mod_files_sha256": {
@@ -69,7 +69,7 @@
     "mod/vehicles/stratos/stratos_electronics.jbeam": "b0dcdacf6bff5f9cf2364ce6e022cfc45663e6c8be4e52944be6755669995282",
     "mod/vehicles/stratos/stratos_electronics.dae": "06d719e5a4e0a8cd32dc8a7bb32b4482a8bdf4fcbd41cd6b8e407554445c7a2b",
     "mod/vehicles/stratos/lua/controller/stratosElectronics.lua": "0d829dffe2ea6fdf9d8286f860b076c0a2a6dd9210d8efcc627434232d3456f7",
-    "mod/vehicles/stratos/ui/gauges_screen.html": "4c3f4938f985af672dfc3aecb002972f05d4615d79045f46a0d1ad03bd34c82e",
+    "mod/vehicles/stratos/ui/gauges_screen.html": "466e4e60ae6602e8532bd2d9a15e95c2530b158383a4139b7c9ee49a86e16db4",
     "mod/vehicles/stratos/ui/nav_screen.html": "d4a114b8cde2efa5425f41c95bad35fbc103218d11efd2e1bc847dbff5f63ae0"
   },
   "mesh_summary": {
@@ -98,13 +98,21 @@
         1.555,
         1.636
       ],
+      "seated_eye_eng_m": [
+        0.455,
+        1.555,
+        1.54
+      ],
       "header_bar": 100.0,
       "rpm_bar": 100.0,
       "digital_speed": 100.0,
-      "vitals_bars": 91.1,
-      "gear_card": 97.8,
+      "vitals_bars": 97.8,
+      "gear_card": 100.0,
       "telltales_grid": 100.0,
-      "ignition_off_banner": 100.0
+      "ignition_off_banner": 100.0,
+      "seated_vitals_bars": 64.4,
+      "seated_gear_card": 84.4,
+      "seated_ignition_off_banner": 91.1
     }
   },
   "electronics_summary": {
@@ -134,7 +142,7 @@
       "flexbodies": 197,
       "props": 41,
       "mirrors": 3,
-      "wet_mass_kg": 2324.1,
+      "wet_mass_kg": 2324.34,
       "broken_beams": 0,
       "deformed_beams": 0,
       "has_abs": true,
@@ -161,7 +169,7 @@
       "horn_input_verified": true
     },
     "instruments_and_switches": {
-      "peak_rev_rpm": 7169,
+      "peak_rev_rpm": 7178.4,
       "peak_rev_boost_psi": 16.37,
       "shift_led_7_active_on_rev": true,
       "ignition_off_dark_verified": true,
@@ -173,9 +181,10 @@
           "color": "#FF6B1A",
           "dial": 0,
           "escDisabled": false,
-          "gearboxMode": "N",
+          "gearboxMode": "S",
           "key": "baja",
           "name": "BAJA",
+          "parkedGear": "N",
           "swEscLit": true,
           "tcsDisabled": false
         },
@@ -183,9 +192,10 @@
           "color": "#2997FF",
           "dial": 0.25,
           "escDisabled": false,
-          "gearboxMode": "N",
+          "gearboxMode": "D",
           "key": "street",
           "name": "STREET",
+          "parkedGear": "N",
           "swEscLit": true,
           "tcsDisabled": false
         },
@@ -193,9 +203,10 @@
           "color": "#FFCC00",
           "dial": 0.5,
           "escDisabled": false,
-          "gearboxMode": "N",
+          "gearboxMode": "S",
           "key": "sport",
           "name": "SPORT",
+          "parkedGear": "N",
           "swEscLit": true,
           "tcsDisabled": false
         },
@@ -203,9 +214,10 @@
           "color": "#34C759",
           "dial": 0.75,
           "escDisabled": true,
-          "gearboxMode": "N",
+          "gearboxMode": "M1",
           "key": "crawl",
           "name": "CRAWL",
+          "parkedGear": "N",
           "swEscLit": true,
           "tcsDisabled": false
         },
@@ -213,9 +225,10 @@
           "color": "#999999",
           "dial": 1,
           "escDisabled": true,
-          "gearboxMode": "N",
+          "gearboxMode": "S",
           "key": "off",
           "name": "ALL OFF",
+          "parkedGear": "N",
           "swEscLit": false,
           "tcsDisabled": true
         }
@@ -396,14 +409,14 @@
       "electronics_wear.pc": "22ea366fea09171b91569c9d83c70080f07e7af834db837da3abc31104a3e3b8",
       "info_electronics_wear.json": "63ba4f6a43036dd9071284f9b7c3d20fc22c11221c8f4b6544fcf4ae53664443",
       "lua/controller/stratosElectronics.lua": "0d829dffe2ea6fdf9d8286f860b076c0a2a6dd9210d8efcc627434232d3456f7",
-      "ui/gauges_screen.html": "4c3f4938f985af672dfc3aecb002972f05d4615d79045f46a0d1ad03bd34c82e",
+      "ui/gauges_screen.html": "466e4e60ae6602e8532bd2d9a15e95c2530b158383a4139b7c9ee49a86e16db4",
       "ui/nav_screen.html": "d4a114b8cde2efa5425f41c95bad35fbc103218d11efd2e1bc847dbff5f63ae0"
     },
     "captures": {
-      "ingame_cockpit_baja_rev_shift.png": "4084591b2eac4442666f6223f95777ab2d1fcdf773686737314e6acc667347a3",
-      "ingame_cockpit_ignition_off.png": "d5b69704f1463223ff81f4e1344df3238138399afe4d1377bb31a5edaa24da9a",
+      "ingame_cockpit_baja_rev_shift.png": "dbc8880db158971582b1e1ee80deb5bd275a1f9919bead772f5702932bbfdab2",
+      "ingame_cockpit_ignition_off.png": "46734ae44b1d6fd4eea67807f10b7c63d8d18c8dbfc8df72d6d05477393d7205",
       "ingame_cockpit_nav_switches.png": "8cd97991619fc31eb06c96d810bccdbfff087e305bb816ab4cb89db26f73dfef",
-      "ingame_cockpit_street_2wd.png": "0843bff46a3a6b413680345cd841bdcfddc4d48088a57f80aeee2bf37edb9819",
+      "ingame_cockpit_street_2wd.png": "603c14afa4d974808b6159966c13eb1d7ef7701e62f8efd94a50052212f4cfa6",
       "ingame_day_baja_drl.png": "b2acb9b28d1fda2772b739210a10da9eb3351ca12ff1cf4287da94eb9c148153",
       "ingame_day_electronics_wear.png": "f9a3b9a1cef46c63547d609f8bad84310788c47c8bc21dfce1bb43255f3e4fd9",
       "ingame_night_crash_hl_break.png": "c85580c121e15d2465dced32a2e034162b46025040049dbda35f2ed50a197183",
