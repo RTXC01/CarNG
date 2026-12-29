@@ -1,0 +1,1641 @@
+{
+  "stratos_elec_backing_off": {
+    "name": "stratos_elec_backing_off",
+    "mapTo": "stratos_elec_backing_off",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.025,
+          0.028,
+          0.032,
+          1.0
+        ],
+        "metallicFactor": 0.25,
+        "roughnessFactor": 0.45
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_white_off": {
+    "name": "stratos_elec_white_off",
+    "mapTo": "stratos_elec_white_off",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_amber_off": {
+    "name": "stratos_elec_amber_off",
+    "mapTo": "stratos_elec_amber_off",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_red_off": {
+    "name": "stratos_elec_red_off",
+    "mapTo": "stratos_elec_red_off",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.18,
+          0.02,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.16
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_led_dark": {
+    "name": "stratos_elec_led_dark",
+    "mapTo": "stratos_elec_led_dark",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_drl_dim": {
+    "name": "stratos_elec_drl_dim",
+    "mapTo": "stratos_elec_drl_dim",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.92,
+          0.95,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "emissive": true,
+        "emissiveFactor": [
+          0.92,
+          0.96,
+          1.0
+        ],
+        "emissiveIntensityNits": 1200
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_drl_on": {
+    "name": "stratos_elec_drl_on",
+    "mapTo": "stratos_elec_drl_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.95,
+          0.97,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "emissive": true,
+        "emissiveFactor": [
+          0.94,
+          0.97,
+          1.0
+        ],
+        "emissiveIntensityNits": 2400
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_low_on": {
+    "name": "stratos_elec_low_on",
+    "mapTo": "stratos_elec_low_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.98,
+          0.98,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "emissive": true,
+        "emissiveFactor": [
+          0.97,
+          0.98,
+          1.0
+        ],
+        "emissiveIntensityNits": 5200
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_high_on": {
+    "name": "stratos_elec_high_on",
+    "mapTo": "stratos_elec_high_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.99,
+          0.97
+        ],
+        "emissiveIntensityNits": 8500
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_amber_on": {
+    "name": "stratos_elec_amber_on",
+    "mapTo": "stratos_elec_amber_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.48,
+          0.04,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.14,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.45,
+          0.02
+        ],
+        "emissiveIntensityNits": 3200
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_red_run": {
+    "name": "stratos_elec_red_run",
+    "mapTo": "stratos_elec_red_run",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.85,
+          0.04,
+          0.03,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.14,
+        "emissive": true,
+        "emissiveFactor": [
+          0.95,
+          0.05,
+          0.02
+        ],
+        "emissiveIntensityNits": 1400
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_red_brake": {
+    "name": "stratos_elec_red_brake",
+    "mapTo": "stratos_elec_red_brake",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.06,
+          0.03,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.12,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.06,
+          0.02
+        ],
+        "emissiveIntensityNits": 5400
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_rev_on": {
+    "name": "stratos_elec_rev_on",
+    "mapTo": "stratos_elec_rev_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.98,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.12,
+        "emissive": true,
+        "emissiveFactor": [
+          0.97,
+          0.99,
+          1.0
+        ],
+        "emissiveIntensityNits": 3600
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_lightbar_on": {
+    "name": "stratos_elec_lightbar_on",
+    "mapTo": "stratos_elec_lightbar_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "emissive": true,
+        "emissiveFactor": [
+          0.98,
+          0.99,
+          1.0
+        ],
+        "emissiveIntensityNits": 9500
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_chase_on": {
+    "name": "stratos_elec_chase_on",
+    "mapTo": "stratos_elec_chase_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.46,
+          0.03,
+          1.0
+        ],
+        "metallicFactor": 0.08,
+        "roughnessFactor": 0.14,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.46,
+          0.02
+        ],
+        "emissiveIntensityNits": 3800
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_shift_green_on": {
+    "name": "stratos_elec_shift_green_on",
+    "mapTo": "stratos_elec_shift_green_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.92,
+          0.28,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          0.1,
+          0.95,
+          0.28
+        ],
+        "emissiveIntensityNits": 420
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_shift_amber_on": {
+    "name": "stratos_elec_shift_amber_on",
+    "mapTo": "stratos_elec_shift_amber_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.62,
+          0.04,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.64,
+          0.04
+        ],
+        "emissiveIntensityNits": 520
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_shift_red_on": {
+    "name": "stratos_elec_shift_red_on",
+    "mapTo": "stratos_elec_shift_red_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.08,
+          0.04,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.08,
+          0.04
+        ],
+        "emissiveIntensityNits": 680
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_sw_cyan_on": {
+    "name": "stratos_elec_sw_cyan_on",
+    "mapTo": "stratos_elec_sw_cyan_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.14,
+          0.82,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          0.14,
+          0.84,
+          1.0
+        ],
+        "emissiveIntensityNits": 340
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_sw_orange_on": {
+    "name": "stratos_elec_sw_orange_on",
+    "mapTo": "stratos_elec_sw_orange_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.42,
+          0.05,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.44,
+          0.05
+        ],
+        "emissiveIntensityNits": 380
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_sw_red_on": {
+    "name": "stratos_elec_sw_red_on",
+    "mapTo": "stratos_elec_sw_red_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.08,
+          0.04,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.08,
+          0.04
+        ],
+        "emissiveIntensityNits": 440
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_sw_yellow_on": {
+    "name": "stratos_elec_sw_yellow_on",
+    "mapTo": "stratos_elec_sw_yellow_on",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          0.8,
+          0.06,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.2,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.82,
+          0.06
+        ],
+        "emissiveIntensityNits": 360
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_int_graphics_backlit": {
+    "name": "stratos_int_graphics_backlit",
+    "mapTo": "stratos_int_graphics_backlit",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.32,
+        "baseColorMap": "/vehicles/stratos/stratos_instruments.png",
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          0.92,
+          0.82
+        ],
+        "emissiveIntensityNits": 420,
+        "emissiveMap": "/vehicles/stratos/stratos_instruments.png"
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_gauges_screen": {
+    "name": "stratos_gauges_screen",
+    "mapTo": "stratos_gauges_screen",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.04,
+          0.05,
+          0.06,
+          1.0
+        ],
+        "metallicFactor": 0.18,
+        "roughnessFactor": 0.12,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissiveIntensityNits": 360,
+        "emissiveMap": "@stratos_gauges_screen"
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_nav_screen": {
+    "name": "stratos_nav_screen",
+    "mapTo": "stratos_nav_screen",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.04,
+          0.05,
+          0.06,
+          1.0
+        ],
+        "metallicFactor": 0.18,
+        "roughnessFactor": 0.12,
+        "emissive": true,
+        "emissiveFactor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissiveIntensityNits": 320,
+        "emissiveMap": "@stratos_nav_screen"
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_drl_L": {
+    "name": "stratos_elec_hl_drl_L",
+    "mapTo": "stratos_elec_hl_drl_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_drl_R": {
+    "name": "stratos_elec_hl_drl_R",
+    "mapTo": "stratos_elec_hl_drl_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_low_L": {
+    "name": "stratos_elec_hl_low_L",
+    "mapTo": "stratos_elec_hl_low_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_low_R": {
+    "name": "stratos_elec_hl_low_R",
+    "mapTo": "stratos_elec_hl_low_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_high_L": {
+    "name": "stratos_elec_hl_high_L",
+    "mapTo": "stratos_elec_hl_high_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_high_R": {
+    "name": "stratos_elec_hl_high_R",
+    "mapTo": "stratos_elec_hl_high_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_tl_rev_L": {
+    "name": "stratos_elec_tl_rev_L",
+    "mapTo": "stratos_elec_tl_rev_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_tl_rev_R": {
+    "name": "stratos_elec_tl_rev_R",
+    "mapTo": "stratos_elec_tl_rev_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_lightbar_F_led": {
+    "name": "stratos_elec_lightbar_F_led",
+    "mapTo": "stratos_elec_lightbar_F_led",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.24,
+          0.27,
+          1.0
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.14
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_sig_L": {
+    "name": "stratos_elec_hl_sig_L",
+    "mapTo": "stratos_elec_hl_sig_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_hl_sig_R": {
+    "name": "stratos_elec_hl_sig_R",
+    "mapTo": "stratos_elec_hl_sig_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_mir_sig_L": {
+    "name": "stratos_elec_mir_sig_L",
+    "mapTo": "stratos_elec_mir_sig_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_mir_sig_R": {
+    "name": "stratos_elec_mir_sig_R",
+    "mapTo": "stratos_elec_mir_sig_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_tl_sig_L": {
+    "name": "stratos_elec_tl_sig_L",
+    "mapTo": "stratos_elec_tl_sig_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_tl_sig_R": {
+    "name": "stratos_elec_tl_sig_R",
+    "mapTo": "stratos_elec_tl_sig_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_lightbar_R_chase": {
+    "name": "stratos_elec_lightbar_R_chase",
+    "mapTo": "stratos_elec_lightbar_R_chase",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.1,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.18
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_tl_run_L": {
+    "name": "stratos_elec_tl_run_L",
+    "mapTo": "stratos_elec_tl_run_L",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.18,
+          0.02,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.16
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_tl_run_R": {
+    "name": "stratos_elec_tl_run_R",
+    "mapTo": "stratos_elec_tl_run_R",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.18,
+          0.02,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.16
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_lightbar_R_chmsl": {
+    "name": "stratos_elec_lightbar_R_chmsl",
+    "mapTo": "stratos_elec_lightbar_R_chmsl",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.18,
+          0.02,
+          0.02,
+          1.0
+        ],
+        "metallicFactor": 0.15,
+        "roughnessFactor": 0.16
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_1": {
+    "name": "stratos_shift_led_1",
+    "mapTo": "stratos_shift_led_1",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_2": {
+    "name": "stratos_shift_led_2",
+    "mapTo": "stratos_shift_led_2",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_3": {
+    "name": "stratos_shift_led_3",
+    "mapTo": "stratos_shift_led_3",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_4": {
+    "name": "stratos_shift_led_4",
+    "mapTo": "stratos_shift_led_4",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_5": {
+    "name": "stratos_shift_led_5",
+    "mapTo": "stratos_shift_led_5",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_6": {
+    "name": "stratos_shift_led_6",
+    "mapTo": "stratos_shift_led_6",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_shift_led_7": {
+    "name": "stratos_shift_led_7",
+    "mapTo": "stratos_shift_led_7",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_led_ign": {
+    "name": "stratos_sw_led_ign",
+    "mapTo": "stratos_sw_led_ign",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_led_lights": {
+    "name": "stratos_sw_led_lights",
+    "mapTo": "stratos_sw_led_lights",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_led_lightbar": {
+    "name": "stratos_sw_led_lightbar",
+    "mapTo": "stratos_sw_led_lightbar",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_led_hazard": {
+    "name": "stratos_sw_led_hazard",
+    "mapTo": "stratos_sw_led_hazard",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.12,
+          0.04,
+          0.04,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_led_4wd": {
+    "name": "stratos_sw_led_4wd",
+    "mapTo": "stratos_sw_led_4wd",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_led_esc": {
+    "name": "stratos_sw_led_esc",
+    "mapTo": "stratos_sw_led_esc",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_ring_start": {
+    "name": "stratos_sw_ring_start",
+    "mapTo": "stratos_sw_ring_start",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.055,
+          0.062,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_sw_hazard_cap": {
+    "name": "stratos_sw_hazard_cap",
+    "mapTo": "stratos_sw_hazard_cap",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.12,
+          0.04,
+          0.04,
+          1.0
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.28
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_billet_dark": {
+    "name": "stratos_elec_billet_dark",
+    "mapTo": "stratos_elec_billet_dark",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.13,
+          0.14,
+          0.16,
+          1.0
+        ],
+        "metallicFactor": 0.8,
+        "roughnessFactor": 0.42
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_billet_orange": {
+    "name": "stratos_elec_billet_orange",
+    "mapTo": "stratos_elec_billet_orange",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.82,
+          0.26,
+          0.05,
+          1.0
+        ],
+        "metallicFactor": 0.62,
+        "roughnessFactor": 0.44
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "stratos_elec_index_white": {
+    "name": "stratos_elec_index_white",
+    "mapTo": "stratos_elec_index_white",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.92,
+          0.94,
+          0.96,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.25,
+        "emissive": true,
+        "emissiveFactor": [
+          0.95,
+          0.97,
+          1.0
+        ],
+        "emissiveIntensityNits": 160
+      },
+      {},
+      {},
+      {}
+    ]
+  }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Stratos Baja 1000 Rally GPS &amp; Systems Display</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1024px;
+    height: 472px;
+    overflow: hidden;
+    background: #07090d;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+  }
+  canvas { display: block; width: 1024px; height: 472px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1024" height="472"></canvas>
+<script>
+(function () {
+  "use strict";
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  let modeName = "BAJA";
+  let modeColor = "#FF6B1A";
+  const trail = [];
+
+  let st = {
+    ignitionLevel: 2,
+    posX: 0,
+    posY: 0,
+    heading: 0,
+    pitch: 0,
+    roll: 0,
+    gLat: 0,
+    gLon: 0,
+    speedKmh: 0,
+    tcase2wd: 0,
+    absActive: 0,
+    tcsActive: 0,
+    escActive: 0,
+    lowbeam: 0,
+    highbeam: 0,
+    lightbar: 0,
+    hazard: 0,
+    watertemp: 85,
+    fuel: 0.95
+  };
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function cardHeading(deg) {
+    const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+  }
+
+  function drawPill(x, y, w, h, text, on, color) {
+    rr(x, y, w, h, 6);
+    ctx.fillStyle = on ? color : "#121822";
+    ctx.fill();
+    ctx.strokeStyle = on ? "#ffffff" : "#243040";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = on ? "#06080b" : "#64768c";
+    ctx.font = "800 14px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x + w / 2, y + h / 2);
+  }
+
+  function render() {
+    const W = 1024, H = 472;
+    ctx.fillStyle = "#07090d";
+    ctx.fillRect(0, 0, W, H);
+
+    if ((st.ignitionLevel || 0) < 1) {
+      ctx.fillStyle = "#18202a";
+      ctx.font = "700 28px 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("BAJA ROADBOOK  //  STANDBY", W / 2, H / 2);
+      return;
+    }
+
+    // Top bar
+    ctx.fillStyle = "#0e131b";
+    ctx.fillRect(0, 0, W, 52);
+    ctx.fillStyle = modeColor;
+    ctx.fillRect(0, 50, W, 3);
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#e8eef5";
+    ctx.font = "800 20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("STRATOS BAJA NAV  //  TELEMETRY", 22, 26);
+
+    rr(420, 10, 130, 32, 6);
+    ctx.fillStyle = modeColor;
+    ctx.fill();
+    ctx.fillStyle = "#06080b";
+    ctx.font = "900 16px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(modeName, 485, 26);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#b5c4d6";
+    ctx.font = "700 17px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(
+      "HDG " + String(Math.round(st.heading)).padStart(3, "0") + "° " + cardHeading(st.heading) +
+      "   |   X " + st.posX.toFixed(0) + "  Y " + st.posY.toFixed(0),
+      W - 22, 26
+    );
+
+    // LEFT PANEL: Live Vector Trail & Compass Map (x=20..480, y=70..452)
+    const mx = 20, my = 70, mw = 460, mh = 382;
+    rr(mx, my, mw, mh, 10);
+    ctx.fillStyle = "#0b1118";
+    ctx.fill();
+    ctx.strokeStyle = "#203042";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(mx + 2, my + 2, mw - 4, mh - 4);
+    ctx.clip();
+
+    // Moving 25m terrain grid
+    const cx = mx + mw / 2, cy = my + mh / 2;
+    const scale = 2.2; // px per meter
+    const stepM = 25;
+    const ox = -((st.posX % stepM) * scale);
+    const oy = ((st.posY % stepM) * scale);
+    ctx.strokeStyle = "#142230";
+    ctx.lineWidth = 1;
+    for (let gx = -mw; gx <= mw; gx += stepM * scale) {
+      ctx.beginPath(); ctx.moveTo(cx + gx + ox, my); ctx.lineTo(cx + gx + ox, my + mh); ctx.stroke();
+    }
+    for (let gy = -mh; gy <= mh; gy += stepM * scale) {
+      ctx.beginPath(); ctx.moveTo(mx, cy + gy + oy); ctx.lineTo(mx + mw, cy + gy + oy); ctx.stroke();
+    }
+
+    // Range rings
+    ctx.strokeStyle = "#1e3348";
+    ctx.beginPath(); ctx.arc(cx, cy, 80, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 155, 0, Math.PI * 2); ctx.stroke();
+
+    // Breadcrumb trail
+    if (trail.length > 1) {
+      ctx.strokeStyle = modeColor;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      for (let i = 0; i < trail.length; i++) {
+        const px = cx + (trail[i].x - st.posX) * scale;
+        const py = cy - (trail[i].y - st.posY) * scale;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // Vehicle heading arrow
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((st.heading * Math.PI) / 180);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.lineTo(12, 14);
+    ctx.lineTo(0, 7);
+    ctx.lineTo(-12, 14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = modeColor;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Map HUD overlay
+    ctx.fillStyle = "rgba(7,10,14,0.82)";
+    ctx.fillRect(mx + 10, my + 10, 195, 32);
+    ctx.fillStyle = "#dfe8f2";
+    ctx.font = "800 15px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("LIVE TRACK  ·  " + Math.round(st.speedKmh) + " KM/H", mx + 20, my + 26);
+    ctx.restore();
+
+    // MIDDLE PANEL: Pitch / Roll Inclinometer + G-Force Circle (x=500..750)
+    const ix = 500, iy = 70, iw = 244, ih = 182;
+    rr(ix, iy, iw, ih, 10);
+    ctx.fillStyle = "#0d131b";
+    ctx.fill();
+    ctx.strokeStyle = "#203042";
+    ctx.stroke();
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "800 14px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("INCLINOMETER", ix + iw / 2, iy + 22);
+
+    // Artificial Horizon Bar
+    const hcx = ix + iw / 2, hcy = iy + 100;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(hcx, hcy, 56, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.fillStyle = "#14263a";
+    ctx.fillRect(hcx - 60, hcy - 60, 120, 120);
+    ctx.translate(hcx, hcy);
+    ctx.rotate((-st.roll * Math.PI) / 180);
+    const pOff = clamp(st.pitch * 2.0, -40, 40);
+    ctx.fillStyle = "#3a2514";
+    ctx.fillRect(-80, pOff, 160, 100);
+    ctx.strokeStyle = modeColor;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-60, pOff); ctx.lineTo(60, pOff); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = "#48607a";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(hcx, hcy, 56, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = "#e8eef5";
+    ctx.font = "700 14px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("P " + st.pitch.toFixed(1) + "°   R " + st.roll.toFixed(1) + "°", hcx, iy + ih - 14);
+
+    // G-Force Friction Circle
+    const gy = 266, gh = 186;
+    rr(ix, gy, iw, gh, 10);
+    ctx.fillStyle = "#0d131b";
+    ctx.fill();
+    ctx.strokeStyle = "#203042";
+    ctx.stroke();
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "800 14px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("G-FORCE TELEMETRY", ix + iw / 2, gy + 22);
+    const gcx = ix + iw / 2, gcy = gy + 102;
+    ctx.strokeStyle = "#243548";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(gcx, gcy, 56, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(gcx, gcy, 28, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gcx - 56, gcy); ctx.lineTo(gcx + 56, gcy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gcx, gcy - 56); ctx.lineTo(gcx, gcy + 56); ctx.stroke();
+    const gpx = gcx + clamp(st.gLat, -1.5, 1.5) * 35;
+    const gpy = gcy - clamp(st.gLon, -1.5, 1.5) * 35;
+    ctx.fillStyle = modeColor;
+    ctx.beginPath(); ctx.arc(gpx, gpy, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e8eef5";
+    ctx.font = "700 14px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("LAT " + st.gLat.toFixed(2) + "G   LON " + st.gLon.toFixed(2) + "G", gcx, gy + gh - 14);
+
+    // RIGHT PANEL: Drivetrain, Safety Electronics & Lighting Control Status (x=762..1004)
+    const sx = 762, sy = 70, sw = 242, sh = 382;
+    rr(sx, sy, sw, sh, 10);
+    ctx.fillStyle = "#0d131b";
+    ctx.fill();
+    ctx.strokeStyle = "#203042";
+    ctx.stroke();
+
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "800 15px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("DRIVETRAIN & LIGHTS", sx + sw / 2, sy + 24);
+
+    const is4wd = st.tcase2wd < 0.5;
+    drawPill(sx + 16, sy + 46, sw - 32, 36, is4wd ? "4WD CENTER LOCKED" : "2WD PRERUNNER RWD", is4wd, "#ff6b1a");
+    drawPill(sx + 16, sy + 92, sw - 32, 34, "ABS MODULATION", st.absActive > 0.5, "#ffcc00");
+    drawPill(sx + 16, sy + 134, sw - 32, 34, "TRACTION CONTROL", st.tcsActive > 0.5, "#ffcc00");
+    drawPill(sx + 16, sy + 176, sw - 32, 34, "STABILITY (ESC)", st.escActive > 0.5, "#ffcc00");
+
+    drawPill(sx + 16, sy + 228, 100, 34, "LOW BEAM", st.lowbeam > 0.5, "#1ee858");
+    drawPill(sx + 126, sy + 228, 100, 34, "HIGH BEAM", st.highbeam > 0.5, "#2b90ff");
+    drawPill(sx + 16, sy + 270, 100, 34, "ROOF LED", st.lightbar > 0.5, "#ff8811");
+    drawPill(sx + 126, sy + 270, 100, 34, "HAZARDS", st.hazard > 0.5, "#ff2e2e");
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#9fb0c4";
+    ctx.font = "700 15px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("COOLANT", sx + 18, sy + 332);
+    ctx.fillText("FUEL CELL", sx + 18, sy + 360);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(Math.round(st.watertemp) + " °C", sx + sw - 18, sy + 332);
+    ctx.fillText(Math.round(clamp(st.fuel, 0, 1) * 100) + " %", sx + sw - 18, sy + 360);
+  }
+
+  window.setup = function () { render(); };
+
+  window.updateMode = function (params) {
+    if (!params) return;
+    if (params.modeName) modeName = String(params.modeName).toUpperCase();
+    if (params.modeColor) modeColor = String(params.modeColor);
+    render();
+  };
+
+  window.updateData = function (data) {
+    if (!data || !data.electrics) return;
+    const e = data.electrics;
+    st.ignitionLevel = e.ignitionLevel !== undefined ? e.ignitionLevel : 2;
+    st.posX = e.stratos_pos_x || 0;
+    st.posY = e.stratos_pos_y || 0;
+    st.heading = e.stratos_heading_deg || 0;
+    st.pitch = e.stratos_pitch_deg || 0;
+    st.roll = e.stratos_roll_deg || 0;
+    st.gLat = e.stratos_g_lat || 0;
+    st.gLon = e.stratos_g_lon || 0;
+    st.speedKmh = Math.abs(e.wheelspeed || 0) * 3.6;
+    st.tcase2wd = e.transfercase_state || 0;
+    st.absActive = e.stratos_abs_active || e.absActive || 0;
+    st.tcsActive = e.stratos_tcs_active || 0;
+    st.escActive = e.stratos_esc_active || 0;
+    st.lowbeam = e.lowbeam || 0;
+    st.highbeam = e.highbeam || 0;
+    st.lightbar = e.stratos_lightbar_active || e.fog || e.lightbar || 0;
+    st.hazard = e.hazard_enabled || e.hazard || 0;
+    st.watertemp = e.watertemp || 85;
+    st.fuel = e.fuel !== undefined ? e.fuel : 1.0;
+    if (e.stratos_drivemode_name) modeName = String(e.stratos_drivemode_name).toUpperCase();
+    if (e.stratos_drivemode_color) modeColor = String(e.stratos_drivemode_color);
+
+    if (trail.length === 0) {
+      trail.push({ x: st.posX, y: st.posY });
+    } else {
+      const last = trail[trail.length - 1];
+      const dx = st.posX - last.x, dy = st.posY - last.y;
+      if (dx * dx + dy * dy > 4.0) {
+        trail.push({ x: st.posX, y: st.posY });
+        if (trail.length > 220) trail.shift();
+      }
+    }
+    render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

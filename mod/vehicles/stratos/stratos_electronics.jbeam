@@ -1,0 +1,3336 @@
+{
+  "stratos_electronics_pack": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Phase 12 Production Electronics, Live Displays & Lighting Suite",
+      "value": 8500
+    },
+    "slotType": "stratos_mod",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "paint_design",
+        [
+          "paint_design"
+        ],
+        [],
+        "stratos_skin_factory",
+        "Paint & Surface Finish"
+      ],
+      [
+        "stratos_DSE",
+        [
+          "stratos_DSE"
+        ],
+        [],
+        "stratos_DSE",
+        "Driving & Safety Electronics (DSE)"
+      ],
+      [
+        "stratos_lighting",
+        [
+          "stratos_lighting"
+        ],
+        [],
+        "stratos_lighting_full",
+        "Functional LED Lighting & Roof Lightbar"
+      ],
+      [
+        "stratos_instruments_live",
+        [
+          "stratos_instruments_live"
+        ],
+        [],
+        "stratos_instruments_live",
+        "Live HTML5 Digital Instruments & Switches"
+      ],
+      [
+        "soundscape_horn",
+        [
+          "soundscape_horn"
+        ],
+        [],
+        "soundscape_horn_126",
+        "Off-Road Dual-Tone Horn"
+      ]
+    ]
+  },
+  "stratos_DSE": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos Driving & Safety Electronics (CMU / ESC / TCS / Drive Modes)",
+      "value": 2400
+    },
+    "slotType": "stratos_DSE",
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_DSE_ESC",
+        [
+          "stratos_DSE_ESC"
+        ],
+        [],
+        "stratos_DSE_ESC",
+        "Electronic Stability Control (ESC)"
+      ],
+      [
+        "stratos_DSE_TC",
+        [
+          "stratos_DSE_TC"
+        ],
+        [],
+        "stratos_DSE_TC",
+        "Traction Control (TCS)"
+      ],
+      [
+        "stratos_DSE_drivemodes",
+        [
+          "stratos_DSE_drivemodes"
+        ],
+        [],
+        "stratos_DSE_drivemodes",
+        "Selectable Prerunner Drive Modes"
+      ]
+    ],
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "drivingDynamics/CMU",
+        {
+          "name": "CMU"
+        }
+      ],
+      [
+        "drivingDynamics/sensors/sensorHub"
+      ],
+      [
+        "drivingDynamics/sensors/virtualSensors",
+        {
+          "name": "sensors"
+        }
+      ],
+      [
+        "drivingDynamics/sensors/vehicleData",
+        {
+          "name": "vehicleData"
+        }
+      ],
+      [
+        "drivingDynamics/supervisors/components/motorTorqueControl",
+        {
+          "name": "motorTorqueControl"
+        }
+      ],
+      [
+        "drivingDynamics/supervisors/components/brakeControl",
+        {
+          "name": "brakeControl"
+        }
+      ],
+      [
+        "postCrashBrake",
+        {
+          "brakeThreshold": 60
+        }
+      ]
+    ],
+    "vehicleData": {
+      "skewStiffnessFront": 215000,
+      "skewStiffnessRear": 235000
+    }
+  },
+  "stratos_DSE_ESC": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos Yaw Stability Control (ESC)",
+      "value": 900
+    },
+    "slotType": "stratos_DSE_ESC",
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "drivingDynamics/supervisors/yawControl",
+        {
+          "name": "yawControl"
+        }
+      ],
+      [
+        "drivingDynamics/supervisors/yawProviders/STMEstimate"
+      ]
+    ],
+    "brakeControl": {
+      "useForYawControl": true,
+      "yawControl": {
+        "PIDSettings": [
+          [
+            "type",
+            "kP",
+            "kI",
+            "kD",
+            "integralInCoef",
+            "integralOutCoef"
+          ],
+          [
+            "yawAV",
+            1.8,
+            0.45,
+            0.0,
+            80,
+            10
+          ],
+          [
+            "slipAngle",
+            1.6,
+            0.8,
+            0.0,
+            10,
+            1
+          ]
+        ],
+        "yawAVThreshold": 0.65,
+        "slipAngleThreshold": 0.08
+      }
+    },
+    "motorTorqueControl": {
+      "useForYawControl": true,
+      "yawControl": {
+        "yawControlledMotors": [
+          "mainEngine"
+        ],
+        "PIDSettings": [
+          [
+            "type",
+            "kP",
+            "kI",
+            "kD",
+            "integralInCoef",
+            "integralOutCoef"
+          ],
+          [
+            "yawAV",
+            1.8,
+            0.45,
+            0.0,
+            80,
+            10
+          ],
+          [
+            "slipAngle",
+            1.6,
+            0.8,
+            0.0,
+            10,
+            1
+          ]
+        ],
+        "yawAVThreshold": 0.55,
+        "slipAngleThreshold": 0.06
+      }
+    }
+  },
+  "stratos_DSE_TC": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos Off-Road & Street Traction Control (TCS)",
+      "value": 900
+    },
+    "slotType": "stratos_DSE_TC",
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "drivingDynamics/supervisors/tractionControl",
+        {
+          "name": "tractionControl"
+        }
+      ],
+      [
+        "drivingDynamics/supervisors/slipProviders/virtualSpeedSlip"
+      ]
+    ],
+    "tractionControl": {
+      "tractionControlledMotors": [
+        "mainEngine"
+      ]
+    },
+    "motorTorqueControl": {
+      "useForTractionControl": true,
+      "tractionControl": {
+        "wheelGroupSettings": [
+          [
+            "motorName",
+            "slipThreshold",
+            "kP",
+            "kI",
+            "kD",
+            "integralInCoef",
+            "integralOutCoef"
+          ],
+          [
+            "mainEngine",
+            0.22,
+            2.2,
+            1.4,
+            0.05,
+            16,
+            12
+          ]
+        ]
+      }
+    },
+    "brakeControl": {
+      "useForTractionControl": true,
+      "tractionControl": {
+        "wheelGroupSettings": [
+          [
+            "motorName",
+            "slipThreshold",
+            "slipRangeThreshold",
+            "maxVelocity",
+            "kP",
+            "kI",
+            "kD",
+            "integralInCoef",
+            "integralOutCoef"
+          ],
+          [
+            "mainEngine",
+            0.14,
+            0.12,
+            35,
+            1.2,
+            1.6,
+            0,
+            18,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "stratos_DSE_drivemodes": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos 5-Mode Prerunner Drive Selector (Baja / Street / Sport / Crawl / Off)",
+      "value": 600
+    },
+    "slotType": "stratos_DSE_drivemodes",
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "driveModes"
+      ]
+    ],
+    "driveModes": {
+      "uiName": "Stratos Drive Mode",
+      "quickAccessTitle": "Drive Mode",
+      "enabledModes": [
+        "baja",
+        "street",
+        "sport",
+        "crawl",
+        "off"
+      ],
+      "defaultMode": "baja",
+      "defaultSettings": [
+        [
+          "type"
+        ],
+        [
+          "transmission",
+          {
+            "defaultForwardMode": "S"
+          }
+        ],
+        [
+          "supercharger",
+          {
+            "name": "mainEngine",
+            "bypassPressure": 9999
+          }
+        ],
+        [
+          "controller",
+          {
+            "controllerName": "tractionControl",
+            "isEnabled": true
+          }
+        ],
+        [
+          "controller",
+          {
+            "controllerName": "yawControl",
+            "isEnabled": true
+          }
+        ],
+        [
+          "controller",
+          {
+            "controllerName": "motorTorqueControl"
+          }
+        ],
+        [
+          "controller",
+          {
+            "controllerName": "brakeControl"
+          }
+        ]
+      ],
+      "modes": {
+        "baja": {
+          "name": "Baja",
+          "order": 10,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "transmission",
+              {
+                "defaultForwardMode": "S"
+              }
+            ],
+            [
+              "supercharger",
+              {
+                "name": "mainEngine",
+                "bypassPressure": 9999
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "tractionControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "yawControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "motorTorqueControl",
+                "tractionControl.isEnabled": true,
+                "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.35,
+                "yawControl.isEnabled": true,
+                "yawControl.yawAvThreshold": 0.85
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "brakeControl",
+                "tractionControl.isEnabled": true,
+                "yawControl.isEnabled": true,
+                "yawControl.yawAvThreshold": 0.85
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "gauge",
+                "modeName": "BAJA",
+                "modeColor": "#FF6B1A"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "navGauge",
+                "modeName": "BAJA",
+                "modeColor": "#FF6B1A"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "stratosElectronics",
+                "modeName": "BAJA",
+                "modeColor": "#FF6B1A",
+                "dialNorm": 0.0,
+                "tcsEnabled": true,
+                "escEnabled": true
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "dse",
+                "uiName": "Drive Mode",
+                "icon": "powertrain_esc",
+                "color": "FF6B1A",
+                "offColor": "343434",
+                "offColorElectric": "dseWarningPulse"
+              }
+            ]
+          ]
+        },
+        "street": {
+          "name": "Street",
+          "order": 20,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "transmission",
+              {
+                "defaultForwardMode": "D"
+              }
+            ],
+            [
+              "supercharger",
+              {
+                "name": "mainEngine",
+                "bypassPressure": 12
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "tractionControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "yawControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "motorTorqueControl",
+                "tractionControl.isEnabled": true,
+                "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.12,
+                "yawControl.isEnabled": true,
+                "yawControl.yawAvThreshold": 0.4
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "brakeControl",
+                "tractionControl.isEnabled": true,
+                "yawControl.isEnabled": true,
+                "yawControl.yawAvThreshold": 0.4
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "gauge",
+                "modeName": "STREET",
+                "modeColor": "#2997FF"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "navGauge",
+                "modeName": "STREET",
+                "modeColor": "#2997FF"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "stratosElectronics",
+                "modeName": "STREET",
+                "modeColor": "#2997FF",
+                "dialNorm": 0.25,
+                "tcsEnabled": true,
+                "escEnabled": true
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "dse",
+                "uiName": "Drive Mode",
+                "icon": "powertrain_esc",
+                "color": "2997FF",
+                "offColor": "343434",
+                "offColorElectric": "dseWarningPulse"
+              }
+            ]
+          ]
+        },
+        "sport": {
+          "name": "Sport",
+          "order": 30,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "transmission",
+              {
+                "defaultForwardMode": "S"
+              }
+            ],
+            [
+              "supercharger",
+              {
+                "name": "mainEngine",
+                "bypassPressure": 9999
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "tractionControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "yawControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "motorTorqueControl",
+                "tractionControl.isEnabled": true,
+                "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.22,
+                "yawControl.isEnabled": true,
+                "yawControl.yawAvThreshold": 0.65
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "brakeControl",
+                "tractionControl.isEnabled": true,
+                "yawControl.isEnabled": true,
+                "yawControl.yawAvThreshold": 0.65
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "gauge",
+                "modeName": "SPORT",
+                "modeColor": "#FFCC00"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "navGauge",
+                "modeName": "SPORT",
+                "modeColor": "#FFCC00"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "stratosElectronics",
+                "modeName": "SPORT",
+                "modeColor": "#FFCC00",
+                "dialNorm": 0.5,
+                "tcsEnabled": true,
+                "escEnabled": true
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "dse",
+                "uiName": "Drive Mode",
+                "icon": "powertrain_esc",
+                "color": "FFCC00",
+                "offColor": "343434",
+                "offColorElectric": "dseWarningPulse"
+              }
+            ]
+          ]
+        },
+        "crawl": {
+          "name": "Crawl",
+          "order": 40,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "transmission",
+              {
+                "defaultForwardMode": "M1"
+              }
+            ],
+            [
+              "supercharger",
+              {
+                "name": "mainEngine",
+                "bypassPressure": 8
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "tractionControl",
+                "isEnabled": true
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "yawControl",
+                "isEnabled": false
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "motorTorqueControl",
+                "tractionControl.isEnabled": true,
+                "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.08,
+                "yawControl.isEnabled": false,
+                "yawControl.yawAvThreshold": 1.2
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "brakeControl",
+                "tractionControl.isEnabled": true,
+                "yawControl.isEnabled": false,
+                "yawControl.yawAvThreshold": 1.2
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "gauge",
+                "modeName": "CRAWL",
+                "modeColor": "#34C759"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "navGauge",
+                "modeName": "CRAWL",
+                "modeColor": "#34C759"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "stratosElectronics",
+                "modeName": "CRAWL",
+                "modeColor": "#34C759",
+                "dialNorm": 0.75,
+                "tcsEnabled": true,
+                "escEnabled": false
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "dse",
+                "uiName": "Drive Mode",
+                "icon": "powertrain_esc",
+                "color": "34C759",
+                "offColor": "343434",
+                "offColorElectric": "dseWarningPulse"
+              }
+            ]
+          ]
+        },
+        "off": {
+          "name": "All Off",
+          "order": 50,
+          "settings": [
+            [
+              "type"
+            ],
+            [
+              "transmission",
+              {
+                "defaultForwardMode": "S"
+              }
+            ],
+            [
+              "supercharger",
+              {
+                "name": "mainEngine",
+                "bypassPressure": 9999
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "tractionControl",
+                "isEnabled": false
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "yawControl",
+                "isEnabled": false
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "motorTorqueControl",
+                "tractionControl.isEnabled": false,
+                "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.99,
+                "yawControl.isEnabled": false,
+                "yawControl.yawAvThreshold": 9.99
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "brakeControl",
+                "tractionControl.isEnabled": false,
+                "yawControl.isEnabled": false,
+                "yawControl.yawAvThreshold": 9.99
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "gauge",
+                "modeName": "ALL OFF",
+                "modeColor": "#999999"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "navGauge",
+                "modeName": "ALL OFF",
+                "modeColor": "#999999"
+              }
+            ],
+            [
+              "controller",
+              {
+                "controllerName": "stratosElectronics",
+                "modeName": "ALL OFF",
+                "modeColor": "#999999",
+                "dialNorm": 1.0,
+                "tcsEnabled": false,
+                "escEnabled": false
+              }
+            ],
+            [
+              "simpleControlButton",
+              {
+                "buttonId": "dse",
+                "uiName": "Drive Mode",
+                "icon": "powertrain_esc",
+                "color": "999999",
+                "offColor": "343434",
+                "offColorElectric": "dseWarningPulse"
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "stratos_brake_F_elec": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Front 304 mm Vented Rotors, 6-Piston Calipers & ABS (Phase 12)",
+      "value": 1400
+    },
+    "slotType": "stratos_brake_F",
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      [
+        "fbkl",
+        0.95,
+        -1.6,
+        0.4953,
+        {
+          "nodeWeight": 18.5,
+          "group": "hub_FL"
+        }
+      ],
+      [
+        "fbkr",
+        -0.95,
+        -1.6,
+        0.4953,
+        {
+          "nodeWeight": 18.5,
+          "group": "hub_FR"
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamSpring": 3501000,
+        "beamDamp": 100,
+        "beamDeform": 200000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "fbkl",
+        "fh1l"
+      ],
+      [
+        "fbkl",
+        "fh2l"
+      ],
+      [
+        "fbkl",
+        "fh3l"
+      ],
+      [
+        "fbkl",
+        "fh5l"
+      ],
+      [
+        "fbkr",
+        "fh1r"
+      ],
+      [
+        "fbkr",
+        "fh2r"
+      ],
+      [
+        "fbkr",
+        "fh3r"
+      ],
+      [
+        "fbkr",
+        "fh5r"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "brakeTorque": "$=$brakestrength*6800*$brakebias"
+      },
+      {
+        "brakeInputSplit": 1
+      },
+      {
+        "brakeSplitCoef": 1
+      },
+      {
+        "parkingTorque": 0
+      },
+      {
+        "brakeSpring": 150
+      },
+      {
+        "enableBrakeThermals": false
+      },
+      {
+        "enableABS": true
+      },
+      {
+        "absSlipRatioTarget": 0.16
+      },
+      {
+        "absHz": 100
+      }
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_mech_rotor_FL",
+        [
+          "wheel_FL"
+        ]
+      ],
+      [
+        "stratos_mech_rotor_FR",
+        [
+          "wheel_FR"
+        ]
+      ],
+      [
+        "stratos_mech_caliper_FL",
+        [
+          "hub_FL"
+        ]
+      ],
+      [
+        "stratos_mech_caliper_FR",
+        [
+          "hub_FR"
+        ]
+      ]
+    ]
+  },
+  "stratos_brake_R_elec": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Rear 298 mm Vented Rotors, 6-Piston Calipers & ABS (Phase 12)",
+      "value": 1200
+    },
+    "slotType": "stratos_brake_R",
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "collision": false,
+        "selfCollision": false,
+        "nodeMaterial": "|NM_METAL",
+        "frictionCoef": 0.5
+      },
+      [
+        "rbkl",
+        0.95,
+        1.6,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 18.5
+        }
+      ],
+      [
+        "rbkr",
+        -0.95,
+        1.6,
+        0.4953,
+        {
+          "group": "axle_R",
+          "nodeWeight": 18.5
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamPrecompression": 1.0,
+        "beamType": "|NORMAL",
+        "beamSpring": 3501000,
+        "beamDamp": 100,
+        "beamDeform": 200000,
+        "beamStrength": "FLT_MAX",
+        "dampCutoffHz": 400
+      },
+      [
+        "rbkl",
+        "ax_ll"
+      ],
+      [
+        "rbkl",
+        "ax_efl"
+      ],
+      [
+        "rbkl",
+        "ax_erl"
+      ],
+      [
+        "rbkl",
+        "ax_bl"
+      ],
+      [
+        "rbkr",
+        "ax_lr"
+      ],
+      [
+        "rbkr",
+        "ax_efr"
+      ],
+      [
+        "rbkr",
+        "ax_err"
+      ],
+      [
+        "rbkr",
+        "ax_br"
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "pressureWheels": [
+      [
+        "name",
+        "hubGroup",
+        "group",
+        "node1:",
+        "node2:",
+        "nodeS",
+        "nodeArm:",
+        "wheelDir"
+      ],
+      {
+        "brakeTorque": "$=$brakestrength*6800*(1-$brakebias)"
+      },
+      {
+        "brakeInputSplit": 1
+      },
+      {
+        "brakeSplitCoef": 1
+      },
+      {
+        "parkingTorque": 3400
+      },
+      {
+        "brakeSpring": 150
+      },
+      {
+        "enableBrakeThermals": false
+      },
+      {
+        "enableABS": true
+      },
+      {
+        "absSlipRatioTarget": 0.18
+      },
+      {
+        "absHz": 100
+      }
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_mech_rotor_RL",
+        [
+          "wheel_RL"
+        ]
+      ],
+      [
+        "stratos_mech_rotor_RR",
+        [
+          "wheel_RR"
+        ]
+      ],
+      [
+        "stratos_mech_caliper_RL",
+        [
+          "axle_R"
+        ]
+      ],
+      [
+        "stratos_mech_caliper_RR",
+        [
+          "axle_R"
+        ]
+      ]
+    ]
+  },
+  "stratos_lighting_full": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos Multi-Circuit LED Lighting & Roof Lightbar",
+      "value": 3200
+    },
+    "slotType": "stratos_lighting",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_elec_hl_drl_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_drl_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_low_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_low_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_high_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_high_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_sig_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_sig_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_drl_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_drl_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_low_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_low_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_high_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_high_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_hl_sig_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_sig_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_mir_sig_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_elec_mir_sig_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_elec_tl_run_L",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformMaterialBase": "stratos_elec_tl_run_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_sig_L",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformMaterialBase": "stratos_elec_tl_sig_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_rev_L",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformMaterialBase": "stratos_elec_tl_rev_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_run_R",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformMaterialBase": "stratos_elec_tl_run_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_sig_R",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformMaterialBase": "stratos_elec_tl_sig_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_rev_R",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformMaterialBase": "stratos_elec_tl_rev_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_lightbar_F_led",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_lightbar_F_break",
+          "deformMaterialBase": "stratos_elec_lightbar_F_led",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_lightbar_R_chmsl",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_lightbar_R_break",
+          "deformMaterialBase": "stratos_elec_lightbar_R_chmsl",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_lightbar_R_chase",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_lightbar_R_break",
+          "deformMaterialBase": "stratos_elec_lightbar_R_chase",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamPrecompression": 1.0,
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "beamSpring": 100,
+        "beamDamp": 1,
+        "beamDeform": 8000,
+        "beamStrength": 20000,
+        "deformationTriggerRatio": 0.05
+      },
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_5",
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_5",
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_bedL_6",
+        "bp_bedL_13",
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_bedR_6",
+        "bp_bedR_13",
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_8",
+        {
+          "deformGroup": "stratos_lightbar_F_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_14",
+        {
+          "deformGroup": "stratos_lightbar_R_break",
+          "deformLimitExpansion": ""
+        }
+      ]
+    ],
+    "glowMap": {
+      "stratos_led_white": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_backing_off",
+        "on": "stratos_elec_backing_off"
+      },
+      "stratos_led_amber": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_backing_off",
+        "on": "stratos_elec_backing_off"
+      },
+      "stratos_led_red": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_backing_off",
+        "on": "stratos_elec_backing_off"
+      },
+      "stratos_elec_hl_drl_L": {
+        "simpleFunction": {
+          "stratos_drl_night": 0.49,
+          "stratos_drl": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_drl_dim",
+        "on_intense": "stratos_elec_drl_on"
+      },
+      "stratos_elec_hl_drl_R": {
+        "simpleFunction": {
+          "stratos_drl_night": 0.49,
+          "stratos_drl": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_drl_dim",
+        "on_intense": "stratos_elec_drl_on"
+      },
+      "stratos_elec_hl_low_L": {
+        "simpleFunction": {
+          "lowbeam": 0.49,
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_low_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_low_R": {
+        "simpleFunction": {
+          "lowbeam": 0.49,
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_low_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_high_L": {
+        "simpleFunction": {
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_high_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_high_R": {
+        "simpleFunction": {
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_high_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_sig_L": {
+        "simpleFunction": {
+          "signal_L": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_hl_sig_R": {
+        "simpleFunction": {
+          "signal_R": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_mir_sig_L": {
+        "simpleFunction": {
+          "signal_L": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_mir_sig_R": {
+        "simpleFunction": {
+          "signal_R": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_tl_run_L": {
+        "simpleFunction": {
+          "lowhighbeam": 0.49,
+          "brakelights": 1.0
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_red_run",
+        "on_intense": "stratos_elec_red_brake"
+      },
+      "stratos_elec_tl_run_R": {
+        "simpleFunction": {
+          "lowhighbeam": 0.49,
+          "brakelights": 1.0
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_red_run",
+        "on_intense": "stratos_elec_red_brake"
+      },
+      "stratos_elec_tl_sig_L": {
+        "simpleFunction": {
+          "signal_L": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_tl_sig_R": {
+        "simpleFunction": {
+          "signal_R": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_tl_rev_L": {
+        "simpleFunction": {
+          "reverse": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_rev_on",
+        "on_intense": "stratos_elec_rev_on"
+      },
+      "stratos_elec_tl_rev_R": {
+        "simpleFunction": {
+          "reverse": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_rev_on",
+        "on_intense": "stratos_elec_rev_on"
+      },
+      "stratos_elec_lightbar_F_led": {
+        "simpleFunction": {
+          "stratos_lightbar_active": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_lightbar_on",
+        "on_intense": "stratos_elec_lightbar_on"
+      },
+      "stratos_elec_lightbar_R_chmsl": {
+        "simpleFunction": {
+          "brakelights": 1.0
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_red_brake",
+        "on_intense": "stratos_elec_red_brake"
+      },
+      "stratos_elec_lightbar_R_chase": {
+        "simpleFunction": {
+          "stratos_lightbar_active": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_chase_on",
+        "on_intense": "stratos_elec_chase_on"
+      }
+    },
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "lowbeam",
+        "SPOTLIGHT",
+        "bp_fenderL_5",
+        "bp_fenderL_10",
+        "bp_fenderL_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.76,
+            "y": -2.39,
+            "z": 1.15
+          },
+          "baseRotationGlobal": {
+            "x": -1.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 246,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 28000,
+          "lightRange": 145,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 112,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_projector_us.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.055,
+          "deformGroup": "stratos_hl_L_break"
+        }
+      ],
+      [
+        "lowbeam",
+        "SPOTLIGHT",
+        "bp_fenderR_5",
+        "bp_fenderR_10",
+        "bp_fenderR_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.76,
+            "y": -2.39,
+            "z": 1.15
+          },
+          "baseRotationGlobal": {
+            "x": -1.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 246,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 28000,
+          "lightRange": 145,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 112,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_projector_us.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.055,
+          "deformGroup": "stratos_hl_R_break"
+        }
+      ],
+      [
+        "highbeam",
+        "SPOTLIGHT",
+        "bp_fenderL_5",
+        "bp_fenderL_10",
+        "bp_fenderL_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.64,
+            "y": -2.41,
+            "z": 1.14
+          },
+          "baseRotationGlobal": {
+            "x": 0.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 95000,
+          "lightRange": 220,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 110,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.075,
+          "deformGroup": "stratos_hl_L_break"
+        }
+      ],
+      [
+        "highbeam",
+        "SPOTLIGHT",
+        "bp_fenderR_5",
+        "bp_fenderR_10",
+        "bp_fenderR_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.64,
+            "y": -2.41,
+            "z": 1.14
+          },
+          "baseRotationGlobal": {
+            "x": 0.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 95000,
+          "lightRange": 220,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 110,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.075,
+          "deformGroup": "stratos_hl_R_break"
+        }
+      ],
+      [
+        "signal_L",
+        "SPOTLIGHT",
+        "bp_fenderL_5",
+        "bp_fenderL_10",
+        "bp_fenderL_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.92,
+            "y": -2.26,
+            "z": 1.18
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 162
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_hl_L_break"
+        }
+      ],
+      [
+        "signal_R",
+        "SPOTLIGHT",
+        "bp_fenderR_5",
+        "bp_fenderR_10",
+        "bp_fenderR_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.92,
+            "y": -2.26,
+            "z": 1.18
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 198
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_hl_R_break"
+        }
+      ],
+      [
+        "signal_L",
+        "SPOTLIGHT",
+        "bp_doorL_15",
+        "bp_doorL_6",
+        "bp_doorL_3",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 1.1,
+            "y": -0.77,
+            "z": 1.44
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 150
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 420,
+          "lightRange": 8,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.032
+        }
+      ],
+      [
+        "signal_R",
+        "SPOTLIGHT",
+        "bp_doorR_15",
+        "bp_doorR_6",
+        "bp_doorR_3",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -1.1,
+            "y": -0.77,
+            "z": 1.44
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 210
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 420,
+          "lightRange": 8,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.032
+        }
+      ],
+      [
+        "lowhighbeam",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 18,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 450,
+          "lightRange": 10,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "lowhighbeam",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 18,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 450,
+          "lightRange": 10,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "brakelights",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 16,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 1600,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.06,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "brakelights",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 16,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 1600,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.06,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "signal_L",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.85,
+            "y": 2.6,
+            "z": 1.26
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "signal_R",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.85,
+            "y": 2.6,
+            "z": 1.26
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "reverse",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.83,
+            "y": 2.6,
+            "z": 1.19
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 245,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 2400,
+          "lightRange": 28,
+          "lightInnerAngle": 45,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "reverse",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.83,
+            "y": 2.6,
+            "z": 1.19
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 245,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 2400,
+          "lightRange": 28,
+          "lightInnerAngle": 45,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_7",
+        "bp_cab_8",
+        "bp_cab_4",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.28,
+            "y": -0.57,
+            "z": 1.88
+          },
+          "baseRotationGlobal": {
+            "x": -2.5,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 250,
+            "g": 252,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 75000,
+          "lightRange": 280,
+          "lightInnerAngle": 60,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.085,
+          "deformGroup": "stratos_lightbar_F_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_7",
+        "bp_cab_8",
+        "bp_cab_4",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.28,
+            "y": -0.57,
+            "z": 1.88
+          },
+          "baseRotationGlobal": {
+            "x": -2.5,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 250,
+            "g": 252,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 75000,
+          "lightRange": 280,
+          "lightInnerAngle": 60,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.085,
+          "deformGroup": "stratos_lightbar_F_break"
+        }
+      ],
+      [
+        "brakelights",
+        "SPOTLIGHT",
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_10",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.0,
+            "y": 0.65,
+            "z": 1.88
+          },
+          "baseRotationGlobal": {
+            "x": -4,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 18,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 1200,
+          "lightRange": 14,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 95,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.055,
+          "deformGroup": "stratos_lightbar_R_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_10",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.36,
+            "y": 0.64,
+            "z": 1.87
+          },
+          "baseRotationGlobal": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 125,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 950,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 95,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_lightbar_R_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_10",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.36,
+            "y": 0.64,
+            "z": 1.87
+          },
+          "baseRotationGlobal": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 125,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 950,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 95,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_lightbar_R_break"
+        }
+      ]
+    ]
+  },
+  "stratos_instruments_live": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos Live HTML5 Cockpit Displays, Shift Bar & Animated Switches",
+      "value": 2900
+    },
+    "slotType": "stratos_instruments_live",
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "stratosElectronics",
+        {
+          "name": "stratosElectronics",
+          "defaultModeName": "BAJA",
+          "defaultModeColor": "#FF6B1A",
+          "defaultDialNorm": 0.0
+        }
+      ],
+      [
+        "gauges/genericGauges",
+        {
+          "name": "gauge"
+        }
+      ],
+      [
+        "gauges/genericGauges",
+        {
+          "name": "navGauge"
+        }
+      ]
+    ],
+    "gauge": {
+      "configuration": {
+        "materialName": "@stratos_gauges_screen",
+        "htmlPath": "local://local/vehicles/stratos/ui/gauges_screen.html",
+        "displayWidth": 1024,
+        "displayHeight": 352
+      },
+      "displayData": {
+        "electrics": [
+          "ignitionLevel",
+          "rpm",
+          "rpmTacho",
+          "wheelspeed",
+          "gear",
+          "fuel",
+          "watertemp",
+          "boost",
+          "stratos_boost_psi",
+          "signal_L",
+          "signal_R",
+          "lowbeam",
+          "highbeam",
+          "fog",
+          "lightbar",
+          "stratos_lightbar_active",
+          "hazard",
+          "hazard_enabled",
+          "parkingbrake",
+          "hasABS",
+          "absActive",
+          "stratos_abs_active",
+          "tcs",
+          "tcsActive",
+          "stratos_tcs_active",
+          "stratos_tcs_disabled",
+          "esc",
+          "escActive",
+          "stratos_esc_active",
+          "stratos_esc_disabled",
+          "transfercase_state",
+          "stratos_horn_active",
+          "checkengine",
+          "odometer",
+          "stratos_drivemode_name",
+          "stratos_drivemode_color"
+        ]
+      }
+    },
+    "navGauge": {
+      "configuration": {
+        "materialName": "@stratos_nav_screen",
+        "htmlPath": "local://local/vehicles/stratos/ui/nav_screen.html",
+        "displayWidth": 1024,
+        "displayHeight": 472
+      },
+      "displayData": {
+        "electrics": [
+          "ignitionLevel",
+          "wheelspeed",
+          "watertemp",
+          "fuel",
+          "transfercase_state",
+          "lowbeam",
+          "highbeam",
+          "fog",
+          "lightbar",
+          "stratos_lightbar_active",
+          "hazard",
+          "hazard_enabled",
+          "absActive",
+          "stratos_abs_active",
+          "stratos_tcs_active",
+          "stratos_esc_active",
+          "stratos_pos_x",
+          "stratos_pos_y",
+          "stratos_heading_deg",
+          "stratos_pitch_deg",
+          "stratos_roll_deg",
+          "stratos_g_lat",
+          "stratos_g_lon",
+          "stratos_drivemode_name",
+          "stratos_drivemode_color"
+        ]
+      }
+    },
+    "soundscape": [
+      [
+        "name",
+        "src"
+      ],
+      [
+        "indicatorStart",
+        "event:>Vehicle>Interior>Indicator>POL_On"
+      ],
+      [
+        "indicatorStop",
+        "event:>Vehicle>Interior>Indicator>POL_Off"
+      ],
+      [
+        "indLoop1",
+        "event:>Vehicle>Interior>Indicator>FIPA_Click"
+      ],
+      [
+        "indLoop2",
+        "event:>Vehicle>Interior>Indicator>FIPA_Clack"
+      ],
+      [
+        "LightOn",
+        "event:>Vehicle>Interior>Light>AU5_Light_On"
+      ],
+      [
+        "LightOff",
+        "event:>Vehicle>Interior>Light>AU5_Light_Off"
+      ],
+      [
+        "handbrakeDisengaged",
+        "event:>Vehicle>Interior>Handbrake_Pedal>Pedal_04_Unlock"
+      ],
+      [
+        "handbrakeEngaging",
+        "event:>Vehicle>Interior>Handbrake_Pedal>Pedal_04_Lock"
+      ],
+      {
+        "node:": "f0l"
+      }
+    ],
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_elec_screen_cluster",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_elec_screen_nav",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_elec_shift_bar",
+        [
+          "stratos_frame"
+        ]
+      ],
+      [
+        "stratos_elec_switch_leds",
+        [
+          "stratos_frame"
+        ]
+      ]
+    ],
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "turnsignal",
+        "stratos_elec_stalk_signal",
+        "ref",
+        "ref_left",
+        "ref_up",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 14,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        -1,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.52,
+            "y": -0.542,
+            "z": 1.304
+          }
+        }
+      ],
+      [
+        "stratos_drivemode_norm",
+        "stratos_elec_stalk_aux",
+        "ref",
+        "ref_left",
+        "ref_up",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": -16,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        -0.5,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.442,
+            "y": -0.542,
+            "z": 1.304
+          }
+        }
+      ],
+      [
+        "lights_state",
+        "stratos_elec_knob_lights",
+        "ref",
+        "ref_left",
+        "ref_up",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 45,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        2,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.068,
+            "y": -0.569,
+            "z": 1.218
+          }
+        }
+      ],
+      [
+        "stratos_drivemode_norm",
+        "stratos_elec_knob_drivemode",
+        "ref",
+        "ref_left",
+        "ref_up",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 120,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        -0.5,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.005,
+            "y": -0.569,
+            "z": 1.218
+          }
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "stratos_elec_switch_lightbar",
+        "ref",
+        "ref_left",
+        "ref_up",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -24,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        1,
+        -0.5,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.044,
+            "y": -0.684,
+            "z": 1.088
+          }
+        }
+      ],
+      [
+        "hazard_enabled",
+        "stratos_elec_button_hazard",
+        "ref",
+        "ref_left",
+        "ref_up",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": -0.004,
+          "z": 0
+        },
+        0,
+        1,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.044,
+            "y": -0.684,
+            "z": 1.088
+          }
+        }
+      ]
+    ],
+    "glowMap": {
+      "stratos_int_screen_cluster": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_led_dark"
+      },
+      "stratos_int_screen_gps": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_led_dark"
+      },
+      "stratos_int_graphics": {
+        "simpleFunction": {
+          "lowhighbeam": 1.0
+        },
+        "off": "stratos_int_graphics",
+        "on": "stratos_int_graphics_backlit"
+      },
+      "stratos_shift_led_1": {
+        "simpleFunction": {
+          "stratos_shift_led_1": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_green_on"
+      },
+      "stratos_shift_led_2": {
+        "simpleFunction": {
+          "stratos_shift_led_2": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_green_on"
+      },
+      "stratos_shift_led_3": {
+        "simpleFunction": {
+          "stratos_shift_led_3": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_green_on"
+      },
+      "stratos_shift_led_4": {
+        "simpleFunction": {
+          "stratos_shift_led_4": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_amber_on"
+      },
+      "stratos_shift_led_5": {
+        "simpleFunction": {
+          "stratos_shift_led_5": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_amber_on"
+      },
+      "stratos_shift_led_6": {
+        "simpleFunction": {
+          "stratos_shift_led_6": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_red_on"
+      },
+      "stratos_shift_led_7": {
+        "simpleFunction": {
+          "stratos_shift_led_7": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_red_on"
+      },
+      "stratos_sw_led_ign": {
+        "simpleFunction": {
+          "stratos_sw_ign": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_shift_green_on"
+      },
+      "stratos_sw_led_lights": {
+        "simpleFunction": {
+          "stratos_sw_lights": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_sw_cyan_on"
+      },
+      "stratos_sw_led_lightbar": {
+        "simpleFunction": {
+          "stratos_sw_lightbar": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_sw_orange_on"
+      },
+      "stratos_sw_led_hazard": {
+        "simpleFunction": {
+          "stratos_sw_hazard": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_sw_red_on"
+      },
+      "stratos_sw_led_4wd": {
+        "simpleFunction": {
+          "stratos_sw_4wd": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_sw_orange_on"
+      },
+      "stratos_sw_led_esc": {
+        "simpleFunction": {
+          "stratos_sw_esc": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_sw_yellow_on"
+      },
+      "stratos_sw_ring_start": {
+        "simpleFunction": {
+          "stratos_start_ring": 1.0
+        },
+        "off": "stratos_elec_led_dark",
+        "on": "stratos_elec_sw_orange_on"
+      },
+      "stratos_sw_hazard_cap": {
+        "simpleFunction": {
+          "hazard": 1.0,
+          "hazard_enabled": 0.49
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_sw_red_on",
+        "on_intense": "stratos_elec_red_brake"
+      }
+    }
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "mesh_count": 29,
+  "total_triangles": 4528,
+  "total_vertices": 2472,
+  "non_manifold_edges": 0,
+  "oob_uv_meshes": 0,
+  "collapsed_uv_triangles": 0,
+  "meshes": {
+    "stratos_elec_hl_drl_L": {
+      "triangles": 172,
+      "vertices": 90,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_drl_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_low_L": {
+      "triangles": 24,
+      "vertices": 16,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_low_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_high_L": {
+      "triangles": 40,
+      "vertices": 24,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_high_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_sig_L": {
+      "triangles": 88,
+      "vertices": 48,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_sig_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_mir_sig_L": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_mir_sig_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_tl_run_L": {
+      "triangles": 224,
+      "vertices": 116,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_tl_run_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_tl_sig_L": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_tl_sig_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_tl_rev_L": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_tl_rev_L"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_drl_R": {
+      "triangles": 172,
+      "vertices": 90,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_drl_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_low_R": {
+      "triangles": 24,
+      "vertices": 16,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_low_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_high_R": {
+      "triangles": 40,
+      "vertices": 24,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_high_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_hl_sig_R": {
+      "triangles": 88,
+      "vertices": 48,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_hl_sig_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_mir_sig_R": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_mir_sig_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_tl_run_R": {
+      "triangles": 224,
+      "vertices": 116,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_tl_run_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_tl_sig_R": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_tl_sig_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_tl_rev_R": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_tl_rev_R"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_lightbar_F_led": {
+      "triangles": 288,
+      "vertices": 192,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_lightbar_F_led"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_lightbar_R_chmsl": {
+      "triangles": 144,
+      "vertices": 96,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_lightbar_R_chmsl"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_lightbar_R_chase": {
+      "triangles": 144,
+      "vertices": 96,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_lightbar_R_chase"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_screen_cluster": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_gauges_screen"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_screen_nav": {
+      "triangles": 12,
+      "vertices": 8,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_nav_screen"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_shift_bar": {
+      "triangles": 84,
+      "vertices": 56,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_shift_led_1",
+        "stratos_shift_led_2",
+        "stratos_shift_led_3",
+        "stratos_shift_led_4",
+        "stratos_shift_led_5",
+        "stratos_shift_led_6",
+        "stratos_shift_led_7"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_switch_leds": {
+      "triangles": 480,
+      "vertices": 252,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_sw_led_ign",
+        "stratos_sw_led_lights",
+        "stratos_sw_led_lightbar",
+        "stratos_sw_led_hazard",
+        "stratos_sw_led_4wd",
+        "stratos_sw_led_esc",
+        "stratos_sw_ring_start"
+      ],
+      "pivot_eng_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stratos_elec_stalk_signal": {
+      "triangles": 480,
+      "vertices": 246,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_billet_dark",
+        "stratos_elec_billet_orange"
+      ],
+      "pivot_eng_m": [
+        0.52,
+        1.058,
+        1.304
+      ]
+    },
+    "stratos_elec_stalk_aux": {
+      "triangles": 480,
+      "vertices": 246,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_billet_dark",
+        "stratos_elec_billet_orange"
+      ],
+      "pivot_eng_m": [
+        0.442,
+        1.058,
+        1.304
+      ]
+    },
+    "stratos_elec_knob_lights": {
+      "triangles": 348,
+      "vertices": 178,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_billet_dark",
+        "stratos_elec_index_white"
+      ],
+      "pivot_eng_m": [
+        -0.068,
+        1.031,
+        1.218
+      ]
+    },
+    "stratos_elec_knob_drivemode": {
+      "triangles": 348,
+      "vertices": 178,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_elec_billet_dark",
+        "stratos_elec_billet_orange"
+      ],
+      "pivot_eng_m": [
+        -0.005,
+        1.031,
+        1.218
+      ]
+    },
+    "stratos_elec_switch_lightbar": {
+      "triangles": 216,
+      "vertices": 112,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_sw_led_lightbar",
+        "stratos_elec_billet_dark"
+      ],
+      "pivot_eng_m": [
+        -0.044,
+        0.916,
+        1.088
+      ]
+    },
+    "stratos_elec_button_hazard": {
+      "triangles": 324,
+      "vertices": 168,
+      "non_manifold_edges": 0,
+      "uv_oob": false,
+      "collapsed_uv_triangles": 0,
+      "materials": [
+        "stratos_sw_hazard_cap",
+        "stratos_elec_billet_dark",
+        "stratos_elec_index_white"
+      ],
+      "pivot_eng_m": [
+        0.044,
+        0.916,
+        1.088
+      ]
+    }
+  },
+  "prior_dae_name_collisions": [],
+  "clearance_mm": {
+    "stalk_signal_vs_steering_wheel": 48.1,
+    "stalk_aux_vs_steering_wheel": 45.86,
+    "stalk_aux_vs_gauge_pod": 53.24,
+    "knob_lights_vs_dashboard": 2.0,
+    "knob_drivemode_vs_dashboard": 2.0,
+    "switch_lightbar_vs_console": 1.27,
+    "button_hazard_vs_console": 1.28,
+    "screen_cluster_vs_displays": 1.67,
+    "screen_nav_vs_displays": 1.69
+  },
+  "switch_prop_overlaps": 0,
+  "cluster_sightline_pct": {
+    "driver_eye_eng_m": [
+      0.455,
+      1.555,
+      1.636
+    ],
+    "seated_eye_eng_m": [
+      0.455,
+      1.555,
+      1.54
+    ],
+    "header_bar": 100.0,
+    "rpm_bar": 100.0,
+    "digital_speed": 100.0,
+    "vitals_bars": 97.8,
+    "gear_card": 100.0,
+    "telltales_grid": 100.0,
+    "ignition_off_banner": 100.0,
+    "seated_vitals_bars": 64.4,
+    "seated_gear_card": 84.4,
+    "seated_ignition_off_banner": 91.1
+  },
+  "blender_renders": [
+    "studio_night_lights_front3q.png",
+    "studio_night_lights_rear3q.png",
+    "studio_day_optics_detail.png",
+    "studio_cockpit_displays_switches.png",
+    "studio_cockpit_raking_switches.png",
+    "studio_uv_screens_check.png"
+  ]
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Stratos 12.3" Telemetry Cluster</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1024px;
+    height: 352px;
+    overflow: hidden;
+    background: #06080b;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+  }
+  canvas { display: block; width: 1024px; height: 352px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1024" height="352"></canvas>
+<script>
+(function () {
+  "use strict";
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  let modeName = "BAJA";
+  let modeColor = "#FF6B1A";
+  let unitSpeed = "km/h";
+  let speedMul = 3.6;
+
+  let state = {
+    ignitionLevel: 2,
+    rpm: 800,
+    wheelspeed: 0,
+    gear: "N",
+    fuel: 0.95,
+    watertemp: 85,
+    boost: 0,
+    signal_L: 0,
+    signal_R: 0,
+    lowbeam: 0,
+    highbeam: 0,
+    lightbar: 0,
+    hazard: 0,
+    parkingbrake: 0,
+    absActive: 0,
+    hasABS: 1,
+    tcsActive: 0,
+    escActive: 0,
+    tcsOff: 0,
+    escOff: 0,
+    tcase2wd: 0,
+    horn: 0,
+    checkengine: 0,
+    odometer: 0
+  };
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawTelltale(x, y, w, h, label, active, color, bgOff) {
+    rr(x, y, w, h, 5);
+    ctx.fillStyle = active ? color : (bgOff || "#11161d");
+    ctx.fill();
+    ctx.strokeStyle = active ? "#ffffff" : "#222b36";
+    ctx.lineWidth = active ? 1.6 : 1;
+    ctx.stroke();
+    ctx.fillStyle = active ? "#05070a" : "#4f5d6e";
+    ctx.font = "bold 13px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, x + w / 2, y + h / 2 + 0.5);
+  }
+
+  function render() {
+    const W = 1024, H = 352;
+    ctx.fillStyle = "#06080b";
+    ctx.fillRect(0, 0, W, H);
+
+    // Ignition-off dark standby screen: placed cleanly in upper window well above steering hub at all seated eye heights!
+    if ((state.ignitionLevel || 0) < 1) {
+      ctx.fillStyle = "#0c1118";
+      ctx.fillRect(0, 0, W, 38);
+      ctx.fillStyle = "#263344";
+      ctx.fillRect(0, 36, W, 2);
+      ctx.fillStyle = "#8ca4be";
+      ctx.font = "800 22px 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("STRATOS PRERUNNER  //  IGNITION OFF", W / 2, 64);
+      ctx.fillStyle = "#566c84";
+      ctx.font = "600 13px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("TURN IGNITION ON TO INITIALIZE TELEMETRY", W / 2, 90);
+      return;
+    }
+
+    // 1. Top Header Band (x=154..864, y=0..42) — 100% unobstructed between shift paddles
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, "#0b0f14");
+    grad.addColorStop(0.5, "#111822");
+    grad.addColorStop(1, "#0b0f14");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 42);
+    ctx.fillStyle = modeColor;
+    ctx.fillRect(154, 40, 710, 3);
+
+    // Turn arrows (safely inset inside paddle window)
+    ctx.font = "900 22px 'Segoe UI', Arial, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillStyle = state.signal_L > 0.5 ? "#1ee858" : "#223040";
+    ctx.fillText("◀", 160, 21);
+    ctx.textAlign = "right";
+    ctx.fillStyle = state.signal_R > 0.5 ? "#1ee858" : "#223040";
+    ctx.fillText("▶", 858, 21);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#e8eef5";
+    ctx.font = "800 15px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("STRATOS 6.2 SC", 190, 21);
+
+    // Drive Mode Pill
+    rr(322, 6, 114, 28, 6);
+    ctx.fillStyle = modeColor;
+    ctx.fill();
+    ctx.fillStyle = "#06080b";
+    ctx.font = "900 15px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(modeName, 322 + 57, 20);
+
+    // 4WD / 2WD Pill
+    const is4wd = state.tcase2wd < 0.5;
+    rr(444, 6, 114, 28, 6);
+    ctx.fillStyle = is4wd ? "#ff6b1a" : "#223042";
+    ctx.fill();
+    ctx.fillStyle = is4wd ? "#06080b" : "#d0dce8";
+    ctx.font = "800 13px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(is4wd ? "4WD LOCKED" : "2WD RWD", 444 + 57, 20);
+
+    // Active HORN / CHECK ENG header pill
+    if (state.horn > 0.5) {
+      rr(566, 6, 70, 28, 6);
+      ctx.fillStyle = "#ffcc00";
+      ctx.fill();
+      ctx.fillStyle = "#06080b";
+      ctx.font = "900 13px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("HORN", 566 + 35, 20);
+    } else if (state.checkengine > 0.5) {
+      rr(566, 6, 86, 28, 6);
+      ctx.fillStyle = "#ff8800";
+      ctx.fill();
+      ctx.fillStyle = "#06080b";
+      ctx.font = "900 12px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("CHK ENG", 566 + 43, 20);
+    }
+
+    // Digital RPM & Odometer right header
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#c8d6e6";
+    ctx.font = "700 14px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(Math.round(state.rpm) + " RPM · " + (state.odometer / 1000).toFixed(1) + " km", 832, 21);
+
+    // 2. Inset Horizontal Progressive RPM Bar (x=166..850, y=48..84) — 100% clear between shift paddles
+    const barX = 166, barY = 48, barW = 684, barH = 24;
+    const nSeg = 35;
+    const segW = (barW - (nSeg - 1) * 3) / nSeg;
+    const rpmFrac = clamp(state.rpm / 7000, 0, 1);
+    for (let i = 0; i < nSeg; i++) {
+      const f = (i + 1) / nSeg;
+      const sx = barX + i * (segW + 3);
+      const lit = rpmFrac >= (i / nSeg) && state.rpm > 120;
+      let col = "#24b8ff";
+      if (f > 0.85) col = "#ff2b2b";
+      else if (f > 0.68) col = "#ff8a14";
+      else if (f > 0.52) col = modeColor;
+      ctx.fillStyle = lit ? col : "#141b24";
+      ctx.fillRect(sx, barY, segW, barH);
+    }
+    ctx.fillStyle = "#7b8da3";
+    ctx.font = "700 11px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    for (let r = 0; r <= 7; r++) {
+      ctx.fillText(String(r), barX + (r / 7) * barW, barY + barH + 10);
+    }
+
+    // 3. UNOBSTRUCTED INNER-RIM GOLDEN WINDOW (x=166..852, y=94..206):
+    //    Framed cleanly between billet shift paddles (x<162, x>856) and well outside circular steering hub dome (x=378..642) even at low seated eye heights!
+    // 3A. Left Bay: Primary Digital Speed + Unit (x=166..268, y=94..206) — 100% clear
+    const spd = Math.round(Math.abs(state.wheelspeed) * speedMul);
+    rr(166, 94, 102, 112, 9);
+    ctx.fillStyle = "#0d131c";
+    ctx.fill();
+    ctx.strokeStyle = "#24344a";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 54px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(String(spd), 217, 146);
+    ctx.fillStyle = "#92a6bc";
+    ctx.font = "800 13px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(unitSpeed.toUpperCase(), 217, 190);
+
+    // 3B. Left-Mid Bay: Boost, Coolant & Fuel Compact Bars (x=274..372, y=94..206) — 100% clear left of hub at all seated heights
+    const bx = 274, bw = 98;
+    // Boost
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "700 10px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("BOOST", bx, 104);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#f2f6fa";
+    ctx.font = "800 11px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(state.boost.toFixed(1) + " PSI", bx + bw, 104);
+    ctx.fillStyle = "#141b24";
+    ctx.fillRect(bx, 113, bw, 11);
+    const bFrac = clamp(state.boost / 18.0, 0, 1);
+    ctx.fillStyle = bFrac > 0.8 ? "#ff4022" : modeColor;
+    ctx.fillRect(bx, 113, bw * bFrac, 11);
+
+    // Coolant
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "700 10px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("TEMP", bx, 141);
+    ctx.textAlign = "right";
+    const hot = state.watertemp >= 112;
+    ctx.fillStyle = hot ? "#ff3838" : "#f2f6fa";
+    ctx.font = "800 11px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(Math.round(state.watertemp) + " °C", bx + bw, 141);
+    ctx.fillStyle = "#141b24";
+    ctx.fillRect(bx, 150, bw, 11);
+    ctx.fillStyle = hot ? "#ff3838" : "#22b8ff";
+    ctx.fillRect(bx, 150, bw * clamp((state.watertemp - 40) / 90, 0, 1), 11);
+
+    // Fuel
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "700 10px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("FUEL", bx, 178);
+    ctx.textAlign = "right";
+    const lowF = state.fuel < 0.15;
+    ctx.fillStyle = lowF ? "#ff8800" : "#f2f6fa";
+    ctx.font = "800 11px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(Math.round(clamp(state.fuel, 0, 1) * 100) + " %", bx + bw, 178);
+    ctx.fillStyle = "#141b24";
+    ctx.fillRect(bx, 187, bw, 11);
+    ctx.fillStyle = lowF ? "#ff8800" : "#22d66b";
+    ctx.fillRect(bx, 187, bw * clamp(state.fuel, 0, 1), 11);
+
+    // 3C. Right-Center: Prominent Gear Card (x=648..710, y=94..206) — 100% clear right of hub dome at all seated heights
+    rr(648, 94, 62, 112, 9);
+    ctx.fillStyle = "#10161e";
+    ctx.fill();
+    ctx.strokeStyle = modeColor;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#8ea0b5";
+    ctx.font = "700 10px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("GEAR", 679, 110);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 52px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(String(state.gear), 679, 166);
+
+    // 3D. Right Unobstructed Telltale Grid (x=716..852, y=94..208) — 8 primary safety & lamp pills 100% clear
+    const rx = 716;
+    drawTelltale(rx, 94, 66, 24, "ABS", state.absActive > 0.5, "#ffcc00", state.hasABS ? "#16202b" : "#2a1214");
+    drawTelltale(rx + 70, 94, 66, 24, state.tcsOff ? "TCS OFF" : "TCS", state.tcsActive > 0.5 || state.tcsOff, state.tcsOff ? "#ff5a1f" : "#ffcc00");
+
+    drawTelltale(rx, 124, 66, 24, state.escOff ? "ESC OFF" : "ESC", state.escActive > 0.5 || state.escOff, state.escOff ? "#ff5a1f" : "#ffcc00");
+    drawTelltale(rx + 70, 124, 66, 24, "PARK", state.parkingbrake > 0.5, "#ff2e2e");
+
+    drawTelltale(rx, 154, 66, 24, "LOW", state.lowbeam > 0.5, "#1ee858");
+    drawTelltale(rx + 70, 154, 66, 24, "HIGH", state.highbeam > 0.5, "#2b90ff");
+
+    drawTelltale(rx, 184, 66, 24, "L-BAR", state.lightbar > 0.5, "#ff8811");
+    drawTelltale(rx + 70, 184, 66, 24, "HAZARD", state.hazard > 0.5, "#ff2e2e");
+
+    // 4. Lower Accent Band (y=222..352): dark structural backing behind steering-wheel spoke
+    ctx.fillStyle = "#0a0f16";
+    ctx.fillRect(0, 222, W, 130);
+    ctx.fillStyle = "#192330";
+    ctx.fillRect(0, 222, W, 2);
+    drawTelltale(24, 240, 120, 28, is4wd ? "4WD LOCK" : "2WD HIGH", is4wd, "#ff6b1a");
+    drawTelltale(154, 240, 120, 28, "HEADLAMP", (state.lowbeam > 0.5 || state.highbeam > 0.5), state.highbeam > 0.5 ? "#2b90ff" : "#1ee858");
+    drawTelltale(748, 240, 120, 28, "ROOF LED", state.lightbar > 0.5, "#ff8811");
+    drawTelltale(878, 240, 120, 28, "CHECK ENG", state.checkengine > 0.5, "#ff8800");
+  }
+
+  window.setup = function (cfg) {
+    if (cfg && cfg.uiUnitLength === "imperial") {
+      unitSpeed = "mph";
+      speedMul = 2.236936;
+    }
+    render();
+  };
+
+  window.updateMode = function (params) {
+    if (!params) return;
+    if (params.modeName) modeName = String(params.modeName).toUpperCase();
+    if (params.modeColor) modeColor = String(params.modeColor);
+    render();
+  };
+
+  window.updateData = function (data) {
+    if (!data || !data.electrics) return;
+    const e = data.electrics;
+    state.ignitionLevel = e.ignitionLevel !== undefined ? e.ignitionLevel : 2;
+    state.rpm = e.rpm || e.rpmTacho || 0;
+    state.wheelspeed = e.wheelspeed || 0;
+    state.gear = (e.gear !== undefined && e.gear !== 0) ? e.gear : "N";
+    if (e.gear === 0 || e.gear === "0") state.gear = "N";
+    state.fuel = e.fuel !== undefined ? e.fuel : 1.0;
+    state.watertemp = e.watertemp || 85;
+    state.boost = e.stratos_boost_psi || e.boost || 0;
+    state.signal_L = e.signal_L || 0;
+    state.signal_R = e.signal_R || 0;
+    state.lowbeam = e.lowbeam || 0;
+    state.highbeam = e.highbeam || 0;
+    state.lightbar = e.stratos_lightbar_active || e.fog || e.lightbar || 0;
+    state.hazard = e.hazard_enabled || e.hazard || 0;
+    state.parkingbrake = e.parkingbrake || 0;
+    state.absActive = e.stratos_abs_active || 0;
+    state.hasABS = e.hasABS ? 1 : 0;
+    state.tcsActive = e.stratos_tcs_active || 0;
+    state.escActive = e.stratos_esc_active || 0;
+    state.tcsOff = e.stratos_tcs_disabled ? 1 : 0;
+    state.escOff = e.stratos_esc_disabled ? 1 : 0;
+    state.tcase2wd = e.transfercase_state || 0;
+    state.horn = e.stratos_horn_active || 0;
+    state.checkengine = e.checkengine || 0;
+    state.odometer = e.odometer || 0;
+    if (e.stratos_drivemode_name) modeName = String(e.stratos_drivemode_name).toUpperCase();
+    if (e.stratos_drivemode_color) modeColor = String(e.stratos_drivemode_color);
+    render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

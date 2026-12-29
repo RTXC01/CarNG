@@ -1,0 +1,13 @@
+{
+  "Configuration": "Prerunner Electronics (Factory PBR)",
+  "Description": "Phase 12 full electronics suite: multi-circuit LED lighting + roof lightbar, dual-tone horn, live 60 FPS HTML5 cockpit cluster & Baja GPS/inclinometer displays, animated switches, 4-wheel ABS, ESC/TCS, and 5 selectable prerunner drive modes + 2WD/4WD.",
+  "Drivetrain": "Selectable 4WD",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "SC",
+  "Power": 856,
+  "Torque": 1052,
+  "Transmission": "Automatic",
+  "Weight": 2324,
+  "Value": 148000,
+  "Config Type": "Factory"
+}

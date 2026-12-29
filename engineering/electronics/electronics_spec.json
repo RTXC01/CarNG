@@ -1,0 +1,295 @@
+{
+  "phase": "12_electronics",
+  "scope": "BeamNG.drive Phase 12 production electronics: functional multi-circuit LED exterior lighting (glowMap + dynamic spotLights + crash deformGroups for DRL, low/high beam headlamps, front/mirror/rear L/R turn signals & hazards, running/brake taillights, reverse lamps, forward roof LED lightbar, rear CHMSL & Baja amber chase bar), off-road dual-tone horn & cabin soundscape, 2 live 60 FPS HTML5/Canvas cockpit digital displays (12.3-inch driver telemetry cluster + co-driver Baja GPS/inclinometer/systems screen), 7-LED progressive RPM shift-light bar, 6 backlit toggle status LEDs + illuminated start ring, 6 animated cockpit switch/stalk props, 4-wheel ABS, Driving & Safety Electronics (CMU, traction control, yaw/ESC, post-crash brake), and 5 selectable prerunner drive modes (BAJA / STREET / SPORT / CRAWL / ALL OFF) plus independent 2WD/4WD transfer case verified live in BeamNG.drive 0.41 with logged inputs",
+  "units": "m, mm, deg, km/h, psi, nits, cd",
+  "beamng_y_offset_m": -1.6,
+  "frozen_parents": {
+    "vehicle_spec": {
+      "path": "engineering/vehicle_spec.json",
+      "sha256": "a84404d3b163e844ffe9eb50844b9d4110080e34a54a4c6a92b48c3cc478100d"
+    },
+    "hardpoints": {
+      "path": "engineering/hardpoints.json",
+      "sha256": "4b630be8434d1fe59bd5d9466c04bb2ddde56c57a4bf705074542c8fc2e2f10a"
+    },
+    "master_blend": {
+      "path": "blender/master/STRATOS_MASTER.blend",
+      "sha256": "e1eb1ebacecf7f0131be1a9e331d06afaf1dee99dc39ae3e17bca55b029a2b9c"
+    },
+    "exterior_blend": {
+      "path": "blender/production/STRATOS_EXTERIOR.blend",
+      "sha256": "3353b45fcc23e29c002ac58a1a8a928a07f52902328bf55954ffd0f443151343"
+    },
+    "mechanical_blend": {
+      "path": "blender/production/STRATOS_MECHANICAL.blend",
+      "sha256": "75d84ab92424f66aa533f4078f6a1250f5c02d857d26c71bac6c195e1ad9d768"
+    },
+    "interior_blend": {
+      "path": "blender/production/STRATOS_INTERIOR.blend",
+      "sha256": "a4e48d1a6bd44605767e3705647284649423b9991dd89bc1d901eee71484504b"
+    },
+    "body_blend": {
+      "path": "blender/production/STRATOS_BODY.blend",
+      "sha256": "2bbc1ba601141c2bd3661a03109356f777eb7f6efceeb8f90931d496231426ed"
+    },
+    "materials_blend": {
+      "path": "blender/production/STRATOS_MATERIALS.blend",
+      "sha256": "7b0fcd3b1413b2436c317e0798496490768a5d944b7292bcab50ed0f170b590b"
+    },
+    "pbr_materials_json": {
+      "path": "mod/vehicles/stratos/pbr.materials.json",
+      "sha256": "bad9609254231d26a7de165a087f680908e25af620e19432df436d784f5bc045"
+    }
+  },
+  "displays": {
+    "driver_cluster": {
+      "mesh": "stratos_elec_screen_cluster",
+      "material": "stratos_gauges_screen",
+      "html_texture": "@stratos_gauges_screen",
+      "html_path": "local://local/vehicles/stratos/ui/gauges_screen.html",
+      "width_px": 1024,
+      "height_px": 352,
+      "update_rate_note": "Driven by BeamNG gauges/genericGauges at native vehicle UI cadence (60 Hz target)",
+      "center_eng_m": [0.481, 1.0224, 1.3129],
+      "size_m": [0.280, 0.0016, 0.094],
+      "pitch_deg": 9.0,
+      "yaw_deg": 0.0
+    },
+    "codriver_nav": {
+      "mesh": "stratos_elec_screen_nav",
+      "material": "stratos_nav_screen",
+      "html_texture": "@stratos_nav_screen",
+      "html_path": "local://local/vehicles/stratos/ui/nav_screen.html",
+      "width_px": 1024,
+      "height_px": 472,
+      "update_rate_note": "Driven by BeamNG gauges/genericGauges at native vehicle UI cadence (Phase 17 profiling may throttle)",
+      "center_eng_m": [-0.4646, 1.0314, 1.3139],
+      "size_m": [0.224, 0.0016, 0.102],
+      "pitch_deg": 9.0,
+      "yaw_deg": -4.0
+    }
+  },
+  "animated_switches": {
+    "stratos_elec_stalk_signal": {
+      "func": "turnsignal",
+      "pivot_eng_m": [0.520, 1.058, 1.304],
+      "axis": "Y",
+      "sweep_deg": 14.0,
+      "min": -1.0,
+      "max": 1.0,
+      "multiplier": 1.0,
+      "description": "Left steering-column turn-signal & high-beam stalk"
+    },
+    "stratos_elec_stalk_aux": {
+      "func": "stratos_drivemode_norm",
+      "pivot_eng_m": [0.442, 1.058, 1.304],
+      "axis": "Y",
+      "sweep_deg": -16.0,
+      "min": 0.0,
+      "max": 1.0,
+      "offset": -0.5,
+      "multiplier": 1.0,
+      "description": "Right steering-column drive-mode & aux stalk"
+    },
+    "stratos_elec_knob_lights": {
+      "func": "lights_state",
+      "pivot_eng_m": [-0.068, 1.031, 1.218],
+      "axis": "Y",
+      "sweep_deg": 45.0,
+      "min": 0.0,
+      "max": 2.0,
+      "multiplier": 1.0,
+      "description": "Center-dash knurled billet headlight rotary dial (OFF/LOW/HIGH)"
+    },
+    "stratos_elec_knob_drivemode": {
+      "func": "stratos_drivemode_norm",
+      "pivot_eng_m": [-0.005, 1.031, 1.218],
+      "axis": "Y",
+      "sweep_deg": 120.0,
+      "min": 0.0,
+      "max": 1.0,
+      "offset": -0.5,
+      "multiplier": 1.0,
+      "description": "Center-dash knurled billet 5-detent drive-mode selector dial"
+    },
+    "stratos_elec_switch_lightbar": {
+      "func": "stratos_lightbar_active",
+      "pivot_eng_m": [-0.044, 0.916, 1.088],
+      "axis": "X",
+      "sweep_deg": -24.0,
+      "min": 0.0,
+      "max": 1.0,
+      "offset": -0.5,
+      "multiplier": 1.0,
+      "description": "Console waterfall roof LED lightbar & Baja chase rocker switch"
+    },
+    "stratos_elec_button_hazard": {
+      "func": "hazard_enabled",
+      "pivot_eng_m": [0.044, 0.916, 1.088],
+      "axis": "Y_trans",
+      "translation_m": -0.004,
+      "min": 0.0,
+      "max": 1.0,
+      "multiplier": 1.0,
+      "description": "Console waterfall illuminated hazard triangle push-button"
+    }
+  },
+  "lighting_circuits": {
+    "headlight_drl": {
+      "electrics": "stratos_drl",
+      "electrics_night_dim": "stratos_drl_night",
+      "deform_groups": ["stratos_hl_L_break", "stratos_hl_R_break"],
+      "nits_day": 2400,
+      "nits_night_dim": 1200
+    },
+    "headlight_low": {
+      "electrics": "lowbeam",
+      "deform_groups": ["stratos_hl_L_break", "stratos_hl_R_break"],
+      "intensity_cd": 28000,
+      "range_m": 145
+    },
+    "headlight_high": {
+      "electrics": "highbeam",
+      "deform_groups": ["stratos_hl_L_break", "stratos_hl_R_break"],
+      "intensity_cd": 95000,
+      "range_m": 220
+    },
+    "turn_signal_L": {
+      "electrics": "signal_L",
+      "locations": ["front_L", "mirror_L", "rear_L"],
+      "intensity_cd": 850
+    },
+    "turn_signal_R": {
+      "electrics": "signal_R",
+      "locations": ["front_R", "mirror_R", "rear_R"],
+      "intensity_cd": 850
+    },
+    "taillight_brake": {
+      "electrics_run": "lowhighbeam",
+      "electrics_brake": "brakelights",
+      "deform_groups": ["stratos_tl_L_break", "stratos_tl_R_break"],
+      "intensity_cd": 1600
+    },
+    "reverse": {
+      "electrics": "reverse",
+      "deform_groups": ["stratos_tl_L_break", "stratos_tl_R_break"],
+      "intensity_cd": 2400,
+      "range_m": 28
+    },
+    "roof_lightbar_F": {
+      "electrics": "stratos_lightbar_active",
+      "deform_groups": ["stratos_lightbar_F_break"],
+      "intensity_cd": 150000,
+      "emitters": 2,
+      "per_emitter_cd": 75000,
+      "range_m": 280
+    },
+    "roof_lightbar_R_chmsl": {
+      "electrics": "brakelights",
+      "deform_groups": ["stratos_lightbar_R_break"]
+    },
+    "roof_lightbar_R_chase": {
+      "electrics": "stratos_lightbar_active",
+      "deform_groups": ["stratos_lightbar_R_break"]
+    }
+  },
+  "horn_and_soundscape": {
+    "horn_part": "soundscape_horn_126",
+    "horn_event": "event:>Vehicle>Electrics>Horns>horn_26",
+    "indicator_sounds": true,
+    "light_switch_sounds": true,
+    "handbrake_sounds": true
+  },
+  "dse_and_drive_modes": {
+    "abs": {
+      "enabled_default": true,
+      "total_brake_torque_nm": 6800,
+      "parking_torque_nm": 3400,
+      "brake_torque_rationale": "Upgraded from Phase 08 5500 Nm baseline (+23.6%) for race-pad 6-piston monobloc bite on 39-inch Baja tires so dry-concrete panic braking reliably reaches peak grip and engages 100 Hz ABS modulation.",
+      "front_slip_target": 0.16,
+      "rear_slip_target": 0.18,
+      "abs_hz": 100
+    },
+    "modes": [
+      {
+        "key": "baja",
+        "name": "Baja",
+        "ui_label": "BAJA",
+        "color": "#FF6B1A",
+        "order": 10,
+        "transmission_mode": "S",
+        "tcs_enabled": true,
+        "tcs_slip_threshold": 0.35,
+        "esc_enabled": true,
+        "esc_yaw_threshold": 0.85,
+        "supercharger_bypass_psi": 9999,
+        "dial_norm": 0.0
+      },
+      {
+        "key": "street",
+        "name": "Street",
+        "ui_label": "STREET",
+        "color": "#2997FF",
+        "order": 20,
+        "transmission_mode": "D",
+        "tcs_enabled": true,
+        "tcs_slip_threshold": 0.12,
+        "esc_enabled": true,
+        "esc_yaw_threshold": 0.40,
+        "supercharger_bypass_psi": 12,
+        "dial_norm": 0.25
+      },
+      {
+        "key": "sport",
+        "name": "Sport",
+        "ui_label": "SPORT",
+        "color": "#FFCC00",
+        "order": 30,
+        "transmission_mode": "S",
+        "tcs_enabled": true,
+        "tcs_slip_threshold": 0.22,
+        "esc_enabled": true,
+        "esc_yaw_threshold": 0.65,
+        "supercharger_bypass_psi": 9999,
+        "dial_norm": 0.50
+      },
+      {
+        "key": "crawl",
+        "name": "Crawl",
+        "ui_label": "CRAWL",
+        "color": "#34C759",
+        "order": 40,
+        "transmission_mode": "M1",
+        "tcs_enabled": true,
+        "tcs_slip_threshold": 0.08,
+        "esc_enabled": false,
+        "esc_yaw_threshold": 1.20,
+        "supercharger_bypass_psi": 8,
+        "dial_norm": 0.75
+      },
+      {
+        "key": "off",
+        "name": "All Off",
+        "ui_label": "ALL OFF",
+        "color": "#999999",
+        "order": 50,
+        "transmission_mode": "S",
+        "tcs_enabled": false,
+        "tcs_slip_threshold": 0.99,
+        "esc_enabled": false,
+        "esc_yaw_threshold": 9.99,
+        "supercharger_bypass_psi": 9999,
+        "dial_norm": 1.0
+      }
+    ]
+  },
+  "mesh_gates": {
+    "expected_mesh_count": 29,
+    "max_total_triangles": 16000,
+    "max_non_manifold_edges": 0,
+    "max_oob_uv_meshes": 0,
+    "max_collapsed_uv_triangles": 0,
+    "max_dae_name_collisions_with_prior": 0,
+    "max_switch_prop_overlaps": 0
+  }
+}
