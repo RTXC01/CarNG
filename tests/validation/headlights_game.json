@@ -1,0 +1,239 @@
+{
+  "source_blend": "blender/production/STRATOS_HEADLIGHTS.blend",
+  "source_blend_sha256": "74c5a62f31948dbe8a141e69eb2e23c0bd6a196475ef747f63e4193d9d816db9",
+  "export": {
+    "dae_path": "mod/vehicles/stratos/stratos_headlights.dae",
+    "mesh_count": 16,
+    "total_vertices": 15780,
+    "total_triangles": 30960,
+    "dae_bytes": 2669394,
+    "dae_sha256": "8a2e681e075ec7bbfc1b5c985068bd66ebbf3fa099322d35a2bb2bb8c6df642e",
+    "smooth_corner_normals": true
+  },
+  "meshes": {
+    "stratos_hlmod_drl_L": {
+      "vertices": 138,
+      "tris": 268,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_drl_L"
+      ]
+    },
+    "stratos_hlmod_drl_R": {
+      "vertices": 138,
+      "tris": 268,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_drl_R"
+      ]
+    },
+    "stratos_hlmod_high_L": {
+      "vertices": 45,
+      "tris": 86,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_high_L"
+      ]
+    },
+    "stratos_hlmod_high_R": {
+      "vertices": 45,
+      "tris": 86,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_high_R"
+      ]
+    },
+    "stratos_hlmod_low_L": {
+      "vertices": 105,
+      "tris": 202,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_low_L"
+      ]
+    },
+    "stratos_hlmod_low_R": {
+      "vertices": 105,
+      "tris": 202,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_low_R"
+      ]
+    },
+    "stratos_hlmod_sig_L": {
+      "vertices": 360,
+      "tris": 660,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_sig_L"
+      ]
+    },
+    "stratos_hlmod_sig_R": {
+      "vertices": 360,
+      "tris": 660,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_elec_hl_sig_R"
+      ]
+    },
+    "stratos_hlmod_fender_FL": {
+      "vertices": 1656,
+      "tris": 3312,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_paint_orange"
+      ]
+    },
+    "stratos_hlmod_fender_FR": {
+      "vertices": 1656,
+      "tris": 3312,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_paint_orange"
+      ]
+    },
+    "stratos_hlmod_housing_L": {
+      "vertices": 4178,
+      "tris": 8176,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_hlmod_epdm",
+        "stratos_hlmod_case",
+        "stratos_hlmod_piano",
+        "stratos_hlmod_baffle",
+        "stratos_hlmod_titan",
+        "stratos_hlmod_copper",
+        "stratos_hlmod_alu",
+        "stratos_hlmod_opal"
+      ]
+    },
+    "stratos_hlmod_housing_R": {
+      "vertices": 4178,
+      "tris": 8176,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_hlmod_epdm",
+        "stratos_hlmod_case",
+        "stratos_hlmod_piano",
+        "stratos_hlmod_baffle",
+        "stratos_hlmod_titan",
+        "stratos_hlmod_copper",
+        "stratos_hlmod_alu",
+        "stratos_hlmod_opal"
+      ]
+    },
+    "stratos_hlmod_glass_L": {
+      "vertices": 256,
+      "tris": 508,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_hlmod_glass"
+      ]
+    },
+    "stratos_hlmod_glass_R": {
+      "vertices": 256,
+      "tris": 508,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_hlmod_glass"
+      ]
+    },
+    "stratos_hlmod_receiver_L": {
+      "vertices": 1152,
+      "tris": 2268,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_hlmod_epdm",
+        "stratos_hlmod_case",
+        "stratos_hlmod_titan",
+        "stratos_hlmod_baffle"
+      ]
+    },
+    "stratos_hlmod_receiver_R": {
+      "vertices": 1152,
+      "tris": 2268,
+      "non_manifold": 0,
+      "materials": [
+        "stratos_hlmod_epdm",
+        "stratos_hlmod_case",
+        "stratos_hlmod_titan",
+        "stratos_hlmod_baffle"
+      ]
+    }
+  },
+  "dae_collisions_with_prior": 0,
+  "new_materials": [
+    "stratos_hlmod_alu",
+    "stratos_hlmod_baffle",
+    "stratos_hlmod_case",
+    "stratos_hlmod_copper",
+    "stratos_hlmod_epdm",
+    "stratos_hlmod_glass",
+    "stratos_hlmod_opal",
+    "stratos_hlmod_piano",
+    "stratos_hlmod_titan"
+  ],
+  "all_used_materials": [
+    "stratos_elec_hl_drl_L",
+    "stratos_elec_hl_drl_R",
+    "stratos_elec_hl_high_L",
+    "stratos_elec_hl_high_R",
+    "stratos_elec_hl_low_L",
+    "stratos_elec_hl_low_R",
+    "stratos_elec_hl_sig_L",
+    "stratos_elec_hl_sig_R",
+    "stratos_hlmod_alu",
+    "stratos_hlmod_baffle",
+    "stratos_hlmod_case",
+    "stratos_hlmod_copper",
+    "stratos_hlmod_epdm",
+    "stratos_hlmod_glass",
+    "stratos_hlmod_opal",
+    "stratos_hlmod_piano",
+    "stratos_hlmod_titan",
+    "stratos_paint_orange"
+  ],
+  "missing_materials": 0,
+  "jbeam_parts": [
+    "stratos_bp_fenderL_hlmod",
+    "stratos_bp_fenderR_hlmod",
+    "stratos_headlight_L_mod",
+    "stratos_headlight_R_mod",
+    "stratos_lighting_hlmod"
+  ],
+  "spotlight_positions": {
+    "L": {
+      "high": [
+        0.613,
+        -2.3946,
+        1.1457
+      ],
+      "low": [
+        0.7819,
+        -2.3728,
+        1.1785
+      ],
+      "sig": [
+        0.7906,
+        -2.3376,
+        1.0625
+      ]
+    },
+    "R": {
+      "high": [
+        -0.613,
+        -2.3946,
+        1.1457
+      ],
+      "low": [
+        -0.7819,
+        -2.3728,
+        1.1785
+      ],
+      "sig": [
+        -0.7906,
+        -2.3376,
+        1.0625
+      ]
+    }
+  }
+}

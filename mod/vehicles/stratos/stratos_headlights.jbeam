@@ -1,0 +1,3306 @@
+{
+  "stratos_bp_fenderL_hlmod": {
+    "information": {
+      "name": "Front Fender L (Recessed Headlamp)",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_fenderL",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_hlmod_fender_FL",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_hlmod_receiver_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_eyebrow_FL",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_wheeltub_FL",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_bp_vent_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_fenderL",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.083333,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_fenderL_0",
+        0.74,
+        -2.33,
+        0.96,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_1",
+        1.095,
+        -1.99,
+        1.21,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_2",
+        1.12,
+        -1.58,
+        1.29,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_3",
+        1.09,
+        -1.19,
+        1.17,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_4",
+        0.995,
+        -0.95,
+        0.68
+      ],
+      [
+        "bp_fenderL_5",
+        0.82,
+        -2.26,
+        1.27
+      ],
+      [
+        "bp_fenderL_6",
+        1.08,
+        -1.99,
+        1.39,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_7",
+        1.11,
+        -1.58,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_8",
+        1.07,
+        -1.19,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderL_9",
+        0.99,
+        -0.95,
+        1.37
+      ],
+      [
+        "bp_fenderL_10",
+        0.56,
+        -2.27,
+        1.22
+      ],
+      [
+        "bp_fenderL_11",
+        0.7,
+        -1.99,
+        1.35
+      ],
+      [
+        "bp_fenderL_12",
+        0.77,
+        -1.58,
+        1.45
+      ],
+      [
+        "bp_fenderL_13",
+        0.81,
+        -1.19,
+        1.46
+      ],
+      [
+        "bp_fenderL_14",
+        0.85,
+        -1.02,
+        1.42
+      ],
+      [
+        "bp_fenderL_15",
+        0.65,
+        -2.14,
+        1.04,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        0.79,
+        -1.43,
+        1.28,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderL_17",
+        0.79,
+        -1.01,
+        1.05,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 177667,
+        "beamDamp": 19,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_1"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_5"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_5"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_2"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_3"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_4"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_10"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_10"
+      ],
+      [
+        "bp_fenderL_10",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_11",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_12",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_13",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_15",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_15",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_16",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_4",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_9",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_10",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_10",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_11",
+        "bp_fenderL_15"
+      ],
+      [
+        "bp_fenderL_11",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_12",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_12",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_13",
+        "bp_fenderL_16"
+      ],
+      [
+        "bp_fenderL_13",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_14",
+        "bp_fenderL_17"
+      ],
+      [
+        "bp_fenderL_14",
+        "bp_fenderL_16"
+      ],
+      {
+        "beamSpring": 281667,
+        "beamDamp": 24
+      },
+      [
+        "bp_fenderL_0",
+        "f0l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_0",
+        "f1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_0",
+        "fls1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_15",
+        "f0l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_15",
+        "f1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_15",
+        "fls1l",
+        {
+          "breakGroup": "bp_fenderL_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderL_12",
+        "fs1l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_12",
+        "fs2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_12",
+        "f2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        "fs1l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        "fs2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_16",
+        "f2l",
+        {
+          "breakGroup": "bp_fenderL_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderL_4",
+        "c1l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_4",
+        "c2l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_14",
+        "c1l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_14",
+        "c2l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_17",
+        "c1l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderL_17",
+        "c2l",
+        {
+          "breakGroup": "bp_fenderL_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_fenderL",
+        "dragCoef": 14
+      },
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_1",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_6",
+        "bp_fenderL_5"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_2",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_1",
+        "bp_fenderL_7",
+        "bp_fenderL_6"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_3",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_2",
+        "bp_fenderL_8",
+        "bp_fenderL_7"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_4",
+        "bp_fenderL_9"
+      ],
+      [
+        "bp_fenderL_3",
+        "bp_fenderL_9",
+        "bp_fenderL_8"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_6",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_5",
+        "bp_fenderL_11",
+        "bp_fenderL_10"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_7",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_6",
+        "bp_fenderL_12",
+        "bp_fenderL_11"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_8",
+        "bp_fenderL_13"
+      ],
+      [
+        "bp_fenderL_7",
+        "bp_fenderL_13",
+        "bp_fenderL_12"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_9",
+        "bp_fenderL_14"
+      ],
+      [
+        "bp_fenderL_8",
+        "bp_fenderL_14",
+        "bp_fenderL_13"
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_headlight_L",
+        [
+          "stratos_headlight_L"
+        ],
+        [],
+        "stratos_headlight_L_mod",
+        "Modular LED Headlamp L"
+      ]
+    ]
+  },
+  "stratos_headlight_L_mod": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Modular LED Headlamp L",
+      "value": 1200
+    },
+    "slotType": "stratos_headlight_L",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_hlmod_housing_L",
+        [
+          "stratos_bp_fenderL"
+        ]
+      ],
+      [
+        "stratos_hlmod_glass_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_hlmod_glass",
+          "deformMaterialDamaged": "stratos_bp_fracture"
+        }
+      ],
+      [
+        "stratos_hlmod_drl_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_drl_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_hlmod_low_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_low_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_hlmod_high_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_high_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_hlmod_sig_L",
+        [
+          "stratos_bp_fenderL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformMaterialBase": "stratos_elec_hl_sig_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamPrecompression": 1.0,
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "beamSpring": 100,
+        "beamDamp": 1,
+        "beamDeform": 8000,
+        "beamStrength": 20000,
+        "deformationTriggerRatio": 0.05,
+        "disableMeshBreaking": true,
+        "disableTriangleBreaking": true
+      },
+      [
+        "bp_fenderL_0",
+        "bp_fenderL_5",
+        {
+          "deformGroup": "stratos_hl_L_break",
+          "deformLimitExpansion": ""
+        }
+      ]
+    ],
+    "glowMap": {
+      "stratos_elec_hl_drl_L": {
+        "simpleFunction": {
+          "stratos_drl_night": 0.49,
+          "stratos_drl": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_drl_dim",
+        "on_intense": "stratos_elec_drl_on"
+      },
+      "stratos_elec_hl_low_L": {
+        "simpleFunction": {
+          "lowbeam": 0.49,
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_low_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_high_L": {
+        "simpleFunction": {
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_high_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_sig_L": {
+        "simpleFunction": {
+          "signal_L": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      }
+    },
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "lowbeam",
+        "SPOTLIGHT",
+        "bp_fenderL_5",
+        "bp_fenderL_10",
+        "bp_fenderL_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.7819,
+            "y": -2.3728,
+            "z": 1.1785
+          },
+          "baseRotationGlobal": {
+            "x": -1.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 246,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 28000,
+          "lightRange": 145,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 112,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_projector_us.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.055,
+          "deformGroup": "stratos_hl_L_break"
+        }
+      ],
+      [
+        "highbeam",
+        "SPOTLIGHT",
+        "bp_fenderL_5",
+        "bp_fenderL_10",
+        "bp_fenderL_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.613,
+            "y": -2.3946,
+            "z": 1.1457
+          },
+          "baseRotationGlobal": {
+            "x": 0.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 95000,
+          "lightRange": 220,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 110,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.075,
+          "deformGroup": "stratos_hl_L_break"
+        }
+      ],
+      [
+        "signal_L",
+        "SPOTLIGHT",
+        "bp_fenderL_5",
+        "bp_fenderL_10",
+        "bp_fenderL_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.7906,
+            "y": -2.3376,
+            "z": 1.0625
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 162
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_hl_L_break"
+        }
+      ]
+    ]
+  },
+  "stratos_bp_fenderR_hlmod": {
+    "information": {
+      "name": "Front Fender R (Recessed Headlamp)",
+      "authors": "Project Stratos",
+      "value": 1000
+    },
+    "slotType": "stratos_bp_fenderR",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_hlmod_fender_FR",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_hlmod_receiver_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_eyebrow_FR",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_wheeltub_FR",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_bp_vent_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ]
+    ],
+    "nodes": [
+      [
+        "id",
+        "posX",
+        "posY",
+        "posZ"
+      ],
+      {
+        "group": "stratos_bp_fenderR",
+        "selfCollision": false,
+        "collision": true,
+        "frictionCoef": 0.55,
+        "nodeWeight": 1.083333,
+        "nodeMaterial": "|NM_METAL"
+      },
+      [
+        "bp_fenderR_0",
+        -0.74,
+        -2.33,
+        0.96,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_1",
+        -1.095,
+        -1.99,
+        1.21,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_2",
+        -1.12,
+        -1.58,
+        1.29,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_3",
+        -1.09,
+        -1.19,
+        1.17,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_4",
+        -0.995,
+        -0.95,
+        0.68
+      ],
+      [
+        "bp_fenderR_5",
+        -0.82,
+        -2.26,
+        1.27
+      ],
+      [
+        "bp_fenderR_6",
+        -1.08,
+        -1.99,
+        1.39,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_7",
+        -1.11,
+        -1.58,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_8",
+        -1.07,
+        -1.19,
+        1.43,
+        {
+          "selfCollision": true
+        }
+      ],
+      [
+        "bp_fenderR_9",
+        -0.99,
+        -0.95,
+        1.37
+      ],
+      [
+        "bp_fenderR_10",
+        -0.56,
+        -2.27,
+        1.22
+      ],
+      [
+        "bp_fenderR_11",
+        -0.7,
+        -1.99,
+        1.35
+      ],
+      [
+        "bp_fenderR_12",
+        -0.77,
+        -1.58,
+        1.45
+      ],
+      [
+        "bp_fenderR_13",
+        -0.81,
+        -1.19,
+        1.46
+      ],
+      [
+        "bp_fenderR_14",
+        -0.85,
+        -1.02,
+        1.42
+      ],
+      [
+        "bp_fenderR_15",
+        -0.65,
+        -2.14,
+        1.04,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        -0.79,
+        -1.43,
+        1.28,
+        {
+          "collision": false
+        }
+      ],
+      [
+        "bp_fenderR_17",
+        -0.79,
+        -1.01,
+        1.05,
+        {
+          "collision": false
+        }
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamSpring": 177667,
+        "beamDamp": 19,
+        "beamDeform": 7400,
+        "beamStrength": 35000,
+        "dampCutoffHz": 400
+      },
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_1"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_2"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_3"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_4"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_9"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_9"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_9"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_10"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_10"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_11"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_12"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_14"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_14"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_13"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_14"
+      ],
+      [
+        "bp_fenderR_15",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_15",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_16",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_1",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_2",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_3",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_4",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_15"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_16"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_14",
+        "bp_fenderR_17"
+      ],
+      [
+        "bp_fenderR_14",
+        "bp_fenderR_16"
+      ],
+      {
+        "beamSpring": 281667,
+        "beamDamp": 24
+      },
+      [
+        "bp_fenderR_0",
+        "f0r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_0",
+        "f1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_0",
+        "fls1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_15",
+        "f0r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_15",
+        "f1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_15",
+        "fls1r",
+        {
+          "breakGroup": "bp_fenderR_nose",
+          "beamStrength": 7900,
+          "beamDeform": 5293
+        }
+      ],
+      [
+        "bp_fenderR_12",
+        "fs1r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_12",
+        "fs2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_12",
+        "f2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        "fs1r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        "fs2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_16",
+        "f2r",
+        {
+          "breakGroup": "bp_fenderR_tower",
+          "beamStrength": 9100,
+          "beamDeform": 6097
+        }
+      ],
+      [
+        "bp_fenderR_4",
+        "c1r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_4",
+        "c2r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_14",
+        "c1r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_14",
+        "c2r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_17",
+        "c1r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      [
+        "bp_fenderR_17",
+        "c2r",
+        {
+          "breakGroup": "bp_fenderR_cowl",
+          "beamStrength": 8400,
+          "beamDeform": 5628
+        }
+      ],
+      {
+        "dampCutoffHz": ""
+      }
+    ],
+    "triangles": [
+      [
+        "id1:",
+        "id2:",
+        "id3:"
+      ],
+      {
+        "group": "stratos_bp_fenderR",
+        "dragCoef": 14
+      },
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_1",
+        "bp_fenderR_0"
+      ],
+      [
+        "bp_fenderR_5",
+        "bp_fenderR_6",
+        "bp_fenderR_0"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_2",
+        "bp_fenderR_1"
+      ],
+      [
+        "bp_fenderR_6",
+        "bp_fenderR_7",
+        "bp_fenderR_1"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_3",
+        "bp_fenderR_2"
+      ],
+      [
+        "bp_fenderR_7",
+        "bp_fenderR_8",
+        "bp_fenderR_2"
+      ],
+      [
+        "bp_fenderR_9",
+        "bp_fenderR_4",
+        "bp_fenderR_3"
+      ],
+      [
+        "bp_fenderR_8",
+        "bp_fenderR_9",
+        "bp_fenderR_3"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_6",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_10",
+        "bp_fenderR_11",
+        "bp_fenderR_5"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_7",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_11",
+        "bp_fenderR_12",
+        "bp_fenderR_6"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_8",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_12",
+        "bp_fenderR_13",
+        "bp_fenderR_7"
+      ],
+      [
+        "bp_fenderR_14",
+        "bp_fenderR_9",
+        "bp_fenderR_8"
+      ],
+      [
+        "bp_fenderR_13",
+        "bp_fenderR_14",
+        "bp_fenderR_8"
+      ],
+      {
+        "group": ""
+      }
+    ],
+    "slots2": [
+      [
+        "name",
+        "allowTypes",
+        "denyTypes",
+        "default",
+        "description"
+      ],
+      [
+        "stratos_headlight_R",
+        [
+          "stratos_headlight_R"
+        ],
+        [],
+        "stratos_headlight_R_mod",
+        "Modular LED Headlamp R"
+      ]
+    ]
+  },
+  "stratos_headlight_R_mod": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Modular LED Headlamp R",
+      "value": 1200
+    },
+    "slotType": "stratos_headlight_R",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_hlmod_housing_R",
+        [
+          "stratos_bp_fenderR"
+        ]
+      ],
+      [
+        "stratos_hlmod_glass_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_hlmod_glass",
+          "deformMaterialDamaged": "stratos_bp_fracture"
+        }
+      ],
+      [
+        "stratos_hlmod_drl_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_drl_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_hlmod_low_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_low_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_hlmod_high_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_high_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_hlmod_sig_R",
+        [
+          "stratos_bp_fenderR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformMaterialBase": "stratos_elec_hl_sig_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamPrecompression": 1.0,
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "beamSpring": 100,
+        "beamDamp": 1,
+        "beamDeform": 8000,
+        "beamStrength": 20000,
+        "deformationTriggerRatio": 0.05,
+        "disableMeshBreaking": true,
+        "disableTriangleBreaking": true
+      },
+      [
+        "bp_fenderR_0",
+        "bp_fenderR_5",
+        {
+          "deformGroup": "stratos_hl_R_break",
+          "deformLimitExpansion": ""
+        }
+      ]
+    ],
+    "glowMap": {
+      "stratos_elec_hl_drl_R": {
+        "simpleFunction": {
+          "stratos_drl_night": 0.49,
+          "stratos_drl": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_drl_dim",
+        "on_intense": "stratos_elec_drl_on"
+      },
+      "stratos_elec_hl_low_R": {
+        "simpleFunction": {
+          "lowbeam": 0.49,
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_low_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_high_R": {
+        "simpleFunction": {
+          "highbeam": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_high_on",
+        "on_intense": "stratos_elec_high_on"
+      },
+      "stratos_elec_hl_sig_R": {
+        "simpleFunction": {
+          "signal_R": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      }
+    },
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "lowbeam",
+        "SPOTLIGHT",
+        "bp_fenderR_5",
+        "bp_fenderR_10",
+        "bp_fenderR_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.7819,
+            "y": -2.3728,
+            "z": 1.1785
+          },
+          "baseRotationGlobal": {
+            "x": -1.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 246,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 28000,
+          "lightRange": 145,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 112,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_projector_us.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.055,
+          "deformGroup": "stratos_hl_R_break"
+        }
+      ],
+      [
+        "highbeam",
+        "SPOTLIGHT",
+        "bp_fenderR_5",
+        "bp_fenderR_10",
+        "bp_fenderR_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.613,
+            "y": -2.3946,
+            "z": 1.1457
+          },
+          "baseRotationGlobal": {
+            "x": 0.2,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 95000,
+          "lightRange": 220,
+          "lightInnerAngle": 95,
+          "lightOuterAngle": 110,
+          "lightCastShadows": true,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.075,
+          "deformGroup": "stratos_hl_R_break"
+        }
+      ],
+      [
+        "signal_R",
+        "SPOTLIGHT",
+        "bp_fenderR_5",
+        "bp_fenderR_10",
+        "bp_fenderR_0",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.7906,
+            "y": -2.3376,
+            "z": 1.0625
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 198
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_hl_R_break"
+        }
+      ]
+    ]
+  },
+  "stratos_lighting_hlmod": {
+    "information": {
+      "authors": "Project Stratos",
+      "name": "Stratos LED Lighting Harness (Modular Headlamps)",
+      "value": 3200
+    },
+    "slotType": "stratos_lighting",
+    "flexbodies": [
+      [
+        "mesh",
+        "[group]:",
+        "nonFlexMaterials"
+      ],
+      [
+        "stratos_elec_mir_sig_L",
+        [
+          "stratos_bp_doorL"
+        ]
+      ],
+      [
+        "stratos_elec_mir_sig_R",
+        [
+          "stratos_bp_doorR"
+        ]
+      ],
+      [
+        "stratos_elec_tl_run_L",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformMaterialBase": "stratos_elec_tl_run_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_sig_L",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformMaterialBase": "stratos_elec_tl_sig_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_rev_L",
+        [
+          "stratos_bp_bedL"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformMaterialBase": "stratos_elec_tl_rev_L",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_run_R",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformMaterialBase": "stratos_elec_tl_run_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_sig_R",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformMaterialBase": "stratos_elec_tl_sig_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_tl_rev_R",
+        [
+          "stratos_bp_bedR"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformMaterialBase": "stratos_elec_tl_rev_R",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_lightbar_F_led",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_lightbar_F_break",
+          "deformMaterialBase": "stratos_elec_lightbar_F_led",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_lightbar_R_chmsl",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_lightbar_R_break",
+          "deformMaterialBase": "stratos_elec_lightbar_R_chmsl",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ],
+      [
+        "stratos_elec_lightbar_R_chase",
+        [
+          "stratos_bp_cab"
+        ],
+        [],
+        {
+          "deformGroup": "stratos_lightbar_R_break",
+          "deformMaterialBase": "stratos_elec_lightbar_R_chase",
+          "deformMaterialDamaged": "stratos_elec_backing_off"
+        }
+      ]
+    ],
+    "beams": [
+      [
+        "id1:",
+        "id2:"
+      ],
+      {
+        "beamType": "|NORMAL",
+        "beamPrecompression": 1.0,
+        "beamLongBound": 1.0,
+        "beamShortBound": 1.0,
+        "beamSpring": 100,
+        "beamDamp": 1,
+        "beamDeform": 8000,
+        "beamStrength": 20000,
+        "deformationTriggerRatio": 0.05
+      },
+      [
+        "bp_bedL_6",
+        "bp_bedL_13",
+        {
+          "deformGroup": "stratos_tl_L_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_bedR_6",
+        "bp_bedR_13",
+        {
+          "deformGroup": "stratos_tl_R_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_cab_6",
+        "bp_cab_8",
+        {
+          "deformGroup": "stratos_lightbar_F_break",
+          "deformLimitExpansion": ""
+        }
+      ],
+      [
+        "bp_cab_12",
+        "bp_cab_14",
+        {
+          "deformGroup": "stratos_lightbar_R_break",
+          "deformLimitExpansion": ""
+        }
+      ]
+    ],
+    "glowMap": {
+      "stratos_led_white": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_backing_off",
+        "on": "stratos_elec_backing_off"
+      },
+      "stratos_led_amber": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_backing_off",
+        "on": "stratos_elec_backing_off"
+      },
+      "stratos_led_red": {
+        "simpleFunction": {
+          "stratos_backing_off": 1
+        },
+        "off": "stratos_elec_backing_off",
+        "on": "stratos_elec_backing_off"
+      },
+      "stratos_elec_mir_sig_L": {
+        "simpleFunction": {
+          "signal_L": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_mir_sig_R": {
+        "simpleFunction": {
+          "signal_R": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_tl_run_L": {
+        "simpleFunction": {
+          "lowhighbeam": 0.49,
+          "brakelights": 1.0
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_red_run",
+        "on_intense": "stratos_elec_red_brake"
+      },
+      "stratos_elec_tl_run_R": {
+        "simpleFunction": {
+          "lowhighbeam": 0.49,
+          "brakelights": 1.0
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_red_run",
+        "on_intense": "stratos_elec_red_brake"
+      },
+      "stratos_elec_tl_sig_L": {
+        "simpleFunction": {
+          "signal_L": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_tl_sig_R": {
+        "simpleFunction": {
+          "signal_R": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_amber_on",
+        "on_intense": "stratos_elec_amber_on"
+      },
+      "stratos_elec_tl_rev_L": {
+        "simpleFunction": {
+          "reverse": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_rev_on",
+        "on_intense": "stratos_elec_rev_on"
+      },
+      "stratos_elec_tl_rev_R": {
+        "simpleFunction": {
+          "reverse": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_rev_on",
+        "on_intense": "stratos_elec_rev_on"
+      },
+      "stratos_elec_lightbar_F_led": {
+        "simpleFunction": {
+          "stratos_lightbar_active": 1.0
+        },
+        "off": "stratos_elec_white_off",
+        "on": "stratos_elec_lightbar_on",
+        "on_intense": "stratos_elec_lightbar_on"
+      },
+      "stratos_elec_lightbar_R_chmsl": {
+        "simpleFunction": {
+          "brakelights": 1.0
+        },
+        "off": "stratos_elec_red_off",
+        "on": "stratos_elec_red_brake",
+        "on_intense": "stratos_elec_red_brake"
+      },
+      "stratos_elec_lightbar_R_chase": {
+        "simpleFunction": {
+          "stratos_lightbar_active": 1.0
+        },
+        "off": "stratos_elec_amber_off",
+        "on": "stratos_elec_chase_on",
+        "on_intense": "stratos_elec_chase_on"
+      }
+    },
+    "props": [
+      [
+        "func",
+        "mesh",
+        "idRef:",
+        "idX:",
+        "idY:",
+        "baseRotation",
+        "rotation",
+        "translation",
+        "min",
+        "max",
+        "offset",
+        "multiplier"
+      ],
+      [
+        "signal_L",
+        "SPOTLIGHT",
+        "bp_doorL_15",
+        "bp_doorL_6",
+        "bp_doorL_3",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 1.1,
+            "y": -0.77,
+            "z": 1.44
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 150
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 420,
+          "lightRange": 8,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.032
+        }
+      ],
+      [
+        "signal_R",
+        "SPOTLIGHT",
+        "bp_doorR_15",
+        "bp_doorR_6",
+        "bp_doorR_3",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -1.1,
+            "y": -0.77,
+            "z": 1.44
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 210
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 420,
+          "lightRange": 8,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.032
+        }
+      ],
+      [
+        "lowhighbeam",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 18,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 450,
+          "lightRange": 10,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "lowhighbeam",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 18,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 450,
+          "lightRange": 10,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "brakelights",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 16,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 1600,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.06,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "brakelights",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.88,
+            "y": 2.61,
+            "z": 1.24
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 16,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 1600,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 125,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.06,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "signal_L",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.85,
+            "y": 2.6,
+            "z": 1.26
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "signal_R",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.85,
+            "y": 2.6,
+            "z": 1.26
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 110,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 850,
+          "lightRange": 12,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 120,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "reverse",
+        "SPOTLIGHT",
+        "bp_bedL_13",
+        "bp_bedL_12",
+        "bp_bedL_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.83,
+            "y": 2.6,
+            "z": 1.19
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 245,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 2400,
+          "lightRange": 28,
+          "lightInnerAngle": 45,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_L_break"
+        }
+      ],
+      [
+        "reverse",
+        "SPOTLIGHT",
+        "bp_bedR_13",
+        "bp_bedR_12",
+        "bp_bedR_6",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.83,
+            "y": 2.6,
+            "z": 1.19
+          },
+          "baseRotationGlobal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 245,
+            "g": 250,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 2400,
+          "lightRange": 28,
+          "lightInnerAngle": 45,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_tl_R_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_7",
+        "bp_cab_8",
+        "bp_cab_4",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.28,
+            "y": -0.57,
+            "z": 1.88
+          },
+          "baseRotationGlobal": {
+            "x": -2.5,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 250,
+            "g": 252,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 75000,
+          "lightRange": 280,
+          "lightInnerAngle": 60,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.085,
+          "deformGroup": "stratos_lightbar_F_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_7",
+        "bp_cab_8",
+        "bp_cab_4",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.28,
+            "y": -0.57,
+            "z": 1.88
+          },
+          "baseRotationGlobal": {
+            "x": -2.5,
+            "y": 0,
+            "z": 180
+          },
+          "lightColor": {
+            "r": 250,
+            "g": 252,
+            "b": 255,
+            "a": 255
+          },
+          "lightIntensityCd": 75000,
+          "lightRange": 280,
+          "lightInnerAngle": 60,
+          "lightOuterAngle": 105,
+          "lightCastShadows": false,
+          "cookieName": "art/special/BNG_light_cookie_high.color.png",
+          "flareName": "vehicleHeadLightFlare",
+          "flareScale": 0.085,
+          "deformGroup": "stratos_lightbar_F_break"
+        }
+      ],
+      [
+        "brakelights",
+        "SPOTLIGHT",
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_10",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.0,
+            "y": 0.65,
+            "z": 1.88
+          },
+          "baseRotationGlobal": {
+            "x": -4,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 18,
+            "b": 12,
+            "a": 255
+          },
+          "lightIntensityCd": 1200,
+          "lightRange": 14,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 95,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.055,
+          "deformGroup": "stratos_lightbar_R_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_10",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": 0.36,
+            "y": 0.64,
+            "z": 1.87
+          },
+          "baseRotationGlobal": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 125,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 950,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 95,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_lightbar_R_break"
+        }
+      ],
+      [
+        "stratos_lightbar_active",
+        "SPOTLIGHT",
+        "bp_cab_13",
+        "bp_cab_14",
+        "bp_cab_10",
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        0,
+        0,
+        0,
+        1,
+        {
+          "baseTranslationGlobal": {
+            "x": -0.36,
+            "y": 0.64,
+            "z": 1.87
+          },
+          "baseRotationGlobal": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "lightColor": {
+            "r": 255,
+            "g": 125,
+            "b": 10,
+            "a": 255
+          },
+          "lightIntensityCd": 950,
+          "lightRange": 16,
+          "lightInnerAngle": 0,
+          "lightOuterAngle": 95,
+          "lightCastShadows": false,
+          "cookieName": "/art/special/BNG_light_cookie_generic_led.color.png",
+          "flareName": "vehicleBrakeLightFlare",
+          "flareScale": 0.045,
+          "deformGroup": "stratos_lightbar_R_break"
+        }
+      ]
+    ]
+  }
+}

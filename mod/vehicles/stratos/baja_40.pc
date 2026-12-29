@@ -49,10 +49,10 @@
     "stratos_bp_hood": "stratos_bp_hood",
     "stratos_bp_barF": "stratos_bp_barF",
     "stratos_bp_barR": "stratos_bp_barR",
-    "stratos_bp_fenderL": "stratos_bp_fenderL",
+    "stratos_bp_fenderL": "stratos_bp_fenderL_hlmod",
     "stratos_bp_bedL": "stratos_bp_bedL",
     "stratos_bp_doorL": "stratos_bp_doorL",
-    "stratos_bp_fenderR": "stratos_bp_fenderR",
+    "stratos_bp_fenderR": "stratos_bp_fenderR_hlmod",
     "stratos_bp_bedR": "stratos_bp_bedR",
     "stratos_bp_doorR": "stratos_bp_doorR",
     "stratos_bp_cab": "stratos_bp_cab",
@@ -61,9 +61,11 @@
     "stratos_DSE_ESC": "stratos_DSE_ESC",
     "stratos_DSE_TC": "stratos_DSE_TC",
     "stratos_DSE_drivemodes": "stratos_DSE_drivemodes",
-    "stratos_lighting": "stratos_lighting_full",
+    "stratos_lighting": "stratos_lighting_hlmod",
     "stratos_instruments_live": "stratos_instruments_live",
-    "soundscape_horn": "soundscape_horn_126"
+    "soundscape_horn": "soundscape_horn_126",
+    "stratos_headlight_L": "stratos_headlight_L_mod",
+    "stratos_headlight_R": "stratos_headlight_R_mod"
   },
   "vars": {
     "$tirepressure_F": 28,

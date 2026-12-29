@@ -4,7 +4,6 @@ import json
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / "mod/vehicles/stratos"
 
@@ -22,9 +21,11 @@ class Baja40Tests(unittest.TestCase):
         parts = read(MOD / "stratos_race40.jbeam")
         config = read(MOD / "baja_40.pc")["parts"]
         original = read(MOD / "electronics_baja.pc")["parts"]
-        self.assertEqual({k for k in config if config[k] != original[k]}, {
+        self.assertEqual({k for k in config if config.get(k) != original.get(k)}, {
             "stratos_wheel_F", "stratos_tire_F", "stratos_wheel_R", "stratos_tire_R",
             "stratos_ballast",
+            "stratos_bp_fenderL", "stratos_bp_fenderR",
+            "stratos_headlight_L", "stratos_headlight_R", "stratos_lighting",
         })
         for axle in ("F", "R"):
             wheel = parts[config["stratos_wheel_" + axle]]

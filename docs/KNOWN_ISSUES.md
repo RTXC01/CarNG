@@ -1,8 +1,8 @@
 # Open issues · Phase 13 powertrain and sound
 
-## Headlamp study | Blender only
+## Modular headlamps | Integrated in `baja_40`
 
-The [new fender and lighting pair](HEADLIGHTS.md) supersedes overlapping front parts in a separate Blender library. Fixed arch trim still overlaps the skin. Recheck trim seating, hood and door motion, LODs, material and signal mapping, export, damage and live fit before adopting it in BeamNG. No changed gameplay or deployment.
+The [modular fender and headlamp assemblies](HEADLIGHTS.md) are exported and live in BeamNG.drive (`stratos_headlights.dae`, `headlights.materials.json`, `stratos_headlights.jbeam`, wired in `baja_40.pc`). Fixed wheel-arch trim still overlaps the fender skin slightly (as on the prior fender); full multi-speed physical crash testing (Phase 14) and LOD1/LOD2 tiers (Phase 17) remain scheduled in their respective roadmap phases.
 
 **Baja 40.** The tread and sidewall contour are photo estimates. The optional 40x12.50R17 package uses existing tire tuning and wheel physics with the revised radius and width. Caliper and strap checks are static. Full-travel clearance, handling, impact behavior and LOD optimization remain unverified. The bronze setup was checked through live parts and telemetry without new screenshots.
 
