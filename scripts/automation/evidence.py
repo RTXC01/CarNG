@@ -186,6 +186,8 @@ def main(stage):
     result['files'].update(body_audit.audit(stage,parent=result))
     import materials_audit
     result['files'].update(materials_audit.audit(stage,parent=result))
+    import electronics_audit
+    result['files'].update(electronics_audit.audit(stage,parent=result))
     path=tests+'evidence.json'
     if stage:
         # A long replay must never publish an early digest of a changed input.

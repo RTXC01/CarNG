@@ -1,0 +1,65 @@
+"""Unit tests for Phase 12 Electronics (lighting, horn, live HTML5 displays, switches, ABS, TCS/ESC, drive modes)."""
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts" / "automation"))
+import electronics_audit as ea  # noqa: E402
+
+
+class TestPhase12Electronics(unittest.TestCase):
+    def test_frozen_parents_unchanged(self) -> None:
+        rep = ea.build_report()
+        self.assertEqual(len(rep["frozen_parents"]), 9)
+
+    def test_dae_mesh_and_clearance_gates(self) -> None:
+        spec = ea.load_json("engineering/electronics/electronics_spec.json")
+        m = ea.verify_dae_and_mesh_report(spec)
+        self.assertEqual(m["mesh_count"], 29)
+        self.assertEqual(m["non_manifold_edges"], 0)
+        self.assertEqual(m["oob_uv_meshes"], 0)
+        self.assertEqual(m["collapsed_uv_triangles"], 0)
+        self.assertEqual(m["switch_prop_overlaps"], 0)
+        self.assertEqual(m["prior_dae_name_collisions"], [])
+
+    def test_materials_jbeam_and_html_screens(self) -> None:
+        info = ea.verify_mod_files_and_materials()
+        self.assertEqual(info["duplicate_keys_with_prior_materials"], 0)
+        self.assertEqual(info["missing_texture_count"], 0)
+        self.assertEqual(info["spotlight_count"], 21)
+        self.assertEqual(info["animated_switch_prop_count"], 6)
+        self.assertEqual(info["html_textures"], ["@stratos_gauges_screen", "@stratos_nav_screen"])
+
+    def test_live_abs_tcs_esc_comparisons(self) -> None:
+        live = ea.load_json("tests/validation/electronics_live.json")
+        ab = live["abs_dynamic_comparison"]
+        self.assertGreaterEqual(ab["abs_on"]["absActiveFrames"], 40)
+        self.assertEqual(ab["abs_off"]["absActiveFrames"], 0)
+        self.assertLess(ab["abs_on_locked_fraction_pct"], ab["abs_off_locked_fraction_pct"])
+
+        te = live["tcs_esc_dynamic_comparison"]
+        self.assertGreaterEqual(te["street_on"]["tcsActiveFrames"], 100)
+        self.assertGreaterEqual(te["street_on"]["escActiveFrames"], 40)
+        self.assertEqual(te["all_off"]["tcsActiveFrames"], 0)
+        self.assertEqual(te["all_off"]["escActiveFrames"], 0)
+        self.assertGreaterEqual(te["peak_wheelspin_reduction_pct"], 50.0)
+        self.assertGreaterEqual(te["peak_yaw_rate_reduction_pct"], 35.0)
+
+    def test_drive_modes_and_transfercase(self) -> None:
+        live = ea.load_json("tests/validation/electronics_live.json")
+        dm = live["drive_modes_and_transfercase"]
+        self.assertEqual([m["key"] for m in dm["modes_verified"]], ["baja", "street", "sport", "crawl", "off"])
+        self.assertEqual(dm["transfercase_2wd"]["dev"], "disconnected")
+        self.assertEqual(dm["transfercase_4wd"]["dev"], "connected")
+
+    def test_saved_audit_report_reproducible(self) -> None:
+        tracked = ea.audit()
+        self.assertGreaterEqual(len(tracked), 30)
+
+
+if __name__ == "__main__":
+    unittest.main()

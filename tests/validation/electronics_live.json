@@ -1,0 +1,250 @@
+{
+  "beamng_version": "0.41.0.0.332972",
+  "renderer": "Direct3D11",
+  "level": "/levels/gridmap_v2/main.level.json",
+  "instability_events": 0,
+  "vehicle_lua_material_errors": 0,
+  "missing_textures": 0,
+  "spawn_baja": {
+    "config": "electronics_baja",
+    "load_ms": 5.72,
+    "nodes": 618,
+    "beams": 3694,
+    "flexbodies": 197,
+    "props": 41,
+    "mirrors": 3,
+    "wet_mass_kg": 2324.34,
+    "broken_beams": 0,
+    "deformed_beams": 0,
+    "damage": 0.0,
+    "cmu_state": "normal",
+    "has_abs": true,
+    "has_tcs": true,
+    "has_esc": true,
+    "default_drive_mode": "baja",
+    "default_transfercase": "4wd"
+  },
+  "lighting_and_indicators": {
+    "drl_only_verified": true,
+    "lowbeam_and_left_signal_mirror_verified": true,
+    "highbeam_and_roof_lightbar_right_signal_verified": true,
+    "rear_brake_chmsl_reverse_hazards_chase_verified": true,
+    "crash_deformgroup_hl_L_break_verified": true,
+    "broken_beams_after_hl_break": 1,
+    "rear_roof_chase_zero_cockpit_spill": true
+  },
+  "horn_and_soundscape": {
+    "horn_part": "soundscape_horn_126",
+    "horn_event": "event:>Vehicle>Electrics>Horns>horn_26",
+    "horn_input_verified": true,
+    "cluster_horn_pill_verified": true,
+    "cabin_indicator_light_handbrake_sounds_loaded": true
+  },
+  "instruments_and_switches": {
+    "driver_cluster_html5_60fps_verified": true,
+    "codriver_baja_gps_inclinometer_html5_verified": true,
+    "progressive_7_led_shift_bar_verified_at_6755_rpm": true,
+    "peak_rev_rpm": 6755.7,
+    "peak_rev_boost_psi": 13.48,
+    "six_toggle_status_leds_and_start_ring_verified": true,
+    "six_animated_switch_and_stalk_props_verified": true,
+    "ignition_off_standby_and_restart_verified": true
+  },
+  "drive_modes_and_transfercase": {
+    "modes_verified": [
+      {
+        "color": "#FF6B1A",
+        "dial_norm": 0,
+        "key": "baja",
+        "name": "BAJA"
+      },
+      {
+        "color": "#2997FF",
+        "dial_norm": 0.25,
+        "key": "street",
+        "name": "STREET"
+      },
+      {
+        "color": "#FFCC00",
+        "dial_norm": 0.5,
+        "key": "sport",
+        "name": "SPORT"
+      },
+      {
+        "color": "#34C759",
+        "dial_norm": 0.75,
+        "key": "crawl",
+        "name": "CRAWL"
+      },
+      {
+        "color": "#999999",
+        "dial_norm": 1,
+        "key": "off",
+        "name": "ALL OFF"
+      }
+    ],
+    "transfercase_2wd": {
+      "dev": "disconnected",
+      "mode": "2wd",
+      "state": 1
+    },
+    "transfercase_4wd": {
+      "dev": "connected",
+      "mode": "4wd",
+      "state": 0
+    },
+    "live_street_2wd_cluster_switch_verified": true
+  },
+  "abs_dynamic_comparison": {
+    "abs_on": {
+      "absActiveFrames": 70,
+      "absMode": "realistic",
+      "brakeFrames": 172,
+      "brakeStartSpeedKmh": 95.0079,
+      "brokenBeams": 0,
+      "deformedBeams": 0,
+      "escActiveFrames": 0,
+      "headingDeltaDeg": 99.0407,
+      "kind": "abs_brake",
+      "lockedWheelFramesAbove15": 56,
+      "maxSpeedKmh": 96.3379,
+      "maxWheelSlip": 4.2836,
+      "maxYawRate": 1.0668,
+      "minWheelAVAbove15": 0.0088,
+      "mode": "baja",
+      "name": "abs_on",
+      "stopDistM": 64.5565,
+      "stopTimeS": 4.9,
+      "t": 8.967,
+      "tcBrakeFrames": 8,
+      "tcase": "4wd",
+      "tcsActiveFrames": 73,
+      "ycBrakeFrames": 0
+    },
+    "abs_off": {
+      "absActiveFrames": 0,
+      "absMode": "off",
+      "brakeFrames": 108,
+      "brakeStartSpeedKmh": 71.6983,
+      "brokenBeams": 0,
+      "deformedBeams": 0,
+      "escActiveFrames": 19,
+      "headingDeltaDeg": 103.5109,
+      "kind": "abs_brake",
+      "lockedWheelFramesAbove15": 67,
+      "maxSpeedKmh": 86.2136,
+      "maxWheelSlip": 4.1795,
+      "maxYawRate": 1.0844,
+      "minWheelAVAbove15": 0.0378,
+      "mode": "baja",
+      "name": "abs_off",
+      "stopDistM": 34.0531,
+      "stopTimeS": 3.112,
+      "t": 9.636,
+      "tcBrakeFrames": 10,
+      "tcase": "4wd",
+      "tcsActiveFrames": 31,
+      "ycBrakeFrames": 0
+    },
+    "abs_on_locked_fraction_pct": 32.6,
+    "abs_off_locked_fraction_pct": 62.0
+  },
+  "tcs_esc_dynamic_comparison": {
+    "street_on": {
+      "absActiveFrames": 0,
+      "absMode": "realistic",
+      "brakeFrames": 0,
+      "brakeStartSpeedKmh": 0,
+      "brokenBeams": 0,
+      "deformedBeams": 0,
+      "escActiveFrames": 86,
+      "kind": "tcs_esc",
+      "lockedWheelFramesAbove15": 0,
+      "maxSpeedKmh": 44.5188,
+      "maxWheelSlip": 3.9717,
+      "maxYawRate": 1.1199,
+      "minWheelAVAbove15": 9999,
+      "mode": "street",
+      "name": "tcs_esc_street",
+      "t": 5.8055,
+      "tcBrakeFrames": 7,
+      "tcase": "2wd",
+      "tcsActiveFrames": 190,
+      "ycBrakeFrames": 45
+    },
+    "all_off": {
+      "absActiveFrames": 0,
+      "absMode": "realistic",
+      "brakeFrames": 0,
+      "brakeStartSpeedKmh": 0,
+      "brokenBeams": 0,
+      "deformedBeams": 0,
+      "escActiveFrames": 0,
+      "kind": "tcs_esc",
+      "lockedWheelFramesAbove15": 0,
+      "maxSpeedKmh": 47.9677,
+      "maxWheelSlip": 13.8355,
+      "maxYawRate": 2.3257,
+      "minWheelAVAbove15": 9999,
+      "mode": "off",
+      "name": "tcs_esc_off",
+      "t": 5.8095,
+      "tcBrakeFrames": 0,
+      "tcase": "2wd",
+      "tcsActiveFrames": 0,
+      "ycBrakeFrames": 0
+    },
+    "peak_wheelspin_reduction_pct": 71.3,
+    "peak_yaw_rate_reduction_pct": 51.8
+  },
+  "electronics_wear_config": {
+    "config": "electronics_wear",
+    "load_ms": 9.9,
+    "beams": 3694,
+    "broken_beams": 0,
+    "deformed_beams": 0,
+    "flexbodies": 197,
+    "hasABS": 1,
+    "hasESC": 1,
+    "hasTCS": 1,
+    "nodes": 618,
+    "props": 41,
+    "total_weight_kg": 2324.3374023438
+  },
+  "backward_compat_materials_factory": {
+    "config": "materials_factory",
+    "load_ms": 7.29,
+    "beams": 3688,
+    "broken_beams": 0,
+    "deformed_beams": 0,
+    "flexbodies": 174,
+    "nodes": 618,
+    "props": 14,
+    "total_weight_kg": 2324.337890625
+  },
+  "deployed_mod_files": {
+    "electronics.materials.json": "c508fa02c2af8b0c66d433ffee78022b246d170430da38b08642ba163d868a32",
+    "stratos_electronics.jbeam": "e746bdf3917b7dbc1f6f4870e0722f614514d2881a28b64364985e5ff5b42330",
+    "stratos_electronics.dae": "d4e795f686afc484c5fa71fe37bd3530e40b5788d658cd2eec1d90a02e392b3e",
+    "electronics_baja.pc": "e533a6edb4820cb3c204aafe930e49641ae22ae12811db7ad75f71a96289dd21",
+    "info_electronics_baja.json": "b9a57495c918fff592ec2fe9703eddcf5503e87eb0ef4ddcaaa6563496f5f10e",
+    "electronics_wear.pc": "22ea366fea09171b91569c9d83c70080f07e7af834db837da3abc31104a3e3b8",
+    "info_electronics_wear.json": "e574ebba3cd257f2d9bfbb33b774cff63900fe806bd921efe8e207e8e40aca45",
+    "lua/controller/stratosElectronics.lua": "9c5b6345af2177f2e73dfb1ae5c70c8574d33cbde5161a5c550d3a959a1e4e02",
+    "ui/gauges_screen.html": "13f7fe51fb1b8b597854381891e4116e2be02d0f32489e33fc971bcbe6b284df",
+    "ui/nav_screen.html": "646717f9001313913f619ddab4f81a41220681df8579ca1e08867f6c20685328"
+  },
+  "captures": {
+    "ingame_cockpit_baja_rev_shift.png": "c2c98cd24f1d926bf0c1f76c2768170e392e3838445342f60898d1129c25e071",
+    "ingame_cockpit_ignition_off.png": "3edb46271c9aff01be89ad9ecd08584827395cd095905e3011d034176334bd07",
+    "ingame_cockpit_nav_switches.png": "8cd97991619fc31eb06c96d810bccdbfff087e305bb816ab4cb89db26f73dfef",
+    "ingame_cockpit_street_2wd.png": "42b2799138b23d400dd51b9d7119aaa7c73f51d5944485a29a57f7b8b6e452d6",
+    "ingame_day_baja_drl.png": "b2acb9b28d1fda2772b739210a10da9eb3351ca12ff1cf4287da94eb9c148153",
+    "ingame_day_electronics_wear.png": "f9a3b9a1cef46c63547d609f8bad84310788c47c8bc21dfce1bb43255f3e4fd9",
+    "ingame_night_crash_hl_break.png": "c85580c121e15d2465dced32a2e034162b46025040049dbda35f2ed50a197183",
+    "ingame_night_drl_only.png": "024bd0b7b7f5c69a3933e0036da132725ce63bc95fb7f1cc52ebe5ea1947ef39",
+    "ingame_night_highbeam_lightbar.png": "364f5ea586447ed522b7b4e95b8dc39fa90bd708c91f22e574615a432245ba0c",
+    "ingame_night_lowbeam_leftsig.png": "160ecf7b72fd6ac922b9635415c442b9f583f17e9fc73c3b87dc090c1030a810",
+    "ingame_night_rear_brake_rev_haz.png": "dbc1e3dd5ebf212e8bf114018a230681b619cd7ff40d7ce22e955b2b05dad645"
+  }
+}
