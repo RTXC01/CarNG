@@ -1,0 +1,151 @@
+{
+  "blender": "5.3.1",
+  "triangles": 30960,
+  "non_manifold": 0,
+  "degenerate": 0,
+  "self_intersections": {},
+  "sides": {
+    "L": {
+      "lower_array_contacts": [],
+      "cover_contacts": [],
+      "body_contacts": [],
+      "socket_context_contacts": {
+        "stratos_eyebrow_FL": 379
+      },
+      "withdrawal_mm": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "6": 0,
+        "8": 0,
+        "10": 0,
+        "15": 0,
+        "20": 0,
+        "25": 0,
+        "30": 0,
+        "35": 0,
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "75": 0,
+        "100": 0,
+        "150": 0,
+        "220": 0
+      },
+      "nearest_body_vertex_sample_mm": 0.7,
+      "seal_to_fender_vertex_sample_mm": [
+        2.318,
+        5.799
+      ],
+      "lamp_triangles": 9900,
+      "front_tire": {
+        "module": {
+          "hits": 0,
+          "min_vertex_mm": 91.3,
+          "heave_m": 0.24,
+          "steer_deg": -32.0
+        },
+        "receiver": {
+          "hits": 0,
+          "min_vertex_mm": 78.51,
+          "heave_m": 0.24,
+          "steer_deg": -32.0
+        },
+        "fender": {
+          "hits": 0,
+          "min_vertex_mm": 23.11,
+          "heave_m": 0.24,
+          "steer_deg": -32.0
+        }
+      },
+      "poses": 234,
+      "baked_receiver_hits": 0
+    },
+    "R": {
+      "lower_array_contacts": [],
+      "cover_contacts": [],
+      "body_contacts": [],
+      "socket_context_contacts": {
+        "stratos_eyebrow_FR": 379
+      },
+      "withdrawal_mm": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "6": 0,
+        "8": 0,
+        "10": 0,
+        "15": 0,
+        "20": 0,
+        "25": 0,
+        "30": 0,
+        "35": 0,
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "75": 0,
+        "100": 0,
+        "150": 0,
+        "220": 0
+      },
+      "nearest_body_vertex_sample_mm": 0.7,
+      "seal_to_fender_vertex_sample_mm": [
+        2.304,
+        5.795
+      ],
+      "lamp_triangles": 9900,
+      "front_tire": {
+        "module": {
+          "hits": 0,
+          "min_vertex_mm": 91.3,
+          "heave_m": 0.24,
+          "steer_deg": -32.0
+        },
+        "receiver": {
+          "hits": 0,
+          "min_vertex_mm": 78.51,
+          "heave_m": 0.24,
+          "steer_deg": -32.0
+        },
+        "fender": {
+          "hits": 0,
+          "min_vertex_mm": 23.11,
+          "heave_m": 0.24,
+          "steer_deg": -32.0
+        }
+      },
+      "poses": 234,
+      "baked_receiver_hits": 0
+    }
+  },
+  "source_uv": {
+    "triangles": 30960,
+    "out_of_bounds": 0,
+    "collapsed": 0
+  },
+  "baked_uv": {
+    "triangles": 30960,
+    "out_of_bounds": 0,
+    "collapsed": 0
+  },
+  "meshes": {
+    "stratos_fender_FL": 3312,
+    "stratos_hl_receiver_L": 2268,
+    "stratos_headlight_L": 8176,
+    "stratos_headlight_glass_L": 508,
+    "stratos_elec_hl_drl_L": 268,
+    "stratos_elec_hl_high_L": 86,
+    "stratos_elec_hl_low_L": 202,
+    "stratos_elec_hl_sig_L": 660,
+    "stratos_fender_FR": 3312,
+    "stratos_hl_receiver_R": 2268,
+    "stratos_headlight_R": 8176,
+    "stratos_headlight_glass_R": 508,
+    "stratos_elec_hl_drl_R": 268,
+    "stratos_elec_hl_high_R": 86,
+    "stratos_elec_hl_low_R": 202,
+    "stratos_elec_hl_sig_R": 660
+  }
+}
