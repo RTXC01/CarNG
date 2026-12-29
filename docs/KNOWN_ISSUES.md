@@ -1,5 +1,9 @@
 # Open issues · Phase 13 powertrain and sound
 
+## Headlamp study | Blender only
+
+The [new fender and lighting pair](HEADLIGHTS.md) supersedes overlapping front parts in a separate Blender library. Fixed arch trim still overlaps the skin. Recheck trim seating, hood and door motion, LODs, material and signal mapping, export, damage and live fit before adopting it in BeamNG. No changed gameplay or deployment.
+
 > **Scope note (BeamNG.drive mod).** All transfer-case real-world manufacturing and micro-FEA items recorded in historical Phase 03 studies (`COVER_RIBS`, `END_CLAMP`, `RETURN`, `COLLAR`, `FLANGE`, `SADDLE`, `BOND`, `HOUSING`, `SUPPORT`, `IDLER`, `TRANSFER` — including 3D solid rib-junction FEA, residual adhesive peel, `±2–5 µm` flatness/waviness, bearing raceway tilt, washer/oil-feed wear, casting draft/fillets, torque release, and ISO bearing-life ratings) are **explicitly closed as out of scope** for the BeamNG.drive vehicle mod per [AGENTS.md](../AGENTS.md) and [ROADMAP.md](../ROADMAP.md). The transfer case is frozen at `59.220 kg` in the reconciled vehicle mass ledger.
 
 ## Open vehicle issues (Phases 13–19)
