@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-29",
+  "simulator": "BeamNG.drive 0.41.0.0.332972 (Direct3D11, native MCP)",
+  "level": "/levels/gridmap_v2/main.level.json",
+  "vehicle_model": "stratos",
+  "deploy_path": "mods/unpacked/stratos/vehicles/stratos",
+  "materials_reloaded": 100,
+  "textures_deployed": 64,
+  "missing_textures": 0,
+  "vehicle_material_errors": 0,
+  "instability_events": 0,
+  "daylight_factory": {
+    "config": "materials_factory",
+    "time_of_day": 0.1,
+    "sun_elevation_deg": 66.57,
+    "load_time_ms": 8.82,
+    "nodes": 618,
+    "beams": 3688,
+    "flexbodies": 174,
+    "props": 14,
+    "mirrors": 3,
+    "dry_mass_kg": 2289.12,
+    "wet_mass_kg": 2324.37,
+    "broken_beams": 0,
+    "deformed_beams": 0,
+    "damage": 0.0,
+    "dash_and_steering_glare_eliminated": true,
+    "carbon_twill_and_clearcoat_verified": true,
+    "daylight_fracture_windshield_cid": 1347,
+    "daylight_fracture_horizon_readable": true
+  },
+  "live_paint_swap": {
+    "config": "materials_factory",
+    "paint_name": "Baja Cobalt Blue",
+    "base_color": [
+      0.09,
+      0.34,
+      0.78,
+      1.25
+    ],
+    "metallic": 0.68,
+    "roughness": 0.2,
+    "clearcoat": 0.95,
+    "clearcoat_roughness": 0.06,
+    "instance_diffuse_verified": true,
+    "carbon_and_trim_unaffected": true
+  },
+  "daylight_baja_wear": {
+    "config": "materials_wear",
+    "time_of_day": 0.1,
+    "load_time_ms": 8.86,
+    "stone_chip_dust_wear_verified": true,
+    "dusty_baja_tires_verified": true,
+    "exhaust_heat_patina_verified": true,
+    "wiper_arc_windshield_dust_verified": true
+  },
+  "midnight_night_scene": {
+    "config": "materials_factory",
+    "time_of_day": 0.5,
+    "sun_elevation_deg": -66.57,
+    "illumination_helper": "official pickup (high beams on, 10 m offset)",
+    "oncoming_headlight_illumination_verified": true,
+    "amber_and_red_leds_calibrated": true,
+    "night_cockpit_instruments_legible": true,
+    "night_fracture_glare_clear_sightline": true
+  },
+  "backward_compat_body_physics": {
+    "config": "body_physics",
+    "load_time_ms": 7.41,
+    "nodes": 618,
+    "beams": 3688,
+    "broken_beams": 0,
+    "deformed_beams": 0,
+    "damage": 0.0,
+    "instability_events": 0
+  },
+  "deployed_mod_files": {
+    "pbr.materials.json": "d2479e86b8e7efc719445b2f3e9c37f8eac8d3629775f84d6c8a480ac5158c80",
+    "stratos_materials.jbeam": "9f617f8ca71e13e49d410092f1d18c0c57cdbb4d6deb0ec43997a138e910daa1",
+    "materials_factory.pc": "ecaf2b4548479d09e0532186df9bc480f9001010313e14387e70808c0898e2d0",
+    "info_materials_factory.json": "dc8db3ecc9c0e5d9cb4503edcb07b531674fd1cc83775cc57077616fcf928613",
+    "materials_wear.pc": "f263007eb2c25f39029cef6aba8e75b15f2c154da507d0369f2e2873136906b8",
+    "info_materials_wear.json": "a7ff69976e918cc1e380163133ffe6ebf2f45352bfa73e4f17a843b91b37e8ef"
+  },
+  "captures": {
+    "ingame_day_factory_front3q.png": "f0c81ec6e2d96216f95b3b7b8dc93bb8cc61b79f83dd0a8602a1d1f0f335770d",
+    "ingame_day_factory_rear3q.png": "9576cf56aba18e923bb4629623b05ce691c45726aa4f5c46b211efa9b615013b",
+    "ingame_day_driver_antiglare.png": "87c4b9e93463c565110746220963a2e6552a23cc1b7ee59712a8fa45fe37642e",
+    "ingame_day_paint_cobalt.png": "1c21f9bcbfa5670a3b31349b6c21d24e729417d5c77939eff8edc1f74be6dd3f",
+    "ingame_day_wear_front3q.png": "5ccf7e05397b24f12829e9a8be4d10cf21d5aff85ff645774076be098ed9aba1",
+    "ingame_day_wear_rear_exhaust.png": "14dcf4d75c44ed1216ac8d269fa83705b014df7d16fbdd1c5113876f0d4cd913",
+    "ingame_day_fracture_driver.png": "49fbe291006fe28735aba31d539164531564e3c49c0defa7a10299d53dc7d550",
+    "ingame_night_factory_front3q.png": "3ed13ddcb2919b6fdb713176f18b1e3b80e8c3edb947574dabcb0536bd7ab500",
+    "ingame_night_factory_rear3q.png": "c8e86050f93f66b814b289d0a6eaf05ade9b3226477e862e324ed3abbdbb0fd6",
+    "ingame_night_driver_cockpit.png": "4ca3211e1740c25412256a72845bc833b15c502c6d0656368a6dccbbcb94eef6",
+    "ingame_night_fracture_glare.png": "14cfb73cdec17c374e442ab45733a2f1dea56b6a5be3c8b4ff8ac00ab9feb2fa"
+  }
+}
