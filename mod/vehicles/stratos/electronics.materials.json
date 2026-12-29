@@ -119,6 +119,37 @@
       {}
     ]
   },
+  "stratos_elec_drl_dim": {
+    "name": "stratos_elec_drl_dim",
+    "mapTo": "stratos_elec_drl_dim",
+    "class": "Material",
+    "version": 1.5,
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.92,
+          0.95,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.1,
+        "emissive": true,
+        "emissiveFactor": [
+          0.92,
+          0.96,
+          1.0
+        ],
+        "emissiveIntensityNits": 1200
+      },
+      {},
+      {},
+      {}
+    ]
+  },
   "stratos_elec_drl_on": {
     "name": "stratos_elec_drl_on",
     "mapTo": "stratos_elec_drl_on",

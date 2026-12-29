@@ -471,7 +471,9 @@
                 "controllerName": "stratosElectronics",
                 "modeName": "BAJA",
                 "modeColor": "#FF6B1A",
-                "dialNorm": 0.0
+                "dialNorm": 0.0,
+                "tcsEnabled": true,
+                "escEnabled": true
               }
             ],
             [
@@ -562,7 +564,9 @@
                 "controllerName": "stratosElectronics",
                 "modeName": "STREET",
                 "modeColor": "#2997FF",
-                "dialNorm": 0.25
+                "dialNorm": 0.25,
+                "tcsEnabled": true,
+                "escEnabled": true
               }
             ],
             [
@@ -653,7 +657,9 @@
                 "controllerName": "stratosElectronics",
                 "modeName": "SPORT",
                 "modeColor": "#FFCC00",
-                "dialNorm": 0.5
+                "dialNorm": 0.5,
+                "tcsEnabled": true,
+                "escEnabled": true
               }
             ],
             [
@@ -744,7 +750,9 @@
                 "controllerName": "stratosElectronics",
                 "modeName": "CRAWL",
                 "modeColor": "#34C759",
-                "dialNorm": 0.75
+                "dialNorm": 0.75,
+                "tcsEnabled": true,
+                "escEnabled": false
               }
             ],
             [
@@ -835,7 +843,9 @@
                 "controllerName": "stratosElectronics",
                 "modeName": "ALL OFF",
                 "modeColor": "#999999",
-                "dialNorm": 1.0
+                "dialNorm": 1.0,
+                "tcsEnabled": false,
+                "escEnabled": false
               }
             ],
             [
@@ -1503,26 +1513,26 @@
       },
       "stratos_elec_hl_drl_L": {
         "simpleFunction": {
-          "stratos_drl": 0.49,
-          "lowhighbeam": 0.49
+          "stratos_drl_night": 0.49,
+          "stratos_drl": 1.0
         },
         "off": "stratos_elec_white_off",
-        "on": "stratos_elec_drl_on",
+        "on": "stratos_elec_drl_dim",
         "on_intense": "stratos_elec_drl_on"
       },
       "stratos_elec_hl_drl_R": {
         "simpleFunction": {
-          "stratos_drl": 0.49,
-          "lowhighbeam": 0.49
+          "stratos_drl_night": 0.49,
+          "stratos_drl": 1.0
         },
         "off": "stratos_elec_white_off",
-        "on": "stratos_elec_drl_on",
+        "on": "stratos_elec_drl_dim",
         "on_intense": "stratos_elec_drl_on"
       },
       "stratos_elec_hl_low_L": {
         "simpleFunction": {
           "lowbeam": 0.49,
-          "highbeam": 0.49
+          "highbeam": 1.0
         },
         "off": "stratos_elec_white_off",
         "on": "stratos_elec_low_on",
@@ -1531,7 +1541,7 @@
       "stratos_elec_hl_low_R": {
         "simpleFunction": {
           "lowbeam": 0.49,
-          "highbeam": 0.49
+          "highbeam": 1.0
         },
         "off": "stratos_elec_white_off",
         "on": "stratos_elec_low_on",
@@ -2567,7 +2577,7 @@
           "lightRange": 280,
           "lightInnerAngle": 60,
           "lightOuterAngle": 105,
-          "lightCastShadows": true,
+          "lightCastShadows": false,
           "cookieName": "art/special/BNG_light_cookie_high.color.png",
           "flareName": "vehicleHeadLightFlare",
           "flareScale": 0.085,
@@ -2620,7 +2630,7 @@
           "lightRange": 280,
           "lightInnerAngle": 60,
           "lightOuterAngle": 105,
-          "lightCastShadows": true,
+          "lightCastShadows": false,
           "cookieName": "art/special/BNG_light_cookie_high.color.png",
           "flareName": "vehicleHeadLightFlare",
           "flareScale": 0.085,
@@ -2855,9 +2865,11 @@
           "tcs",
           "tcsActive",
           "stratos_tcs_active",
+          "stratos_tcs_disabled",
           "esc",
           "escActive",
           "stratos_esc_active",
+          "stratos_esc_disabled",
           "transfercase_state",
           "stratos_horn_active",
           "checkengine",
@@ -3209,7 +3221,7 @@
         "simpleFunction": {
           "lowhighbeam": 1.0
         },
-        "off": "stratos_int_graphics.skin.factory",
+        "off": "stratos_int_graphics",
         "on": "stratos_int_graphics_backlit"
       },
       "stratos_shift_led_1": {

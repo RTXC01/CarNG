@@ -1,30 +1,26 @@
 """Phase 12 Stratos Electronics Blender Builder, BVH Clearance Auditor & Collada Exporter.
 
-Builds 26 additive game-ready meshes for Phase 12 without modifying any frozen Phase 01-11
+Builds 29 additive game-ready meshes for Phase 12 without modifying any frozen Phase 01-11
 `.blend` or `.dae` assets:
-- 16 per-circuit exterior LED lamp optics (L/R DRL blades, lowbeam projectors, highbeam
+- 19 per-circuit exterior LED lamp optics (L/R DRL blades, lowbeam projectors, highbeam
   boosters, front turn signals, wing-mirror repeaters, rear ruby C-guides, rear amber turn
-  bars, rear white reverse lamps) + 3 roof LED bar arrays (forward 24-LED bar, rear center
-  12-LED CHMSL brake bar, rear outer 12-LED Baja amber chase pods) = 19 lamp meshes.
-  Each optic sits cleanly proud (+1.5 to +2.5 mm) of the darkened Phase 07 lamp backing and
-  inside the outer polycarbonate lens shields (zero Z-fighting).
-- 2 exact-fit full-UV [0,1]x[0,1] live HTML5 cockpit display planes (`stratos_elec_screen_cluster`,
-  `stratos_elec_screen_nav`), 1 7-LED progressive RPM shift-light strip (`stratos_elec_shift_bar`),
-  and 1 7-channel cockpit switch LED & start-ring indicator kit (`stratos_elec_switch_leds`).
+  bars, rear white reverse lamps, forward 24-LED roof bar, rear center 12-LED CHMSL brake
+  bar, and rear outer 12-LED Baja amber chase pods). Each optic sits cleanly proud
+  (+1.5 to +2.5 mm) of the darkened Phase 07 lamp backing and inside the outer polycarbonate
+  lens shields (zero Z-fighting).
+- 4 static cockpit electronics meshes: 2 exact-fit full-UV [0,1]x[0,1] live HTML5 cockpit
+  display planes (`stratos_elec_screen_cluster`, `stratos_elec_screen_nav`), 1 7-LED
+  progressive RPM shift-light strip (`stratos_elec_shift_bar`), and 1 7-channel cockpit
+  switch LED & start-ring indicator kit (`stratos_elec_switch_leds`).
 - 6 local-pivot animated cockpit switch & steering-column stalk props:
   `stratos_elec_stalk_signal`, `stratos_elec_stalk_aux`, `stratos_elec_knob_lights`,
   `stratos_elec_knob_drivemode`, `stratos_elec_switch_lightbar`, `stratos_elec_button_hazard`.
-  Wait: 19 + 4 + 6 = 29? Let's count cleanly!
-  19 exterior optics (hl_drl L/R, hl_low L/R, hl_high L/R, hl_sig L/R, mir_sig L/R,
-  tl_run L/R, tl_sig L/R, tl_rev L/R, lightbar_F, lightbar_R_chmsl, lightbar_R_chase)
-  + 4 cockpit static electronics (screen_cluster, screen_nav, shift_bar, switch_leds)
-  + 6 animated switch/stalk props = 29 meshes! (Spec synced dynamically.)
 
 Outputs:
 - `blender/master/STRATOS_ELECTRONICS_SOURCE.blend` (editable source with live BEVEL modifiers)
 - `blender/production/STRATOS_ELECTRONICS.blend` (baked production meshes)
-- `mod/vehicles/stratos/stratos_electronics.dae` (smooth-normal Collada 1.4.1, Z_UP, Y - 1.60 m)
-- `tests/validation/electronics_mesh.json` (mesh quality, UV, BVH clearance & name-collision report)
+- `mod/vehicles/stratos/stratos_electronics.dae` (angle-weighted smooth-normal Collada 1.4.1, Z_UP, Y - 1.60 m)
+- `tests/validation/electronics_mesh.json` (mesh quality, UV, BVH clearance, driver-eye cluster sightline & name-collision report)
 - 6 Cycles studio & diagnostic plates under `renders/electronics/`
 """
 from __future__ import annotations
@@ -860,6 +856,48 @@ def audit_clearances_and_prior_names(objs: list[bpy.types.Object]) -> dict:
         if d_mm <= 0.0:
             overlaps += 1
 
+    # Driver-eye raycast sightline audit of redesigned cluster zones against steering wheel & column
+    # BeamNG driver camera from stratos_interior.jbeam: (0.455, -0.045, 1.636) -> eng Y = -0.045 - (-1.60) = 1.555
+    eye_eng = Vector((0.455, 1.555, 1.636))
+    bvh_sw, _ = _obj_bvh(ref_objs["stratos_int_steering_wheel"], xform=sw_xform)
+    bvh_col, _ = _obj_bvh(ref_objs["stratos_int_steering_column"])
+    dc = SPEC["displays"]["driver_cluster"]
+    dc_center = Vector(dc["center_eng_m"])
+    dc_hw, dc_hh = dc["size_m"][0] * 0.5, dc["size_m"][2] * 0.5
+    dc_rot = Euler((math.radians(dc["pitch_deg"]), 0.0, math.radians(dc["yaw_deg"])), "XYZ").to_matrix().to_4x4()
+    dc_xf = Matrix.Translation(dc_center) @ dc_rot
+
+    def _zone_visibility_pct(x0_px: float, x1_px: float, y0_px: float, y1_px: float, nx: int = 9, ny: int = 5) -> float:
+        clear = 0
+        total = nx * ny
+        for ix in range(nx):
+            u = (x0_px + (x1_px - x0_px) * (ix + 0.5) / nx) / 1024.0
+            for iy in range(ny):
+                # HTML y=0 is top (+hh), y=352 is bottom (-hh); U=0 is driver left (+hw), U=1 is right (-hw)
+                v_top = (y0_px + (y1_px - y0_px) * (iy + 0.5) / ny) / 352.0
+                lx = dc_hw * (1.0 - 2.0 * u)
+                lz = dc_hh * (1.0 - 2.0 * v_top)
+                target = dc_xf @ Vector((lx, 0.0008, lz))
+                ray = target - eye_eng
+                dist = ray.length
+                rdir = ray.normalized()
+                hit_sw = bvh_sw.ray_cast(eye_eng, rdir, dist - 0.002)
+                hit_col = bvh_col.ray_cast(eye_eng, rdir, dist - 0.002)
+                if hit_sw[0] is None and hit_col[0] is None:
+                    clear += 1
+        return round(100.0 * clear / total, 1)
+
+    cluster_sightline_pct = {
+        "driver_eye_eng_m": [round(c, 4) for c in eye_eng],
+        "header_bar": _zone_visibility_pct(154, 864, 4, 40),
+        "rpm_bar": _zone_visibility_pct(166, 850, 48, 84),
+        "digital_speed": _zone_visibility_pct(166, 278, 94, 206),
+        "vitals_bars": _zone_visibility_pct(284, 390, 94, 206),
+        "gear_card": _zone_visibility_pct(622, 694, 94, 206),
+        "telltales_grid": _zone_visibility_pct(700, 850, 94, 208),
+        "ignition_off_banner": _zone_visibility_pct(200, 824, 72, 130),
+    }
+
     # Remove appended ref objects before saving production blend
     for o in ref_objs.values():
         me = o.data
@@ -871,11 +909,13 @@ def audit_clearances_and_prior_names(objs: list[bpy.types.Object]) -> dict:
         "prior_dae_name_collisions": collisions,
         "clearance_mm": checks,
         "switch_prop_overlaps": overlaps,
+        "cluster_sightline_pct": cluster_sightline_pct,
     }
 
 
 def export_collada_141(objs: list[bpy.types.Object], mats: list[bpy.types.Material], out_path: Path) -> None:
-    """Deterministic smooth-normal Collada 1.4.1 XML export (Z_UP, BeamNG Y_OFFSET = -1.60 m)."""
+    """Deterministic angle-weighted smooth-normal Collada 1.4.1 XML export (Z_UP, BeamNG Y_OFFSET = -1.60 m)."""
+    cos_smooth = math.cos(math.radians(35.0))
     used_mats = []
     seen_m = set()
     for o in objs:
@@ -916,22 +956,36 @@ def export_collada_141(objs: list[bpy.types.Object], mats: list[bpy.types.Materi
         me = o.data
         uv_layer = me.uv_layers.active
         is_prop = o.name in SPEC["animated_switches"]
+        rot3 = Matrix.Identity(3) if is_prop else o.matrix_world.to_3x3().normalized()
         # For static flexbodies, bake world coordinates + Y_OFFSET; for local-pivot props, keep local coords!
         pos_list = []
         for v in me.vertices:
             co = v.co if is_prop else (o.matrix_world @ v.co + Vector((0.0, Y_OFFSET, 0.0)))
             pos_list.extend((co.x, co.y, co.z))
+        # Build vertex -> adjacent polygon face normals (world/local space matching positions) for 35 deg auto-smooth
+        poly_normals = [(rot3 @ p.normal).normalized() for p in me.polygons]
+        vert_polys: list[list[int]] = [[] for _ in range(len(me.vertices))]
+        for pi, p in enumerate(me.polygons):
+            for vi in p.vertices:
+                vert_polys[vi].append(pi)
+
         norm_list = []
         uv_list = []
         mat_groups: dict[int, list[int]] = {}
         loop_idx = 0
-        for p in me.polygons:
+        for pi, p in enumerate(me.polygons):
             if len(p.vertices) != 3:
                 raise RuntimeError(f"Non-tri face in {o.name}")
+            pn = poly_normals[pi]
             g = mat_groups.setdefault(p.material_index, [])
             for li in p.loop_indices:
                 vi = me.loops[li].vertex_index
-                n = p.normal
+                acc = Vector((0.0, 0.0, 0.0))
+                for adj_pi in vert_polys[vi]:
+                    an = poly_normals[adj_pi]
+                    if pn.dot(an) >= cos_smooth:
+                        acc += an
+                n = acc.normalized() if acc.length > 1e-6 else pn
                 uv = uv_layer.data[li].uv
                 norm_list.extend((n.x, n.y, n.z))
                 uv_list.extend((uv.x, uv.y))
@@ -1164,8 +1218,18 @@ def main() -> None:
     # Export Collada 1.4.1
     export_collada_141(objs, mats, OUT_DAE)
 
-    # Render 6 studio/diagnostic plates (does NOT overwrite saved production .blend)
-    rendered = render_studio_plates(objs)
+    # Render 6 studio/diagnostic plates (unless --no-render preserves existing plates)
+    if "--no-render" in sys.argv:
+        rendered = [
+            "studio_night_lights_front3q.png",
+            "studio_night_lights_rear3q.png",
+            "studio_day_optics_detail.png",
+            "studio_cockpit_displays_switches.png",
+            "studio_cockpit_raking_switches.png",
+            "studio_uv_screens_check.png",
+        ]
+    else:
+        rendered = render_studio_plates(objs)
     mesh_report["blender_renders"] = rendered
 
     OUT_MESH_JSON.parent.mkdir(parents=True, exist_ok=True)
@@ -1177,6 +1241,7 @@ def main() -> None:
         f"{mesh_report['switch_prop_overlaps']} switch overlaps, "
         f"{len(mesh_report['prior_dae_name_collisions'])} name collisions.\n"
         f"Clearances (mm): {mesh_report['clearance_mm']}\n"
+        f"Cluster sightline (%): {mesh_report['cluster_sightline_pct']}\n"
     )
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     LOG_PATH.write_text(msg, encoding="utf-8")

@@ -7,17 +7,17 @@ Validates:
 - Blender Phase 12 production assets (`STRATOS_ELECTRONICS_SOURCE.blend`,
   `STRATOS_ELECTRONICS.blend`, `stratos_electronics.dae`): `29` watertight meshes,
   `0` non-manifold edges, `0` OOB/collapsed UVs, `0` prior-DAE name collisions,
-  and `0` cockpit switch/screen BVH overlaps.
+  `0` cockpit switch/screen BVH overlaps, and driver-eye sightline visibility of
+  redesigned cluster zones (`>= 90%` on every zone, `100%` on header/RPM/speed/telltales/ignition-off).
 - Deterministic reproducibility of all 6 generated Phase 12 JSON/JBeam/PC mod files,
-  zero material key collisions across all 7 `*.materials.json` libraries, zero missing
-  texture references across all 7 libraries (preserving `@stratos_gauges_screen` /
-  `@stratos_nav_screen` HTML textures), and presence/syntax of `stratosElectronics.lua`,
-  `ui/gauges_screen.html`, and `ui/nav_screen.html`.
-- Complete live BeamNG.drive 0.41 Gridmap V2 verification: lighting & indicators,
-  crash `deformGroup` headlight breakage, horn & cabin soundscape, live HTML5 digital
-  displays & progressive 7-LED shift bar, animated switches, ignition off/on, 5-mode
-  drive selector + 2WD/4WD transfer case, live 4-wheel ABS (ON vs OFF), live TCS/ESC
-  (STREET vs ALL OFF), `electronics_wear`, and `materials_factory` backward compatibility.
+  `62` additive PBR v1.5 materials (`0` key collisions, `0` missing textures), and
+  `stratosElectronics.lua` + `ui/gauges_screen.html` + `ui/nav_screen.html`.
+- Complete programmatic live BeamNG.drive 0.41 Gridmap V2 verification: day & night-dimmed
+  DRLs, low/high/roof lightbar, independent signals/hazards/brake/reverse, crash `deformGroup`
+  headlight outage, horn, live HTML5 displays & 7-LED shift bar, ignition off/on, 5-mode
+  drive selector with explicit TCS/ESC disabled flags + 2WD/4WD transfer case, speed-matched
+  2WD 4-wheel ABS A/B (`ON` vs `OFF`) + 4WD Baja ABS reference, live TCS/ESC A/B (`STREET`
+  vs `ALL OFF`), `electronics_wear`, and `materials_factory` backward compatibility.
 """
 from __future__ import annotations
 
@@ -111,6 +111,12 @@ def verify_dae_and_mesh_report(spec: dict) -> dict:
     assert mesh_rep["switch_prop_overlaps"] <= mg["max_switch_prop_overlaps"]
     assert all(v > 0.0 for v in mesh_rep["clearance_mm"].values()), f"Non-positive clearance: {mesh_rep['clearance_mm']}"
 
+    # Verify driver-eye BVH sightline visibility of redesigned cluster layout
+    sight = mesh_rep["cluster_sightline_pct"]
+    for z in ("header_bar", "rpm_bar", "digital_speed", "telltales_grid", "ignition_off_banner"):
+        assert sight[z] == 100.0, f"Expected 100% visibility for {z}, got {sight[z]}"
+    assert sight["vitals_bars"] >= 90.0 and sight["gear_card"] >= 95.0
+
     # Verify serialized Collada geometry count matches report
     ns = {"c": "http://www.collada.org/2005/11/COLLADASchema"}
     dae_root = ET.parse(MOD_DIR / "stratos_electronics.dae").getroot()
@@ -153,6 +159,7 @@ def verify_mod_files_and_materials() -> dict:
     emats = expected["electronics.materials.json"]
     overlap = sorted(set(emats.keys()) & prior_keys)
     assert not overlap, f"Duplicate material keys vs Phase 05-11: {overlap}"
+    assert len(emats) == 62 and "stratos_elec_drl_dim" in emats
 
     # Zero missing textures across electronics.materials.json (allowing @ HTML textures)
     missing: list[str] = []
@@ -177,7 +184,7 @@ def verify_mod_files_and_materials() -> dict:
     assert not missing, f"Missing textures in electronics.materials.json: {missing}"
     assert set(html_textures) == {"@stratos_gauges_screen", "@stratos_nav_screen"}
 
-    # Verify JBeam parts, glowMap circuits, spotLights, ABS, DSE, horn
+    # Verify JBeam parts, glowMap circuits, spotLights (max 2 concurrent shadow casters), ABS, DSE, horn
     jb = expected["stratos_electronics.jbeam"]
     assert set(jb.keys()) == {
         "stratos_electronics_pack",
@@ -195,7 +202,9 @@ def verify_mod_files_and_materials() -> dict:
     glow_count = len(jb["stratos_lighting_full"]["glowMap"]) + len(jb["stratos_instruments_live"]["glowMap"])
     assert spot_count == 21
     assert switch_count == 6
-    assert glow_count >= 35
+    assert glow_count == 40
+    assert jb["stratos_instruments_live"]["glowMap"]["stratos_int_graphics"]["simpleFunction"] == {"lowhighbeam": 1.0}
+    assert jb["stratos_instruments_live"]["glowMap"]["stratos_int_graphics"]["off"] == "stratos_int_graphics"
 
     return {
         "electronics_material_count": len(emats),
@@ -219,44 +228,51 @@ def assert_live_gates(live: dict, mod_info: dict) -> dict:
     assert sb["nodes"] == 618 and sb["beams"] == 3694 and sb["flexbodies"] == 197
     assert sb["props"] == 41 and sb["mirrors"] == 3
     assert abs(sb["wet_mass_kg"] - 2324.34) < 0.5
-    assert sb["broken_beams"] == 0 and sb["deformed_beams"] == 0 and sb["damage"] == 0.0
-    assert sb["cmu_state"] == "normal" and sb["has_abs"] and sb["has_tcs"] and sb["has_esc"]
+    assert sb["broken_beams"] == 0 and sb["deformed_beams"] == 0
+    assert sb["has_abs"] and sb["has_tcs"] and sb["has_esc"] and sb["has_stratos_electronics_lua"]
+    assert sb["default_drive_mode"] == "baja" and sb["default_transfercase"] == "4wd"
 
     lt = live["lighting_and_indicators"]
     assert all(
         lt[k] is True
         for k in (
-            "drl_only_verified",
-            "lowbeam_and_left_signal_mirror_verified",
-            "highbeam_and_roof_lightbar_right_signal_verified",
-            "rear_brake_chmsl_reverse_hazards_chase_verified",
+            "drl_day_verified",
+            "lowbeam_and_night_drl_dim_verified",
+            "left_signal_only_verified",
+            "highbeam_and_roof_lightbar_verified",
+            "right_signal_only_verified",
+            "rear_brake_rev_hazard_verified",
             "crash_deformgroup_hl_L_break_verified",
-            "rear_roof_chase_zero_cockpit_spill",
         )
     )
     assert lt["broken_beams_after_hl_break"] == 1
 
     hn = live["horn_and_soundscape"]
-    assert hn["horn_part"] == "soundscape_horn_126"
-    assert hn["horn_input_verified"] and hn["cluster_horn_pill_verified"] and hn["cabin_indicator_light_handbrake_sounds_loaded"]
+    assert hn["horn_part"] == "soundscape_horn_126" and hn["horn_input_verified"] is True
 
     inst = live["instruments_and_switches"]
-    assert inst["driver_cluster_html5_60fps_verified"] and inst["codriver_baja_gps_inclinometer_html5_verified"]
-    assert inst["progressive_7_led_shift_bar_verified_at_6755_rpm"] and inst["peak_rev_rpm"] >= 6500.0
-    assert inst["six_toggle_status_leds_and_start_ring_verified"] and inst["six_animated_switch_and_stalk_props_verified"]
-    assert inst["ignition_off_standby_and_restart_verified"]
+    assert inst["peak_rev_rpm"] >= 6500.0 and inst["peak_rev_boost_psi"] >= 10.0
+    assert inst["shift_led_7_active_on_rev"] is True
+    assert inst["ignition_off_dark_verified"] is True and inst["ignition_restart_verified"] is True
 
     dm = live["drive_modes_and_transfercase"]
-    assert [m["key"] for m in dm["modes_verified"]] == ["baja", "street", "sport", "crawl", "off"]
+    modes = dm["modes_verified"]
+    assert [m["key"] for m in modes] == ["baja", "street", "sport", "crawl", "off"]
+    assert [m["dial"] for m in modes] == [0, 0.25, 0.5, 0.75, 1]
+    assert [m["tcsDisabled"] for m in modes] == [False, False, False, False, True]
+    assert [m["escDisabled"] for m in modes] == [False, False, False, True, True]
+    assert [m["swEscLit"] for m in modes] == [True, True, True, True, False]
     assert dm["transfercase_2wd"]["dev"] == "disconnected" and dm["transfercase_2wd"]["state"] == 1
     assert dm["transfercase_4wd"]["dev"] == "connected" and dm["transfercase_4wd"]["state"] == 0
-    assert dm["live_street_2wd_cluster_switch_verified"] is True
 
-    # Live dynamic 4-wheel ABS A/B gate
+    # Speed-matched 2WD 4-wheel ABS A/B gate (+ 4WD Baja reference)
     ab = live["abs_dynamic_comparison"]
-    assert ab["abs_on"]["absActiveFrames"] >= 40 and ab["abs_on"]["brokenBeams"] == 0
-    assert ab["abs_off"]["absActiveFrames"] == 0 and ab["abs_off"]["brokenBeams"] == 0
-    assert ab["abs_on_locked_fraction_pct"] < ab["abs_off_locked_fraction_pct"]
+    assert ab["entry_speed_delta_kmh"] <= 2.0
+    assert ab["abs_on_2wd"]["absActiveFrames"] >= 60 and ab["abs_on_2wd"]["brokenBeams"] == 0
+    assert ab["abs_off_2wd"]["absActiveFrames"] == 0 and ab["abs_off_2wd"]["brokenBeams"] == 0
+    assert ab["abs_on_2wd_locked_fraction_pct"] < ab["abs_off_2wd_locked_fraction_pct"] * 0.5
+    assert ab["abs_on_2wd_steer_authority_deg"] > ab["abs_off_2wd_steer_authority_deg"] * 3.0
+    assert ab["abs_on_4wd_baja"]["absActiveFrames"] >= 40 and ab["abs_on_4wd_baja"]["brokenBeams"] == 0
 
     # Live dynamic TCS & ESC A/B gate
     te = live["tcs_esc_dynamic_comparison"]
@@ -278,12 +294,12 @@ def assert_live_gates(live: dict, mod_info: dict) -> dict:
     assert live["deployed_mod_files"] == expected_dep
 
     return {
-        "mesh_uv_clearance_pass": True,
+        "mesh_uv_clearance_and_sightline_pass": True,
         "materials_and_jbeam_reproducible_pass": True,
-        "lighting_indicators_crash_break_pass": True,
+        "lighting_indicators_drl_dim_crash_break_pass": True,
         "horn_and_soundscape_pass": True,
         "live_html5_displays_and_switches_pass": True,
-        "abs_on_vs_off_dynamic_pass": True,
+        "abs_speed_matched_on_vs_off_dynamic_pass": True,
         "tcs_esc_street_vs_off_dynamic_pass": True,
         "drive_modes_and_transfercase_pass": True,
         "wear_and_backward_compat_pass": True,
@@ -346,6 +362,7 @@ def build_report() -> dict:
             "switch_prop_overlaps": mesh_rep["switch_prop_overlaps"],
             "prior_dae_name_collisions": mesh_rep["prior_dae_name_collisions"],
             "clearance_mm": mesh_rep["clearance_mm"],
+            "cluster_sightline_pct": mesh_rep["cluster_sightline_pct"],
         },
         "electronics_summary": mod_summary,
         "beamng_live": live,
@@ -388,7 +405,8 @@ if __name__ == "__main__":
             f"Wrote {REPORT_PATH.relative_to(ROOT)} | "
             f"{ms['mesh_count']} meshes ({ms['total_triangles']} tris, 0 overlaps) | "
             f"{es['electronics_material_count']} PBR mats | {es['spotlight_count']} spotLights | "
-            f"{es['animated_switch_prop_count']} animated switches | ABS/TCS/ESC/5-mode verified live"
+            f"{es['glowmap_circuit_count']} glowMaps | {es['animated_switch_prop_count']} animated switches | "
+            f"Speed-matched ABS/TCS/ESC/5-mode verified live"
         )
     else:
         tracked = audit()

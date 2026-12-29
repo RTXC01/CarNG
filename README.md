@@ -1,6 +1,6 @@
 # Stratos Prerunner
 
-Phase 12 is complete. Select `electronics_baja` (or `electronics_wear` for the Baja desert-weathered finish) in BeamNG.drive for the complete deformable two-seat Stratos with functional multi-circuit LED lighting & roof lightbar, dual-tone horn & cabin soundscape, live 60 FPS HTML5 cockpit cluster & Baja GPS/inclinometer displays, animated switches, 4-wheel ABS, TCS/ESC, and 5 selectable prerunner drive modes + 2WD/4WD. [Electronics & DSE verification](docs/ELECTRONICS.md) · [Materials](docs/MATERIALS.md) · [Body physics](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
+Phase 12 is complete. Select `electronics_baja` (or `electronics_wear` for the Baja desert-weathered finish) in BeamNG.drive for the complete deformable two-seat Stratos with functional multi-circuit LED lighting (day/night-dimming DRLs & 150,000 cd roof lightbar), dual-tone horn & cabin soundscape, unobstructed live HTML5 cockpit cluster & Baja GPS/inclinometer displays, animated switches, speed-matched 4-wheel ABS, TCS/ESC, and 5 selectable prerunner drive modes + 2WD/4WD. [Electronics & DSE verification](docs/ELECTRONICS.md) · [Materials](docs/MATERIALS.md) · [Body physics](docs/BODY.md) · [Cockpit](docs/INTERIOR.md) · [Roadmap](ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md)
 
 ## Reproduce Phase 12 electronics, live displays & lighting
 

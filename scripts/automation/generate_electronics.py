@@ -72,6 +72,7 @@ def build_electronics_materials() -> dict:
     mats["stratos_elec_led_dark"] = _pbr_mat("stratos_elec_led_dark", [0.05, 0.055, 0.062, 1.0], metallic=0.12, roughness=0.28)
 
     # Calibrated emissive ON states (crisp day & night without blooming)
+    mats["stratos_elec_drl_dim"] = _pbr_mat("stratos_elec_drl_dim", [0.92, 0.95, 1.0, 1.0], 0.1, 0.1, True, [0.92, 0.96, 1.0], 1200)
     mats["stratos_elec_drl_on"] = _pbr_mat("stratos_elec_drl_on", [0.95, 0.97, 1.0, 1.0], 0.1, 0.1, True, [0.94, 0.97, 1.0], 2400)
     mats["stratos_elec_low_on"] = _pbr_mat("stratos_elec_low_on", [0.98, 0.98, 1.0, 1.0], 0.1, 0.1, True, [0.97, 0.98, 1.0], 5200)
     mats["stratos_elec_high_on"] = _pbr_mat("stratos_elec_high_on", [1.0, 1.0, 1.0, 1.0], 0.1, 0.1, True, [1.0, 0.99, 0.97], 8500)
@@ -212,36 +213,39 @@ def _spotlight(
 
 
 def build_electronics_jbeam() -> dict:
-    # Clone Phase 08 mechanical brakes cleanly and enable native 4-wheel ABS
+    # Clone Phase 08 mechanical brakes cleanly and enable native 4-wheel ABS (brake torque sourced from spec)
+    abs_cfg = SPEC["dse_and_drive_modes"]["abs"]
+    btq = abs_cfg["total_brake_torque_nm"]
+    ptq = abs_cfg["parking_torque_nm"]
     mech = json.loads((MOD_DIR / "stratos_mechanical.jbeam").read_text(encoding="utf-8"))
     brake_f = copy.deepcopy(mech["stratos_brake_F_mech"])
     brake_f["information"]["name"] = "Front 304 mm Vented Rotors, 6-Piston Calipers & ABS (Phase 12)"
     brake_f["pressureWheels"] = [
         ["name", "hubGroup", "group", "node1:", "node2:", "nodeS", "nodeArm:", "wheelDir"],
-        {"brakeTorque": "$=$brakestrength*6800*$brakebias"},
+        {"brakeTorque": f"$=$brakestrength*{btq}*$brakebias"},
         {"brakeInputSplit": 1},
         {"brakeSplitCoef": 1},
         {"parkingTorque": 0},
         {"brakeSpring": 150},
         {"enableBrakeThermals": False},
         {"enableABS": True},
-        {"absSlipRatioTarget": SPEC["dse_and_drive_modes"]["abs"]["front_slip_target"]},
-        {"absHz": SPEC["dse_and_drive_modes"]["abs"]["abs_hz"]},
+        {"absSlipRatioTarget": abs_cfg["front_slip_target"]},
+        {"absHz": abs_cfg["abs_hz"]},
     ]
 
     brake_r = copy.deepcopy(mech["stratos_brake_R_mech"])
     brake_r["information"]["name"] = "Rear 298 mm Vented Rotors, 6-Piston Calipers & ABS (Phase 12)"
     brake_r["pressureWheels"] = [
         ["name", "hubGroup", "group", "node1:", "node2:", "nodeS", "nodeArm:", "wheelDir"],
-        {"brakeTorque": "$=$brakestrength*6800*(1-$brakebias)"},
+        {"brakeTorque": f"$=$brakestrength*{btq}*(1-$brakebias)"},
         {"brakeInputSplit": 1},
         {"brakeSplitCoef": 1},
-        {"parkingTorque": 3400},
+        {"parkingTorque": ptq},
         {"brakeSpring": 150},
         {"enableBrakeThermals": False},
         {"enableABS": True},
-        {"absSlipRatioTarget": SPEC["dse_and_drive_modes"]["abs"]["rear_slip_target"]},
-        {"absHz": SPEC["dse_and_drive_modes"]["abs"]["abs_hz"]},
+        {"absSlipRatioTarget": abs_cfg["rear_slip_target"]},
+        {"absHz": abs_cfg["abs_hz"]},
     ]
 
     # Build 5 selectable prerunner drive modes cleanly from spec
@@ -284,6 +288,8 @@ def build_electronics_jbeam() -> dict:
                     "modeName": mcfg["ui_label"],
                     "modeColor": mcfg["color"],
                     "dialNorm": mcfg["dial_norm"],
+                    "tcsEnabled": mcfg["tcs_enabled"],
+                    "escEnabled": mcfg["esc_enabled"],
                 },
             ],
             [
@@ -370,9 +376,9 @@ def build_electronics_jbeam() -> dict:
         # Rear Reverse Lights L/R
         _spotlight("reverse", "bp_bedL_13", "bp_bedL_12", "bp_bedL_6", [0.83, 2.60, 1.19], [0, 0, 0], [245, 250, 255], 2400, 28, 45, 105, "stratos_tl_L_break", False, "/art/special/BNG_light_cookie_generic_led.color.png", 0.045),
         _spotlight("reverse", "bp_bedR_13", "bp_bedR_12", "bp_bedR_6", [-0.83, 2.60, 1.19], [0, 0, 0], [245, 250, 255], 2400, 28, 45, 105, "stratos_tl_R_break", False, "/art/special/BNG_light_cookie_generic_led.color.png", 0.045),
-        # Roof Forward Off-Road LED Lightbar (paired long-range desert spot beams!)
-        _spotlight("stratos_lightbar_active", "bp_cab_7", "bp_cab_8", "bp_cab_4", [0.28, -0.57, 1.88], [-2.5, 0, 180], [250, 252, 255], 75000, 280, 60, 105, "stratos_lightbar_F_break", True, "art/special/BNG_light_cookie_high.color.png", 0.085),
-        _spotlight("stratos_lightbar_active", "bp_cab_7", "bp_cab_8", "bp_cab_4", [-0.28, -0.57, 1.88], [-2.5, 0, 180], [250, 252, 255], 75000, 280, 60, 105, "stratos_lightbar_F_break", True, "art/special/BNG_light_cookie_high.color.png", 0.085),
+        # Roof Forward Off-Road LED Lightbar (paired 75,000 cd = 150,000 cd; shadow casting disabled to keep max 2 concurrent shadow casters)
+        _spotlight("stratos_lightbar_active", "bp_cab_7", "bp_cab_8", "bp_cab_4", [0.28, -0.57, 1.88], [-2.5, 0, 180], [250, 252, 255], 75000, 280, 60, 105, "stratos_lightbar_F_break", False, "art/special/BNG_light_cookie_high.color.png", 0.085),
+        _spotlight("stratos_lightbar_active", "bp_cab_7", "bp_cab_8", "bp_cab_4", [-0.28, -0.57, 1.88], [-2.5, 0, 180], [250, 252, 255], 75000, 280, 60, 105, "stratos_lightbar_F_break", False, "art/special/BNG_light_cookie_high.color.png", 0.085),
         # Roof Rear CHMSL & Baja Amber Chase Bar (mounted aft of roof bar so zero interior rollcage spill!)
         _spotlight("brakelights", "bp_cab_13", "bp_cab_14", "bp_cab_10", [0.0, 0.65, 1.88], [-4, 0, 0], [255, 18, 12], 1200, 14, 0, 95, "stratos_lightbar_R_break", False, "/art/special/BNG_light_cookie_generic_led.color.png", 0.055),
         _spotlight("stratos_lightbar_active", "bp_cab_13", "bp_cab_14", "bp_cab_10", [0.36, 0.64, 1.87], [-5, 0, 0], [255, 125, 10], 950, 16, 0, 95, "stratos_lightbar_R_break", False, "/art/special/BNG_light_cookie_generic_led.color.png", 0.045),
@@ -384,7 +390,8 @@ def build_electronics_jbeam() -> dict:
         "boost", "stratos_boost_psi", "signal_L", "signal_R", "lowbeam", "highbeam",
         "fog", "lightbar", "stratos_lightbar_active", "hazard", "hazard_enabled",
         "parkingbrake", "hasABS", "absActive", "stratos_abs_active",
-        "tcs", "tcsActive", "stratos_tcs_active", "esc", "escActive", "stratos_esc_active",
+        "tcs", "tcsActive", "stratos_tcs_active", "stratos_tcs_disabled",
+        "esc", "escActive", "stratos_esc_active", "stratos_esc_disabled",
         "transfercase_state", "stratos_horn_active", "checkengine", "odometer",
         "stratos_drivemode_name", "stratos_drivemode_color",
     ]
@@ -588,11 +595,11 @@ def build_electronics_jbeam() -> dict:
                 "stratos_led_white": {"simpleFunction": {"stratos_backing_off": 1}, "off": "stratos_elec_backing_off", "on": "stratos_elec_backing_off"},
                 "stratos_led_amber": {"simpleFunction": {"stratos_backing_off": 1}, "off": "stratos_elec_backing_off", "on": "stratos_elec_backing_off"},
                 "stratos_led_red": {"simpleFunction": {"stratos_backing_off": 1}, "off": "stratos_elec_backing_off", "on": "stratos_elec_backing_off"},
-                # Independent per-circuit exterior LED glowMaps
-                "stratos_elec_hl_drl_L": {"simpleFunction": {"stratos_drl": 0.49, "lowhighbeam": 0.49}, "off": "stratos_elec_white_off", "on": "stratos_elec_drl_on", "on_intense": "stratos_elec_drl_on"},
-                "stratos_elec_hl_drl_R": {"simpleFunction": {"stratos_drl": 0.49, "lowhighbeam": 0.49}, "off": "stratos_elec_white_off", "on": "stratos_elec_drl_on", "on_intense": "stratos_elec_drl_on"},
-                "stratos_elec_hl_low_L": {"simpleFunction": {"lowbeam": 0.49, "highbeam": 0.49}, "off": "stratos_elec_white_off", "on": "stratos_elec_low_on", "on_intense": "stratos_elec_high_on"},
-                "stratos_elec_hl_low_R": {"simpleFunction": {"lowbeam": 0.49, "highbeam": 0.49}, "off": "stratos_elec_white_off", "on": "stratos_elec_low_on", "on_intense": "stratos_elec_high_on"},
+                # Independent per-circuit exterior LED glowMaps (DRL full day 2400 nits / dimmed 1200 nits with headlights)
+                "stratos_elec_hl_drl_L": {"simpleFunction": {"stratos_drl_night": 0.49, "stratos_drl": 1.0}, "off": "stratos_elec_white_off", "on": "stratos_elec_drl_dim", "on_intense": "stratos_elec_drl_on"},
+                "stratos_elec_hl_drl_R": {"simpleFunction": {"stratos_drl_night": 0.49, "stratos_drl": 1.0}, "off": "stratos_elec_white_off", "on": "stratos_elec_drl_dim", "on_intense": "stratos_elec_drl_on"},
+                "stratos_elec_hl_low_L": {"simpleFunction": {"lowbeam": 0.49, "highbeam": 1.0}, "off": "stratos_elec_white_off", "on": "stratos_elec_low_on", "on_intense": "stratos_elec_high_on"},
+                "stratos_elec_hl_low_R": {"simpleFunction": {"lowbeam": 0.49, "highbeam": 1.0}, "off": "stratos_elec_white_off", "on": "stratos_elec_low_on", "on_intense": "stratos_elec_high_on"},
                 "stratos_elec_hl_high_L": {"simpleFunction": {"highbeam": 1.0}, "off": "stratos_elec_white_off", "on": "stratos_elec_high_on", "on_intense": "stratos_elec_high_on"},
                 "stratos_elec_hl_high_R": {"simpleFunction": {"highbeam": 1.0}, "off": "stratos_elec_white_off", "on": "stratos_elec_high_on", "on_intense": "stratos_elec_high_on"},
                 "stratos_elec_hl_sig_L": {"simpleFunction": {"signal_L": 1.0}, "off": "stratos_elec_amber_off", "on": "stratos_elec_amber_on", "on_intense": "stratos_elec_amber_on"},
@@ -666,8 +673,8 @@ def build_electronics_jbeam() -> dict:
                 # Silence Phase 09 static shift-bar / map-light placeholder materials so only live Phase 12 LEDs glow
                 "stratos_int_screen_cluster": {"simpleFunction": {"stratos_backing_off": 1}, "off": "stratos_elec_led_dark", "on": "stratos_elec_led_dark"},
                 "stratos_int_screen_gps": {"simpleFunction": {"stratos_backing_off": 1}, "off": "stratos_elec_led_dark", "on": "stratos_elec_led_dark"},
-                # Backlit analog tach face responds to headlights
-                "stratos_int_graphics": {"simpleFunction": {"lowhighbeam": 1.0}, "off": "stratos_int_graphics.skin.factory", "on": "stratos_int_graphics_backlit"},
+                # Backlit analog tach face responds to headlights (uses unskinned base name so globalSkin resolves cleanly)
+                "stratos_int_graphics": {"simpleFunction": {"lowhighbeam": 1.0}, "off": "stratos_int_graphics", "on": "stratos_int_graphics_backlit"},
                 # 7 progressive RPM shift LEDs
                 "stratos_shift_led_1": {"simpleFunction": {"stratos_shift_led_1": 1.0}, "off": "stratos_elec_led_dark", "on": "stratos_elec_shift_green_on"},
                 "stratos_shift_led_2": {"simpleFunction": {"stratos_shift_led_2": 1.0}, "off": "stratos_elec_led_dark", "on": "stratos_elec_shift_green_on"},

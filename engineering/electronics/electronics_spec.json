@@ -49,7 +49,7 @@
       "html_path": "local://local/vehicles/stratos/ui/gauges_screen.html",
       "width_px": 1024,
       "height_px": 352,
-      "fps": 60,
+      "update_rate_note": "Driven by BeamNG gauges/genericGauges at native vehicle UI cadence (60 Hz target)",
       "center_eng_m": [0.481, 1.0224, 1.3129],
       "size_m": [0.280, 0.0016, 0.094],
       "pitch_deg": 9.0,
@@ -62,7 +62,7 @@
       "html_path": "local://local/vehicles/stratos/ui/nav_screen.html",
       "width_px": 1024,
       "height_px": 472,
-      "fps": 30,
+      "update_rate_note": "Driven by BeamNG gauges/genericGauges at native vehicle UI cadence (Phase 17 profiling may throttle)",
       "center_eng_m": [-0.4646, 1.0314, 1.3139],
       "size_m": [0.224, 0.0016, 0.102],
       "pitch_deg": 9.0,
@@ -137,8 +137,10 @@
   "lighting_circuits": {
     "headlight_drl": {
       "electrics": "stratos_drl",
+      "electrics_night_dim": "stratos_drl_night",
       "deform_groups": ["stratos_hl_L_break", "stratos_hl_R_break"],
-      "nits": 2400
+      "nits_day": 2400,
+      "nits_night_dim": 1200
     },
     "headlight_low": {
       "electrics": "lowbeam",
@@ -177,7 +179,9 @@
     "roof_lightbar_F": {
       "electrics": "stratos_lightbar_active",
       "deform_groups": ["stratos_lightbar_F_break"],
-      "intensity_cd": 135000,
+      "intensity_cd": 150000,
+      "emitters": 2,
+      "per_emitter_cd": 75000,
       "range_m": 280
     },
     "roof_lightbar_R_chmsl": {
@@ -199,6 +203,9 @@
   "dse_and_drive_modes": {
     "abs": {
       "enabled_default": true,
+      "total_brake_torque_nm": 6800,
+      "parking_torque_nm": 3400,
+      "brake_torque_rationale": "Upgraded from Phase 08 5500 Nm baseline (+23.6%) for race-pad 6-piston monobloc bite on 39-inch Baja tires so dry-concrete panic braking reliably reaches peak grip and engages 100 Hz ABS modulation.",
       "front_slip_target": 0.16,
       "rear_slip_target": 0.18,
       "abs_hz": 100
